@@ -1,6 +1,6 @@
 /**
- * Has the installer in a folder looked at by the engines of VirusTotal, and writes down what they say:
- * `node development/scanRelease.mjs <folder> <file for the result>`. The key comes from `VT_API_KEY`.
+ * Has an installer looked at by the engines of VirusTotal, and writes down what they say:
+ * `node development/scanRelease.mjs <folder> <file for the result>`. The key is in `VT_API_KEY`.
  * What is sent there is shared with the makers of these engines, so it is only for a release.
  */
 import { createHash } from 'node:crypto'
