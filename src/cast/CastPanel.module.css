@@ -48,8 +48,7 @@
 .none,
 .problem,
 .note {
-  margin-block: 10px 0;
-  margin-inline: !important 0;
+  margin: 10px 0 0 !important;
 }
 
 .problem {

@@ -34,8 +34,15 @@ export default defineConfig({
   build: {
     // 267 flags inside the script would be read at every start; as files only the shown ones are.
     assetsInlineLimit: (file) => (file.endsWith('.svg') ? false : undefined),
-    rollupOptions: {
-      output: { manualChunks: { react: ['react', 'react-dom'], motion: ['motion/react'] } },
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: 'motion', test: /node_modules[\\/](motion|framer-motion|motion-dom)[\\/]/ },
+          ],
+        },
+      },
     },
     target: 'chrome120',
   },

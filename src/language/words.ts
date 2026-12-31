@@ -17,7 +17,9 @@ export const allLanguages = known as Record<string, Language>
 const FALLBACK = 'en'
 
 /** Each is a file of its own that is read only when somebody wants it. */
-const files = import.meta.glob<Book>('../../languages/*.json', { import: 'default' })
+const files = import.meta.glob<Book>(['../../languages/*.json', '!../../languages/en.json'], {
+  import: 'default',
+})
 const bookStore = createStore<Record<string, Book>>({ [FALLBACK]: english })
 
 /** "pt" for somebody in Lisbon and "zh-TW" both lead to a book that is there. */

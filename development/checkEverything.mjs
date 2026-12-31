@@ -9,7 +9,7 @@ const FORMATTED =
   'languages src src-tauri/*.json testing tests website'
 /** Those in one row wait for each other, because they share a folder; the rows do not. */
 const rows = [
-  [['npm run lint'], ['npx tsc --noEmit']],
+  [['npm run lint'], ['npx tsc --noEmit'], ['npx vite build']],
   [['npx vitest run']],
   [['node development/checkLanguages.mjs'], [`npx prettier --check ${FORMATTED}`], ['npm audit']],
   [
