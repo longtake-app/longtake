@@ -92,7 +92,7 @@ mod tests {
         write(folder, &manifest);
         let manifest = Manifest::read(folder).unwrap();
         let (source, folder) = (Source::Installed, folder.to_path_buf());
-        Extension { manifest, source, is_enabled, folder, origin: None }
+        Extension { manifest, source, is_enabled, updates_itself: false, folder, origin: None }
     }
 
     fn rules_of(response: &Response<Vec<u8>>) -> &str {

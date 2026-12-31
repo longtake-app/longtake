@@ -5,11 +5,17 @@ import { Button } from '../components/Button'
 import { Switch } from '../components/Switch'
 import { tell } from '../feedback/feedbackStore'
 import { chooseWords, useWords } from '../language/words'
+import { PanelRow } from '../panels/PanelSection'
 import { EXTENSION_PANEL, openPanel } from '../window/viewStore'
 import styles from './ExtensionCard.module.css'
 import { extensionIcon } from './extensionIcons'
 import { offerUpdate, sourceStore } from './extensionSources'
-import { removeExtension, setExtensionEnabled, showExtensionFolder } from './extensionStore'
+import {
+  removeExtension,
+  setExtensionEnabled,
+  setUpdatesItself,
+  showExtensionFolder,
+} from './extensionStore'
 import { ExtensionTile } from './ExtensionTile'
 import type { Extension } from './extensionTypes'
 import { PermissionList } from './PermissionList'
@@ -50,6 +56,7 @@ export function ExtensionCard({ extension }: { extension: Extension }) {
       <UpdateOffer identifier={identifier} />
       <div className={styles.fold} inert={!isOpen}>
         <div className={styles.actions}>
+          {extension.origin && <UpdateChoice extension={extension} />}
           {kind === 'panel' && isEnabled && (
             <Button
               icon={PanelRightOpen}
@@ -69,6 +76,21 @@ export function ExtensionCard({ extension }: { extension: Extension }) {
         </div>
       </div>
     </article>
+  )
+}
+
+/** Ticked once, a newer version comes by itself, unless it wants more than this one may. */
+function UpdateChoice({ extension }: { extension: Extension }) {
+  const { say } = useWords()
+  const hint = extension.kind === 'script' ? 'updates.itselfScript' : 'updates.itselfHint'
+  return (
+    <PanelRow label={say('updates.itself')} hint={say(hint)}>
+      <Switch
+        label={say('updates.itself')}
+        isOn={extension.updatesItself}
+        onChange={(isOn) => void setUpdatesItself(extension, isOn)}
+      />
+    </PanelRow>
   )
 }
 

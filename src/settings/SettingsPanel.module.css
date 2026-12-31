@@ -23,3 +23,7 @@
   color: var(--ink-faint);
   font-size: var(--text-small);
 }
+
+.problem {
+  color: var(--danger);
+}

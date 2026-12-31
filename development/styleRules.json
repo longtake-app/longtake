@@ -141,5 +141,5 @@
       "\\|(\\w+)\\|"
     ]
   },
-  "namesOfOthers": ["cmd", "err", "lang", "params", "ref", "str"]
+  "namesOfOthers": ["cmd", "err", "fmt", "lang", "params", "ref", "str"]
 }

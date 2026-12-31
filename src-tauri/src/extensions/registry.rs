@@ -13,6 +13,7 @@ use crate::settings::Settings;
 
 const SETTING: &str = "extensions";
 const ENABLED: &str = "isEnabled";
+const UPDATES_ITSELF: &str = "updatesItself";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -32,6 +33,8 @@ pub struct Extension {
     pub manifest: Manifest,
     pub source: Source,
     pub is_enabled: bool,
+    /// A newer version is put in without asking, as long as it wants no more than this one.
+    pub updates_itself: bool,
     pub folder: PathBuf,
     /// Where it was fetched, when it was.
     pub origin: Option<Origin>,
@@ -53,7 +56,9 @@ pub fn list(places: &Places, settings: &Settings) -> Vec<Extension> {
             match Manifest::read(&manifest_folder) {
                 Ok(manifest) => {
                     let is_enabled = is_enabled(&choices, &manifest.identifier, false);
+                    let updates = choice(&choices, &manifest.identifier, UPDATES_ITSELF);
                     extensions.push(Extension {
+                        updates_itself: updates.unwrap_or(false),
                         manifest,
                         source,
                         is_enabled,
@@ -72,6 +77,7 @@ pub fn list(places: &Places, settings: &Settings) -> Vec<Extension> {
         source: Source::Personal,
         folder: script.path,
         origin: None,
+        updates_itself: false,
     }));
     extensions
 }
@@ -83,8 +89,21 @@ pub fn is_shipped(places: &Places, identifier: &str) -> bool {
 }
 
 pub fn set_enabled(settings: &Settings, identifier: &str, is_enabled: bool) -> Result<(), String> {
+    choose(settings, identifier, ENABLED, is_enabled)
+}
+
+pub fn set_updates_itself(
+    settings: &Settings,
+    identifier: &str,
+    updates_itself: bool,
+) -> Result<(), String> {
+    choose(settings, identifier, UPDATES_ITSELF, updates_itself)
+}
+
+fn choose(settings: &Settings, identifier: &str, name: &str, is_on: bool) -> Result<(), String> {
     let mut choices = choices(settings);
-    choices.insert(identifier.to_string(), json!({ ENABLED: is_enabled }));
+    let choice = choices.entry(identifier).or_insert_with(|| json!({}));
+    choice[name] = is_on.into();
     settings.change(Map::from_iter([(SETTING.to_string(), Value::Object(choices))])).map(drop)
 }
 
@@ -114,8 +133,11 @@ fn choices(settings: &Settings) -> Map<String, Value> {
 }
 
 fn is_enabled(choices: &Map<String, Value>, identifier: &str, at_first: bool) -> bool {
-    let choice = choices.get(identifier).and_then(|choice| choice.get(ENABLED));
-    choice.and_then(Value::as_bool).unwrap_or(at_first)
+    choice(choices, identifier, ENABLED).unwrap_or(at_first)
+}
+
+fn choice(choices: &Map<String, Value>, identifier: &str, name: &str) -> Option<bool> {
+    choices.get(identifier)?.get(name)?.as_bool()
 }
 
 fn folders_in(folder: &Path) -> Vec<PathBuf> {
@@ -146,6 +168,9 @@ mod tests {
         assert!(is_shipped(&places, "example.clock") && !is_shipped(&places, "example.other"));
         set_enabled(&settings, "example.clock", true).unwrap();
         assert!(list(&places, &settings)[0].is_enabled);
+        set_updates_itself(&settings, "example.clock", true).unwrap();
+        let [clock] = list(&places, &settings).try_into().unwrap();
+        assert!(clock.is_enabled && clock.updates_itself, "one choice leaves the other alone");
     }
 
     #[test]

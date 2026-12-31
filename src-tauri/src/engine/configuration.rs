@@ -5,11 +5,14 @@ use std::time::Duration;
 
 use serde::Deserialize;
 
+use super::updates::EngineUpdates;
+
 const SHIPPED: &str = include_str!("../../../config/engine.json");
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EngineConfiguration {
+    pub updates: EngineUpdates,
     pub executable_name: String,
     pub search_folders: Vec<String>,
     pub pipe_prefix: String,

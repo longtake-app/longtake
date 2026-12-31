@@ -59,6 +59,7 @@ mod tests {
             manifest: serde_json::from_value(manifest).unwrap(),
             source: Source::Installed,
             is_enabled: true,
+            updates_itself: false,
             folder: "folder".into(),
             origin,
         }

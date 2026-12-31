@@ -102,6 +102,10 @@ impl Controller {
         self.learn_film(None);
     }
 
+    pub async fn is_running(&self) -> bool {
+        self.running.lock().await.is_some()
+    }
+
     /// True for the engine that runs now, and false for one that was let go.
     pub async fn is_current(&self, identifier: u32) -> bool {
         let running = self.running.lock().await;

@@ -31,6 +31,17 @@ pub fn extension_set_enabled(
 }
 
 #[tauri::command]
+pub fn extension_set_updates_itself(
+    places: State<'_, ProgramPlaces>,
+    settings: State<'_, Settings>,
+    identifier: String,
+    updates_itself: bool,
+) -> Result<Vec<Extension>, String> {
+    registry::set_updates_itself(&settings, &identifier, updates_itself)?;
+    Ok(registry::list(&places.extensions(&settings), &settings))
+}
+
+#[tauri::command]
 pub fn extension_inspect(
     places: State<'_, ProgramPlaces>,
     source: PathBuf,

@@ -53,6 +53,7 @@ export function pretendedSources() {
       ...manifest,
       source: 'installed',
       isEnabled: earlier?.isEnabled ?? false,
+      updatesItself: earlier?.updatesItself ?? false,
       folder: `C:\\Extensions\\${manifest.identifier}`,
       origin: { from: 'github' },
     }

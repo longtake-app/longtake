@@ -90,11 +90,12 @@ export function offerProject(address: string, file: string | null = null): Promi
   })
 }
 
+export function fetchUpdate(identifier: string): Promise<Candidate> {
+  return shell().invoke<Candidate>('extension_fetch_update', { identifier })
+}
+
 export function offerUpdate(identifier: string): Promise<void> {
-  return offer(identifier, async () => {
-    const candidate = await shell().invoke<Candidate>('extension_fetch_update', { identifier })
-    return { ...candidate, choices: [] }
-  })
+  return offer(identifier, async () => ({ ...(await fetchUpdate(identifier)), choices: [] }))
 }
 
 export function closeCandidate(): void {

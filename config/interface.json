@@ -55,5 +55,6 @@
     "warmMilliseconds": 260,
     "distance": 10,
     "edge": 8
-  }
+  },
+  "updateCheckHours": 24
 }

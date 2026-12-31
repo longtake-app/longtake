@@ -33,10 +33,13 @@ pub fn run() {
         .manage(Controller::default())
         .invoke_handler(tauri::generate_handler![
             engine::commands::engine_command,
+            engine::commands::engine_update_install,
+            engine::commands::engine_update_look,
             extensions::commands::extension_inspect,
             extensions::commands::extension_install,
             extensions::commands::extension_remove,
             extensions::commands::extension_set_enabled,
+            extensions::commands::extension_set_updates_itself,
             extensions::commands::extension_show_folder,
             extensions::commands::extension_storage_read,
             extensions::commands::extension_storage_write,

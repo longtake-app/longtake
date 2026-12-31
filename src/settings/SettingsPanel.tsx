@@ -5,13 +5,14 @@ import interfaceConfiguration from '../../config/interface.json'
 import { shell } from '../bridge/shell'
 import { Button } from '../components/Button'
 import { Choice } from '../components/Choice'
-import { Switch } from '../components/Switch'
-import { useWords, type WordName } from '../language/words'
+import { useWords } from '../language/words'
 import { PanelRow, PanelSection } from '../panels/PanelSection'
 import { viewStore } from '../window/viewStore'
 import { DefaultPlayer } from './DefaultPlayer'
 import { programStore, readProgramFacts } from './programStore'
-import { changeSettings, settingsStore, type Settings } from './settingsStore'
+import { UpdateSection } from './UpdateSection'
+import { SettingSwitch } from './SettingSwitch'
+import { changeSettings, settingsStore } from './settingsStore'
 import styles from './SettingsPanel.module.css'
 import { AccentChoice, ThemeChoice } from './ThemeChoice'
 
@@ -19,30 +20,6 @@ const SKIP_CHOICES = [5, 10, 15, 30]
 const introductions = ['button', 'automatic', 'off'] as const
 const motions = ['automatic', 'full', 'reduced'] as const
 const LANGUAGE_NAMES: Record<string, string> = { en: 'English', th: 'ไทย' }
-
-type SwitchName = {
-  [Name in keyof Settings]: Settings[Name] extends boolean ? Name : never
-}[keyof Settings]
-
-interface SettingSwitchProperties {
-  name: SwitchName
-  label: WordName
-  hint?: WordName
-}
-
-function SettingSwitch({ name, label, hint }: SettingSwitchProperties) {
-  const { say } = useWords()
-  const isOn = settingsStore.use((settings) => settings[name])
-  return (
-    <PanelRow label={say(label)} hint={hint && say(hint)}>
-      <Switch
-        label={say(label)}
-        isOn={isOn}
-        onChange={(value) => void changeSettings({ [name]: value })}
-      />
-    </PanelRow>
-  )
-}
 
 const views = ['watching', 'look', 'system'] as const
 
@@ -64,6 +41,7 @@ export function SettingsPanel() {
       {view === 'system' && (
         <>
           <DefaultPlayer />
+          <UpdateSection />
           <EngineSection />
         </>
       )}

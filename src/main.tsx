@@ -8,6 +8,7 @@ import { followEngine } from './engine/engineStore'
 import { followScreen } from './engine/trueHdr'
 import { readExtensions } from './extensions/extensionStore'
 import { readProgramFacts } from './settings/programStore'
+import { careForUpdates } from './settings/careForUpdates'
 import { readSettings } from './settings/settingsStore'
 import './styles/tokens.css'
 import './styles/base.css'
@@ -25,6 +26,7 @@ async function begin() {
     </StrictMode>,
   )
   await shell().invoke('page_ready')
+  await careForUpdates()
 }
 
 void begin()

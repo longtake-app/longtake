@@ -1,0 +1,115 @@
+//! Whether there is a newer mpv, and putting it in with the package manager of Windows.
+
+use std::path::Path;
+use std::process::Stdio;
+
+use serde::{Deserialize, Serialize};
+use tokio::process::Command;
+
+use super::configuration::shipped;
+use crate::extensions::sources::web;
+
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+const PACKAGE_MANAGER: &str = "winget";
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EngineUpdates {
+    latest_release: String,
+    package: String,
+    find_arguments: Vec<String>,
+    install_arguments: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct Release {
+    tag_name: String,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EngineUpdate {
+    installed: String,
+    newest: String,
+    is_newer: bool,
+    /// The package manager put it in, so it can also renew it.
+    can_install: bool,
+}
+
+pub async fn look(engine: &Path) -> Result<EngineUpdate, String> {
+    let updates = &shipped().updates;
+    let answer = Command::new(engine).arg("--version").creation_flags(CREATE_NO_WINDOW).output();
+    let answer = answer.await.map_err(|problem| problem.to_string())?;
+    let text = String::from_utf8_lossy(&answer.stdout).into_owned();
+    let installed = Version::read(&text).ok_or("mpv does not say which version it is")?;
+    let address = &updates.latest_release;
+    let release = tauri::async_runtime::spawn_blocking(move || web::fetch(address)).await;
+    let release = release.map_err(|problem| problem.to_string())??;
+    let release: Release =
+        serde_json::from_slice(&release).map_err(|problem| problem.to_string())?;
+    let newest = Version::read(&release.tag_name).ok_or("the newest version has no number")?;
+    Ok(EngineUpdate {
+        installed: installed.to_string(),
+        newest: newest.to_string(),
+        is_newer: newest > installed,
+        can_install: manage(&updates.find_arguments).await.is_ok(),
+    })
+}
+
+/// Windows asks the person itself before a program for everybody is changed.
+pub async fn install() -> Result<(), String> {
+    manage(&shipped().updates.install_arguments).await
+}
+
+async fn manage(arguments: &[String]) -> Result<(), String> {
+    let package = &shipped().updates.package;
+    let arguments = arguments.iter().map(|argument| argument.replace("{package}", package));
+    let done = Command::new(PACKAGE_MANAGER)
+        .args(arguments)
+        .stdin(Stdio::null())
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .await
+        .map_err(|problem| problem.to_string())?;
+    if done.status.success() {
+        return Ok(());
+    }
+    let text = String::from_utf8_lossy(&done.stdout);
+    let last = text.lines().rev().find(|line| !line.trim().is_empty());
+    Err(last.unwrap_or("the package manager gave no reason").trim().to_string())
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct Version(u32, u32, u32);
+
+impl Version {
+    /// The first three numbers: "mpv v0.41.0-244-gaf9c81fa1 Copyright ..." is 0.41.0.
+    fn read(text: &str) -> Option<Self> {
+        text.split(|letter: char| !letter.is_ascii_digit() && letter != '.').find_map(|word| {
+            let mut numbers = word.split('.').map(str::parse);
+            match (numbers.next()?, numbers.next()?, numbers.next()?) {
+                (Ok(major), Ok(minor), Ok(small)) => Some(Self(major, minor, small)),
+                _ => None,
+            }
+        })
+    }
+}
+
+impl std::fmt::Display for Version {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
+        write!(formatter, "{}.{}.{}", self.0, self.1, self.2)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn versions_are_read_and_compared_as_numbers() {
+        let whole = "mpv v0.41.0-244-gaf9c81fa1 Copyright (c) 2000-2026 mpv projects";
+        assert_eq!(Version::read(whole), Some(Version(0, 41, 0)));
+        assert!(Version::read("v0.100.0") > Version::read("v0.41.2"));
+        assert_eq!(Version::read("mpv git-master"), None);
+    }
+}

@@ -115,5 +115,27 @@
     "scripts",
     "script-opts",
     "ytdl-raw-options"
-  ]
+  ],
+  "updates": {
+    "latestRelease": "https://api.github.com/repos/mpv-player/mpv/releases/latest",
+    "package": "shinchiro.mpv",
+    "findArguments": [
+      "list",
+      "--id",
+      "{package}",
+      "--exact",
+      "--accept-source-agreements",
+      "--disable-interactivity"
+    ],
+    "installArguments": [
+      "upgrade",
+      "--id",
+      "{package}",
+      "--exact",
+      "--silent",
+      "--accept-package-agreements",
+      "--accept-source-agreements",
+      "--disable-interactivity"
+    ]
+  }
 }

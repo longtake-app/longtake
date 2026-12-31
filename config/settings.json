@@ -17,6 +17,9 @@
   "volume": null,
   "personalKeysFirst": true,
   "matchesHdrToScreen": true,
+  "checksUpdates": false,
+  "updatesEngineItself": false,
+  "updatesCheckedAt": 0,
   "subtitleStyle": {},
   "extensions": {}
 }

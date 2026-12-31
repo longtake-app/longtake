@@ -44,3 +44,8 @@ only to the hosts in `config/application.json`, and an update asks the same ques
 
 **13. The default player is chosen in Windows.** Windows seals the choice against programs. We tell it
 what we can open and lead to the page, and do not go around the seal.
+
+**14. Updates come by themselves only for those who tick them.** Looking, each extension and mpv
+have a tick of their own, all off at first, and at most one look a day. A tick covers a newer version
+that asks for no more than the one that was agreed to; one that wants more asks again. mpv is renewed
+with the package manager of Windows, never while a film is open, and Windows itself asks for the right.

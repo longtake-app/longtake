@@ -10,6 +10,7 @@ import { sampleScene } from './sampleScene'
 type Values = Record<string, unknown>
 
 const ENGINE = 'C:\\Program Files\\mpv\\mpv.exe'
+const NEWEST_ENGINE = '0.42.0'
 const nothing = async () => undefined
 
 const sampleHistory: HistoryEntry[] = [
@@ -37,6 +38,7 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
   let history = wishes.has('empty') ? [] : sampleHistory
   let extensions = sampleFilm.extensions.map((extension) => ({
     origin: null,
+    updatesItself: false,
     ...extension,
     files: ['index.html'],
     addresses: [],
@@ -45,6 +47,7 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
   })) as unknown as Extension[]
 
   const sources = pretendedSources()
+  let engineVersion = '0.41.0'
   const answers: Record<string, (values: Values) => unknown> = {
     page_ready: () => wishes.has('playing') && engine.start(Number(wishes.get('playing') || 500)),
     play_files: () => engine.start(),
@@ -67,6 +70,19 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
       (extensions = extensions.map((each) =>
         each.identifier === identifier ? { ...each, isEnabled: isEnabled as boolean } : each,
       )),
+    extension_set_updates_itself: ({ identifier, updatesItself }) =>
+      (extensions = extensions.map((each) =>
+        each.identifier === identifier
+          ? { ...each, updatesItself: updatesItself as boolean }
+          : each,
+      )),
+    engine_update_look: () => ({
+      installed: engineVersion,
+      newest: NEWEST_ENGINE,
+      isNewer: engineVersion !== NEWEST_ENGINE,
+      canInstall: true,
+    }),
+    engine_update_install: () => void (engineVersion = NEWEST_ENGINE),
     extension_inspect: () => ({ ...extensions[0], identifier: 'example.new' }),
     ...sources.answers,
     extension_install: ({ source }) => (extensions = sources.install(extensions, source)),

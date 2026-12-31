@@ -38,6 +38,15 @@ export async function setExtensionEnabled(extension: Extension, isEnabled: boole
   if (!isEnabled && viewStore.read().panel === `${EXTENSION_PANEL}${identifier}`) closePanel()
 }
 
+export async function setUpdatesItself(extension: Extension, updatesItself: boolean) {
+  const { identifier } = extension
+  const extensions = await shell().invoke<Extension[]>('extension_set_updates_itself', {
+    identifier,
+    updatesItself,
+  })
+  extensionStore.change({ extensions })
+}
+
 /** What is new is wanted now, so it is switched on at once. A newer version stays as it was. */
 export async function installExtension(source: string, identifier: string): Promise<void> {
   const find = (all: Extension[]) => all.find((each) => each.identifier === identifier)

@@ -22,9 +22,13 @@ export interface Settings {
   volume: number | null
   personalKeysFirst: boolean
   matchesHdrToScreen: boolean
+  checksUpdates: boolean
+  updatesEngineItself: boolean
+  /** In milliseconds since 1970. */
+  updatesCheckedAt: number
   /** What was changed of the look of subtitles. The rest is as mpv.conf says. */
   subtitleStyle: Partial<SubtitleStyle>
-  extensions: Record<string, { isEnabled: boolean }>
+  extensions: Record<string, { isEnabled?: boolean; updatesItself?: boolean }>
 }
 
 export const settingsStore = createStore<Settings>(shipped as unknown as Settings)
