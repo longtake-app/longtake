@@ -54,6 +54,7 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
   })) as unknown as Extension[]
 
   const sources = pretendedSources()
+  let hasEngine = !wishes.has('missing')
   let engineVersion = '0.41.0'
   const answers: Record<string, (values: Values) => unknown> = {
     page_ready: () =>
@@ -67,7 +68,7 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
     program_facts: () => ({
       version: '0.1.0',
       renewsItself: true,
-      engine: wishes.has('missing') ? null : ENGINE,
+      engine: hasEngine ? ENGINE : null,
       readsWebsites: true,
       panelShader: null,
       personalConfiguration: 'C:\\Users\\Somebody\\AppData\\Roaming\\mpv',
@@ -93,6 +94,7 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
       isNewer: engineVersion !== NEWEST_ENGINE,
       canInstall: true,
     }),
+    engine_add: () => soon(() => void (hasEngine = true)),
     engine_update_install: () => soon(() => void (engineVersion = NEWEST_ENGINE)),
     program_update_look: () => soon(() => PROGRAM_UPDATE),
     program_update_fetch: () => pretendedDownload(engine),

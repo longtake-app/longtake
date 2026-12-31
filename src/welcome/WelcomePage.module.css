@@ -94,3 +94,11 @@
     padding-inline-end: calc(var(--panel-width) + 40px);
   }
 }
+
+.problem {
+  margin-top: 18px;
+}
+
+.problem p {
+  color: var(--danger);
+}

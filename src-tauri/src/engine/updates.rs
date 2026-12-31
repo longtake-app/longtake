@@ -19,6 +19,7 @@ pub struct EngineUpdates {
     needed_version: String,
     package: String,
     find_arguments: Vec<String>,
+    add_arguments: Vec<String>,
     install_arguments: Vec<String>,
 }
 
@@ -73,6 +74,11 @@ pub async fn install() -> Result<(), String> {
     manage(&shipped().updates.install_arguments).await
 }
 
+/// For a PC that has no mpv yet.
+pub async fn add() -> Result<(), String> {
+    manage(&shipped().updates.add_arguments).await
+}
+
 async fn manage(arguments: &[String]) -> Result<(), String> {
     let package = &shipped().updates.package;
     let arguments = arguments.iter().map(|argument| argument.replace("{package}", package));
@@ -82,7 +88,7 @@ async fn manage(arguments: &[String]) -> Result<(), String> {
         .creation_flags(CREATE_NO_WINDOW)
         .output()
         .await
-        .map_err(|problem| problem.to_string())?;
+        .map_err(|problem| format!("{PACKAGE_MANAGER}: {problem}"))?;
     if done.status.success() {
         return Ok(());
     }

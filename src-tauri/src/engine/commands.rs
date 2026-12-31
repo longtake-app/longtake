@@ -30,6 +30,16 @@ pub async fn engine_update_look(
     updates::look(&engine).await
 }
 
+/// Puts mpv on a PC that has none. What counts afterwards is that it is found, not what was said.
+#[tauri::command]
+pub async fn engine_add(
+    places: State<'_, ProgramPlaces>,
+    settings: State<'_, Settings>,
+) -> Result<(), String> {
+    updates::add().await?;
+    places.engine(&settings).map(drop).ok_or("mpv is not in any of the usual places".to_string())
+}
+
 /// A program that runs cannot be replaced, so nobody may be watching.
 #[tauri::command]
 pub async fn engine_update_install(

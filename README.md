@@ -45,8 +45,8 @@ filters work as they do in mpv. Longtake provides the interface around it.
 ## Requirements
 
 - Windows 11. Windows 10 with WebView2 has not been tested.
-- mpv 0.39 or later, which is not included: `winget install mpv`, or select your own copy in
-  Settings.
+- mpv 0.39 or later, which is not included. Longtake finds the copy you have, or installs one when you
+  press **Install mpv**.
 
 ## Opening videos
 

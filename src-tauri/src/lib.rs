@@ -48,6 +48,7 @@ pub fn run() {
             cast::commands::cast_play,
             cast::commands::cast_seek,
             cast::commands::cast_stop,
+            engine::commands::engine_add,
             engine::commands::engine_command,
             engine::commands::engine_update_install,
             engine::commands::engine_update_look,

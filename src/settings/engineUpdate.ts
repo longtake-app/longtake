@@ -39,6 +39,15 @@ export function lookForEngine(): Promise<void> {
   return work(look)
 }
 
+/** For a PC without mpv. The page goes on by itself once the program has found it. */
+export function addEngine(): Promise<void> {
+  return work(async () => {
+    await shell().invoke('engine_add')
+    await readProgramFacts()
+    return {}
+  })
+}
+
 /** Looked at again afterwards: what is said is what is there, not what was meant to happen. */
 export function installEngine(): Promise<void> {
   return work(async () => {

@@ -130,6 +130,16 @@
       "--accept-source-agreements",
       "--disable-interactivity"
     ],
+    "addArguments": [
+      "install",
+      "--id",
+      "{package}",
+      "--exact",
+      "--silent",
+      "--accept-package-agreements",
+      "--accept-source-agreements",
+      "--disable-interactivity"
+    ],
     "installArguments": [
       "upgrade",
       "--id",
