@@ -4,7 +4,12 @@
   "download": null,
   "downloadSize": "3 MB",
   "translate": null,
-  "donate": [],
+  "donate": [
+    {
+      "name": "GitHub Sponsors",
+      "address": "https://github.com/sponsors/PHUICMT"
+    }
+  ],
   "languages": ["en", "th"],
   "maintained": ["en", "th"],
   "pages": ["index", "extensions", "documentation", "translate", "support", "privacy"],
