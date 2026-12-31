@@ -7,3 +7,5 @@ src-tauri/gen/schemas/
 website/output/
 website/film/originals/
 website/film/ready/
+website/.wrangler/
+.wrangler/

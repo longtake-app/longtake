@@ -7,3 +7,5 @@ testing/work/
 website/film/ready/
 package-lock.json
 .playwright-mcp/
+website/.wrangler/
+.wrangler/
