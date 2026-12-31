@@ -30,13 +30,5 @@
       "en": "Adds files in the same folder to the queue. Already included in Longtake.",
       "th": "เพิ่มไฟล์ในโฟลเดอร์เดียวกันลงในคิว มีอยู่แล้วใน Longtake"
     }
-  },
-  "watch-progress": {
-    "icon": "library",
-    "standsInTheWay": false,
-    "description": {
-      "en": "Reports viewing progress to another program.",
-      "th": "ส่งความคืบหน้าการรับชมไปยัง another program"
-    }
   }
 }

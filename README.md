@@ -73,7 +73,9 @@ npm run website:film    # once, requires ffmpeg: the sample film for the interfa
 npm run website         # the website is written to website/output
 ```
 
-[docs/STRUCTURE.md](docs/STRUCTURE.md) shows where everything is.
+[docs/STRUCTURE.md](docs/STRUCTURE.md) shows where everything is, and
+[CONTRIBUTING.md](CONTRIBUTING.md) how to take part. Report security problems as
+[SECURITY.md](SECURITY.md) says.
 
 ## Licence
 

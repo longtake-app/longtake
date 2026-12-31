@@ -49,6 +49,8 @@ await take('player')
 await press('Audio and subtitles')
 await rest(900)
 await take('tracks')
+// The next scene moves too fast for a clear picture.
+await press('Pause')
 await press('Extensions')
 await rest(700)
 await press('Browse', 'aside')

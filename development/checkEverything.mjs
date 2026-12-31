@@ -5,7 +5,7 @@ import { join } from 'node:path'
 const PROJECT = join(import.meta.dirname, '..')
 const PROGRAM = join(PROJECT, 'src-tauri')
 const FORMATTED =
-  '*.json *.ts *.js README.md RESUME.md config development docs extension-host extensions ' +
+  '*.json *.ts *.js *.md config development docs extension-host extensions ' +
   'languages src src-tauri/*.json testing tests website'
 /** Those in one row wait for each other, because they share a folder; the rows do not. */
 const rows = [
