@@ -4,6 +4,7 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Instant;
 
 use semver::Version;
 use serde::Serialize;
@@ -69,12 +70,27 @@ pub enum Outcome {
 /// How the work talks with the window while it goes on.
 pub struct Watch<'a> {
     pub is_cancelled: &'a AtomicBool,
+    /// The window has shown the whole way, so nothing can be cancelled any more.
+    pub is_kept: &'a AtomicBool,
     pub tell: &'a dyn Fn(Progress),
 }
 
 impl Watch<'_> {
     pub fn is_cancelled(&self) -> bool {
         self.is_cancelled.load(Ordering::Acquire)
+    }
+
+    /// The files are there sooner than the window shows it, and as long as it offers to cancel,
+    /// cancelling has to work.
+    fn wait_for_window(&self) {
+        let installer = &shipped().installer;
+        let began = Instant::now();
+        while !self.is_kept.load(Ordering::Acquire) && !self.is_cancelled() {
+            if began.elapsed() > installer.longest_for_window() {
+                return;
+            }
+            std::thread::sleep(installer.look_interval());
+        }
     }
 
     pub fn tell(&self, step: Step, share: f64) {
@@ -121,6 +137,10 @@ pub fn install(order: &InstallOrder, watch: &Watch) -> Result<Outcome, Failure> 
     } else {
         Added::NotAsked
     };
+    if !watch.is_cancelled() {
+        watch.tell(Step::Finishing, 1.0);
+        watch.wait_for_window();
+    }
     if watch.is_cancelled() {
         if engine == Added::Done {
             player_engine::remove();
@@ -128,7 +148,6 @@ pub fn install(order: &InstallOrder, watch: &Watch) -> Result<Outcome, Failure> 
         undo(folder, shelter.as_ref(), watch);
         return Ok(Outcome::Cancelled);
     }
-    watch.tell(Step::Finishing, 1.0);
     Ok(if engine == Added::Failed { Outcome::WithoutEngine } else { Outcome::Done })
 }
 

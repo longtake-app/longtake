@@ -1,12 +1,18 @@
 /** Opens the installer or the uninstaller inside the sandbox and works in its real window. */
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
-import { env } from 'node:process'
 import { setTimeout as rest } from 'node:timers/promises'
 
 const PORT = 18600
 const LONGEST_TRIES = 160
-env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = `--remote-debugging-port=${PORT}`
+/** Everything in a sandbox runs as administrator, and there the web view listens to policies only. */
+const POLICY = 'HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments'
+
+export function openPort() {
+  const words = `--remote-debugging-port=${PORT}`
+  const wish = ['add', POLICY, '/v', 'longtake-setup.exe', '/t', 'REG_SZ', '/d', words, '/f']
+  execFileSync('reg', wish, { stdio: 'ignore' })
+}
 
 async function findPage() {
   for (let number = 0; number < LONGEST_TRIES; number += 1) {

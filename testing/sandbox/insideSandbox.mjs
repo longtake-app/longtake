@@ -3,10 +3,11 @@
  * renews, cancels and takes it out through the real window, and looks what is left on the PC.
  */
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
   appendFileSync,
+  rmSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -18,7 +19,7 @@ import { join } from 'node:path'
 import { env } from 'node:process'
 import { setTimeout as rest } from 'node:timers/promises'
 
-import { openWindow } from './ownWindow.mjs'
+import { openPort, openWindow } from './ownWindow.mjs'
 
 const [, , given, results, version, before, only] = process.argv
 const ENTRY = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Longtake'
@@ -29,6 +30,8 @@ const english = JSON.parse(readFileSync(join(given, 'en.json'), 'utf8'))
 const words = (name) => english[name].replace('{version}', version).replace('{installed}', before)
 const tell = (text) => appendFileSync(join(results, 'result.txt'), `${text}\n`)
 const picture = (name) => join(results, `${name}.png`)
+
+const isCopy = (place) => place.includes('~nsu')
 
 function query(place, ...more) {
   try {
@@ -52,7 +55,13 @@ function traces() {
   const known = query('HKCU\\Software\\RegisteredApplications').includes('Longtake')
   return [...files, ...keys.filter((each) => query(each)), ...(known ? ['a known program'] : [])]
 }
-const nothingLeft = (name) => assert.deepEqual(traces(), [], `${name} leaves nothing`)
+/** The uninstaller runs in a copy of itself, which Windows clears away at its next start. */
+function nothingLeft(name) {
+  const [copies, others] = [traces().filter(isCopy), traces().filter((each) => !isCopy(each))]
+  assert.deepEqual(others, [], `${name} leaves nothing`)
+  assert.ok(copies.length <= 1, `${name} leaves one copy at most: ${copies}`)
+  for (const each of copies) rmSync(each, { recursive: true, force: true })
+}
 
 async function quietly(program, ...more) {
   execFileSync(program, ['/S', ...more])
@@ -104,6 +113,7 @@ const trials = {
   async 'cancelled in the middle'() {
     await cancelled(setupOf(version), 'fresh.title', 'fresh.main', 700, 'end.cancelled.title')
     assert.equal(installed(), null)
+    assert.deepEqual(traces(), [], 'not even a copy of the uninstaller is left')
     nothingLeft('cancelling')
   },
   async 'an update that is cancelled, and one that is not'() {
@@ -130,6 +140,24 @@ const trials = {
     assert.ok(existsSync(join(films, 'Film.mkv')) && existsSync(join(films, 'extensions/mine.txt')))
     assert.ok(!existsSync(join(films, 'longtake.exe')))
     nothingLeft('taking it out from between films')
+  },
+  async 'the program is open while it is mended'() {
+    await quietly(setupOf(version))
+    const player = spawn(join(PLACE, 'longtake.exe'), { stdio: 'ignore' })
+    const ended = new Promise((resolve) => player.on('exit', () => resolve('ended')))
+    await rest(5000)
+    const window = await openWindow(setupOf(version))
+    await window.untilTitle(words('same.title'))
+    await window.press(words('same.repair'))
+    await window.untilTitle(words('running.title'))
+    await window.take(picture('running'))
+    assert.equal(player.exitCode, null, 'nobody allowed to close it yet')
+    await window.press(words('running.main'))
+    await window.untilTitle(words('end.repair.title'))
+    assert.equal(await Promise.race([ended, rest(3000)]), 'ended')
+    await window.close()
+    await quietly(join(PLACE, 'uninstall.exe'), '/DELETEAPPDATA')
+    nothingLeft('an open one')
   },
   async 'without a window, as updates and winget do it'() {
     await quietly(setupOf(version))
@@ -171,6 +199,7 @@ async function endInstallers() {
 }
 
 const wanted = Object.entries(trials).filter(([name]) => !only || name.includes(only))
+openPort()
 tell(`begin, with ${traces().length} traces`)
 let failures = 0
 for (const [name, trial] of wanted) {

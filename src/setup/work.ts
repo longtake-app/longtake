@@ -76,6 +76,8 @@ export async function begin(closesRunning = false): Promise<void> {
   let answer: Answer | null = null
   const asked = ask(order).then((given) => (answer = given))
   await followWork(order.wantsEngine, isRemoving, () => answer)
+  // Until here it could be cancelled, so only now the installer may call it done.
+  if (!setupStore.read().isCancelling) await shell().invoke('setup_keep')
   if (setupStore.read().isCancelling) await goBack(wasThere)
   const given = await asked
   if ('failure' in given) return tellFailure(given.failure, wasThere)
@@ -88,14 +90,14 @@ function followWork(withEngine: boolean, isRemoving: boolean, answer: () => Answ
     milliseconds: withEngine ? wholeMilliseconds / ownShare : wholeMilliseconds,
     target: () => {
       const given = answer()
-      if (given && 'outcome' in given) return 1
       const { progress } = setupStore.read()
+      if ((given && 'outcome' in given) || progress?.step === 'finishing') return 1
       return progress ? Math.min(NEARLY, shareOfWhole(progress, withEngine)) : 0
     },
     isOver: (shown) => {
       const given = answer()
       const hasFailed = given !== null && 'failure' in given
-      return (shown === 1 && given !== null) || hasFailed || setupStore.read().isCancelling
+      return shown === 1 || hasFailed || setupStore.read().isCancelling
     },
     draw: (shown) => setupStore.change({ shown, line: isRemoving ? 1 - shown : shown }),
   })

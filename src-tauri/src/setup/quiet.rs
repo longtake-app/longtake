@@ -1,14 +1,19 @@
 //! Runs the installer and the uninstaller without a window of their own.
 
+use std::fs::{self, DirEntry};
 use std::os::windows::process::CommandExt;
 use std::path::Path;
 use std::process::{Child, Command};
-use std::time::Instant;
+use std::time::{Instant, SystemTime};
 
 use windows_registry::CURRENT_USER;
 
 use super::configuration::shipped;
 use super::work::Failure;
+
+/// How NSIS names the folder with the copy, and how often it is asked for while the copy ends.
+const COPY: &str = "~nsu";
+const COPY_TRIES: usize = 40;
 
 /// Calls `look` again and again until the installer is through.
 pub fn install(
@@ -52,6 +57,7 @@ pub fn uninstall(
     if removes_data {
         command.arg(&words.remove_data);
     }
+    let started = SystemTime::now();
     let child = command.spawn().map_err(Failure::other)?;
     let began = Instant::now();
     while uninstaller.exists() || is_known_to_windows() {
@@ -61,7 +67,28 @@ pub fn uninstall(
         look();
         std::thread::sleep(words.look_interval());
     }
+    forget_copies(started);
     Ok(())
+}
+
+/// The uninstaller works in a copy of itself that Windows would clear away at the next start.
+fn forget_copies(started: SystemTime) {
+    let is_ours = |entry: &DirEntry| {
+        let name = entry.file_name();
+        let is_copy = name.to_str().is_some_and(|name| name.starts_with(COPY));
+        is_copy && entry.metadata().and_then(|facts| facts.modified()).is_ok_and(|at| at >= started)
+    };
+    let find = || {
+        let entries = fs::read_dir(std::env::temp_dir()).into_iter().flatten().flatten();
+        entries.filter(is_ours).map(|entry| entry.path())
+    };
+    for _ in 0..COPY_TRIES {
+        find().for_each(|copy| drop(fs::remove_dir_all(copy)));
+        if find().next().is_none() {
+            return;
+        }
+        std::thread::sleep(shipped().installer.look_interval());
+    }
 }
 
 fn is_known_to_windows() -> bool {

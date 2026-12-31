@@ -28,6 +28,7 @@ export function createPretendedSetup(): Shell {
   }
   let tell: (progress: Progress) => void = () => undefined
   let isCancelled = false
+  let isKept = false
   let countOfOurs = 0
 
   async function walk(step: Progress['step'], milliseconds: number, whole = 0) {
@@ -41,6 +42,7 @@ export function createPretendedSetup(): Shell {
 
   async function begin({ wantsEngine, closesRunning }: Wishes): Promise<Outcome> {
     isCancelled = false
+    isKept = false
     const kind = wanted.get('fails') as Failure['kind'] | null
     if (kind && !closesRunning) {
       await later(300)
@@ -50,6 +52,8 @@ export function createPretendedSetup(): Shell {
     await walk('copying', 900)
     if (wantsEngine) await walk('engineFetching', 3000, ENGINE_BYTES)
     if (wantsEngine) await walk('engineAdding', 1200)
+    tell({ step: 'finishing', share: 1, fetched: 0, whole: 0 })
+    while (!isCancelled && !isKept) await later(PICTURE_MILLISECONDS)
     if (isCancelled) await later(400)
     return isCancelled ? 'cancelled' : 'done'
   }
@@ -64,6 +68,7 @@ export function createPretendedSetup(): Shell {
     setup_facts: () => facts,
     setup_begin: ({ wishes }) => begin(wishes as Wishes),
     setup_cancel: () => (isCancelled = true),
+    setup_keep: () => (isKept = true),
     setup_folder: ({ chosen }) => `${chosen}\\Longtake`,
     default_player_read: readKinds,
   }

@@ -18,8 +18,7 @@ Copy-Item "$PSScriptRoot\*.mjs", "$project\languages\setup\en.json" $given
 $node = Split-Path (Get-Command node).Source
 $words = "C:\Given C:\Results $version $before $only"
 $trial = "C:\Node\node.exe C:\Given\insideSandbox.mjs $words > C:\Results\output.txt 2>&1"
-# It shuts itself down: one that is ended from outside goes on in the background.
-$command = "cmd /c $trial & shutdown /s /t 0"
+$command = "cmd /c $trial"
 function Get-SharedFolder([string]$from, [string]$to, [string]$isReadOnly) {
     "<MappedFolder><HostFolder>$from</HostFolder><SandboxFolder>$to</SandboxFolder>" +
     "<ReadOnly>$isReadOnly</ReadOnly></MappedFolder>"
@@ -37,10 +36,20 @@ $configuration = @"
   <LogonCommand><Command>$([Security.SecurityElement]::Escape($command))</Command></LogonCommand>
 </Configuration>
 "@
-$file = "$place\longtake.wsb"
-[IO.File]::WriteAllText($file, $configuration)
+# Only somebody who looks at it signs in there, so its window has to be: small, and never in front.
+Add-Type -Namespace Longtake -Name Viewer -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr window, int how);
+'@
+$minimizedInBackground = 7
+function Get-Viewer { Get-Process WindowsSandboxRemoteSession -ErrorAction SilentlyContinue }
 $began = Get-Date
-Start-Process "$([Environment]::SystemDirectory)\WindowsSandbox.exe" "`"$file`"" -WindowStyle Minimized
+$machine = ((wsb start --raw -c ($configuration -replace '\r?\n\s*', '')) -join '' | ConvertFrom-Json).Id
+Start-Process wsb -ArgumentList 'connect', '--id', $machine -WindowStyle Hidden
+while (((Get-Date) - $began).TotalSeconds -lt 30) {
+    $window = (Get-Viewer).MainWindowHandle
+    if ($window) { [void][Longtake.Viewer]::ShowWindowAsync($window, $minimizedInBackground); break }
+    Start-Sleep -Milliseconds 50
+}
 while (((Get-Date) - $began).TotalSeconds -lt $longestSeconds) {
     Start-Sleep 2
     $told = Get-Content "$results\result.txt" -ErrorAction SilentlyContinue
@@ -49,3 +58,8 @@ while (((Get-Date) - $began).TotalSeconds -lt $longestSeconds) {
 "after $([int]((Get-Date) - $began).TotalSeconds) seconds, in $results"
 $told
 Get-Content "$results\output.txt" -ErrorAction SilentlyContinue
+# First the window and then the machine: the other way round Windows shows an error to everybody.
+Get-Viewer | ForEach-Object { [void]$_.CloseMainWindow() }
+Start-Sleep 2
+Get-Viewer | Stop-Process -Force
+wsb stop --id $machine

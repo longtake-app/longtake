@@ -29,6 +29,7 @@ pub fn run(job: Job, context: tauri::Context) {
             commands::setup_cancel,
             commands::setup_facts,
             commands::setup_folder,
+            commands::setup_keep,
             commands::setup_offer_default,
             commands::setup_open_page,
             commands::setup_open_program,

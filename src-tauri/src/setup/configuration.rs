@@ -43,6 +43,7 @@ pub struct InstallerArguments {
     pub folder: String,
     pub remove_data: String,
     longest_seconds: u64,
+    longest_seconds_for_window: u64,
     look_milliseconds: u64,
 }
 
@@ -57,6 +58,10 @@ pub struct EnginePackage {
 impl InstallerArguments {
     pub fn longest(&self) -> Duration {
         Duration::from_secs(self.longest_seconds)
+    }
+
+    pub fn longest_for_window(&self) -> Duration {
+        Duration::from_secs(self.longest_seconds_for_window)
     }
 
     pub fn look_interval(&self) -> Duration {

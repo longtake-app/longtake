@@ -2,7 +2,6 @@
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::Arc;
 
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
@@ -22,7 +21,8 @@ const PROGRESS: &str = "setup-progress";
 #[derive(Default)]
 pub struct Working {
     is_working: AtomicBool,
-    is_cancelled: Arc<AtomicBool>,
+    is_cancelled: AtomicBool,
+    is_kept: AtomicBool,
 }
 
 impl Working {
@@ -106,19 +106,21 @@ pub async fn setup_begin(app: AppHandle, wishes: Wishes) -> Result<Outcome, Fail
         return Err(Failure::other("it is being done already"));
     }
     working.is_cancelled.store(false, Ordering::Release);
-    let is_cancelled = working.is_cancelled.clone();
+    working.is_kept.store(false, Ordering::Release);
     let handle = app.clone();
-    let work = tauri::async_runtime::spawn_blocking(move || begin(&handle, wishes, &is_cancelled));
+    let work = tauri::async_runtime::spawn_blocking(move || begin(&handle, wishes));
     let outcome = work.await.map_err(Failure::other).flatten();
     working.is_working.store(false, Ordering::Release);
     outcome
 }
 
-fn begin(app: &AppHandle, wishes: Wishes, is_cancelled: &AtomicBool) -> Result<Outcome, Failure> {
+fn begin(app: &AppHandle, wishes: Wishes) -> Result<Outcome, Failure> {
+    let working = app.state::<Working>();
     let tell = |progress: Progress| {
         let _ = app.emit(PROGRESS, progress);
     };
-    let watch = Watch { is_cancelled, tell: &tell };
+    let watch =
+        Watch { is_cancelled: &working.is_cancelled, is_kept: &working.is_kept, tell: &tell };
     match &*app.state::<Job>() {
         Job::Install { installer, .. } => {
             let order = InstallOrder {
@@ -163,6 +165,12 @@ fn remember(settings: &Settings, wishes: &Wishes) {
 #[tauri::command]
 pub fn setup_cancel(working: State<'_, Working>) {
     working.is_cancelled.store(true, Ordering::Release);
+}
+
+/// The window has shown the whole way.
+#[tauri::command]
+pub fn setup_keep(working: State<'_, Working>) {
+    working.is_kept.store(true, Ordering::Release);
 }
 
 fn installed_program() -> Result<PathBuf, String> {

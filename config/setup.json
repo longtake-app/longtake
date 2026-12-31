@@ -17,6 +17,7 @@
     "folder": "/D=",
     "removeData": "/DELETEAPPDATA",
     "longestSeconds": 300,
+    "longestSecondsForWindow": 30,
     "lookMilliseconds": 60
   },
   "neededBytes": 41943040,
