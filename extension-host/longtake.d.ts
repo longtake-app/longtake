@@ -8,7 +8,7 @@
  * @packageDocumentation
  */
 
-/** A chapter of the film. */
+/** A chapter of the video. */
 export interface Chapter {
   title: string | null
   /** Where it begins, in seconds. */
@@ -32,7 +32,7 @@ export interface Playback {
   chapters: Chapter[]
 }
 
-/** One film of the queue. */
+/** A video in the queue. */
 export interface QueueEntry {
   file: string
   title: string | null
@@ -42,14 +42,14 @@ export interface QueueEntry {
 /** See and change what plays next. Permission: `queue`. */
 export interface Queue {
   read(): Promise<QueueEntry[]>
-  /** Plays the film at this place. The first place is 0. */
+  /** Plays the video at this position. The first one is 0. */
   play(place: number): Promise<void>
   remove(place: number): Promise<void>
-  /** Adds an address of the web at the end. Files of the person cannot be added. */
+  /** Adds a web address to the end. Local files can't be added. */
   add(address: string): Promise<void>
 }
 
-/** What the person was looking for subtitles for. */
+/** The video the user wants subtitles for. */
 export interface SubtitleWish {
   title: string
   /** In seconds. */
@@ -60,23 +60,23 @@ export interface SubtitleWish {
 
 /** Subtitles to choose from. */
 export interface FoundSubtitles {
-  /** Yours; it comes back to `fetch`. */
+  /** Your own ID. It is passed back to `fetch`. */
   identifier: string
   title: string
-  /** Such as `th` or `pt-BR`; it decides which flag is shown. */
+  /** Such as `th` or `pt-BR`. Used to pick the flag. */
   language?: string
-  /** A second, quieter line. */
+  /** Smaller text under the title. */
   detail?: string
 }
 
-/** The words of the subtitles that were chosen. */
+/** The subtitle file the user picked. */
 export interface SubtitleContent {
   content: string
-  /** The ending a file of it would have, such as `srt` or `ass`. */
+  /** The file type, such as `srt` or `ass`. */
   kind: string
 }
 
-/** Where subtitles are to be had. */
+/** A place to search for subtitles. */
 export interface SubtitleSource {
   search(wish: SubtitleWish): Promise<FoundSubtitles[]> | FoundSubtitles[]
   fetch(chosen: { identifier: string }): Promise<SubtitleContent> | SubtitleContent
@@ -129,7 +129,7 @@ export interface Longtake {
 declare global {
   const longtake: Longtake
   interface WindowEventMap {
-    /** The player has greeted the page: colours are set, and requests are answered from now on. */
+    /** The player is ready: colours are set, and it answers commands from now on. */
     'longtake-ready': CustomEvent<{ language: string }>
   }
 }

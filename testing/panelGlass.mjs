@@ -59,30 +59,41 @@ const sum = (some) => some.reduce((total, { takes }) => total + takes, 0)
 const ofGlass = passes.filter(({ name }) => name.includes('frosted'))
 console.log(passes)
 console.log(`the glass ${sum(ofGlass)} of ${sum(passes)} microseconds for a picture`)
-const before = await dropped()
-/** Closes and opens the panel twice while the film plays, and counts what the page drew late. */
-const drawn = await run(async () => {
-  const gaps = []
-  let last = performance.now()
-  const button = () => [...document.querySelectorAll('[class*=dock] button')].at(-2)
-  const presses = [600, 1300, 2000, 2700]
-  const start = last
-  while (last - start < 3400) {
-    const now = await new Promise(requestAnimationFrame)
-    gaps.push(now - last)
-    last = now
-    if (now - start > presses[0]) {
-      presses.shift()
-      button().click()
+const ROUNDS = 2
+const MOST_LOST_IN_A_ROUND = 2
+/** Lets the film play on, with the panel still or opened and closed, and counts what was late. */
+const play = async (isMoving) => {
+  const before = await dropped()
+  const drawn = await run(async (moves) => {
+    const gaps = []
+    let last = performance.now()
+    const button = () => [...document.querySelectorAll('[class*=dock] button')].at(-2)
+    const presses = [600, 1300, 2000, 2700]
+    const start = last
+    while (last - start < 3400) {
+      const now = await new Promise(requestAnimationFrame)
+      gaps.push(now - last)
+      last = now
+      if (moves && now - start > presses[0]) {
+        presses.shift()
+        button().click()
+      }
     }
-  }
-  return { drawn: gaps.length, late: gaps.filter((gap) => gap > 25).length }
-})
-const lost = (await dropped()) - before
-console.log(
-  `while the glass comes and goes: ${JSON.stringify(drawn)}, ${lost} pictures lost by mpv`,
-)
-assert.ok(lost <= 2, `${lost} pictures of the film were lost`)
+    return { drawn: gaps.length, late: gaps.filter((gap) => gap > 25).length }
+  }, isMoving)
+  return { ...drawn, lost: (await dropped()) - before }
+}
+// Another player that is open costs pictures too, so the still panel is the measure.
+const [still, moving] = [[], []]
+for (let round = 0; round < ROUNDS; round += 1) {
+  still.push(await play(false))
+  moving.push(await play(true))
+}
+const lostIn = (rounds) => rounds.reduce((total, { lost }) => total + lost, 0)
+console.log(`the panel is still: ${JSON.stringify(still)}`)
+console.log(`the glass comes and goes: ${JSON.stringify(moving)}`)
+const lost = lostIn(moving) - lostIn(still)
+assert.ok(lost <= MOST_LOST_IN_A_ROUND * ROUNDS, `the glass costs ${lost} pictures of the film`)
 await pressLast('aside header button', 0)
 await rest(900)
 assert.equal(await hasGlass(), false, 'no glass is left when the panel is closed')

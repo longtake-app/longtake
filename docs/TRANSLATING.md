@@ -1,14 +1,14 @@
 # Translating Longtake
 
-Every language is one file in `languages/`, named after its code. `en.json` is the source: the same
-names, in the same order, with the words translated. A new language also gets a line in
-`config/languages.json` with its own name. Check your work with:
+Each language has one file in `languages/`, named after its language code. Start from `en.json`: keep the
+keys and their order, and translate the text. For a new language, add a line to `config/languages.json`
+with the language's own name. Then run:
 
 ```
 node development/checkLanguages.mjs fr
 ```
 
-## How it should sound
+## Tone
 
 - **Professional software.** Use the words that Windows, VLC, YouTube and Netflix use in your
   language for the same thing. Formal and neutral; no slang, no jokes, no chatty phrases.
@@ -18,7 +18,7 @@ node development/checkLanguages.mjs fr
   and the form of address that software in your language uses.
 - No long dashes.
 
-## What stays as it is
+## Don't translate
 
 - Everything in braces, such as `{name}` or `{seconds}`. Move it to where your grammar wants it.
 - `\n` in `style.sample`: two lines, each short enough for a subtitle. Any natural sentence will do,
@@ -26,7 +26,7 @@ node development/checkLanguages.mjs fr
 - Names: Longtake, mpv, mpv.conf, yt-dlp, GitHub, Google Cast, Windows, YouTube, Anime4K, RTX HDR,
   HDR, SDR, ASS. File endings, URLs and commands, such as `winget install yt-dlp`.
 
-## What some of them mean
+## Texts that are easy to get wrong
 
 | Name                                   | Meaning                                                                        |
 | -------------------------------------- | ------------------------------------------------------------------------------ |
@@ -47,5 +47,5 @@ node development/checkLanguages.mjs fr
 | `settings.motion`                      | how much the interface moves                                                   |
 | `cast.*`                               | playing on a television in the same network                                    |
 
-The translations in this folder were made by a machine, except English and Thai. Corrections by
-people who speak a language are very welcome.
+Everything except English and Thai is machine translated. If you speak one of these languages and spot a
+mistake, please send a fix.

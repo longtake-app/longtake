@@ -11,7 +11,7 @@ interface PanelSectionProperties {
 
 export function PanelSection({ title, hint, children }: PanelSectionProperties) {
   return (
-    <section className={styles.section}>
+    <section className={styles.section} data-section>
       <h3>{title}</h3>
       {hint && <p>{hint}</p>}
       {children}

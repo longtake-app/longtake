@@ -41,14 +41,22 @@ export async function readSettings(): Promise<void> {
   settingsStore.change(await shell().invoke<Settings>('settings_read'))
 }
 
-/** Shown at once; when it cannot be kept, what was there before comes back. */
+let latest = 0
+
+/**
+ * Shown at once; when it cannot be kept, what was there before comes back. While a hand moves a
+ * slider only the last answer counts: an earlier one would take it back to where it was.
+ */
 export async function changeSettings(changes: Partial<Settings>): Promise<void> {
   const before = settingsStore.read()
+  latest += 1
+  const number = latest
   settingsStore.change(changes)
   try {
-    settingsStore.change(await shell().invoke<Settings>('settings_change', { changes }))
+    const kept = await shell().invoke<Settings>('settings_change', { changes })
+    if (number === latest) settingsStore.change(kept)
   } catch (problem) {
-    settingsStore.change(before)
+    if (number === latest) settingsStore.change(before)
     throw problem
   }
 }

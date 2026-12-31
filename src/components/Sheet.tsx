@@ -8,12 +8,14 @@ import styles from './Sheet.module.css'
 interface Properties {
   title: string
   isShown: boolean
+  /** For text of 80 letters in a line, which would leave half of a wide page empty. */
+  isNarrow?: boolean
   onClose: () => void
   children: ReactNode
 }
 
 /** A page to read above everything else. */
-export function Sheet({ title, isShown, onClose, children }: Properties) {
+export function Sheet({ title, isShown, isNarrow, onClose, children }: Properties) {
   const { say } = useWords()
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -21,7 +23,7 @@ export function Sheet({ title, isShown, onClose, children }: Properties) {
     else dialog.current?.close()
   }, [isShown])
   return (
-    <dialog ref={dialog} className={styles.sheet} onClose={onClose}>
+    <dialog ref={dialog} className={styles.sheet} data-narrow={isNarrow} onClose={onClose}>
       <header>
         <h2>{title}</h2>
         <IconButton

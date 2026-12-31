@@ -1,3 +1,13 @@
+.choice {
+  padding-block: 8px;
+}
+
+.choice > span {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
 .row {
   display: flex;
   align-items: center;
@@ -8,7 +18,7 @@
 .colours {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 5px;
 }
 
 .colours button {
@@ -27,6 +37,22 @@
 }
 
 .colours button[aria-checked='true'] {
+  box-shadow:
+    0 0 0 2px var(--surface-solid),
+    0 0 0 4px var(--accent);
+}
+
+.colours .wheel {
+  background:
+    radial-gradient(circle, var(--own) 0 5px, transparent 5.5px),
+    conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+.colours .wheel[data-own='false'] {
+  background: conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+.colours .wheel:is([data-own='true'], [aria-expanded='true']) {
   box-shadow:
     0 0 0 2px var(--surface-solid),
     0 0 0 4px var(--accent);

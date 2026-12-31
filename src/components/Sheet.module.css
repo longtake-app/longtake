@@ -11,6 +11,10 @@
   overflow: hidden;
 }
 
+.sheet[data-narrow='true'] {
+  width: min(624px, calc(100vw - 40px));
+}
+
 .sheet[open] {
   display: flex;
 }

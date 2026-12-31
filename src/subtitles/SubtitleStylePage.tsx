@@ -5,6 +5,7 @@ import { Button } from '../components/Button'
 import { ColourChoice } from '../components/ColourChoice'
 import { Switch } from '../components/Switch'
 import { useWords, type WordName } from '../language/words'
+import { Fold } from '../movement/Fold'
 import { PanelRow, PanelSection } from '../panels/PanelSection'
 import { Stepper } from '../panels/Stepper'
 import { settingsStore } from '../settings/settingsStore'
@@ -75,8 +76,9 @@ export function SubtitleStylePage({ onBack }: { onBack: () => void }) {
           chosen={style.outlineColour}
           onChoose={(outlineColour) => changeStyle({ outlineColour })}
         />
-        {style.backOpacity === 0 && measure('shadow', 'style.shadow', asPixels)}
         {measure('backOpacity', 'style.back', asShare)}
+        {/* Below the one that makes it come and go, whose buttons stay under the pointer. */}
+        <Fold>{style.backOpacity === 0 && measure('shadow', 'style.shadow', asPixels)}</Fold>
       </PanelSection>
       <PanelSection title={say('style.reach')}>
         <PanelRow label={say('style.overridesOwn')} hint={say('style.overridesOwnHint')}>

@@ -1,57 +1,85 @@
-# Decisions
+# Why it's built this way
 
-**1. mpv runs as its own program, under a see-through page.** Its window is a child of ours
-(`--wid`), below the web view. The person's configuration, HDR and driver filters work as they do in
-mpv alone, mpv can be updated by itself, and its licence does not reach this code. The price: the
-page cannot blur the film behind it, because Windows does not let one window read the other. Where
-frosted glass is wanted, mpv blurs that part of the picture itself (`shaders/frosted-panel.glsl`).
+## mpv runs as a separate process
 
-**2. The command line is mpv's.** Whatever starts mpv today can start Longtake tomorrow.
+The mpv window is a child window (`--wid`) underneath the Longtake page, which is see-through. Your
+`mpv.conf`, HDR and driver filters work the same as in plain mpv, you can update mpv on its own, and
+its licence doesn't extend to this code.
 
-**3. mpv starts with the first film, not with the window.** Tools that watch for `mpv.exe` (to switch
-a screen to HDR, for one) would otherwise act while nobody is watching anything.
+The downside is that the page can't blur the video behind it, because Windows doesn't let one window
+read another. For frosted panels, mpv blurs that part of the picture with a shader
+(`shaders/frosted-panel.glsl`).
 
-**4. A panel is a page in a cage.** It runs in a sandboxed frame from an address of its own, may load
-nothing from elsewhere unless its manifest names the address, and speaks with the player through
-messages that are checked against what the person agreed to. `testing/hostilePanel` tries to get out.
+## The command line is the same as mpv's
 
-**5. mpv scripts are shown for what they are.** mpv gives a script every right the person has, and no
-wrapper changes that. The card says so before it is added, instead of listing permissions that
-nothing would enforce.
+If a program already starts mpv, you can point it at `longtake.exe` without changing the arguments.
 
-**6. The person's own scripts are listed too.** Those that draw a second set of controls start
-switched off, and one press brings each back.
+## mpv starts when you open a video
 
-**7. Subtitles rise while the dock is there.** Their place is ours to move for that moment, so mpv is
-told not to remember it between films.
+It doesn't start with the window. Some tools watch for `mpv.exe`, for example to switch the screen to
+HDR, and they would do that while you're still on the home page.
 
-**8. RTX HDR rests on a screen without HDR.** The filter turned an ordinary screen glaring. It comes
-back when the screen has HDR. A setting switches this off.
+## Panels run in a sandbox
 
-**9. Extensions come from three places, and all end at the same question.** The store
-(`longtake-app/extensions`; its last list also ships with the program), any project on GitHub, and a
-folder or zip of one's own.
-Whatever is fetched lies in a waiting folder until the person has seen what it is and may do.
+A panel is a web page in a sandboxed frame with its own address. It can't load anything from elsewhere
+unless its manifest lists the address. It talks to the player through messages, and each message is
+checked against the permissions you allowed. `testing/hostilePanel` is a panel we use to try to break
+out.
 
-**10. The list names files, not projects.** Each entry stands at one version with a SHA-256 of the
-file that was looked through; another file is refused. A new version comes with a new list.
+## mpv scripts have no permission list
 
-**11. A project that knows nothing of this player is adopted.** Scripts and shaders for mpv are found
-in it by their endings and by what they say, and get an `extension.json` of our making. When there
-are several, the person picks.
+mpv lets a script do anything your user account can do, and we have no way to limit that. So the card
+says "Full access to this PC" and doesn't show permissions we couldn't enforce.
 
-**12. Nothing goes out to the network by itself.** Not even a look for updates: only when
-somebody presses a button, opens the store or has ticked a box, only to the hosts in `config/application.json`, and an update asks the same question as a new one.
+## Your own mpv scripts are listed too
 
-**13. The default player is chosen in Windows.** Windows seals the choice against programs. We tell it
-what we can open and lead to the page, and do not go around the seal.
+Scripts from your mpv folder show up next to the extensions. Ones that draw their own playback
+controls are off at first, because you'd see two sets. You can turn them on again.
 
-**14. Updates come by themselves only for those who tick them.** Looking, each extension and mpv
-have a tick of their own, all off at first, and at most one look a day. A tick covers a newer version
-that asks for no more than the one that was agreed to; one that wants more asks again. mpv is renewed
-with the package manager of Windows, never while a film is open, and Windows itself asks for the right.
+## Subtitles move up when the controls show
 
-**15. The code is under the GPL, version 3, and what extensions are built on is under MIT.** Anybody
-may go on with Longtake, and what comes of it stays as open as this is. An extension should not have
-to follow that, so its author gets the files it stands on (`extension-host/`, and `extensions/` to
-begin from) under a licence that asks for nothing but the name.
+They would be covered otherwise. We tell mpv not to remember that position, so the next video starts
+with yours.
+
+## RTX HDR is off when the screen isn't in HDR
+
+With the filter on, colours look oversaturated on a normal screen. It comes back when the screen switches to
+HDR. There's a setting if you want it on all the time.
+
+## Extensions come from three places
+
+You can install from the store (`longtake-app/extensions`), from any GitHub project, or from a folder
+or zip on your PC. In all three cases the files wait in a separate folder until you've seen what the
+extension can do and pressed Install. A copy of the store's list ships with the program for when you're
+offline.
+
+## The store lists files, not projects
+
+Each entry is one version, with the SHA-256 of the file we read. If the file changes, Longtake won't
+install it. A new version needs a new entry.
+
+## Projects made for mpv work without changes
+
+Most scripts and shaders on GitHub have no `extension.json`. Longtake looks for them by file type and
+content and writes the file itself. If a project has several, you pick one.
+
+## Longtake doesn't go online on its own
+
+It connects when you press a button, open the store, or have turned on update checks. It only connects
+to the hosts in `config/application.json`.
+
+## You set the default player in Windows
+
+Windows doesn't let programs change this setting. Longtake registers the file types it can open and
+takes you to the right settings page.
+
+## Automatic updates are off at first
+
+Update checks, each extension and mpv have separate switches. Checks run once a day at most. If a new
+version of an extension wants more permissions, you're asked again. mpv is updated with winget, never
+while a video is open, and Windows asks for permission itself.
+
+## GPL for the program, MIT for what extensions use
+
+The program is under GPL-3.0, so versions other people make stay open too. We didn't want to force that
+on extension authors, so `extension-host/` and `extensions/` are under MIT.

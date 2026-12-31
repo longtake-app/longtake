@@ -1,53 +1,53 @@
 # Extensions
 
-An extension is a folder, or a zip of one, with an `extension.json` in it. Every extension has a
-switch, and can be removed again.
+An extension is a folder with an `extension.json` in it. It can also be a zip of that folder. You can
+turn each one on and off, or uninstall it.
 
-## Where they come from
+## Where to get them
 
-| Place                                | What it is                                                                        |
-| ------------------------------------ | --------------------------------------------------------------------------------- |
-| **Browse**                           | the store: everything was read by a bot and by a person, and each file is checked |
-| **Browse**, from a GitHub project    | any project: its newest release, or its newest state                              |
-| **Installed**, from a file or folder | your own, or one that somebody gave you                                           |
+| Place                                | What it is                                                                    |
+| ------------------------------------ | ----------------------------------------------------------------------------- |
+| **Browse**                           | the store. A bot and a person have read the code                              |
+| **Browse**, from a GitHub project    | any project. Uses the latest release, or the latest commit if there isn't one |
+| **Installed**, from a file or folder | one you wrote, or one someone sent you                                        |
 
-**Check for updates** asks when it is pressed, and once a day if you allow it in the settings.
-Projects made for mpv alone work as well: the program looks for `.lua`, `.js`, `.glsl` and `.hook`
-files in them, and for folders with a `main.lua` or `main.js`, and asks which one you want when there
-are several.
+**Check for updates** runs when you press it, or once a day if you turn that on in the settings.
 
-To put yours on GitHub, place `extension.json` in the top folder of the project and make a release.
-Anybody can add it by the address of the project.
+Projects made for mpv work too. Longtake looks for `.lua`, `.js`, `.glsl` and `.hook` files, and for
+folders with a `main.lua` or `main.js`. If it finds several, it asks which one you want.
 
-### In the store
+To share yours on GitHub, put `extension.json` in the root of the project and publish a release. Anyone
+can then install it with the project's address.
 
-The store is a project of its own, `longtake-app/extensions`. It has a template for each kind and
-the same check that the bot runs:
+### Getting listed in the store
+
+The store lives in `longtake-app/extensions`. There is a template for each kind, and you can run the same
+check as the bot:
 
 ```bash
 npm run new -- yourname.film-clock panel
 npm run check -- yourname.film-clock
 ```
 
-Write it, try it with **From folder**, and send it in as a pull request. You may add an `icon.png` of
-256 by 256 and up to three pictures of 1280 by 720. The bot answers within a few minutes and says what
-it found. Then a person reads the code. The review is described on a page of its own
-(`SECURITY.md` in that project).
+When it works, test it with **From folder** and open a pull request. You can add an `icon.png` (256 x 256)
+and up to three screenshots (1280 x 720). The bot replies within a few minutes with what it found, and
+then a maintainer reads the code. `SECURITY.md` in that project lists what we look at.
 
-The program fetches the list when somebody opens **Browse** or looks for updates, and takes only files
-whose SHA-256 stands in it. It keeps the last list for days without a network. An extension that turns
-out to be harmful is withdrawn: it can no longer be added, and is switched off where it is installed
-as soon as the program reads the list again.
+Longtake loads the list when you open **Browse** or check for updates. It only installs files whose
+SHA-256 matches the list, and it keeps the last list for when you're offline.
+
+If an extension turns out to be harmful, we withdraw it. You can't install it any more, and Longtake
+turns it off on PCs that have it the next time it loads the list.
 
 ## The three kinds
 
-| Kind     | What it is                       | What it can do                         |
-| -------- | -------------------------------- | -------------------------------------- |
-| `panel`  | a small page beside the film     | only what its permissions say          |
-| `effect` | GLSL shaders for mpv             | change the picture, nothing else       |
-| `script` | a Lua or JavaScript file for mpv | everything a program can do on this PC |
+| Kind     | What it is                       | What it can do                       |
+| -------- | -------------------------------- | ------------------------------------ |
+| `panel`  | a small page next to the video   | only what its permissions allow      |
+| `effect` | GLSL shaders for mpv             | change the picture, nothing else     |
+| `script` | a Lua or JavaScript file for mpv | anything a program can do on your PC |
 
-A script is as powerful as a program. Add only those whose author you trust.
+Treat a script like any other program: only install it if you trust the author.
 
 ## extension.json
 
@@ -66,25 +66,25 @@ A script is as powerful as a program. Add only those whose author you trust.
 }
 ```
 
-- `identifier`: letters, digits, `.`, `-` and `_`. It never changes; a new version keeps it.
+- `identifier`: letters, digits, `.`, `-` and `_`. Keep the same one for every version.
 - `files`: the page of a panel, or the files mpv loads for an effect or a script.
-- `website`, `permissions` and `addresses` may be left out.
+- `website`, `permissions` and `addresses` are optional.
 
 ### Permissions of a panel
 
-| Permission        | Allows                                                                          |
-| ----------------- | ------------------------------------------------------------------------------- |
-| `readPlayback`    | to see what is playing and where it stands                                      |
-| `controlPlayback` | to play, pause, seek, set the volume and show a message                         |
-| `storage`         | to remember things of its own                                                   |
-| `network`         | to reach the `addresses` it names, such as `https://example.com`, and no others |
-| `overlay`         | to draw over the film with the page named in `overlay`                          |
-| `commands`        | to bring the entries of `commands`, each with a key if it likes                 |
-| `queue`           | to see and change what plays next, and to add addresses of the web              |
-| `subtitles`       | to offer subtitles for the film that is open                                    |
-| `engine`          | to read and set what `config/extension-engine.json` lists of mpv                |
+| Permission        | What it allows                                                            |
+| ----------------- | ------------------------------------------------------------------------- |
+| `readPlayback`    | see what is playing and the current position                              |
+| `controlPlayback` | play, pause, seek, change the volume and show a message                   |
+| `storage`         | save its own data                                                         |
+| `network`         | connect to the sites in `addresses`, such as `https://example.com`        |
+| `overlay`         | show the page in `overlay` on top of the video                            |
+| `commands`        | add the entries in `commands`, with optional shortcuts                    |
+| `queue`           | see and change the queue, and add web addresses                           |
+| `subtitles`       | offer subtitles for the current video                                     |
+| `engine`          | read and change the mpv settings listed in `config/extension-engine.json` |
 
-### Over the film, and commands
+### Overlays and commands
 
 ```json
 {
@@ -102,10 +102,12 @@ A script is as powerful as a program. Add only those whose author you trust.
 }
 ```
 
-`overlay` is a second page, as large as the window and see-through, below the controls. It hears no
-pointer. It lives for as long as the film plays, so it is also the place for `onCommand` and
-`offerSubtitles`. Keys are named as in `config/shortcuts.json`; those of the player and of the
-person's `input.conf` go first.
+`overlay` is a second page that covers the whole window. It is transparent, sits under the controls and
+doesn't receive mouse events. It stays loaded while the video plays, so call `onCommand` and
+`offerSubtitles` from there.
+
+Key names are the ones in `config/shortcuts.json`. If a key is already used by Longtake or by your
+`input.conf`, that one wins.
 
 ### Icons
 
@@ -132,11 +134,11 @@ longtake.onPlayback(({ position, duration, speed }) => {
 })
 ```
 
-`/host/longtake.css` brings the colours and the shapes of the player. Nothing can be loaded from
-elsewhere: every script, picture and font belongs in the folder.
+`/host/longtake.css` gives your page the same colours and buttons as the player. A panel can't load
+scripts, images or fonts from the web, so put them in the folder.
 
-`extension-host/longtake.d.ts` names everything there is, with what it means and which permission it
-needs. Point your editor at it and it completes the calls:
+`extension-host/longtake.d.ts` lists every command, what it does and which permission it needs. If you
+reference it, your editor will autocomplete the commands:
 
 ```js
 /// <reference path="longtake.d.ts" />
@@ -144,13 +146,14 @@ longtake.onCommand('toggle', () => longtake.showMessage('Hello'))
 const brightness = await longtake.engine.read('brightness')
 ```
 
-`onPlayback` gives `title`, `file`, `position`, `duration`, `isPaused`, `speed`, `volume` and
-`chapters`. The other calls return a promise, which fails when the permission was not agreed to. The
-event `longtake-ready` on `window` brings the `language`.
+`onPlayback` gives you `title`, `file`, `position`, `duration`, `isPaused`, `speed`, `volume` and
+`chapters`. The other commands return a promise, which rejects if you don't have the permission. The
+`longtake-ready` event on `window` tells you the `language`.
 
-`extensions/sleep-timer`, `extensions/bookmarks` and `extensions/on-screen-clock` are whole examples.
+For complete examples, see `extensions/sleep-timer`, `extensions/bookmarks` and
+`extensions/on-screen-clock`.
 
-## The licence of your extension
+## Licence
 
-You choose it. `extension-host/` and the extensions that come with Longtake are under the MIT
-licence, so you may copy from them, also into an extension whose code is not open.
+Pick any licence you like. `extension-host/` and the built-in extensions are under MIT, so you can copy
+from them even if your extension isn't open source.

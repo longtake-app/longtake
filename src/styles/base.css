@@ -81,21 +81,26 @@ button:disabled {
 /* Questions rise into the window and sink out of it again, with the shade behind them. */
 dialog {
   opacity: 0;
-  transform: translateY(14px) scale(0.97);
+  transform: translateY(36px) scale(0.93);
   transition:
-    opacity var(--quick) linear,
-    transform var(--calm) var(--ease-out),
+    opacity var(--calm) linear,
+    transform var(--calm) var(--ease-in),
     overlay var(--calm) allow-discrete,
     display var(--calm) allow-discrete;
 }
 
 dialog[open] {
   opacity: 1;
+  transition:
+    opacity var(--calm) linear,
+    transform var(--slow) var(--ease-glide),
+    overlay var(--slow) allow-discrete,
+    display var(--slow) allow-discrete;
   transform: none;
 
   @starting-style {
     opacity: 0;
-    transform: translateY(14px) scale(0.97);
+    transform: translateY(36px) scale(0.93);
   }
 }
 

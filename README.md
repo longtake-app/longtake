@@ -18,25 +18,20 @@ filters work as they do in mpv. Longtake provides the interface around it.
 
 ## Features
 
-- **Controls that stay out of the way.** They hide during playback, and subtitles move up when they
-  return.
-- **Seek bar with thumbnails and chapters.**
-- **Skip intros and credits** when the file has chapters for them, and a card for the next episode.
-- **Continue watching** from the first page.
-- **Audio and subtitles in one place:** two subtitle lines at once, delay, position, and the
-  appearance of subtitles with a preview on the current frame.
-- **Quality at a glance:** resolution, HDR, codecs, bit depth, channels, and whether the audio is
-  lossless.
-- **Cast to a TV** with Google Cast. Formats the TV cannot play are converted by mpv.
-- **Media keys**, and the media controls of Windows.
-- **Web addresses**, opened from a field or pasted anywhere. Video websites require yt-dlp.
-- **Extensions** from a reviewed list, a GitHub address or a folder. Each one states its permissions
-  before it is installed.
-- **Automatic updates** if you want them, from a stable or a beta channel.
-- **12 themes**, and panels that are solid, transparent or frosted.
-- **38 languages.** 36 of them are machine translations that need review:
-  [docs/TRANSLATING.md](docs/TRANSLATING.md).
-- **Your keys.** The bindings in your `input.conf` keep working. Press `?` for those Longtake adds.
+- Seek bar with thumbnails and chapters
+- Buttons to skip the intro and credits, if the file has chapters for them
+- Continue watching from the home page, and the next episode starts by itself
+- Two subtitle languages at once, with delay, position and appearance settings and a live preview
+- Resolution, HDR, codecs, bit depth and audio channels shown in the player
+- Google Cast to a TV. mpv converts formats the TV can't play
+- Media keys and the Windows media controls
+- Web addresses. Video sites need yt-dlp
+- [Extensions](docs/EXTENSIONS.md) from the store, from GitHub or from a folder
+- Optional automatic updates, stable or beta
+- 12 themes, and solid, transparent or frosted panels
+- 38 languages. 36 of them are machine translated and
+  [need checking](docs/TRANSLATING.md)
+- The shortcuts in your `input.conf` keep working. Press `?` to see the ones Longtake adds
 
 | Audio and subtitles                              | Extensions                                  |
 | ------------------------------------------------ | ------------------------------------------- |
