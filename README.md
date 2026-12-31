@@ -1,68 +1,79 @@
 # Longtake
 
-A calm, modern window around [mpv](https://mpv.io) for Windows.
+A video player for Windows built around [mpv](https://mpv.io).
 
-mpv draws the film, exactly as it does by itself: your `mpv.conf`, your shaders, your HDR and your
-video card's filters all stay as they are. Longtake draws everything around it.
+Your own copy of mpv decodes and draws the video, so your `mpv.conf`, shaders, HDR and graphics card
+filters work as they do in mpv. Longtake provides the interface around it.
 
-![A film with the controls](docs/pictures/player.png)
+![A video with the controls](docs/pictures/player.png)
 
-## What it does
+## Features
 
-- **Controls that keep out of the way.** They hide while the film plays, and subtitles make room for
-  them when they come back.
-- **A seek bar that shows where you are going**, with a picture of the moment and the chapters.
-- **Skip intro and ending** when the film has chapters for them, and a card for the next episode.
-- **Sound and subtitles in one place**, with a second line of subtitles, delay, size and position.
-- **Tells what you get**: size, HDR, codec and bits of the picture; codec, channels and whether the
-  sound is lossless.
-- **Goes on where you stopped**, with everything you began on the first page.
-- **Extensions with a switch each**, from a list that comes with it, from a GitHub address or from
-  your own folder. Every one says what it may do before you add it.
-- **Your keys.** Keys from your own `input.conf` keep working. `?` shows the ones Longtake adds.
-- Thai and English.
+- **Controls that stay out of the way.** They hide during playback, and subtitles move up when they
+  return.
+- **Seek bar with thumbnails and chapters.**
+- **Skip intros and credits** when the file has chapters for them, and a card for the next episode.
+- **Continue watching** from the first page.
+- **Audio and subtitles in one place:** two subtitle lines at once, delay, position, and the
+  appearance of subtitles with a preview on the current frame.
+- **Quality at a glance:** resolution, HDR, codecs, bit depth, channels, and whether the audio is
+  lossless.
+- **Cast to a TV** with Google Cast. Formats the TV cannot play are converted by mpv.
+- **Media keys**, and the media controls of Windows.
+- **Web addresses**, opened from a field or pasted anywhere. Video websites require yt-dlp.
+- **Extensions** from a reviewed list, a GitHub address or a folder. Each one states its permissions
+  before it is installed.
+- **12 themes**, and panels that are solid, transparent or frosted.
+- **38 languages.** 36 of them are machine translations that need review:
+  [docs/TRANSLATING.md](docs/TRANSLATING.md).
+- **Your keys.** The bindings in your `input.conf` keep working. Press `?` for those Longtake adds.
 
-| Sound and subtitles                              | Extensions                                  |
+| Audio and subtitles                              | Extensions                                  |
 | ------------------------------------------------ | ------------------------------------------- |
-| ![Sound and subtitles](docs/pictures/tracks.png) | ![Extensions](docs/pictures/extensions.png) |
+| ![Audio and subtitles](docs/pictures/tracks.png) | ![Extensions](docs/pictures/extensions.png) |
 
-## What you need
+## Requirements
 
-- Windows 11. Windows 10 with WebView2 should do as well, but nobody has tried it yet.
-- mpv. Longtake does not bring its own: `winget install mpv`, or point it at the one you have.
+- Windows 11. Windows 10 with WebView2 has not been tested.
+- mpv 0.39 or later, which is not included: `winget install mpv`, or select your own copy in
+  Settings.
 
-## Opening films
+## Opening videos
 
-Drop them on the window, press **Open a film**, or start it from another program. The command line
-is mpv's own, so a program that starts mpv can start Longtake instead:
+Drop files on the window, select **Open files**, or start Longtake from another program. The command
+line is that of mpv, so a program that starts mpv can start Longtake instead:
 
 ```
 longtake.exe --start=90 "D:\Films\Film.mkv"
 ```
 
-## Making it the default player
-
-**Settings**, then **Choose in Windows**. Windows lets nobody but you choose, one kind of file at a
-time, so the button leads to the page where you do.
+To make Longtake the default player, open **Settings**, **System**. Windows asks you to confirm the
+choice for each file type.
 
 ## Extensions
 
-There are three kinds: panels beside the film, picture effects (GLSL shaders) and mpv scripts.
+There are three kinds: panels, picture effects (GLSL shaders) and mpv scripts.
 [docs/EXTENSIONS.md](docs/EXTENSIONS.md) shows how to write one.
 
-## Building it
+## Development
 
-Node 24, Rust 1.96 and the Visual Studio build tools.
+Requires Node 24, Rust 1.96 and the Visual Studio build tools.
 
 ```
 npm install
-npm run tauri build        # the installer lands in src-tauri/target/release/bundle
-npm run dev                # the page alone, with a pretended film: http://127.0.0.1:18210/?playing
+npm run tauri build     # the installer is written to src-tauri/target/release/bundle
+npm run check           # every check at once
+npm run dev             # the interface alone: http://127.0.0.1:18210/?playing
+npm run website:film    # once, requires ffmpeg: the sample film for the interface and the website
+npm run website         # the website is written to website/output
 ```
 
-Checks: `npm run lint`, `npm run typecheck`, `npm test`, and `cargo test --lib` in `src-tauri`.
 [docs/STRUCTURE.md](docs/STRUCTURE.md) shows where everything is.
 
 ## Licence
 
-GPL-3.0. mpv is a program of its own with its own licence, and is not part of this one.
+GPL-3.0. mpv is a separate program with its own licence. The licences of the libraries are listed in
+**Settings**, **System**.
+
+The pictures show [Spring](https://studio.blender.org/films/spring/) by Andy Goralczyk, © Blender
+Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

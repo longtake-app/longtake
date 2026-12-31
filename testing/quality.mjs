@@ -10,7 +10,13 @@ const property = (name) => invoke('engine_command', { command: ['get_property', 
 await rest(2500)
 await run(() => document.querySelector('[class*=marks]').click())
 await rest(1500)
-const panel = await run(() => document.querySelector('aside').innerText)
+const read = () => run(() => document.querySelector('aside').innerText)
+let panel = await read()
+// mpv knows the bit rate of the picture only after some seconds of it.
+for (let tries = 0; tries < 20 && !/Mbps|kbps/.test(panel); tries += 1) {
+  await rest(500)
+  panel = await read()
+}
 const marks = await run(() => document.querySelector('[class*=marks]').textContent)
 capture('real-quality')
 console.log(marks, '|', panel.split('\n').filter(Boolean).slice(0, 34).join(' / '))

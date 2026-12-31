@@ -15,8 +15,12 @@ Add-Type -Namespace Longtake -Name Front -MemberDefinition @'
 function Get-FrontProgram {
     $identifier = 0
     [void][Longtake.Front]::GetWindowThreadProcessId([WindowShot]::GetForegroundWindow(), [ref]$identifier)
-    (Get-Process -Id $identifier -ErrorAction SilentlyContinue).ProcessName
+    $front = Get-Process -Id $identifier -ErrorAction SilentlyContinue
+    # Another player of the same name may be the person's own: only a younger one is of this test.
+    $isOurs = $front.ProcessName -in 'longtake', 'mpv' -and $front.StartTime -gt $began
+    if ($isOurs) { "$($front.ProcessName) OF THIS TEST" } else { $front.ProcessName }
 }
+$began = Get-Date
 $before = Get-FrontProgram
 $arguments = @('--ao=null') + ($films | ForEach-Object { "`"$_`"" })
 $program = Start-AppWindow (Join-Path $project "src-tauri\target\$build\longtake.exe") $arguments 1280 760

@@ -12,16 +12,19 @@ import { togglePanel, viewStore } from '../window/viewStore'
 import { ContinueWatching } from './ContinueWatching'
 import { EngineMissing } from './EngineMissing'
 import { historyStore, readHistory } from './historyStore'
+import { LongLine } from './LongLine'
 import styles from './WelcomePage.module.css'
 
 export function WelcomePage() {
   const isEngineMissing = programStore.use((program) => program.isKnown && !program.engine)
   const entries = historyStore.use((history) => history.entries)
+  const isEmpty = historyStore.use((history) => history.isKnown && history.entries.length === 0)
   const isPanelOpen = viewStore.use((view) => view.panel !== null)
   useEffect(() => void readHistory(), [])
   return (
     <main className={styles.page} data-panel={isPanelOpen}>
-      <Ambience identifier={entries[0]?.identifier} />
+      {entries[0] && <Ambience identifier={entries[0].identifier} />}
+      {isEmpty && <LongLine />}
       <div className={styles.content}>
         {isEngineMissing ? <EngineMissing /> : <Greeting />}
         {!isEngineMissing && entries.length > 0 && <ContinueWatching entries={entries} />}
@@ -31,10 +34,10 @@ export function WelcomePage() {
 }
 
 /** The colours of the last film, far out of focus. */
-function Ambience({ identifier }: { identifier: string | undefined }) {
+function Ambience({ identifier }: { identifier: string }) {
   return (
     <div className={styles.ambience}>
-      {identifier && <img src={shell().pictureAddress(`history/${identifier}`)} alt="" />}
+      <img src={shell().pictureAddress(`history/${identifier}`)} alt="" />
     </div>
   )
 }

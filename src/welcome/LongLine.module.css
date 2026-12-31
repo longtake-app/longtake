@@ -1,0 +1,46 @@
+.line {
+  position: absolute;
+  top: 50%;
+  right: 6%;
+  height: min(78%, 640px);
+  aspect-ratio: 1;
+  overflow: visible;
+  transform: translateY(-46%);
+}
+
+.line > path,
+.line .end {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 7%, var(--backdrop));
+  stroke-linejoin: round;
+  stroke-width: 56;
+}
+
+.line > path,
+.line .end {
+  animation: draw 1100ms cubic-bezier(0.5, 0, 0.3, 1) both;
+  stroke-dasharray: 1;
+}
+
+.line .end {
+  animation-delay: 1060ms;
+  animation-duration: 160ms;
+  animation-timing-function: linear;
+}
+
+:root[data-motion='reduced'] .line :is(path, .end) {
+  animation: none;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* No room beside the words: it would only be in their way. */
+@media (max-width: 820px) {
+  .line {
+    display: none;
+  }
+}

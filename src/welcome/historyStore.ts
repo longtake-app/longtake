@@ -11,10 +11,14 @@ export interface HistoryEntry {
   openedAt: number
 }
 
-export const historyStore = createStore<{ entries: HistoryEntry[] }>({ entries: [] })
+export const historyStore = createStore<{ entries: HistoryEntry[]; isKnown: boolean }>({
+  entries: [],
+  isKnown: false,
+})
 
 export async function readHistory(): Promise<void> {
-  historyStore.change({ entries: await shell().invoke<HistoryEntry[]>('history_list') })
+  const entries = await shell().invoke<HistoryEntry[]>('history_list')
+  historyStore.change({ entries, isKnown: true })
 }
 
 /** One film, or all of them. The films themselves are never touched. */

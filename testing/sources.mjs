@@ -37,9 +37,9 @@ const held = async (identifier) =>
 
 await until('it plays', async () => (await property('time-pos')) > 0)
 await invoke('settings_change', { changes: { language: 'en' } })
-await run(() => location.reload())
-await rest(1500)
-await until('the page is back', () => isShown('Show - 01'))
+if ((await run(() => document.documentElement.lang)) !== 'en') {
+  throw new Error('this folder began in another language: it is English from the next start on')
+}
 await run(() => {
   const surface = document.querySelector('[class*=surface]')
   surface.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }))
