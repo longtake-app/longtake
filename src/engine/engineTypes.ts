@@ -5,6 +5,7 @@ export interface Track {
   title?: string
   lang?: string
   codec?: string
+  'codec-profile'?: string
   selected?: boolean
   external?: boolean
   default?: boolean
@@ -33,6 +34,13 @@ export interface VideoParameters {
   dh?: number
   gamma?: string
   primaries?: string
+  pixelformat?: string
+  'hw-pixelformat'?: string
+}
+
+export interface AudioParameters {
+  samplerate?: number
+  'channel-count'?: number
 }
 
 /** The room for the picture, and what is left free on its right, left and bottom. */
@@ -85,6 +93,9 @@ export interface EngineState {
   saturation: number
   hardwareDecoder: string | null
   video: VideoParameters | null
+  videoBitRate: number | null
+  sound: AudioParameters | null
+  soundBitRate: number | null
   screen: VideoParameters | null
   screenSize: ScreenSize | null
   frameRate: number | null

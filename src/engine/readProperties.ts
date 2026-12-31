@@ -5,7 +5,7 @@ type Reader = (value: unknown) => Partial<EngineState>
 const isOn = (value: unknown) => value === true || value === 'yes'
 const numberOr = (fallback: number) => (value: unknown) =>
   typeof value === 'number' ? value : fallback
-const secondsOf = (value: unknown) => (typeof value === 'number' ? value : null)
+const numberOrNothing = (value: unknown) => (typeof value === 'number' ? value : null)
 const listOf = <Entry>(value: unknown) => (Array.isArray(value) ? (value as Entry[]) : [])
 const objectOf = <Shape>(value: unknown) =>
   typeof value === 'object' && value !== null ? (value as Shape) : null
@@ -34,8 +34,8 @@ const readers: Record<string, Reader> = {
   'sub-visibility': (value) => ({ showsSubtitles: isOn(value) }),
   'audio-delay': (value) => ({ audioDelay: numberOr(0)(value) }),
   'loop-file': (value) => ({ repeatsFile: value === 'inf' || value === true }),
-  'ab-loop-a': (value) => ({ repeatFrom: secondsOf(value) }),
-  'ab-loop-b': (value) => ({ repeatUntil: secondsOf(value) }),
+  'ab-loop-a': (value) => ({ repeatFrom: numberOrNothing(value) }),
+  'ab-loop-b': (value) => ({ repeatUntil: numberOrNothing(value) }),
   'video-aspect-override': (value) => ({ aspect: String(value ?? '-1') }),
   panscan: (value) => ({ fillsScreen: numberOr(0)(value) }),
   brightness: (value) => ({ brightness: numberOr(0)(value) }),
@@ -45,6 +45,9 @@ const readers: Record<string, Reader> = {
     hardwareDecoder: typeof value === 'string' && value !== 'no' ? value : null,
   }),
   'video-params': (value) => ({ video: objectOf(value) }),
+  'video-bitrate': (value) => ({ videoBitRate: numberOrNothing(value) }),
+  'audio-params': (value) => ({ sound: objectOf(value) }),
+  'audio-bitrate': (value) => ({ soundBitRate: numberOrNothing(value) }),
   'video-target-params': (value) => ({ screen: objectOf(value) }),
   'osd-dimensions': (value) => ({ screenSize: objectOf(value) }),
   'container-fps': (value) => ({ frameRate: typeof value === 'number' ? value : null }),

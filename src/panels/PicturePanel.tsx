@@ -16,7 +16,7 @@ import {
   type AnimePreset,
 } from './animePresets'
 import { PanelRow, PanelSection } from './PanelSection'
-import { PictureFacts } from './PictureFacts'
+import { PictureFacts, SoundFacts } from './PictureFacts'
 
 const adjustments = ['brightness', 'contrast', 'saturation'] as const
 const OFF = 'off'
@@ -25,6 +25,7 @@ export function PicturePanel() {
   return (
     <>
       <PictureFacts />
+      <SoundFacts />
       <AnimeSection />
       <ShapeSection />
       <AdjustmentSection />

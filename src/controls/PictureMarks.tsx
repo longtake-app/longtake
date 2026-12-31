@@ -3,6 +3,8 @@ import { useMemo } from 'react'
 import { Tooltip } from '../components/Tooltip'
 import { engineStore } from '../engine/engineStore'
 import { pictureFacts, type PictureFact } from '../engine/pictureFacts'
+import { soundName } from '../engine/soundFacts'
+import { chosenAudio } from '../engine/tracks'
 import { useWords, type Say } from '../language/words'
 import { settingsStore } from '../settings/settingsStore'
 import { togglePanel } from '../window/viewStore'
@@ -21,7 +23,8 @@ export function PictureMarks() {
   const filters = engineStore.use((engine) => engine.filters)
   const areShown = settingsStore.use((settings) => settings.showsPictureFacts)
   const facts = useMemo(() => pictureFacts({ video, shaders, filters }), [video, shaders, filters])
-  if (!areShown || facts.length === 0) return null
+  const sound = engineStore.use((engine) => soundName(chosenAudio(engine.tracks)))
+  if (!areShown || (facts.length === 0 && !sound)) return null
   return (
     <Tooltip text={say('control.picture')}>
       <button
@@ -35,6 +38,7 @@ export function PictureMarks() {
             {textOf(fact, say)}
           </span>
         ))}
+        {sound && <span data-kind="sound">{sound}</span>}
       </button>
     </Tooltip>
   )

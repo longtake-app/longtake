@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
 import { kindOf, sectionAt, sectionsOf } from '../src/engine/chapters'
-import { pictureFacts, sizeName } from '../src/engine/pictureFacts'
+import { colourBits, pictureFacts, sizeName } from '../src/engine/pictureFacts'
+import { codecName, isLossless } from '../src/engine/codecs'
+import { bitRateName, soundName } from '../src/engine/soundFacts'
 import { chosenSubtitles, describeTrack } from '../src/engine/tracks'
 import { filtersForScreen } from '../src/engine/trueHdr'
 
@@ -38,6 +40,45 @@ describe('picture facts', () => {
     expect(kinds('pq', [])).toEqual(['hdr'])
     expect(kinds('bt.1886', [TRUE_HDR])).toEqual(['madeHdr'])
     expect(kinds('bt.1886', [{ ...TRUE_HDR, enabled: false }])).toEqual([])
+  })
+})
+
+describe('quality', () => {
+  const sound = (codec: string, more = {}) => ({ id: 1, type: 'audio' as const, codec, ...more })
+
+  it('calls a codec what people call it, and finds what hides in its profile', () => {
+    expect(codecName(sound('eac3'))).toBe('Dolby Digital Plus')
+    expect(codecName(sound('truehd', { 'codec-profile': 'Dolby TrueHD + Dolby Atmos' }))).toBe(
+      'Dolby Atmos',
+    )
+    expect(codecName(sound('pcm_s24le'))).toBe('PCM')
+    expect(codecName(sound('something_new'))).toBe('SOMETHING_NEW')
+  })
+
+  it('calls lossless only what is', () => {
+    const profile = 'DTS-HD MA'
+    const whole = [sound('flac'), sound('pcm_s16le'), sound('dts', { 'codec-profile': profile })]
+    expect(whole.map(isLossless)).toEqual([true, true, true])
+    // Atmos comes in both ways: whole in TrueHD, compressed in the Dolby Digital Plus of streams.
+    const stream = sound('eac3', { 'codec-profile': 'Dolby Digital Plus + Dolby Atmos' })
+    expect([sound('aac'), sound('dts'), stream].map(isLossless)).toEqual([false, false, false])
+  })
+
+  it('reads how fine the colours are from every way mpv writes it', () => {
+    const bits = (video: object) => colourBits(video)
+    expect(bits({ pixelformat: 'd3d11', 'hw-pixelformat': 'p010' })).toBe(10)
+    expect(bits({ pixelformat: 'yuv420p10' })).toBe(10)
+    expect(bits({ pixelformat: 'yuv444p12le' })).toBe(12)
+    expect(bits({ pixelformat: 'yuv420p' })).toBe(8)
+    expect(bits({ pixelformat: 'd3d11', 'hw-pixelformat': 'nv12' })).toBe(8)
+    expect(colourBits(null)).toBeNull()
+  })
+
+  it('tells of more than two channels, and of bits in the usual way', () => {
+    expect(soundName(sound('flac', { 'demux-channel-count': 6 }))).toBe('FLAC 5.1')
+    expect(soundName(sound('aac', { 'demux-channel-count': 2 }))).toBe('AAC')
+    expect(bitRateName(8_420_000)).toBe('8.4 Mbps')
+    expect(bitRateName(192_300)).toBe('192 kbps')
   })
 })
 

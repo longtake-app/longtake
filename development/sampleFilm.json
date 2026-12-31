@@ -32,7 +32,7 @@
     {
       "id": 1,
       "type": "video",
-      "codec": "h264",
+      "codec": "hevc",
       "selected": true
     },
     {
@@ -81,7 +81,9 @@
     "video-params": {
       "w": 1920,
       "h": 1080,
-      "gamma": "bt.1886"
+      "gamma": "bt.1886",
+      "pixelformat": "d3d11",
+      "hw-pixelformat": "p010"
     },
     "osd-dimensions": {
       "w": 3840,
@@ -95,7 +97,13 @@
           "nvidia-true-hdr": "yes"
         }
       }
-    ]
+    ],
+    "video-bitrate": 8420000,
+    "audio-params": {
+      "samplerate": 48000,
+      "channel-count": 2
+    },
+    "audio-bitrate": 1411000
   },
   "extensions": [
     {

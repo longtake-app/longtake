@@ -1,0 +1,39 @@
+{
+  "names": {
+    "h264": "H.264",
+    "hevc": "HEVC",
+    "av1": "AV1",
+    "vp8": "VP8",
+    "vp9": "VP9",
+    "vvc": "VVC",
+    "vc1": "VC-1",
+    "mpeg2video": "MPEG-2",
+    "mpeg4": "MPEG-4",
+    "flac": "FLAC",
+    "alac": "ALAC",
+    "aac": "AAC",
+    "ac3": "Dolby Digital",
+    "eac3": "Dolby Digital Plus",
+    "truehd": "Dolby TrueHD",
+    "mlp": "MLP",
+    "dts": "DTS",
+    "opus": "Opus",
+    "vorbis": "Vorbis",
+    "mp3": "MP3",
+    "wavpack": "WavPack",
+    "pcm": "PCM",
+    "subrip": "SRT",
+    "ass": "ASS",
+    "webvtt": "WebVTT",
+    "mov_text": "MP4 text",
+    "hdmv_pgs_subtitle": "PGS",
+    "dvd_subtitle": "VobSub"
+  },
+  "lossless": ["flac", "alac", "truehd", "mlp", "wavpack", "tta", "ape", "pcm"],
+  "profiles": [
+    { "contains": "Atmos", "name": "Dolby Atmos" },
+    { "contains": "DTS:X", "name": "DTS:X", "isLossless": true },
+    { "contains": "DTS-HD MA", "name": "DTS-HD MA", "isLossless": true },
+    { "contains": "DTS-HD HRA", "name": "DTS-HD HRA" }
+  ]
+}

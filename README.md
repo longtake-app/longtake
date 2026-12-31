@@ -14,6 +14,8 @@ video card's filters all stay as they are. Longtake draws everything around it.
 - **A seek bar that shows where you are going**, with a picture of the moment and the chapters.
 - **Skip intro and ending** when the film has chapters for them, and a card for the next episode.
 - **Sound and subtitles in one place**, with a second line of subtitles, delay, size and position.
+- **Tells what you get**: size, HDR, codec and bits of the picture; codec, channels and whether the
+  sound is lossless.
 - **Goes on where you stopped**, with everything you began on the first page.
 - **Extensions with a switch each**, from a list that comes with it, from a GitHub address or from
   your own folder. Every one says what it may do before you add it.

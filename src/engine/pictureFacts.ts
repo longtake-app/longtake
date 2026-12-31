@@ -28,6 +28,13 @@ export function sizeName(video: VideoParameters | null): string | null {
   return HEIGHT_NAMES.find(([lowest]) => lines >= lowest)?.[1] ?? null
 }
 
+/** "yuv420p10" and "p010" both say ten bits for each colour; no number means eight. */
+export function colourBits(video: VideoParameters | null): number | null {
+  const format = video?.['hw-pixelformat'] ?? video?.pixelformat
+  if (!format) return null
+  return Number(/^p0(1[026])|p(9|1[0246])(?:le|be)?$/.exec(format)?.slice(1).find(Boolean) ?? 8)
+}
+
 /** What makes this picture: what the film brings, and what mpv adds to it. */
 export function pictureFacts({ video, shaders, filters }: PictureState): PictureFact[] {
   const name = sizeName(video)

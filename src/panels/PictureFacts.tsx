@@ -1,9 +1,15 @@
 import { engineStore } from '../engine/engineStore'
-import { isHdr, pictureFacts } from '../engine/pictureFacts'
+import { codecName, isLossless } from '../engine/codecs'
+import { colourBits, isHdr, pictureFacts } from '../engine/pictureFacts'
+import { bitRateName, channelName, sampleRateName } from '../engine/soundFacts'
+import { chosenAudio, chosenVideo } from '../engine/tracks'
 import { useWords } from '../language/words'
 import { rounded } from '../text/numbers'
 import { PanelSection } from './PanelSection'
 import styles from './PictureFacts.module.css'
+
+const NOTHING = '–'
+const joined = (parts: unknown[]) => parts.filter(Boolean).join(' · ') || NOTHING
 
 const size = (parameters: { w?: number; h?: number } | null) =>
   parameters?.w && parameters.h ? `${parameters.w} × ${parameters.h}` : '–'
@@ -21,8 +27,14 @@ export function PictureFacts() {
   const light = kinds.includes('madeHdr')
     ? say('picture.madeHdr')
     : say(isHdr(video) ? 'picture.hdr' : 'picture.standard')
+  const track = engineStore.use((engine) => chosenVideo(engine.tracks))
+  const bitRate = engineStore.use((engine) => engine.videoBitRate)
+  const bits = colourBits(video)
+  const kind = [track && codecName(track), bits && say('picture.bits', { bits })]
   const facts = [
     [say('picture.size'), size(video)],
+    [say('picture.kind'), joined(kind)],
+    [say('picture.bitRate'), bitRateName(bitRate) ?? NOTHING],
     [say('picture.shown'), size(shown)],
     [say('picture.light'), light],
     [say('picture.frames'), frameRate ? String(rounded(frameRate, 3)) : '–'],
@@ -31,8 +43,30 @@ export function PictureFacts() {
       decoder ? say('picture.graphics', { name: decoder }) : say('picture.processor'),
     ],
   ]
+  return <Facts title={say('picture.now')} facts={facts} />
+}
+
+/** The sound that is chosen, as it lies in the file. */
+export function SoundFacts() {
+  const { say } = useWords()
+  const track = engineStore.use((engine) => chosenAudio(engine.tracks))
+  const sound = engineStore.use((engine) => engine.sound)
+  const bitRate = engineStore.use((engine) => engine.soundBitRate)
+  if (!track) return null
+  const isWhole = isLossless(track)
+  const facts = [
+    [say('sound.kind'), codecName(track) ?? NOTHING],
+    [say('sound.quality'), say(isWhole ? 'sound.lossless' : 'sound.lossy')],
+    [say('sound.channels'), channelName(track['demux-channel-count']) ?? NOTHING],
+    [say('sound.sampleRate'), sampleRateName(sound) ?? NOTHING],
+    [say('picture.bitRate'), bitRateName(bitRate) ?? NOTHING],
+  ]
+  return <Facts title={say('sound.now')} facts={facts} />
+}
+
+function Facts({ title, facts }: { title: string; facts: string[][] }) {
   return (
-    <PanelSection title={say('picture.now')}>
+    <PanelSection title={title}>
       <dl className={styles.facts}>
         {facts.map(([name, value]) => (
           <div key={name}>

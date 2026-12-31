@@ -26,9 +26,7 @@
         "author": "Artoriuz",
         "icon": "sparkles",
         "website": "https://github.com/Artoriuz/ArtCNN",
-        "files": [
-          "ArtCNN_C4F16.glsl"
-        ]
+        "files": ["ArtCNN_C4F16.glsl"]
       },
       "licence": "MIT",
       "downloads": [
@@ -55,9 +53,7 @@
         "author": "Artoriuz",
         "icon": "brush",
         "website": "https://github.com/Artoriuz/ArtCNN",
-        "files": [
-          "ArtCNN_C4F16_DS.glsl"
-        ]
+        "files": ["ArtCNN_C4F16_DS.glsl"]
       },
       "licence": "MIT",
       "downloads": [
@@ -84,9 +80,7 @@
         "author": "bloc97",
         "icon": "wand",
         "website": "https://github.com/bloc97/Anime4K",
-        "files": [
-          "Anime4K_Restore_CNN_M.glsl"
-        ]
+        "files": ["Anime4K_Restore_CNN_M.glsl"]
       },
       "licence": "MIT",
       "downloads": [
@@ -113,9 +107,7 @@
         "author": "bloc97",
         "icon": "scissors",
         "website": "https://github.com/bloc97/Anime4K",
-        "files": [
-          "Anime4K_Thin_HQ.glsl"
-        ]
+        "files": ["Anime4K_Thin_HQ.glsl"]
       },
       "licence": "MIT",
       "downloads": [
@@ -142,9 +134,7 @@
         "author": "mpv",
         "icon": "scan-eye",
         "website": "https://github.com/mpv-player/mpv",
-        "files": [
-          "autocrop.lua"
-        ]
+        "files": ["autocrop.lua"]
       },
       "licence": "LGPL-2.1+",
       "downloads": [
@@ -171,9 +161,7 @@
         "author": "mpv",
         "icon": "waves",
         "website": "https://github.com/mpv-player/mpv",
-        "files": [
-          "autodeint.lua"
-        ]
+        "files": ["autodeint.lua"]
       },
       "licence": "LGPL-2.1+",
       "downloads": [
