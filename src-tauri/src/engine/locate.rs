@@ -33,8 +33,8 @@ mod tests {
 
     #[test]
     fn a_variable_is_replaced_by_its_value() {
-        std::env::set_var("REELIGHT_TEST_FOLDER", "C:\\Programs");
-        assert_eq!(expand("%REELIGHT_TEST_FOLDER%\\mpv"), "C:\\Programs\\mpv");
+        std::env::set_var("LONGTAKE_TEST_FOLDER", "C:\\Programs");
+        assert_eq!(expand("%LONGTAKE_TEST_FOLDER%\\mpv"), "C:\\Programs\\mpv");
         assert_eq!(expand("D:\\mpv"), "D:\\mpv");
     }
 }

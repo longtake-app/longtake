@@ -13,14 +13,14 @@ testing/          runs of the real program with the real mpv
 
 ## The program
 
-| Folder                | Job                                                                                 |
-| --------------------- | ----------------------------------------------------------------------------------- |
-| `engine`              | finds mpv, starts it, speaks with it over its pipe, puts its picture under the page |
-| `extensions`          | reads, installs and removes extensions, serves panels with their own rules          |
-| `history`             | remembers what was watched and where it stopped                                     |
-| `preview`             | makes the pictures of the seek bar with a second mpv that has no window             |
-| `settings`, `storage` | the person's choices, and files that are written whole or not at all                |
-| `shell`               | the window, the screen it is on, files that are opened, places on the disk          |
+| Folder                | Job                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| `engine`              | finds mpv, starts it, speaks with it over its pipe, puts its picture under the page                |
+| `extensions`          | reads, installs and removes extensions, serves panels with their own rules; `sources` fetches them |
+| `history`             | remembers what was watched and where it stopped                                                    |
+| `preview`             | makes the pictures of the seek bar with a second mpv that has no window                            |
+| `settings`, `storage` | the person's choices, and files that are written whole or not at all                               |
+| `shell`               | the window, the screen it is on, files that are opened, places on the disk                         |
 
 ## The page
 

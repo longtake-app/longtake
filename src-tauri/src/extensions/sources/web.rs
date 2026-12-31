@@ -1,0 +1,97 @@
+//! The only way out to the network, and only when the person pressed something that needs it.
+
+use std::time::Duration;
+
+use serde::Deserialize;
+use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
+use ureq::{Agent, Error};
+
+use crate::configuration::shipped;
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct WebConfiguration {
+    user_agent: String,
+    timeout_seconds: u64,
+    largest_bytes: u64,
+    hosts: Vec<String>,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum Problem {
+    /// There is nothing at the address.
+    Missing,
+    Other(String),
+}
+
+impl From<Problem> for String {
+    fn from(problem: Problem) -> Self {
+        match problem {
+            Problem::Missing => "there is nothing at this address".to_string(),
+            Problem::Other(text) => text,
+        }
+    }
+}
+
+pub fn fetch(address: &str) -> Result<Vec<u8>, Problem> {
+    let configuration = &shipped().web;
+    if !is_known(address) {
+        return Err(Problem::Other(format!("\"{address}\" is not a place to fetch from")));
+    }
+    let secure = TlsConfig::builder()
+        .provider(TlsProvider::NativeTls)
+        .root_certs(RootCerts::PlatformVerifier)
+        .build();
+    let client: Agent = Agent::config_builder()
+        .https_only(true)
+        .tls_config(secure)
+        .user_agent(&configuration.user_agent)
+        .timeout_global(Some(Duration::from_secs(configuration.timeout_seconds)))
+        .build()
+        .into();
+    let mut answer = client.get(address).call().map_err(explain)?;
+    let body = answer.body_mut().with_config().limit(configuration.largest_bytes);
+    body.read_to_vec().map_err(explain)
+}
+
+fn explain(problem: Error) -> Problem {
+    match problem {
+        Error::StatusCode(404) => Problem::Missing,
+        Error::StatusCode(403 | 429) => {
+            Problem::Other("GitHub wants a pause: too many questions in one hour".to_string())
+        }
+        other => Problem::Other(other.to_string()),
+    }
+}
+
+/// An address on one of the hosts of the configuration, without anything that a browser or a
+/// command line could read as more than an address.
+pub fn is_known(address: &str) -> bool {
+    let Some((host, _)) = address.strip_prefix("https://").and_then(|rest| rest.split_once('/'))
+    else {
+        return false;
+    };
+    let is_plain = |letter: char| letter.is_ascii_alphanumeric() || "-._~/:+%#".contains(letter);
+    shipped().web.hosts.iter().any(|known| known == host) && address.chars().all(is_plain)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_the_hosts_of_the_configuration_are_asked() {
+        assert!(is_known("https://github.com/mpv-player/mpv/wiki/User-Scripts"));
+        for address in [
+            "http://github.com/one/two",
+            "https://github.com.example.com/one",
+            "https://example.com/one",
+            "https://github.com",
+            "https://github.com/one\" & calc",
+            "file:///C:/Windows/win.ini",
+        ] {
+            assert!(!is_known(address), "{address}");
+            assert!(fetch(address).is_err(), "{address}");
+        }
+    }
+}

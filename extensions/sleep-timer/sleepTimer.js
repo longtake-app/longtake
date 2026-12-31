@@ -45,8 +45,8 @@ function choose({ minutes = null, end = false }) {
 
 async function pauseNow() {
   choose({})
-  await reelight.pause()
-  await reelight.showMessage(book.good)
+  await longtake.pause()
+  await longtake.showMessage(book.good)
 }
 
 function draw() {
@@ -81,10 +81,10 @@ function tick() {
 }
 
 element('stop').onclick = () => choose({})
-reelight.onPlayback((news) => {
+longtake.onPlayback((news) => {
   playback = news
 })
-window.addEventListener('reelight-ready', ({ detail }) => {
+window.addEventListener('longtake-ready', ({ detail }) => {
   book = words[detail.language] ?? words.en
   drawChoices()
   draw()

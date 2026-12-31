@@ -9,7 +9,7 @@
     "%USERPROFILE%\\scoop\\apps\\mpv-git\\current",
     "%ProgramData%\\chocolatey\\lib\\mpv.install\\tools"
   ],
-  "pipePrefix": "\\\\.\\pipe\\reelight",
+  "pipePrefix": "\\\\.\\pipe\\longtake",
   "surfaceClassName": "mpv",
   "arguments": [
     "--idle=yes",

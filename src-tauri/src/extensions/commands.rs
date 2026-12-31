@@ -46,6 +46,10 @@ pub fn extension_install(
     source: PathBuf,
 ) -> Result<Vec<Extension>, String> {
     let places = places.extensions(&settings);
+    let manifest = installer::inspect(&source, &places.installed)?;
+    if registry::is_shipped(&places, &manifest.identifier) {
+        return Err(format!("\"{}\" is one that comes with the program", manifest.identifier));
+    }
     installer::install(&source, &places.installed)?;
     Ok(registry::list(&places, &settings))
 }

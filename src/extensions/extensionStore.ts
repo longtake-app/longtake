@@ -3,7 +3,8 @@ import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
 import { createStore } from '../state/createStore'
 import { closePanel, EXTENSION_PANEL, viewStore } from '../window/viewStore'
-import type { Extension, ExtensionManifest } from './extensionTypes'
+import { forgetUpdate } from './extensionSources'
+import type { Extension } from './extensionTypes'
 
 interface Extensions {
   extensions: Extension[]
@@ -37,16 +38,18 @@ export async function setExtensionEnabled(extension: Extension, isEnabled: boole
   if (!isEnabled && viewStore.read().panel === `${EXTENSION_PANEL}${identifier}`) closePanel()
 }
 
-export function inspectExtension(source: string): Promise<ExtensionManifest> {
-  return shell().invoke('extension_inspect', { source })
-}
-
-/** What a person puts in is wanted now, so it is switched on at once. */
+/** What is new is wanted now, so it is switched on at once. A newer version stays as it was. */
 export async function installExtension(source: string, identifier: string): Promise<void> {
+  const find = (all: Extension[]) => all.find((each) => each.identifier === identifier)
+  const earlier = find(extensionStore.read().extensions)
   const extensions = await shell().invoke<Extension[]>('extension_install', { source })
   extensionStore.change({ extensions })
-  const added = extensions.find((each) => each.identifier === identifier)
-  if (added) await setExtensionEnabled(added, true)
+  forgetUpdate(identifier)
+  const added = find(extensions)
+  if (!earlier && added) return setExtensionEnabled(added, true)
+  // mpv keeps what it read of a file for as long as it runs.
+  const isInUse = earlier?.isEnabled && earlier.kind !== 'panel' && engineStore.read().isRunning
+  if (isInUse) extensionStore.change({ needsRestart: true })
 }
 
 export async function removeExtension(extension: Extension): Promise<void> {
@@ -54,6 +57,7 @@ export async function removeExtension(extension: Extension): Promise<void> {
   const { identifier } = extension
   const extensions = await shell().invoke<Extension[]>('extension_remove', { identifier })
   extensionStore.change({ extensions })
+  forgetUpdate(identifier)
 }
 
 export function showExtensionFolder({ identifier }: Extension): Promise<void> {

@@ -1,5 +1,5 @@
 {
-  "identifier": "reelight.sleep-timer",
+  "identifier": "longtake.sleep-timer",
   "version": "1.0.0",
   "kind": "panel",
   "name": { "en": "Sleep timer", "th": "ตั้งเวลาหลับ" },
@@ -7,7 +7,7 @@
     "en": "Pauses the film after a while, or at the end of this one.",
     "th": "หยุดเล่นเองเมื่อครบเวลา หรือเมื่อจบเรื่องนี้"
   },
-  "author": "Reelight",
+  "author": "Longtake",
   "icon": "moon",
   "permissions": ["readPlayback", "controlPlayback"],
   "files": ["index.html"]

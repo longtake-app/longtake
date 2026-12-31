@@ -8,7 +8,7 @@ use crate::preview::maker::Previews;
 
 pub const MAIN: &str = "main";
 /// A test opens the window without taking the focus from whoever works on this PC.
-const QUIET_VARIABLE: &str = "REELIGHT_STARTS_QUIETLY";
+const QUIET_VARIABLE: &str = "LONGTAKE_STARTS_QUIETLY";
 
 pub fn build(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     let size = &shipped().window;

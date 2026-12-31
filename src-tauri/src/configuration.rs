@@ -5,6 +5,9 @@ use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
+use crate::extensions::sources::adoption::AdoptionConfiguration;
+use crate::extensions::sources::web::WebConfiguration;
+
 const SHIPPED: &str = include_str!("../../config/application.json");
 
 #[derive(Debug, Deserialize)]
@@ -14,6 +17,8 @@ pub struct ApplicationConfiguration {
     pub history: HistoryConfiguration,
     pub preview: PreviewConfiguration,
     pub files: FileKinds,
+    pub web: WebConfiguration,
+    pub adoption: AdoptionConfiguration,
 }
 
 #[derive(Debug, Deserialize)]

@@ -39,6 +39,53 @@
   color: var(--ink-soft);
 }
 
+.choices {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  margin-bottom: 6px;
+  font-weight: 560;
+}
+
+.choices div {
+  max-height: 168px;
+  border-radius: var(--radius-medium);
+  background: var(--surface-low);
+  overflow-y: auto;
+}
+
+.choices label {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.choices label:hover,
+.choices label:has(:checked) {
+  color: var(--ink);
+}
+
+.choices input {
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.choices span {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.choices:disabled {
+  opacity: 0.55;
+}
+
 .rights {
   padding: 14px 16px;
   border-radius: var(--radius-medium);

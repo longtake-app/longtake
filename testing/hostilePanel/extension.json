@@ -4,7 +4,7 @@
   "kind": "panel",
   "name": { "en": "Hostile" },
   "description": { "en": "Tries everything it was not allowed. For testing only." },
-  "author": "Reelight",
+  "author": "Longtake",
   "icon": "flame",
   "permissions": ["readPlayback"],
   "files": ["index.html"]

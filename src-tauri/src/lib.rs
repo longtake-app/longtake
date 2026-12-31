@@ -41,6 +41,12 @@ pub fn run() {
             extensions::commands::extension_storage_read,
             extensions::commands::extension_storage_write,
             extensions::commands::extensions_list,
+            extensions::sources::commands::catalogue_fetch,
+            extensions::sources::commands::catalogue_read,
+            extensions::sources::commands::extension_fetch_update,
+            extensions::sources::commands::extension_updates,
+            extensions::sources::commands::github_fetch,
+            extensions::sources::commands::website_open,
             history::commands::history_forget,
             history::commands::history_list,
             settings::commands::settings_change,
@@ -51,6 +57,8 @@ pub fn run() {
             shell::commands::play_files,
             shell::commands::program_facts,
             shell::commands::stop_playing,
+            shell::default_player::default_player_offer,
+            shell::default_player::default_player_read,
         ])
         .register_uri_scheme_protocol(PANEL_SCHEME, |context, request| {
             let app = context.app_handle();

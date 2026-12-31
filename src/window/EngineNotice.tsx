@@ -1,7 +1,7 @@
 import { CircleAlert, FolderOpen } from 'lucide-react'
 
 import { Button } from '../components/Button'
-import { ReelightMark } from '../components/ReelightMark'
+import { LongtakeMark } from '../components/LongtakeMark'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
@@ -32,7 +32,7 @@ export function EngineNotice() {
   return (
     <div className={styles.notice} role="status">
       <span className={styles.turning}>
-        <ReelightMark size={56} />
+        <LongtakeMark size={56} />
       </span>
       <p>{say('engine.starting')}</p>
     </div>

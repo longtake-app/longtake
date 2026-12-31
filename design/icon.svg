@@ -1,25 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <defs>
-    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2b2735" />
-      <stop offset="1" stop-color="#0d0c12" />
-    </linearGradient>
-    <linearGradient id="reel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffcb7d" />
-      <stop offset="1" stop-color="#f59a34" />
-    </linearGradient>
-    <linearGradient id="light" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0.2" stop-color="#ffb454" stop-opacity="0.75" />
-      <stop offset="1" stop-color="#ffb454" stop-opacity="0.12" />
-    </linearGradient>
-  </defs>
-  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#tile)" />
-  <path d="M430 512 928 262v500z" fill="url(#light)" />
-  <circle cx="430" cy="512" r="300" fill="url(#reel)" />
-  <g fill="#17141d">
-    <circle cx="430" cy="352" r="74" />
-    <circle cx="569" cy="592" r="74" />
-    <circle cx="291" cy="592" r="74" />
-    <circle cx="430" cy="512" r="34" />
+  <mask id="crossing" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <path d="M0 0h512v512H0z" fill="#fff" />
+    <path d="M280 326 62 446" stroke="#000" stroke-width="92" />
+  </mask>
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="#1b3bd6" />
+  <g transform="translate(180 148) scale(1.33)" fill="none" stroke="#f5f2ec" stroke-width="58"
+    stroke-linejoin="round">
+    <path mask="url(#crossing)" d="M176 372V150q0-56 49-30l176 94q46 25 0 50l-90 48" />
+    <path d="M401 264 62 446" />
   </g>
 </svg>

@@ -1,9 +1,9 @@
-# Reelight
+# Longtake
 
 A calm, modern window around [mpv](https://mpv.io) for Windows.
 
 mpv draws the film, exactly as it does by itself: your `mpv.conf`, your shaders, your HDR and your
-video card's filters all stay as they are. Reelight draws everything around it.
+video card's filters all stay as they are. Longtake draws everything around it.
 
 ![A film with the controls](docs/pictures/player.png)
 
@@ -15,8 +15,9 @@ video card's filters all stay as they are. Reelight draws everything around it.
 - **Skip intro and ending** when the film has chapters for them, and a card for the next episode.
 - **Sound and subtitles in one place**, with a second line of subtitles, delay, size and position.
 - **Goes on where you stopped**, with everything you began on the first page.
-- **Extensions with a switch each.** Every one says what it may do before you add it.
-- **Your keys.** Keys from your own `input.conf` keep working. `?` shows the ones Reelight adds.
+- **Extensions with a switch each**, from a list that comes with it, from a GitHub address or from
+  your own folder. Every one says what it may do before you add it.
+- **Your keys.** Keys from your own `input.conf` keep working. `?` shows the ones Longtake adds.
 - Thai and English.
 
 | Sound and subtitles                              | Extensions                                  |
@@ -26,16 +27,21 @@ video card's filters all stay as they are. Reelight draws everything around it.
 ## What you need
 
 - Windows 11. Windows 10 with WebView2 should do as well, but nobody has tried it yet.
-- mpv. Reelight does not bring its own: `winget install mpv`, or point it at the one you have.
+- mpv. Longtake does not bring its own: `winget install mpv`, or point it at the one you have.
 
 ## Opening films
 
 Drop them on the window, press **Open a film**, or start it from another program. The command line
-is mpv's own, so a program that starts mpv can start Reelight instead:
+is mpv's own, so a program that starts mpv can start Longtake instead:
 
 ```
-reelight.exe --start=90 "D:\Films\Film.mkv"
+longtake.exe --start=90 "D:\Films\Film.mkv"
 ```
+
+## Making it the default player
+
+**Settings**, then **Choose in Windows**. Windows lets nobody but you choose, one kind of file at a
+time, so the button leads to the page where you do.
 
 ## Extensions
 

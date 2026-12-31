@@ -57,6 +57,48 @@
   font-size: var(--text-small);
 }
 
+/* Beside a button there is no room for a second line of the name. */
+.head > .words {
+  flex: 1;
+}
+
+.foot,
+.update {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.foot button,
+.update button {
+  min-height: 38px;
+  flex: none;
+  padding: 0 14px;
+}
+
+.held {
+  display: flex;
+  min-height: 38px;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-soft);
+}
+
+.update {
+  margin-top: 12px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 13px;
+  background: color-mix(in oklch, var(--accent) 14%, transparent);
+}
+
+.card .unanswered {
+  margin: 10px 0 0;
+  color: var(--danger);
+  font-size: var(--text-small);
+}
+
 .fold {
   display: grid;
   grid-template-rows: 0fr;

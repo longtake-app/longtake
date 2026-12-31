@@ -1,7 +1,23 @@
 # Extensions
 
-An extension is a folder, or a zip of one, with an `extension.json` in it. Add it in the program:
-**Extensions**, then **Add**. Every extension has a switch, and can be removed again.
+An extension is a folder, or a zip of one, with an `extension.json` in it. Every extension has a
+switch, and can be removed again.
+
+## Where they come from
+
+| Place                               | What it is                                                                            |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| **Discover**                        | a short list that ships with the program; each file was looked through and is checked |
+| **Discover**, from a GitHub project | any project: its newest release, or its newest state                                  |
+| **Yours**, from a file or folder    | your own, or one that somebody gave you                                               |
+
+**Check for updates** asks only when it is pressed. Projects made for mpv alone work as well: the
+program looks for `.lua`, `.js`, `.glsl` and `.hook` files in them, and for folders with a `main.lua`
+or `main.js`, and asks which one you want when there are several.
+
+To put yours on GitHub, place `extension.json` in the top folder of the project and make a release.
+To propose one for the list, add it to `config/catalogue.json` with the address of the file at one
+fixed version and its SHA-256.
 
 ## The three kinds
 
@@ -55,20 +71,20 @@ A script is as powerful as a program. Add only those whose author you trust.
 
 ```html
 <!doctype html>
-<link rel="stylesheet" href="/host/reelight.css" />
-<script src="/host/reelight.js"></script>
+<link rel="stylesheet" href="/host/longtake.css" />
+<script src="/host/longtake.js"></script>
 <p id="end"></p>
 <script src="clock.js"></script>
 ```
 
 ```js
-reelight.onPlayback(({ position, duration, speed }) => {
+longtake.onPlayback(({ position, duration, speed }) => {
   const end = new Date(Date.now() + ((duration - position) / speed) * 1000)
   document.querySelector('#end').textContent = end.toLocaleTimeString()
 })
 ```
 
-`/host/reelight.css` brings the colours and the shapes of the player. Nothing can be loaded from
+`/host/longtake.css` brings the colours and the shapes of the player. Nothing can be loaded from
 elsewhere: every script, picture and font belongs in the folder.
 
 | Call                                                      | Permission        |
@@ -80,6 +96,6 @@ elsewhere: every script, picture and font belongs in the folder.
 
 `onPlayback` gives `title`, `file`, `position`, `duration`, `isPaused`, `speed`, `volume` and
 `chapters`. The other calls return a promise, which fails when the permission was not agreed to. The
-event `reelight-ready` on `window` brings the `language`.
+event `longtake-ready` on `window` brings the `language`.
 
 `extensions/sleep-timer` and `extensions/bookmarks` are whole examples.

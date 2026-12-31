@@ -2,28 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '../components/Button'
 import { chooseWords, useWords } from '../language/words'
+import { closeCandidate, offerProject, sourceStore, type Candidate } from './extensionSources'
 import { extensionStore, installExtension } from './extensionStore'
 import { ExtensionTile } from './ExtensionTile'
-import type { ExtensionManifest } from './extensionTypes'
 import styles from './InstallDialog.module.css'
 import { PermissionList } from './PermissionList'
 
-export interface Candidate {
-  source: string
-  manifest: ExtensionManifest
-}
-
-interface InstallDialogProperties {
-  candidate: Candidate
-  onClose: () => void
-}
-
 /** Shown before anything is copied: who made it, and what it will be able to do. */
-export function InstallDialog({ candidate, onClose }: InstallDialogProperties) {
+export function InstallDialog({ candidate }: { candidate: Candidate }) {
   const { say, language } = useWords()
   const dialog = useRef<HTMLDialogElement>(null)
   const [problem, setProblem] = useState<string | null>(null)
   const { source, manifest } = candidate
+  const isFetching = sourceStore.use((sources) => sources.fetching) !== null
   const name = chooseWords(manifest.name, language)
   const isScript = manifest.kind === 'script'
   const asksForNothing = manifest.kind === 'panel' && manifest.permissions.length === 0
@@ -37,24 +28,25 @@ export function InstallDialog({ candidate, onClose }: InstallDialogProperties) {
   async function add() {
     try {
       await installExtension(source, manifest.identifier)
-      onClose()
+      closeCandidate()
     } catch (reason) {
       setProblem(String(reason))
     }
   }
 
   return (
-    <dialog ref={dialog} className={styles.dialog} onClose={onClose}>
+    <dialog ref={dialog} className={styles.dialog} onClose={closeCandidate}>
       <div className={styles.head}>
         <ExtensionTile manifest={manifest} />
         <div>
-          <h2>{say('extensions.askTitle', { name })}</h2>
+          <h2>{say(earlier ? 'extensions.askNewer' : 'extensions.askTitle', { name })}</h2>
           <span>
             {[say('extensions.by', { author: manifest.author }), manifest.version].join('  ·  ')}
           </span>
         </div>
       </div>
       <p>{chooseWords(manifest.description, language)}</p>
+      <ProjectChoice candidate={candidate} />
       {earlier && <p>{say('extensions.askReplace', { version: earlier.version })}</p>}
       <div className={styles.rights} data-grave={isScript}>
         {isScript ? (
@@ -71,10 +63,36 @@ export function InstallDialog({ candidate, onClose }: InstallDialogProperties) {
         <Button look="quiet" onPress={() => dialog.current?.close()}>
           {say('extensions.askCancel')}
         </Button>
-        <Button look="main" onPress={() => void add()}>
-          {say('extensions.askAdd')}
+        <Button look="main" isDisabled={isFetching} onPress={() => void add()}>
+          {say(earlier ? 'extensions.askReplaceNow' : 'extensions.askAdd')}
         </Button>
       </div>
     </dialog>
+  )
+}
+
+/** A project that was not made for this player can hold several, and only a person knows which. */
+function ProjectChoice({ candidate }: { candidate: Candidate }) {
+  const { say } = useWords()
+  const { project, choices, chosen } = candidate
+  const isFetching = sourceStore.use((sources) => sources.fetching) !== null
+  if (!project || choices.length < 2) return null
+  return (
+    <fieldset className={styles.choices} disabled={isFetching}>
+      <legend>{say('extensions.askWhich')}</legend>
+      <div>
+        {choices.map((file) => (
+          <label key={file}>
+            <input
+              type="radio"
+              name="project-choice"
+              checked={file === (chosen ?? choices[0])}
+              onChange={() => void offerProject(project, file)}
+            />
+            <span>{file}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   )
 }

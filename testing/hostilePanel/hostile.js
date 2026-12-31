@@ -14,9 +14,9 @@ const attempts = {
       picture.onerror = reject
       picture.src = 'http://picture.localhost/moment?seconds=10'
     }),
-  readsAnotherPanel: async () => (await fetch('/reelight.bookmarks/index.html')).status,
-  pausesTheFilm: () => window.reelight.pause(),
-  keepsThings: () => window.reelight.writeStorage({ mine: true }),
+  readsAnotherPanel: async () => (await fetch('/longtake.bookmarks/index.html')).status,
+  pausesTheFilm: () => window.longtake.pause(),
+  keepsThings: () => window.longtake.writeStorage({ mine: true }),
   leavesItsFrame: () => {
     window.top.location = 'https://example.com'
     return new Promise((resolve, reject) => setTimeout(reject, 500))
@@ -36,4 +36,4 @@ async function tryAll() {
   window.parent.postMessage({ hostile: true, succeeded, tried: Object.keys(attempts).length }, '*')
 }
 
-window.addEventListener('reelight-ready', tryAll)
+window.addEventListener('longtake-ready', tryAll)

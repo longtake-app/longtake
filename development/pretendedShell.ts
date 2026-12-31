@@ -4,6 +4,7 @@ import type { Extension } from '../src/extensions/extensionTypes'
 import type { HistoryEntry } from '../src/welcome/historyStore'
 import { PretendedEngine } from './pretendedEngine'
 import sampleFilm from './sampleFilm.json'
+import { pretendedSources } from './pretendedSources'
 import { sampleScene } from './sampleScene'
 
 type Values = Record<string, unknown>
@@ -35,6 +36,7 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
   let settings: Values = { ...shippedSettings, language: wishes.get('language') ?? 'automatic' }
   let history = wishes.has('empty') ? [] : sampleHistory
   let extensions = sampleFilm.extensions.map((extension) => ({
+    origin: null,
     ...extension,
     files: ['index.html'],
     addresses: [],
@@ -42,6 +44,7 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
     folder: `C:\\Extensions\\${extension.identifier}`,
   })) as unknown as Extension[]
 
+  const sources = pretendedSources()
   const answers: Record<string, (values: Values) => unknown> = {
     page_ready: () => wishes.has('playing') && engine.start(Number(wishes.get('playing') || 500)),
     play_files: () => engine.start(),
@@ -65,9 +68,11 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
         each.identifier === identifier ? { ...each, isEnabled: isEnabled as boolean } : each,
       )),
     extension_inspect: () => ({ ...extensions[0], identifier: 'example.new' }),
-    extension_install: () => extensions,
+    ...sources.answers,
+    extension_install: ({ source }) => (extensions = sources.install(extensions, source)),
     extension_remove: ({ identifier }) =>
       (extensions = extensions.filter((each) => each.identifier !== identifier)),
+    default_player_read: () => [{ ending: 'mkv', isOurs: wishes.has('default') }],
     personal_shaders: ({ sets }) => sets,
   }
 
@@ -85,7 +90,7 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
       return () => void engine.listeners.delete(event)
     },
     pictureAddress,
-    panelAddress: (path) => `/extensions/${path.replace('reelight.', '')}`,
+    panelAddress: (path) => `/extensions/${path.replace('longtake.', '')}`,
     chooseFiles: async () => [sampleFilm.file],
     window: {
       minimize: nothing,

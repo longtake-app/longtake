@@ -7,6 +7,8 @@ use serde_json::{json, Map, Value};
 
 use super::manifest::{Kind, Manifest};
 use super::personal;
+use super::sources::adoption::stands_for_folder;
+use super::sources::origin::{self, Origin};
 use crate::settings::Settings;
 
 const SETTING: &str = "extensions";
@@ -31,6 +33,8 @@ pub struct Extension {
     pub source: Source,
     pub is_enabled: bool,
     pub folder: PathBuf,
+    /// Where it was fetched, when it was.
+    pub origin: Option<Origin>,
 }
 
 pub struct Places {
@@ -53,6 +57,7 @@ pub fn list(places: &Places, settings: &Settings) -> Vec<Extension> {
                         manifest,
                         source,
                         is_enabled,
+                        origin: origin::read(&manifest_folder),
                         folder: manifest_folder,
                     });
                 }
@@ -66,8 +71,15 @@ pub fn list(places: &Places, settings: &Settings) -> Vec<Extension> {
         manifest: script.manifest,
         source: Source::Personal,
         folder: script.path,
+        origin: None,
     }));
     extensions
+}
+
+/// Nothing from elsewhere may pass for one of these and take over what the person allowed it.
+pub fn is_shipped(places: &Places, identifier: &str) -> bool {
+    let mut manifests = folders_in(&places.shipped).into_iter().map(|each| Manifest::read(&each));
+    manifests.any(|manifest| manifest.is_ok_and(|manifest| manifest.identifier == identifier))
 }
 
 pub fn set_enabled(settings: &Settings, identifier: &str, is_enabled: bool) -> Result<(), String> {
@@ -85,8 +97,16 @@ pub fn engine_files(extensions: &[Extension], kind: Kind) -> Vec<String> {
 fn files_of(extension: &Extension) -> Vec<PathBuf> {
     match extension.source {
         Source::Personal => vec![extension.folder.clone()],
-        _ => extension.manifest.files.iter().map(|file| extension.folder.join(file)).collect(),
+        _ => extension.manifest.files.iter().map(|file| loaded(extension, file)).collect(),
     }
+}
+
+/// mpv takes a script of several files as the folder they lie in.
+fn loaded(extension: &Extension, file: &str) -> PathBuf {
+    let whole = extension.folder.join(file);
+    let is_folder = extension.manifest.kind == Kind::Script && stands_for_folder(&whole);
+    let folder = whole.parent().filter(|_| is_folder).map(Path::to_path_buf);
+    folder.unwrap_or(whole)
 }
 
 fn choices(settings: &Settings) -> Map<String, Value> {
@@ -123,6 +143,7 @@ mod tests {
         write(&places.shipped.join("clock"), &sample());
         let settings = Settings::open(&folder.0);
         assert!(!list(&places, &settings)[0].is_enabled);
+        assert!(is_shipped(&places, "example.clock") && !is_shipped(&places, "example.other"));
         set_enabled(&settings, "example.clock", true).unwrap();
         assert!(list(&places, &settings)[0].is_enabled);
     }
@@ -149,5 +170,21 @@ mod tests {
         write(&places.installed.join("good"), &sample());
         std::fs::create_dir_all(places.installed.join("empty")).unwrap();
         assert_eq!(list(&places, &Settings::open(&folder.0)).len(), 1);
+    }
+
+    #[test]
+    fn a_script_of_several_files_is_given_as_its_folder() {
+        let folder = TestFolder::new("registry-folder");
+        let places = places(&folder.0);
+        let mut script = sample();
+        script["kind"] = json!("script");
+        script["files"] = json!(["main.lua"]);
+        let own = places.installed.join("several");
+        write(&own, &script);
+        std::fs::write(own.join("main.lua"), "").unwrap();
+        let settings = Settings::open(&folder.0);
+        set_enabled(&settings, "example.clock", true).unwrap();
+        let files = engine_files(&list(&places, &settings), Kind::Script);
+        assert_eq!(files, [own.to_string_lossy()]);
     }
 }

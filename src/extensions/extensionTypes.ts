@@ -20,4 +20,6 @@ export interface Extension extends ExtensionManifest {
   source: ExtensionSource
   isEnabled: boolean
   folder: string
+  /** Where it was fetched, when it was: only then can a newer one be found. */
+  origin: { from: 'catalogue' | 'github' } | null
 }

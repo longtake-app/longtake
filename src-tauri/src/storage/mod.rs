@@ -44,7 +44,7 @@ pub mod test_folder {
     impl TestFolder {
         pub fn new(name: &str) -> Self {
             let folder =
-                std::env::temp_dir().join(format!("reelight-{name}-{}", std::process::id()));
+                std::env::temp_dir().join(format!("longtake-{name}-{}", std::process::id()));
             let _ = std::fs::remove_dir_all(&folder);
             std::fs::create_dir_all(&folder).unwrap();
             Self(folder)

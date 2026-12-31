@@ -8,7 +8,7 @@ import type { Extension } from './extensionTypes'
 import { answerPanel, playbackFor } from './panelRequests'
 
 interface PanelMessage {
-  reelight?: string
+  longtake?: string
   request?: number
   action?: unknown
   values?: unknown
@@ -46,7 +46,7 @@ function send(frame: FrameReference, message: object) {
 
 function sendPlayback(frame: FrameReference, { permissions }: Extension) {
   if (!permissions.includes('readPlayback')) return
-  send(frame, { reelight: 'playback', playback: playbackFor(engineStore.read()) })
+  send(frame, { longtake: 'playback', playback: playbackFor(engineStore.read()) })
 }
 
 function useAnswers(frame: FrameReference, extension: Extension, language: string) {
@@ -54,18 +54,18 @@ function useAnswers(frame: FrameReference, extension: Extension, language: strin
     async function answer({ request, action, values }: PanelMessage) {
       try {
         const answer = await answerPanel(extension, action, values)
-        send(frame, { reelight: 'answer', request, answer })
+        send(frame, { longtake: 'answer', request, answer })
       } catch (problem) {
-        send(frame, { reelight: 'answer', request, problem: String(problem) })
+        send(frame, { longtake: 'answer', request, problem: String(problem) })
       }
     }
 
     function hear({ source, data }: MessageEvent<PanelMessage | null>) {
       if (source !== frame.current?.contentWindow) return
-      if (data?.reelight === 'request') void answer(data)
-      if (data?.reelight === 'hello') {
+      if (data?.longtake === 'request') void answer(data)
+      if (data?.longtake === 'hello') {
         const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent')
-        send(frame, { reelight: 'greeting', language, accent })
+        send(frame, { longtake: 'greeting', language, accent })
         sendPlayback(frame, extension)
       }
     }

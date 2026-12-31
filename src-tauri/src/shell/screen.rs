@@ -42,9 +42,10 @@ pub async fn follow(app: AppHandle) {
 fn look(window: isize) -> Option<Screen> {
     // SAFETY: a window that is gone only leads to the nearest screen.
     let monitor = unsafe { MonitorFromWindow(HWND(window as *mut _), MONITOR_DEFAULTTONEAREST) };
-    outputs().ok()?.into_iter().find_map(|(place, is_hdr)| {
-        (place == monitor).then_some(Screen { is_hdr })
-    })
+    outputs()
+        .ok()?
+        .into_iter()
+        .find_map(|(place, is_hdr)| (place == monitor).then_some(Screen { is_hdr }))
 }
 
 /// Asked of a new factory every time: an old one goes on telling how things were.

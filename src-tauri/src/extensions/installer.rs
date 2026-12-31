@@ -82,12 +82,12 @@ impl Drop for Temporary {
 }
 
 /// Packed by hand, everything often lies in one folder more.
-fn manifest_folder(folder: &Path) -> Option<PathBuf> {
+pub fn manifest_folder(folder: &Path) -> Option<PathBuf> {
     let inner = fs::read_dir(folder).into_iter().flatten().flatten().map(|entry| entry.path());
     std::iter::once(folder.to_path_buf()).chain(inner).find(|each| each.join(FILE_NAME).is_file())
 }
 
-fn unpack(source: &Path, target: &Path) -> Result<(), String> {
+pub fn unpack(source: &Path, target: &Path) -> Result<(), String> {
     let file = fs::File::open(source).map_err(|problem| problem.to_string())?;
     let mut archive = ZipArchive::new(file).map_err(|problem| problem.to_string())?;
     let mut allowance = Allowance::default();
@@ -114,7 +114,7 @@ fn unpack(source: &Path, target: &Path) -> Result<(), String> {
     Ok(())
 }
 
-fn copy_folder(source: &Path, target: &Path, allowance: &mut Allowance) -> Result<(), String> {
+pub fn copy_folder(source: &Path, target: &Path, allowance: &mut Allowance) -> Result<(), String> {
     fs::create_dir_all(target).map_err(|problem| problem.to_string())?;
     for entry in fs::read_dir(source).map_err(|problem| problem.to_string())? {
         let entry = entry.map_err(|problem| problem.to_string())?;
@@ -131,7 +131,7 @@ fn copy_folder(source: &Path, target: &Path, allowance: &mut Allowance) -> Resul
 }
 
 #[derive(Default)]
-struct Allowance {
+pub struct Allowance {
     files: usize,
     bytes: u64,
 }

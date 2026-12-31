@@ -11,8 +11,8 @@ use super::manifest::{is_inside, Kind, Permission};
 use super::registry::Extension;
 
 const HOST_FOLDER: &str = "host";
-const HOST_SCRIPT: &str = include_str!("../../../extension-host/reelight.js");
-const HOST_STYLE: &str = include_str!("../../../extension-host/reelight.css");
+const HOST_SCRIPT: &str = include_str!("../../../extension-host/longtake.js");
+const HOST_STYLE: &str = include_str!("../../../extension-host/longtake.css");
 const CONTENT_KINDS: [(&str, &str); 11] = [
     ("html", "text/html; charset=utf-8"),
     ("js", "text/javascript; charset=utf-8"),
@@ -30,8 +30,8 @@ const CONTENT_KINDS: [(&str, &str); 11] = [
 pub fn answer(address: &str, extensions: &[Extension]) -> Response<Vec<u8>> {
     let path = address.trim_start_matches('/');
     match path.split_once('/') {
-        Some((HOST_FOLDER, "reelight.js")) => found("js", HOST_SCRIPT.into(), &rules(&[])),
-        Some((HOST_FOLDER, "reelight.css")) => found("css", HOST_STYLE.into(), &rules(&[])),
+        Some((HOST_FOLDER, "longtake.js")) => found("js", HOST_SCRIPT.into(), &rules(&[])),
+        Some((HOST_FOLDER, "longtake.css")) => found("css", HOST_STYLE.into(), &rules(&[])),
         Some((identifier, file)) => page(identifier, file, extensions),
         None => missing(),
     }
@@ -91,7 +91,8 @@ mod tests {
         manifest["addresses"] = json!(["https://example.com"]);
         write(folder, &manifest);
         let manifest = Manifest::read(folder).unwrap();
-        Extension { manifest, source: Source::Installed, is_enabled, folder: folder.into() }
+        let (source, folder) = (Source::Installed, folder.to_path_buf());
+        Extension { manifest, source, is_enabled, folder, origin: None }
     }
 
     fn rules_of(response: &Response<Vec<u8>>) -> &str {

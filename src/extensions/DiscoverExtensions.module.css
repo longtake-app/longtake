@@ -1,0 +1,58 @@
+.hint {
+  padding: 2px 8px;
+  color: var(--ink-faint);
+  font-size: var(--text-small);
+}
+
+.project,
+.more {
+  margin-top: 6px;
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.project {
+  border: 1px dashed rgb(255 255 255 / 0.18);
+}
+
+.project h3,
+.more h3 {
+  font-weight: 600;
+}
+
+.project p {
+  margin: 4px 0 12px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+.project div {
+  display: flex;
+  gap: 8px;
+}
+
+.project input {
+  min-width: 0;
+  height: 42px;
+  flex: 1;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-medium);
+  background: var(--surface-low);
+  color: var(--ink);
+}
+
+.project input::placeholder {
+  color: var(--ink-faint);
+}
+
+.more {
+  padding-top: 4px;
+}
+
+.more div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}

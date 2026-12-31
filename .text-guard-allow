@@ -3,3 +3,4 @@ thai development/sampleFilm.json
 thai docs/EXTENSIONS.md
 thai extensions/*
 thai src/language/thai.json
+word \bAgent\b

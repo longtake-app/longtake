@@ -10,6 +10,7 @@ import { useWords, type WordName } from '../language/words'
 import { PanelRow, PanelSection } from '../panels/PanelSection'
 import { viewStore } from '../window/viewStore'
 import { AccentChoice } from './AccentChoice'
+import { DefaultPlayer } from './DefaultPlayer'
 import { programStore, readProgramFacts } from './programStore'
 import { changeSettings, settingsStore, type Settings } from './settingsStore'
 import styles from './SettingsPanel.module.css'
@@ -48,6 +49,7 @@ export function SettingsPanel() {
     <>
       <WatchingSection />
       <LookSection />
+      <DefaultPlayer />
       <EngineSection />
     </>
   )

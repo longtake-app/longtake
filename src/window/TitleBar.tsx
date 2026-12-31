@@ -2,7 +2,7 @@ import { ArrowLeft, Copy, Minus, Pin, X } from 'lucide-react'
 
 import { shell } from '../bridge/shell'
 import { IconButton } from '../components/IconButton'
-import { ReelightMark } from '../components/ReelightMark'
+import { LongtakeMark } from '../components/LongtakeMark'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
@@ -45,8 +45,8 @@ export function TitleBar({ isShown }: { isShown: boolean }) {
         </>
       ) : (
         <span className={styles.name} data-tauri-drag-region>
-          <ReelightMark size={20} />
-          Reelight
+          <LongtakeMark size={20} />
+          Longtake
         </span>
       )}
       <span className={styles.gap} data-tauri-drag-region />

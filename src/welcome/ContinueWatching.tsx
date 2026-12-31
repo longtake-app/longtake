@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 import { shell } from '../bridge/shell'
 import { IconButton } from '../components/IconButton'
-import { ReelightMark } from '../components/ReelightMark'
+import { LongtakeMark } from '../components/LongtakeMark'
 import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
 import { withoutEnding } from '../text/fileNames'
@@ -46,7 +46,7 @@ function FilmCard({ entry }: { entry: HistoryEntry }) {
               onError={() => setHasPicture(false)}
             />
           ) : (
-            <ReelightMark size={44} />
+            <LongtakeMark size={44} />
           )}
           <span className={styles.play}>
             <Play size={22} fill="currentColor" />

@@ -27,7 +27,7 @@ async function keep(changed) {
   marks = { ...marks, [playback.file]: changed.toSorted((one, other) => one.at - other.at) }
   if (changed.length === 0) delete marks[playback.file]
   draw()
-  await reelight.writeStorage({ marks })
+  await longtake.writeStorage({ marks })
 }
 
 function markRow(mark) {
@@ -38,7 +38,7 @@ function markRow(mark) {
   time.textContent = timeText(mark.at)
   note.textContent = mark.note
   open.append(time, note)
-  open.onclick = () => reelight.seek(mark.at)
+  open.onclick = () => longtake.seek(mark.at)
   remove.textContent = '×'
   remove.onclick = () => keep(marksOfFilm().filter((each) => each !== mark))
   row.append(open, remove)
@@ -61,15 +61,15 @@ element('form').onsubmit = (event) => {
   note.value = ''
 }
 
-reelight.onPlayback((news) => {
+longtake.onPlayback((news) => {
   const isOtherFilm = news.file !== playback?.file
   playback = news
   if (isOtherFilm) draw()
 })
 
-window.addEventListener('reelight-ready', async ({ detail }) => {
+window.addEventListener('longtake-ready', async ({ detail }) => {
   book = words[detail.language] ?? words.en
-  marks = (await reelight.readStorage()).marks ?? {}
+  marks = (await longtake.readStorage()).marks ?? {}
   draw()
 })
 draw()

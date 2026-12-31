@@ -99,13 +99,13 @@
   },
   "extensions": [
     {
-      "identifier": "reelight.sleep-timer",
+      "identifier": "longtake.sleep-timer",
       "kind": "panel",
       "source": "shipped",
       "isEnabled": true,
       "icon": "moon",
       "version": "1.0.0",
-      "author": "Reelight",
+      "author": "Longtake",
       "name": {
         "en": "Sleep timer",
         "th": "ตั้งเวลาหลับ"
@@ -117,13 +117,13 @@
       "permissions": ["readPlayback", "controlPlayback"]
     },
     {
-      "identifier": "reelight.bookmarks",
+      "identifier": "longtake.bookmarks",
       "kind": "panel",
       "source": "shipped",
       "isEnabled": false,
       "icon": "bookmark",
       "version": "1.0.0",
-      "author": "Reelight",
+      "author": "Longtake",
       "name": {
         "en": "Bookmarks",
         "th": "ที่คั่น"
@@ -150,7 +150,10 @@
         "en": "A soft light around bright places.",
         "th": "แสงนุ่มรอบจุดสว่าง"
       },
-      "permissions": []
+      "permissions": [],
+      "origin": {
+        "from": "github"
+      }
     },
     {
       "identifier": "personal.watch-progress",

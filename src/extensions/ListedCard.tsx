@@ -1,0 +1,60 @@
+import { Check, Download, ExternalLink } from 'lucide-react'
+
+import { Button } from '../components/Button'
+import { IconButton } from '../components/IconButton'
+import { chooseWords, useWords } from '../language/words'
+import styles from './ExtensionCard.module.css'
+import { offerListed, openWebsite, sourceStore, type CatalogueEntry } from './extensionSources'
+import { extensionStore } from './extensionStore'
+import { ExtensionTile } from './ExtensionTile'
+import { PermissionList } from './PermissionList'
+
+/** One of the list: who made it, what it does and may do, and whether it is there already. */
+export function ListedCard({ entry: { manifest, licence } }: { entry: CatalogueEntry }) {
+  const { say, language } = useWords()
+  const { identifier, website } = manifest
+  const isFetching = sourceStore.use((sources) => sources.fetching) === identifier
+  const held = extensionStore.use((store) =>
+    store.extensions.find((each) => each.identifier === identifier),
+  )
+  const isNewest = held?.version === manifest.version
+  const addOrUpdate = held ? 'extensions.update' : 'extensions.askAdd'
+  return (
+    <article className={styles.card}>
+      <div className={styles.head}>
+        <ExtensionTile manifest={manifest} />
+        <span className={styles.words}>
+          <strong>{chooseWords(manifest.name, language)}</strong>
+          <span>{[manifest.author, manifest.version, licence].join('  ·  ')}</span>
+        </span>
+        {website && (
+          <IconButton
+            icon={ExternalLink}
+            size="small"
+            side="left"
+            label={say('extensions.website')}
+            onPress={() => void openWebsite(website)}
+          />
+        )}
+      </div>
+      <p>{chooseWords(manifest.description, language)}</p>
+      <div className={styles.foot}>
+        <PermissionList manifest={manifest} />
+        {isNewest ? (
+          <span className={styles.held}>
+            <Check size={16} strokeWidth={2.4} />
+            {say('discover.held')}
+          </span>
+        ) : (
+          <Button
+            icon={Download}
+            isDisabled={isFetching}
+            onPress={() => void offerListed(identifier)}
+          >
+            {say(isFetching ? 'discover.fetching' : addOrUpdate)}
+          </Button>
+        )}
+      </div>
+    </article>
+  )
+}

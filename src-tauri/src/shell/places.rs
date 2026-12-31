@@ -9,7 +9,7 @@ use crate::extensions::{personal, registry};
 use crate::settings::Settings;
 
 /// A test gives a folder of its own here, so that it never meets the person's choices.
-const DATA_FOLDER_VARIABLE: &str = "REELIGHT_DATA_FOLDER";
+const DATA_FOLDER_VARIABLE: &str = "LONGTAKE_DATA_FOLDER";
 const SHIPPED_EXTENSIONS: &str = "extensions";
 const INSTALLED_EXTENSIONS: &str = "extensions";
 const EXTENSION_STORAGE: &str = "extension-storage";

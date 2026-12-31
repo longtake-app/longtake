@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 import { capture, connect } from './realProgram.mjs'
 
-const isSecondStart = process.env.REELIGHT_CHECK === 'second'
+const isSecondStart = process.env.LONGTAKE_CHECK === 'second'
 const { ask, run, rest, close } = await connect()
 const invoke = (command, values) =>
   run((name, given) => window.__TAURI_INTERNALS__.invoke(name, given), command, values)
@@ -95,7 +95,7 @@ if (isSecondStart) {
   assert.equal(await property('ab-loop-a'), 'no')
   passed('a part is repeated between two marks')
 
-  await invoke('extension_set_enabled', { identifier: 'reelight.bookmarks', isEnabled: true })
+  await invoke('extension_set_enabled', { identifier: 'longtake.bookmarks', isEnabled: true })
   await run(() =>
     document
       .querySelector('[class*=surface]')

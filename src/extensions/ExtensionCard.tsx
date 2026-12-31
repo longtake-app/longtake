@@ -1,4 +1,4 @@
-import { FolderOpen, PanelRightOpen, Trash2 } from 'lucide-react'
+import { Download, FolderOpen, PanelRightOpen, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
 import { Button } from '../components/Button'
@@ -8,6 +8,7 @@ import { chooseWords, useWords } from '../language/words'
 import { EXTENSION_PANEL, openPanel } from '../window/viewStore'
 import styles from './ExtensionCard.module.css'
 import { extensionIcon } from './extensionIcons'
+import { offerUpdate, sourceStore } from './extensionSources'
 import { removeExtension, setExtensionEnabled, showExtensionFolder } from './extensionStore'
 import { ExtensionTile } from './ExtensionTile'
 import type { Extension } from './extensionTypes'
@@ -46,6 +47,7 @@ export function ExtensionCard({ extension }: { extension: Extension }) {
       </div>
       <p>{chooseWords(extension.description, language)}</p>
       <PermissionList manifest={extension} />
+      <UpdateOffer identifier={identifier} />
       <div className={styles.fold} inert={!isOpen}>
         <div className={styles.actions}>
           {kind === 'panel' && isEnabled && (
@@ -67,6 +69,24 @@ export function ExtensionCard({ extension }: { extension: Extension }) {
         </div>
       </div>
     </article>
+  )
+}
+
+function UpdateOffer({ identifier }: { identifier: string }) {
+  const { say } = useWords()
+  const version = sourceStore.use((sources) => sources.updates?.versions[identifier])
+  const problem = sourceStore.use((sources) => sources.updates?.problems[identifier])
+  const isFetching = sourceStore.use((sources) => sources.fetching) === identifier
+  if (problem)
+    return <p className={styles.unanswered}>{`${say('updates.noAnswer')}: ${problem}`}</p>
+  if (!version) return null
+  return (
+    <div className={styles.update}>
+      <span>{say('updates.version', { version })}</span>
+      <Button icon={Download} isDisabled={isFetching} onPress={() => void offerUpdate(identifier)}>
+        {say(isFetching ? 'discover.fetching' : 'extensions.update')}
+      </Button>
+    </div>
   )
 }
 

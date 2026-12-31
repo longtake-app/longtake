@@ -1,0 +1,188 @@
+{
+  "moreSources": [
+    {
+      "name": "awesome-mpv",
+      "address": "https://github.com/stax76/awesome-mpv"
+    },
+    {
+      "name": "mpv wiki",
+      "address": "https://github.com/mpv-player/mpv/wiki/User-Scripts"
+    }
+  ],
+  "entries": [
+    {
+      "manifest": {
+        "identifier": "catalogue.artcnn",
+        "version": "1.6.2",
+        "kind": "effect",
+        "name": {
+          "en": "ArtCNN",
+          "th": "ArtCNN"
+        },
+        "description": {
+          "en": "Makes 1080p anime sharper on a larger screen. Wants a good graphics card.",
+          "th": "ขยายอนิเมะ 1080p ให้คมขึ้นบนจอที่ใหญ่กว่า ต้องใช้การ์ดจอดีพอสมควร"
+        },
+        "author": "Artoriuz",
+        "icon": "sparkles",
+        "website": "https://github.com/Artoriuz/ArtCNN",
+        "files": [
+          "ArtCNN_C4F16.glsl"
+        ]
+      },
+      "licence": "MIT",
+      "downloads": [
+        {
+          "file": "ArtCNN_C4F16.glsl",
+          "address": "https://raw.githubusercontent.com/Artoriuz/ArtCNN/v1.6.2/GLSL/ArtCNN_C4F16.glsl",
+          "checksum": "03d0b3d31cb82c898a94a46663021a3e8f02c5a21d69c5cfdf0208de4bfd453e"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "identifier": "catalogue.artcnn-clean",
+        "version": "1.6.2",
+        "kind": "effect",
+        "name": {
+          "en": "ArtCNN, for soft sources",
+          "th": "ArtCNN สำหรับภาพที่ไม่คม"
+        },
+        "description": {
+          "en": "Like ArtCNN, and also cleans noise and sharpens. For streams and older releases.",
+          "th": "เหมือน ArtCNN แต่ลดนอยส์และเพิ่มความคมด้วย เหมาะกับไฟล์สตรีมหรือไฟล์เก่า"
+        },
+        "author": "Artoriuz",
+        "icon": "brush",
+        "website": "https://github.com/Artoriuz/ArtCNN",
+        "files": [
+          "ArtCNN_C4F16_DS.glsl"
+        ]
+      },
+      "licence": "MIT",
+      "downloads": [
+        {
+          "file": "ArtCNN_C4F16_DS.glsl",
+          "address": "https://raw.githubusercontent.com/Artoriuz/ArtCNN/v1.6.2/GLSL/ArtCNN_C4F16_DS.glsl",
+          "checksum": "57df650fddec3969e17799f5522c9b03dd2d33b1aeace237fef216bf3858125a"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "identifier": "catalogue.anime4k-restore",
+        "version": "4.0.1",
+        "kind": "effect",
+        "name": {
+          "en": "Anime4K, restored lines",
+          "th": "Anime4K ซ่อมลายเส้น"
+        },
+        "description": {
+          "en": "Brings blurred lines of anime back without changing its size.",
+          "th": "ทำให้ลายเส้นอนิเมะที่เบลอกลับมาชัด โดยไม่เปลี่ยนขนาดภาพ"
+        },
+        "author": "bloc97",
+        "icon": "wand",
+        "website": "https://github.com/bloc97/Anime4K",
+        "files": [
+          "Anime4K_Restore_CNN_M.glsl"
+        ]
+      },
+      "licence": "MIT",
+      "downloads": [
+        {
+          "file": "Anime4K_Restore_CNN_M.glsl",
+          "address": "https://raw.githubusercontent.com/bloc97/Anime4K/v4.0.1/glsl/Restore/Anime4K_Restore_CNN_M.glsl",
+          "checksum": "67ea3ed26539e8de3b7d307688535d2ff17e8d147e11dda0247da7770dbecf41"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "identifier": "catalogue.anime4k-thin",
+        "version": "4.0.1",
+        "kind": "effect",
+        "name": {
+          "en": "Anime4K, thinner lines",
+          "th": "Anime4K เส้นบางลง"
+        },
+        "description": {
+          "en": "Draws the outlines of anime a little finer.",
+          "th": "ทำให้เส้นขอบในอนิเมะบางและคมขึ้นเล็กน้อย"
+        },
+        "author": "bloc97",
+        "icon": "scissors",
+        "website": "https://github.com/bloc97/Anime4K",
+        "files": [
+          "Anime4K_Thin_HQ.glsl"
+        ]
+      },
+      "licence": "MIT",
+      "downloads": [
+        {
+          "file": "Anime4K_Thin_HQ.glsl",
+          "address": "https://raw.githubusercontent.com/bloc97/Anime4K/v4.0.1/glsl/Experimental-Effects/Anime4K_Thin_HQ.glsl",
+          "checksum": "026e245fb49b1d7ab549043d75fcfe9c1b6a5e3170323861fa9abfdbad5abe61"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "identifier": "catalogue.autocrop",
+        "version": "0.42.0",
+        "kind": "script",
+        "name": {
+          "en": "Cut black bars away",
+          "th": "ตัดขอบดำออก"
+        },
+        "description": {
+          "en": "Finds black bars that belong to the picture and cuts them away. Shift+C does it by hand.",
+          "th": "หาขอบดำที่ติดมากับภาพแล้วตัดออกให้ กด Shift+C เพื่อสั่งเอง"
+        },
+        "author": "mpv",
+        "icon": "scan-eye",
+        "website": "https://github.com/mpv-player/mpv",
+        "files": [
+          "autocrop.lua"
+        ]
+      },
+      "licence": "LGPL-2.1+",
+      "downloads": [
+        {
+          "file": "autocrop.lua",
+          "address": "https://raw.githubusercontent.com/mpv-player/mpv/v0.42.0/TOOLS/lua/autocrop.lua",
+          "checksum": "2e7afdc366b4c54451b4faab1e350a3f6119a4cd4a1c6d984d98e2347a6fbb20"
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "identifier": "catalogue.autodeint",
+        "version": "0.42.0",
+        "kind": "script",
+        "name": {
+          "en": "Remove combing",
+          "th": "แก้ภาพเป็นเส้นหวี"
+        },
+        "description": {
+          "en": "For old recordings with torn lines: Ctrl+D looks for the fault and repairs it.",
+          "th": "สำหรับไฟล์เก่าที่ภาพเป็นเส้นๆ ตอนเคลื่อนไหว กด Ctrl+D ให้ตรวจแล้วแก้"
+        },
+        "author": "mpv",
+        "icon": "waves",
+        "website": "https://github.com/mpv-player/mpv",
+        "files": [
+          "autodeint.lua"
+        ]
+      },
+      "licence": "LGPL-2.1+",
+      "downloads": [
+        {
+          "file": "autodeint.lua",
+          "address": "https://raw.githubusercontent.com/mpv-player/mpv/v0.42.0/TOOLS/lua/autodeint.lua",
+          "checksum": "429d67e3a465a986c741997522df96d04ea1b69ee025e1e0ac9571a1c726b161"
+        }
+      ]
+    }
+  ]
+}
