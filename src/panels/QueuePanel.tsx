@@ -2,13 +2,14 @@ import { Plus, X } from 'lucide-react'
 import { useEffect, useMemo, useRef } from 'react'
 
 import { Button } from '../components/Button'
+import { describe } from '../components/describe'
 import { IconButton } from '../components/IconButton'
 import { Switch } from '../components/Switch'
 import { sectionsOf } from '../engine/chapters'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
-import { fileName, withoutEnding } from '../text/fileNames'
+import { ending, fileName, plainTitle } from '../text/fileNames'
 import { formatTime } from '../text/formatTime'
 import { chooseFilms } from '../window/openFiles'
 import { PanelRow, PanelSection } from './PanelSection'
@@ -98,8 +99,10 @@ function FilmSection() {
               className={styles.entry}
               aria-current={entry.current ?? false}
               onClick={() => void playback.playQueued(position)}
+              {...describe({ text: fileName(entry.filename), side: 'left' })}
             >
-              <span>{entry.title ?? withoutEnding(fileName(entry.filename))}</span>
+              <span>{plainTitle(entry.title ?? fileName(entry.filename))}</span>
+              <small>{ending(entry.filename).toUpperCase()}</small>
             </button>
             {!entry.current && (
               <IconButton

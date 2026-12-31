@@ -6,9 +6,8 @@
   left: 0;
   display: flex;
   height: var(--title-bar-height);
-  align-items: center;
-  gap: 6px;
-  padding-left: 12px;
+  align-items: stretch;
+  justify-content: space-between;
   opacity: 0;
   transform: translateY(-10px);
   transition:
@@ -16,19 +15,25 @@
     transform var(--calm) var(--ease-in);
 }
 
-.bar::before {
+/* The film shows through, so what stands on it brings its own shade. */
+.bar[data-on-film='true']::before {
   position: absolute;
   z-index: -1;
-  height: 96px;
-  background: linear-gradient(rgb(6 5 8 / 0.62), transparent);
+  height: 104px;
+  background: linear-gradient(var(--film-shade), transparent);
   content: '';
   inset: 0 0 auto;
   pointer-events: none;
 }
 
-/* A panel is dark already and needs no shade for the buttons above it. */
-.bar[data-beside-panel='true']::before {
+.bar[data-on-film='true'][data-beside-panel='true']::before {
   right: var(--panel-width);
+}
+
+.bar[data-on-film='true'] .left,
+.bar[data-on-film='true'][data-beside-panel='false'] .right {
+  --ink: var(--film-ink);
+  --ink-soft: var(--film-ink-soft);
 }
 
 .bar[data-shown='true'] {
@@ -43,31 +48,86 @@
   pointer-events: none;
 }
 
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+}
+
+.left {
+  min-width: 0;
+  flex: 1;
+  gap: 8px;
+  padding-left: 10px;
+}
+
+/* The panel lies below the buttons on the right and must not run into the title. */
+.bar[data-beside-panel='true'] .left {
+  margin-right: calc(var(--panel-width) - 190px);
+}
+
+.right {
+  flex: none;
+  gap: 6px;
+}
+
 .name {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   padding-left: 4px;
-  font-weight: 620;
+  font-size: 14.5px;
+  font-weight: 640;
+}
+
+.tile {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 7px;
+  background: #1b3bd6;
+  color: #f5f2ec;
 }
 
 .title {
   overflow: hidden;
-  font-weight: 560;
+  font-size: 14.5px;
+  font-weight: 620;
   text-overflow: ellipsis;
-  text-shadow: 0 1px 8px rgb(0 0 0 / 0.5);
   white-space: nowrap;
 }
 
-.gap {
-  height: 100%;
-  flex: 1;
+.place {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.clock {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-right: 8px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.clock strong {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 620;
 }
 
 .windowButtons {
   display: flex;
   height: 100%;
-  margin-left: 4px;
 }
 
 .windowButtons button {
@@ -76,14 +136,17 @@
   height: 100%;
   place-items: center;
   color: var(--ink-soft);
-  transition: background-color var(--quick) linear;
+  transition:
+    background-color var(--quick) linear,
+    color var(--quick) linear;
 }
 
 .windowButtons button:hover {
-  background: var(--surface-high);
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
   color: var(--ink);
 }
 
 .windowButtons .close:hover {
-  background: #d63a3a;
+  background: #c42b1c;
+  color: #fff;
 }

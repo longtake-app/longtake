@@ -30,6 +30,7 @@ export function createTauriShell(): Shell {
     window: {
       minimize: () => window.minimize(),
       toggleMaximize: () => window.toggleMaximize(),
+      isMaximized: () => window.isMaximized(),
       close: () => window.close(),
       startDragging: () => window.startDragging(),
       setFullscreen: (isFullscreen) => window.setFullscreen(isFullscreen),

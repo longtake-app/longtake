@@ -18,6 +18,7 @@ export interface FileChoice {
 export interface ShellWindow {
   minimize: () => Promise<void>
   toggleMaximize: () => Promise<void>
+  isMaximized: () => Promise<boolean>
   close: () => Promise<void>
   startDragging: () => Promise<void>
   setFullscreen: (isFullscreen: boolean) => Promise<void>

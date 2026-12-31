@@ -4,6 +4,7 @@ import { createStore } from '../state/createStore'
 
 export interface Settings {
   language: string
+  theme: string
   accent: string
   motion: 'automatic' | 'full' | 'reduced'
   enginePath: string | null

@@ -4,6 +4,7 @@ import shortcuts from '../config/shortcuts.json'
 import english from '../src/language/english.json'
 import thai from '../src/language/thai.json'
 import { chooseWords, sayIn } from '../src/language/words'
+import { plainTitle } from '../src/text/fileNames'
 import { formatTime } from '../src/text/formatTime'
 
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).toSorted()
@@ -37,5 +38,15 @@ describe('words', () => {
 describe('times', () => {
   it('show hours only when there are some', () => {
     expect([0, 65, 3725, Number.NaN].map(formatTime)).toEqual(['0:00', '1:05', '1:02:05', '0:00'])
+  })
+})
+
+describe('titles', () => {
+  it('are shown without what a release writes around them', () => {
+    expect(plainTitle('[Group] Show - 01 (BD 1080p HEVC) [ABCD1234].mkv')).toBe('Show - 01')
+    expect(plainTitle('Two Days of Rain (2019).mkv')).toBe('Two Days of Rain (2019)')
+    expect(plainTitle('Some_Show_-_02.mp4')).toBe('Some Show - 02')
+    // Nothing would be left of it.
+    expect(plainTitle('[2024-01-01].mkv')).toBe('[2024-01-01]')
   })
 })

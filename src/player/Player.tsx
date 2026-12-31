@@ -11,6 +11,7 @@ import { NextOffer } from './NextOffer'
 import { PictureSurface } from './PictureSurface'
 import styles from './Player.module.css'
 import { SkipOffer } from './SkipOffer'
+import { SoundCover } from './SoundCover'
 import { useSubtitleLift } from './subtitleLift'
 import { useFilmMargin } from './useFilmMargin'
 
@@ -35,6 +36,7 @@ export function Player() {
       onKeyDown={(event) => event.target !== document.body && wakeControls()}
       onPointerLeave={restControls}
     >
+      <SoundCover />
       <PictureSurface />
       <div className={styles.shade} />
       <div className={styles.lower}>

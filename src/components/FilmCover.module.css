@@ -1,0 +1,31 @@
+.cover {
+  position: absolute;
+  display: grid;
+  background:
+    radial-gradient(
+      120% 140% at 12% 0%,
+      color-mix(in oklch, var(--accent) 34%, var(--surface-solid)),
+      transparent 62%
+    ),
+    var(--surface-solid);
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+  container-type: size;
+  inset: 0;
+  place-items: center;
+}
+
+/* As high as the place allows, whatever its shape. */
+.cover svg {
+  width: min(42cqh, 30cqw);
+  height: min(42cqh, 30cqw);
+}
+
+.kind {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgb(6 5 8 / 0.68);
+  color: var(--film-ink);
+  font-size: 11px;
+  font-weight: 640;
+  line-height: 1.6;
+}

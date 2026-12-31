@@ -14,7 +14,6 @@ interface IconButtonProperties {
   isFilled?: boolean
   isDisabled?: boolean
   side?: 'above' | 'below' | 'left'
-  align?: 'center' | 'end'
 }
 
 const ICON_SIZES = { small: 17, usual: 20, large: 24 }
@@ -22,7 +21,7 @@ const ICON_SIZES = { small: 17, usual: 20, large: 24 }
 export function IconButton(properties: IconButtonProperties) {
   const { icon: Icon, label, onPress, action, size = 'usual', isOn, isFilled, side } = properties
   return (
-    <Tooltip text={label} action={action} side={side} align={properties.align}>
+    <Tooltip text={label} action={action} side={side}>
       <button
         type="button"
         className={joinNames(styles.button, styles[size], isOn && styles.on)}

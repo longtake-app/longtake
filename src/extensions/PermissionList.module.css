@@ -16,5 +16,5 @@
 }
 
 .list li[data-grave='true'] {
-  color: #ffc16b;
+  color: var(--warning);
 }

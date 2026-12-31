@@ -125,7 +125,6 @@ function PanelButtons() {
         icon={isFullscreen ? Minimize : Maximize}
         label={say(isFullscreen ? 'control.leaveFullscreen' : 'control.fullscreen')}
         action="toggleFullscreen"
-        align="end"
         onPress={() => void setFullscreen(!isFullscreen)}
       />
     </div>

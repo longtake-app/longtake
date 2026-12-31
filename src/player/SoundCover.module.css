@@ -1,0 +1,29 @@
+.place {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding-bottom: 80px;
+  background: var(--backdrop);
+  font-size: 20px;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  width: min(300px, 46vh);
+  aspect-ratio: 1;
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow);
+}
+
+.kind {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 13px;
+}

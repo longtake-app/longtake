@@ -14,25 +14,6 @@
   font-size: var(--text-small);
 }
 
-.accents {
-  display: flex;
-  gap: 8px;
-}
-
-.accents button {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  border-radius: 99px;
-  color: var(--accent-ink);
-  transition: transform var(--quick) var(--ease-out);
-}
-
-.accents button:hover {
-  transform: scale(1.12);
-}
-
 .version {
   margin-top: 14px;
   color: var(--ink-faint);

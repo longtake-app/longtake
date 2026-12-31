@@ -1,5 +1,6 @@
 import { MotionConfig } from 'motion/react'
 
+import { TooltipLayer } from './components/TooltipLayer'
 import { engineStore } from './engine/engineStore'
 import { FeedbackBubble } from './feedback/FeedbackBubble'
 import { ShortcutSheet } from './keyboard/ShortcutSheet'
@@ -38,6 +39,7 @@ export function Application() {
       <FeedbackBubble />
       <ShortcutSheet />
       <DropTarget />
+      <TooltipLayer />
     </MotionConfig>
   )
 }

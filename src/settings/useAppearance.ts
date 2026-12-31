@@ -1,22 +1,27 @@
 import { useEffect } from 'react'
 
-import interfaceConfiguration from '../../config/interface.json'
 import { currentLanguage } from '../language/words'
+import { coloursOf, themeOf } from './appearance'
 import { settingsStore } from './settingsStore'
 
-const accents: Record<string, string> = interfaceConfiguration.accents
-
-/** Puts the chosen colour, language and amount of motion on the page as a whole. */
+/** Puts the chosen colours, language and amount of motion on the page as a whole. */
 export function useAppearance(): void {
+  const theme = settingsStore.use((settings) => settings.theme)
   const accent = settingsStore.use((settings) => settings.accent)
   const language = settingsStore.use((settings) => settings.language)
   const motion = settingsStore.use((settings) => settings.motion)
 
   useEffect(() => {
-    const root = document.documentElement
-    root.style.setProperty('--accent', accents[accent] ?? interfaceConfiguration.accents.amber)
-    root.lang = currentLanguage(language)
-  }, [accent, language])
+    const { style } = document.documentElement
+    for (const [name, colour] of Object.entries(coloursOf(theme, accent))) {
+      style.setProperty(`--${name}`, colour)
+    }
+    style.colorScheme = themeOf(theme).isLight ? 'light' : 'dark'
+  }, [theme, accent])
+
+  useEffect(() => {
+    document.documentElement.lang = currentLanguage(language)
+  }, [language])
 
   useEffect(() => {
     const wish = window.matchMedia('(prefers-reduced-motion: reduce)')

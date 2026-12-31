@@ -4,26 +4,41 @@
 }
 
 .bubble {
-  position: absolute;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  max-width: 320px;
+  margin: 0;
+  padding: 6px 11px;
   border: 1px solid var(--line);
   border-radius: var(--radius-small);
   background: var(--surface-solid);
   box-shadow: var(--shadow-small);
   color: var(--ink);
   font-size: var(--text-small);
-  font-weight: 500;
-  line-height: 1.4;
-  white-space: nowrap;
-  opacity: 0;
+  line-height: 1.45;
+  inset: 0 auto auto 0;
+  overflow-wrap: anywhere;
   pointer-events: none;
-  transition:
-    opacity var(--quick) linear,
-    transform var(--quick) var(--ease-out);
+}
+
+.bubble:popover-open {
+  animation: arrive var(--quick) var(--ease-out);
+}
+
+.bubble span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 560;
+}
+
+.bubble small {
+  display: block;
+  margin-top: 1px;
+  color: var(--ink-soft);
+  font-size: inherit;
 }
 
 .bubble kbd {
@@ -36,50 +51,9 @@
   text-align: center;
 }
 
-.anchor[data-side='above'] .bubble {
-  bottom: calc(100% + 12px);
-  left: 50%;
-  transform: translate(-50%, 4px);
-}
-
-.anchor[data-side='above'][data-align='end'] .bubble {
-  right: 0;
-  left: auto;
-  transform: translate(0, 4px);
-}
-
-.anchor[data-side='below'] .bubble {
-  top: calc(100% + 8px);
-  right: 0;
-  transform: translate(0, -4px);
-}
-
-.anchor[data-side='left'] .bubble {
-  top: 50%;
-  right: calc(100% + 10px);
-  transform: translate(4px, -50%);
-}
-
-/* A moment of rest first: a pointer that only passes by lights nothing up. */
-.anchor:hover .bubble,
-.anchor:has(:focus-visible) .bubble {
-  opacity: 1;
-  transition-delay: 350ms;
-}
-
-.anchor[data-side='above']:hover .bubble,
-.anchor[data-side='above']:has(:focus-visible) .bubble {
-  transform: translate(-50%, 0);
-}
-
-.anchor[data-side='above'][data-align='end']:hover .bubble,
-.anchor[data-side='above'][data-align='end']:has(:focus-visible) .bubble,
-.anchor[data-side='below']:hover .bubble,
-.anchor[data-side='below']:has(:focus-visible) .bubble {
-  transform: translate(0, 0);
-}
-
-.anchor[data-side='left']:hover .bubble,
-.anchor[data-side='left']:has(:focus-visible) .bubble {
-  transform: translate(0, -50%);
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
 }

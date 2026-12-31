@@ -46,7 +46,8 @@
   font-weight: 560;
 }
 
-.entry time {
+.entry time,
+.entry small {
   flex: none;
   color: var(--ink-faint);
   font-size: var(--text-small);

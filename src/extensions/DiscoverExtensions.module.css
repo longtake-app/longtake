@@ -12,7 +12,7 @@
 }
 
 .project {
-  border: 1px dashed rgb(255 255 255 / 0.18);
+  border: 1px dashed color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
 .project h3,

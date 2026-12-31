@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 
 import { shell } from '../bridge/shell'
 import { engineStore } from '../engine/engineStore'
+import { coloursOf, themeOf } from '../settings/appearance'
+import { settingsStore } from '../settings/settingsStore'
 import { chooseWords, useWords } from '../language/words'
 import styles from './ExtensionFrame.module.css'
 import type { Extension } from './extensionTypes'
@@ -64,8 +66,10 @@ function useAnswers(frame: FrameReference, extension: Extension, language: strin
       if (source !== frame.current?.contentWindow) return
       if (data?.longtake === 'request') void answer(data)
       if (data?.longtake === 'hello') {
-        const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent')
-        send(frame, { longtake: 'greeting', language, accent })
+        const { theme, accent } = settingsStore.read()
+        const colours = coloursOf(theme, accent)
+        const { isLight } = themeOf(theme)
+        send(frame, { longtake: 'greeting', language, colours, isLight })
         sendPlayback(frame, extension)
       }
     }

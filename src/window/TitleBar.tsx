@@ -1,22 +1,58 @@
-import { ArrowLeft, Copy, Minus, Pin, X } from 'lucide-react'
+import { ArrowLeft, Pin } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
-import { shell } from '../bridge/shell'
+import { describe } from '../components/describe'
 import { IconButton } from '../components/IconButton'
 import { LongtakeMark } from '../components/LongtakeMark'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
-import { withoutEnding } from '../text/fileNames'
-import { closePanel, setStaysOnTop, viewStore } from './viewStore'
+import { fileName, plainTitle } from '../text/fileNames'
 import styles from './TitleBar.module.css'
+import { closePanel, setStaysOnTop, viewStore } from './viewStore'
+import { WindowButtons } from './WindowButtons'
 
 export function TitleBar({ isShown }: { isShown: boolean }) {
-  const { say } = useWords()
   const isRunning = engineStore.use((engine) => engine.isRunning)
-  const title = engineStore.use((engine) => engine.title)
-  const staysOnTop = viewStore.use((view) => view.staysOnTop)
   const isFullscreen = viewStore.use((view) => view.isFullscreen)
   const isPanelOpen = viewStore.use((view) => view.panel !== null)
+  return (
+    <header
+      className={styles.bar}
+      data-shown={isShown}
+      data-on-film={isRunning}
+      data-beside-panel={isPanelOpen}
+      data-tauri-drag-region
+    >
+      <div className={styles.left} data-tauri-drag-region>
+        {isRunning ? <FilmTitle /> : <ProgramName />}
+      </div>
+      <div className={styles.right} data-tauri-drag-region>
+        {isFullscreen && <Clock />}
+        <PinButton />
+        {!isFullscreen && <WindowButtons />}
+      </div>
+    </header>
+  )
+}
+
+function ProgramName() {
+  return (
+    <span className={styles.name} data-tauri-drag-region>
+      <span className={styles.tile} data-tauri-drag-region>
+        <LongtakeMark size={15} />
+      </span>
+      Longtake
+    </span>
+  )
+}
+
+function FilmTitle() {
+  const { say } = useWords()
+  const title = engineStore.use((engine) => engine.title)
+  const file = engineStore.use((engine) => engine.file)
+  const queue = engineStore.use((engine) => engine.queue)
+  const place = queue.findIndex((entry) => entry.current === true) + 1
 
   function goToStart() {
     closePanel()
@@ -24,73 +60,64 @@ export function TitleBar({ isShown }: { isShown: boolean }) {
   }
 
   return (
-    <header
-      className={styles.bar}
-      data-shown={isShown}
-      data-beside-panel={isPanelOpen}
-      data-tauri-drag-region
-    >
-      {isRunning ? (
-        <>
-          <IconButton
-            icon={ArrowLeft}
-            size="small"
-            side="below"
-            label={say('window.back')}
-            onPress={goToStart}
-          />
-          <span className={styles.title} data-tauri-drag-region>
-            {withoutEnding(title)}
-          </span>
-        </>
-      ) : (
-        <span className={styles.name} data-tauri-drag-region>
-          <LongtakeMark size={20} />
-          Longtake
-        </span>
-      )}
-      <span className={styles.gap} data-tauri-drag-region />
+    <>
       <IconButton
-        icon={Pin}
+        icon={ArrowLeft}
         size="small"
         side="below"
-        action="toggleStaysOnTop"
-        label={say('window.stayOnTop')}
-        isOn={staysOnTop}
-        onPress={() => void setStaysOnTop(!staysOnTop)}
+        label={say('window.back')}
+        onPress={goToStart}
       />
-      {!isFullscreen && <WindowButtons />}
-    </header>
+      <strong
+        className={styles.title}
+        data-tauri-drag-region
+        {...describe({ text: fileName(file ?? title), side: 'below' })}
+      >
+        {plainTitle(title)}
+      </strong>
+      {queue.length > 1 && place > 0 && (
+        <span className={styles.place} data-tauri-drag-region>
+          {say('window.place', { place, count: queue.length })}
+        </span>
+      )}
+    </>
   )
 }
 
-function WindowButtons() {
+function PinButton() {
   const { say } = useWords()
-  const { window } = shell()
+  const staysOnTop = viewStore.use((view) => view.staysOnTop)
   return (
-    <div className={styles.windowButtons}>
-      <button
-        type="button"
-        aria-label={say('window.minimize')}
-        onClick={() => void window.minimize()}
-      >
-        <Minus size={17} />
-      </button>
-      <button
-        type="button"
-        aria-label={say('window.maximize')}
-        onClick={() => void window.toggleMaximize()}
-      >
-        <Copy size={14} />
-      </button>
-      <button
-        type="button"
-        className={styles.close}
-        aria-label={say('window.close')}
-        onClick={() => void window.close()}
-      >
-        <X size={18} />
-      </button>
-    </div>
+    <IconButton
+      icon={Pin}
+      size="small"
+      side="below"
+      action="toggleStaysOnTop"
+      label={say('window.stayOnTop')}
+      isOn={staysOnTop}
+      onPress={() => void setStaysOnTop(!staysOnTop)}
+    />
+  )
+}
+
+const MINUTE = 60_000
+
+/** Full screen hides the clock of Windows, and with it the answer to "how late will it be". */
+function Clock() {
+  const { say, language } = useWords()
+  const [now, setNow] = useState(() => Date.now())
+  const left = engineStore.use(({ duration, position, speed }) =>
+    Math.max(0, Math.round((duration - position) / speed / 60)),
+  )
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), MINUTE / 6)
+    return () => clearInterval(timer)
+  }, [])
+  const format = new Intl.DateTimeFormat(language, { hour: '2-digit', minute: '2-digit' })
+  return (
+    <span className={styles.clock}>
+      <strong>{format.format(now)}</strong>
+      {left > 0 && say('window.endsAt', { time: format.format(now + left * MINUTE) })}
+    </span>
   )
 }

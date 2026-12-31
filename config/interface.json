@@ -1,10 +1,29 @@
 {
   "accents": {
-    "amber": "#ffb454",
-    "coral": "#ff8a75",
-    "mint": "#6fdcb0",
-    "sky": "#74b8ff",
-    "violet": "#b79bff"
+    "amber": {
+      "dark": "#ffb454",
+      "light": "#a35a00"
+    },
+    "coral": {
+      "dark": "#ff8a75",
+      "light": "#c03a22"
+    },
+    "rose": {
+      "dark": "#ff8fb1",
+      "light": "#b3225a"
+    },
+    "mint": {
+      "dark": "#6fdcb0",
+      "light": "#0b7a53"
+    },
+    "sky": {
+      "dark": "#74b8ff",
+      "light": "#0a62b5"
+    },
+    "violet": {
+      "dark": "#b79bff",
+      "light": "#6a3fd0"
+    }
   },
   "languages": ["en", "th"],
   "volumeStep": 5,
@@ -28,5 +47,15 @@
   "opening": {
     "drawMilliseconds": 760,
     "revealMilliseconds": 620
+  },
+  "accentInks": {
+    "dark": "#15120d",
+    "light": "#ffffff"
+  },
+  "tooltip": {
+    "restMilliseconds": 380,
+    "warmMilliseconds": 260,
+    "distance": 10,
+    "edge": 8
   }
 }

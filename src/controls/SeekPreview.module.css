@@ -25,6 +25,12 @@
   background: black;
 }
 
+.waiting {
+  position: relative;
+  width: 236px;
+  aspect-ratio: 16 / 9;
+}
+
 .picture[data-tall='true'] {
   width: 110px;
 }

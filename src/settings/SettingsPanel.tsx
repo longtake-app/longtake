@@ -9,11 +9,11 @@ import { Switch } from '../components/Switch'
 import { useWords, type WordName } from '../language/words'
 import { PanelRow, PanelSection } from '../panels/PanelSection'
 import { viewStore } from '../window/viewStore'
-import { AccentChoice } from './AccentChoice'
 import { DefaultPlayer } from './DefaultPlayer'
 import { programStore, readProgramFacts } from './programStore'
 import { changeSettings, settingsStore, type Settings } from './settingsStore'
 import styles from './SettingsPanel.module.css'
+import { AccentChoice, ThemeChoice } from './ThemeChoice'
 
 const SKIP_CHOICES = [5, 10, 15, 30]
 const introductions = ['button', 'automatic', 'off'] as const
@@ -107,9 +107,12 @@ function LookSection() {
   const languages = ['automatic', ...interfaceConfiguration.languages]
   return (
     <PanelSection title={say('settings.look')}>
-      <PanelRow label={say('settings.accent')}>
+      <Block label={say('settings.theme')}>
+        <ThemeChoice />
+      </Block>
+      <Block label={say('settings.accent')}>
         <AccentChoice />
-      </PanelRow>
+      </Block>
       <Block label={say('settings.language')}>
         <Choice
           label={say('settings.language')}

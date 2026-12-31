@@ -23,7 +23,10 @@
 
 .ambience::after {
   position: absolute;
-  background: linear-gradient(rgb(12 11 15 / 0.25), var(--backdrop) 78%);
+  background: linear-gradient(
+    color-mix(in srgb, var(--backdrop) 25%, transparent),
+    var(--backdrop) 78%
+  );
   content: '';
   inset: 0;
 }

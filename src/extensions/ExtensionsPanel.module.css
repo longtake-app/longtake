@@ -24,7 +24,7 @@
 .add {
   margin-top: 6px;
   padding: 16px;
-  border: 1px dashed rgb(255 255 255 / 0.18);
+  border: 1px dashed color-mix(in srgb, var(--ink) 18%, transparent);
   border-radius: 18px;
 }
 

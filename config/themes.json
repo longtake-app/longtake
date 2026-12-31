@@ -1,0 +1,182 @@
+{
+  "longtake": {
+    "name": "Longtake",
+    "isLight": false,
+    "colours": {
+      "accent": "#ffb454",
+      "accent-ink": "#1b1408",
+      "ink": "#f4f2ee",
+      "ink-soft": "#bdbac4",
+      "ink-faint": "#918e9b",
+      "backdrop": "#0c0b0f",
+      "surface-solid": "#16151b",
+      "danger": "#ff7f7f",
+      "warning": "#ffc16b"
+    }
+  },
+  "ink-blue": {
+    "name": "Ink Blue",
+    "isLight": false,
+    "colours": {
+      "accent": "#7f98ff",
+      "accent-ink": "#0a1030",
+      "ink": "#eef1fb",
+      "ink-soft": "#b4bcd6",
+      "ink-faint": "#858eae",
+      "backdrop": "#090c18",
+      "surface-solid": "#11162a",
+      "danger": "#ff7f7f",
+      "warning": "#ffc16b"
+    }
+  },
+  "graphite": {
+    "name": "Graphite",
+    "isLight": false,
+    "colours": {
+      "accent": "#e6e6e6",
+      "accent-ink": "#141414",
+      "ink": "#f2f2f2",
+      "ink-soft": "#b8b8b8",
+      "ink-faint": "#8b8b8b",
+      "backdrop": "#101010",
+      "surface-solid": "#1b1b1c",
+      "danger": "#ff7f7f",
+      "warning": "#ffc16b"
+    }
+  },
+  "black": {
+    "name": "True Black",
+    "isLight": false,
+    "colours": {
+      "accent": "#ffb454",
+      "accent-ink": "#1b1408",
+      "ink": "#f2f2f2",
+      "ink-soft": "#b4b4b4",
+      "ink-faint": "#868686",
+      "backdrop": "#000000",
+      "surface-solid": "#0b0b0b",
+      "danger": "#ff7f7f",
+      "warning": "#ffc16b"
+    }
+  },
+  "forest": {
+    "name": "Forest",
+    "isLight": false,
+    "colours": {
+      "accent": "#7fd6a0",
+      "accent-ink": "#06210f",
+      "ink": "#eef4ee",
+      "ink-soft": "#b3c3b6",
+      "ink-faint": "#83968a",
+      "backdrop": "#0a110d",
+      "surface-solid": "#131d17",
+      "danger": "#ff7f7f",
+      "warning": "#ffc16b"
+    }
+  },
+  "nordic": {
+    "name": "Nordic",
+    "isLight": false,
+    "colours": {
+      "accent": "#88c8e8",
+      "accent-ink": "#06202c",
+      "ink": "#eaf0f5",
+      "ink-soft": "#b1c0cc",
+      "ink-faint": "#8496a5",
+      "backdrop": "#0d141b",
+      "surface-solid": "#17212b",
+      "danger": "#ff7f7f",
+      "warning": "#ffc16b"
+    }
+  },
+  "rosewood": {
+    "name": "Rosewood",
+    "isLight": false,
+    "colours": {
+      "accent": "#f2919b",
+      "accent-ink": "#2c070c",
+      "ink": "#f7eef0",
+      "ink-soft": "#cdb7bc",
+      "ink-faint": "#9d868c",
+      "backdrop": "#130b0d",
+      "surface-solid": "#1f1417",
+      "danger": "#ff7f7f",
+      "warning": "#ffc16b"
+    }
+  },
+  "plum": {
+    "name": "Plum",
+    "isLight": false,
+    "colours": {
+      "accent": "#c6a4ff",
+      "accent-ink": "#1b0b38",
+      "ink": "#f3eff9",
+      "ink-soft": "#c0b6d0",
+      "ink-faint": "#9287a6",
+      "backdrop": "#0f0b16",
+      "surface-solid": "#1a1426",
+      "danger": "#ff7f7f",
+      "warning": "#ffc16b"
+    }
+  },
+  "espresso": {
+    "name": "Espresso",
+    "isLight": false,
+    "colours": {
+      "accent": "#e0a878",
+      "accent-ink": "#26130a",
+      "ink": "#f5eee7",
+      "ink-soft": "#c9b9aa",
+      "ink-faint": "#998a7c",
+      "backdrop": "#120d0a",
+      "surface-solid": "#1e1712",
+      "danger": "#ff7f7f",
+      "warning": "#ffc16b"
+    }
+  },
+  "paper": {
+    "name": "Paper",
+    "isLight": true,
+    "colours": {
+      "accent": "#b4541a",
+      "accent-ink": "#ffffff",
+      "ink": "#26211b",
+      "ink-soft": "#5a5248",
+      "ink-faint": "#746b60",
+      "backdrop": "#f4efe6",
+      "surface-solid": "#fffdf8",
+      "danger": "#c0302b",
+      "warning": "#8a5200"
+    }
+  },
+  "daylight": {
+    "name": "Daylight",
+    "isLight": true,
+    "colours": {
+      "accent": "#1b3bd6",
+      "accent-ink": "#ffffff",
+      "ink": "#161a24",
+      "ink-soft": "#4b5366",
+      "ink-faint": "#69718a",
+      "backdrop": "#eef1f6",
+      "surface-solid": "#ffffff",
+      "danger": "#c0302b",
+      "warning": "#8a5200"
+    }
+  },
+  "contrast": {
+    "name": "High Contrast",
+    "isLight": false,
+    "colours": {
+      "accent": "#ffe100",
+      "accent-ink": "#000000",
+      "ink": "#ffffff",
+      "ink-soft": "#ffffff",
+      "ink-faint": "#e0e0e0",
+      "backdrop": "#000000",
+      "surface-solid": "#000000",
+      "danger": "#ff7f7f",
+      "warning": "#ffc16b"
+    }
+  }
+}

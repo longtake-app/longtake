@@ -1,6 +1,7 @@
 {
   "language": "automatic",
-  "accent": "amber",
+  "theme": "longtake",
+  "accent": "theme",
   "motion": "automatic",
   "enginePath": null,
   "usesPersonalConfiguration": true,

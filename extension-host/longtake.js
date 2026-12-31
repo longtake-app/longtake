@@ -26,9 +26,11 @@
     else promise?.resolve(answer)
   }
 
-  function greet({ language, accent }) {
+  function greet({ language, colours, isLight }) {
     document.documentElement.lang = language
-    document.documentElement.style.setProperty('--accent', accent)
+    const { style } = document.documentElement
+    for (const [name, colour] of Object.entries(colours)) style.setProperty(`--${name}`, colour)
+    style.colorScheme = isLight ? 'light' : 'dark'
     window.dispatchEvent(new CustomEvent('longtake-ready', { detail: { language } }))
   }
 

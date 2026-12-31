@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { FilmCover } from '../components/FilmCover'
 import { formatTime } from '../text/formatTime'
 import styles from './SeekPreview.module.css'
 import { useMomentPicture } from './useMomentPicture'
@@ -29,6 +30,11 @@ export function SeekPreview({ seconds, share, title, file, showsPicture }: SeekP
               setIsTall(currentTarget.naturalHeight > currentTarget.naturalWidth)
             }}
           />
+        )}
+        {showsPicture && !picture && (
+          <div className={styles.waiting}>
+            <FilmCover />
+          </div>
         )}
         <div className={styles.words}>
           {title && <span className={styles.title}>{title}</span>}

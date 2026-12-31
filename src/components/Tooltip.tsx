@@ -1,28 +1,17 @@
 import type { ReactNode } from 'react'
 
-import { shownKeys } from '../keyboard/keyNames'
-import shortcuts from '../../config/shortcuts.json'
+import { describe, type Description } from './describe'
 import styles from './Tooltip.module.css'
 
-interface TooltipProperties {
-  text: string
-  /** The name of an action in `config/shortcuts.json`, whose key is shown beside the text. */
-  action?: string
-  side?: 'above' | 'below' | 'left'
-  align?: 'center' | 'end'
+interface TooltipProperties extends Description {
   children: ReactNode
 }
 
-export function Tooltip(properties: TooltipProperties) {
-  const { text, action, side = 'above', align = 'center', children } = properties
-  const keys = shortcuts.find((shortcut) => shortcut.action === action)?.keys[0]
+/** Explains what it is put around. `TooltipLayer` draws the words. */
+export function Tooltip({ children, ...description }: TooltipProperties) {
   return (
-    <span className={styles.anchor} data-side={side} data-align={align}>
+    <span className={styles.anchor} {...describe(description)}>
       {children}
-      <span className={styles.bubble} aria-hidden="true">
-        {text}
-        {keys && shownKeys(keys).map((key) => <kbd key={key}>{key}</kbd>)}
-      </span>
     </span>
   )
 }

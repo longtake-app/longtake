@@ -15,7 +15,7 @@
   bottom: 0;
   left: 0;
   height: 220px;
-  background: linear-gradient(transparent, rgb(6 5 8 / 0.55));
+  background: linear-gradient(transparent, var(--film-shade));
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--calm) linear;

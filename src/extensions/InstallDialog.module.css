@@ -104,12 +104,12 @@
 }
 
 .rights[data-grave='true'] {
-  background: rgb(255 193 107 / 0.12);
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
 }
 
 .rights p {
   margin: 0;
-  color: #ffd9a3;
+  color: var(--warning);
 }
 
 .dialog .problem {

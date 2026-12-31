@@ -1,7 +1,7 @@
 import { useId } from 'react'
 
 /** One line, never lifted, that happens to draw a play sign. It takes the colour around it. */
-export function LongtakeMark({ size }: { size: number }) {
+export function LongtakeMark({ size }: { size: number | string }) {
   const crossing = useId()
   return (
     <svg width={size} height={size} viewBox="24 56 440 440" aria-hidden="true">

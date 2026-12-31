@@ -2,11 +2,12 @@ import { Play, X } from 'lucide-react'
 import { useState } from 'react'
 
 import { shell } from '../bridge/shell'
+import { describe } from '../components/describe'
+import { FileKind, FilmCover } from '../components/FilmCover'
 import { IconButton } from '../components/IconButton'
-import { LongtakeMark } from '../components/LongtakeMark'
 import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
-import { withoutEnding } from '../text/fileNames'
+import { plainTitle } from '../text/fileNames'
 import { formatTime } from '../text/formatTime'
 import { forgetHistory, type HistoryEntry } from './historyStore'
 import styles from './ContinueWatching.module.css'
@@ -46,8 +47,11 @@ function FilmCard({ entry }: { entry: HistoryEntry }) {
               onError={() => setHasPicture(false)}
             />
           ) : (
-            <LongtakeMark size={44} />
+            <FilmCover />
           )}
+          <span className={styles.kind}>
+            <FileKind file={film} />
+          </span>
           <span className={styles.play}>
             <Play size={22} fill="currentColor" />
           </span>
@@ -55,7 +59,7 @@ function FilmCard({ entry }: { entry: HistoryEntry }) {
             <span style={{ transform: `scaleX(${duration > 0 ? position / duration : 0})` }} />
           </span>
         </span>
-        <strong>{withoutEnding(title)}</strong>
+        <strong {...describe({ text: title, side: 'below' })}>{plainTitle(title)}</strong>
         <small>{isWatched ? say('welcome.watched') : say('welcome.left', { time })}</small>
       </button>
       <span className={styles.forget}>

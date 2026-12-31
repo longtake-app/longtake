@@ -99,6 +99,7 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
       startDragging: nothing,
       setFullscreen: nothing,
       isFullscreen: async () => false,
+      isMaximized: async () => false,
       setStaysOnTop: nothing,
       setTitle: nothing,
       onDrop: async () => () => undefined,

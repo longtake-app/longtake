@@ -38,7 +38,6 @@ export function NextOffer() {
             icon={X}
             size="small"
             label={say('control.notNow')}
-            align="end"
             onPress={() => setRefused(file)}
           />
         </motion.div>
