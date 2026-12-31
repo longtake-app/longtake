@@ -72,6 +72,28 @@
       "lang": "jpn",
       "codec": "subrip",
       "external": true
+    },
+    {
+      "id": 4,
+      "type": "sub",
+      "lang": "tha",
+      "title": "AI translation",
+      "codec": "subrip",
+      "external": true
+    },
+    {
+      "id": 5,
+      "type": "sub",
+      "lang": "pt-BR",
+      "title": "Signs & Songs",
+      "codec": "ass"
+    },
+    {
+      "id": 6,
+      "type": "sub",
+      "lang": "eng",
+      "title": "SDH",
+      "codec": "hdmv_pgs_subtitle"
     }
   ],
   "queue": ["03", "04", "05", "06", "07"],

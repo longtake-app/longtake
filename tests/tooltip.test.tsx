@@ -48,3 +48,20 @@ it('goes away with a press and stays away until the pointer comes back', () => {
   rest()
   expect(isExplained()).toBe(true)
 })
+
+it('is placed only once it has a size, so that it never leaves the window', () => {
+  let isOpen = false
+  const bubble = document.querySelector<HTMLElement>('[popover]')!
+  bubble.showPopover = () => void (isOpen = true)
+  bubble.hidePopover = () => void (isOpen = false)
+  Object.defineProperty(bubble, 'offsetWidth', { get: () => (isOpen ? 300 : 0) })
+  const button = screen.getByRole('button')
+  const { closest } = button
+  const described = closest.call(button, '[data-tip]') as HTMLElement
+  const edge = window.innerWidth
+  described.getBoundingClientRect = () => new DOMRect(edge - 30, 200, 24, 24)
+  fireEvent.pointerOver(button)
+  rest()
+  const left = Number.parseFloat(bubble.style.translate)
+  expect(left + 300).toBeLessThan(edge)
+})

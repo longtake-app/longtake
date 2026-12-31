@@ -52,3 +52,24 @@
   font-size: var(--text-small);
   font-weight: 400;
 }
+
+.badges {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.badges span {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: var(--ink-faint);
+  place-items: center;
+}
+
+.badges span:hover {
+  background: var(--surface-high);
+  color: var(--ink);
+}

@@ -10,6 +10,7 @@ export interface Track {
   external?: boolean
   default?: boolean
   forced?: boolean
+  'hearing-impaired'?: boolean
   albumart?: boolean
   'main-selection'?: number
   'demux-channel-count'?: number

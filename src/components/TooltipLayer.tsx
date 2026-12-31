@@ -58,14 +58,13 @@ export function TooltipLayer() {
   const tip = useTip()
   const bubble = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
-    if (!tip || !bubble.current) return
-    const { left, top } = placeOf(tip, bubble.current)
-    bubble.current.style.translate = `${left}px ${top}px`
-  }, [tip])
-  // A dialog lies above the page, so what explains it has to lie in it.
-  useLayoutEffect(() => {
-    if (tip) bubble.current?.showPopover?.()
-    else bubble.current?.hidePopover?.()
+    const { current } = bubble
+    // Above the page and its dialogs alike. Only what is shown has a size to be placed by.
+    if (!tip) return current?.hidePopover?.()
+    if (!current) return
+    current.showPopover?.()
+    const { left, top } = placeOf(tip, current)
+    current.style.translate = `${left}px ${top}px`
   }, [tip])
   return (
     <div ref={bubble} popover="manual" className={styles.bubble} aria-hidden="true">

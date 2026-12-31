@@ -27,8 +27,17 @@ export default defineConfig({
     host: '127.0.0.1',
     port: DEVELOPMENT_PORT,
     strictPort: true,
-    watch: { ignored: [`${import.meta.dirname}/src-tauri/**`, `${import.meta.dirname}/testing/**`] },
+    watch: {
+      ignored: [`${import.meta.dirname}/src-tauri/**`, `${import.meta.dirname}/testing/**`],
+    },
   },
-  build: { target: 'chrome120' },
+  build: {
+    // 267 flags inside the script would be read at every start; as files only the shown ones are.
+    assetsInlineLimit: (file) => (file.endsWith('.svg') ? false : undefined),
+    rollupOptions: {
+      output: { manualChunks: { react: ['react', 'react-dom'], motion: ['motion/react'] } },
+    },
+    target: 'chrome120',
+  },
   test: { include: ['tests/**/*.test.{ts,tsx}'], environment: 'jsdom' },
 })

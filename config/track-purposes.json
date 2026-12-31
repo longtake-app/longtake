@@ -1,0 +1,23 @@
+{
+  "purposes": [
+    {
+      "name": "commentary",
+      "words": ["commentary", "コメンタリー", "คอมเมนต์"]
+    },
+    {
+      "name": "hearing",
+      "words": ["sdh", "hearing", "cc", "captions", "บกพร่องทางการได้ยิน"]
+    },
+    {
+      "name": "signs",
+      "words": ["sign", "signs", "song", "songs", "s&s", "forced", "ป้าย"]
+    }
+  ],
+  "wholeWords": ["dialogue", "dialogues", "dialog", "full", "complete", "บทพูด"],
+  "machineWords": ["ai", "mtl", "machine", "auto-generated", "แปลเครื่อง"],
+  "forms": {
+    "text": ["subrip", "webvtt", "mov_text", "text"],
+    "styled": ["ass", "ssa"],
+    "picture": ["hdmv_pgs_subtitle", "dvd_subtitle", "dvb_subtitle", "xsub"]
+  }
+}

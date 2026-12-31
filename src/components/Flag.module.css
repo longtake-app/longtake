@@ -1,0 +1,22 @@
+.flag,
+.letters {
+  width: 24px;
+  height: 16px;
+  flex: none;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.flag {
+  object-fit: cover;
+}
+
+.letters {
+  display: grid;
+  background: var(--surface-high);
+  color: var(--ink-soft);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  place-items: center;
+}

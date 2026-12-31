@@ -4,6 +4,7 @@ import { kindOf, sectionAt, sectionsOf } from '../src/engine/chapters'
 import { colourBits, pictureFacts, sizeName } from '../src/engine/pictureFacts'
 import { codecName, isLossless } from '../src/engine/codecs'
 import { bitRateName, soundName } from '../src/engine/soundFacts'
+import { isMachineMade, purposeOf, regionOf } from '../src/engine/trackFacts'
 import { chosenSubtitles, describeTrack } from '../src/engine/tracks'
 import { filtersForScreen } from '../src/engine/trueHdr'
 
@@ -112,5 +113,31 @@ describe('tracks', () => {
     ] as const
     expect(chosenSubtitles([...tracks])?.id).toBe(2)
     expect(chosenSubtitles([...tracks], 1)?.id).toBe(1)
+  })
+})
+
+describe('what a track is there for', () => {
+  const titled = (title: string, more = {}) => ({ id: 1, type: 'sub' as const, title, ...more })
+
+  it('is read from its title and its flags', () => {
+    expect(purposeOf(titled('Signs & Songs'))).toBe('signs')
+    expect(purposeOf(titled('English [SDH]'))).toBe('hearing')
+    expect(purposeOf(titled("Director's Commentary"))).toBe('commentary')
+    expect(purposeOf(titled('', { forced: true }))).toBe('signs')
+    expect(purposeOf(titled('', { 'hearing-impaired': true }))).toBe('hearing')
+  })
+
+  it('is not guessed from half a word, nor from signs that come with the dialogue', () => {
+    for (const title of ['Signs and dialogue', 'Full Subtitles', 'Songkran Special', 'Access']) {
+      expect(purposeOf(titled(title)), title).toBeNull()
+    }
+    expect(isMachineMade(titled('Thai'))).toBe(false)
+    expect(isMachineMade(titled('Ai แปล'))).toBe(true)
+  })
+
+  it('shows the flag that the file names, else the likeliest one', () => {
+    const codes = ['jpn', 'tha', 'eng', 'chi', 'pt-BR', 'zh-Hant', 'und', undefined, '???']
+    const regions = ['JP', 'TH', 'US', 'CN', 'BR', 'TW', null, null, null]
+    expect(codes.map(regionOf)).toEqual(regions)
   })
 })
