@@ -5,7 +5,7 @@ import { join, sep } from 'node:path'
 import { OUTPUT, site } from './files.mjs'
 
 /** What belongs to no language: files, and the demonstration, which is told its language. */
-const SHARED = /^\/(style|script|type|pictures|share|store|try|host)\/|^\/[\w.-]+\.\w+$/
+const SHARED = /^\/(style|script|type|pictures|flags|share|store|try|host)\/|^\/[\w.-]+\.\w+$/
 /** The menu of languages leads out of one on purpose. */
 const MENU = /<details class="languages">[\s\S]*?<\/details>/g
 const others = site.languages.filter((language) => language !== 'en')

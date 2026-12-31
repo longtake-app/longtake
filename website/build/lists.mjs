@@ -1,12 +1,23 @@
 /** The lists on the pages, made from the data of the program itself. */
-import { allLanguages, readData, site } from './files.mjs'
+import { allLanguages, read, readData, site, write } from './files.mjs'
 import { escape } from './template.mjs'
+
+const FLAGS = 'node_modules/country-flag-icons/3x2'
+
+/** The country the program shows for a language as well: where most of its readers live. */
+function flagOf(code) {
+  const { region } = new Intl.Locale(code).maximize()
+  const file = `flags/${region}.svg`
+  write(file, read(`${FLAGS}/${region}.svg`))
+  return `<img src="/${file}" width="30" height="20" alt="" loading="lazy" />`
+}
 
 export function languageBooks(words) {
   const books = Object.entries(allLanguages).map(([code, { name }]) => {
     const state = site.maintained.includes(code) ? 'checked' : 'machine'
     const text = escape(words[`translate.state.${state}`])
-    return `<li><span lang="${code}">${escape(name)}</span><small>${text}</small></li>`
+    const title = `<span lang="${code}">${escape(name)}</span>`
+    return `<li>${flagOf(code)}${title}<small>${text}</small></li>`
   })
   return books.join('\n')
 }
