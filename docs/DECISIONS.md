@@ -49,3 +49,8 @@ what we can open and lead to the page, and do not go around the seal.
 have a tick of their own, all off at first, and at most one look a day. A tick covers a newer version
 that asks for no more than the one that was agreed to; one that wants more asks again. mpv is renewed
 with the package manager of Windows, never while a film is open, and Windows itself asks for the right.
+
+**15. The code is under the GPL, version 3, and what extensions are built on is under MIT.** Anybody
+may go on with Longtake, and what comes of it stays as open as this is. An extension should not have
+to follow that, so its author gets the files it stands on (`extension-host/`, and `extensions/` to
+begin from) under a licence that asks for nothing but the name.

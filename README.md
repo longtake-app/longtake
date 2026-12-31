@@ -82,7 +82,14 @@ npm run website         # the website is written to website/output
 
 ## Licence
 
-GPL-3.0. mpv is a separate program with its own licence. The licences of the libraries are listed in
+Copyright (C) 2026 The Longtake authors. Longtake is free software under the
+[GNU General Public License, version 3](LICENSE): you may use, change and share it, and what you
+share stays under the same licence, with its source. It comes without any warranty.
+
+What an extension is built on, `extension-host/` and the examples in `extensions/`, is under the
+[MIT licence](extension-host/LICENSE), so that you choose the licence of your own extension yourself.
+
+mpv is a separate program with its own licence. The licences of the libraries are listed in
 **Settings**, **System**.
 
 The pictures show [Spring](https://studio.blender.org/films/spring/) by Andy Goralczyk, © Blender

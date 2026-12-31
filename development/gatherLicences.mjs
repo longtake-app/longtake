@@ -1,5 +1,5 @@
 /**
- * Writes the licences of everything that is inside the program, as they ask for:
+ * Writes the licence of the program and of everything that is inside it, as they ask for:
  * `node development/gatherLicences.mjs dist/licences.txt`
  */
 import { execFileSync } from 'node:child_process'
@@ -13,6 +13,7 @@ const PROJECT = join(import.meta.dirname, '..')
 const LARGEST_ANSWER = 64 * 1024 * 1024
 const IS_LICENCE = /^(licen[cs]e|copying|notice|copyright|unlicense)/i
 
+const readData = (file) => JSON.parse(readFileSync(join(PROJECT, file), 'utf8'))
 const ask = (options) =>
   execFileSync('cargo', options, {
     cwd: join(PROJECT, 'src-tauri'),
@@ -29,7 +30,7 @@ function textsIn(folder) {
 }
 
 function ofThePage() {
-  const { packages } = JSON.parse(readFileSync(join(PROJECT, 'package-lock.json'), 'utf8'))
+  const { packages } = readData('package-lock.json')
   return Object.entries(packages)
     .filter(([path, entry]) => path && !entry.dev && existsSync(join(PROJECT, path)))
     .map(([path, { version, license }]) => {
@@ -74,6 +75,9 @@ for (const part of everything) {
 }
 const line = '='.repeat(80)
 const chapters = [...sharers.values()].map(({ text, names }) => `${names.join('\n')}\n\n${text}`)
+const { name, version, license, repository } = readData('package.json')
+const own = { name, version, licence: license, source: repository }
+chapters.unshift(`${heading(own)}\n\n${readFileSync(join(PROJECT, 'LICENSE'), 'utf8').trim()}`)
 writeFileSync(join(PROJECT, process.argv[2]), chapters.join(`\n\n${line}\n\n`))
 
 const silent = everything.filter(({ texts }) => texts.length === 0)

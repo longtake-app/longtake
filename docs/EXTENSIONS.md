@@ -129,3 +129,8 @@ const brightness = await longtake.engine.read('brightness')
 event `longtake-ready` on `window` brings the `language`.
 
 `extensions/sleep-timer`, `extensions/bookmarks` and `extensions/on-screen-clock` are whole examples.
+
+## The licence of your extension
+
+You choose it. `extension-host/` and the extensions that come with Longtake are under the MIT
+licence, so you may copy from them, also into an extension whose code is not open.

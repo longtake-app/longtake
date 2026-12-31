@@ -4,6 +4,8 @@
  *
  * Every request is a message to the player's page, which checks it against the permissions the
  * person agreed to. A request that was not agreed to is answered with an error.
+ *
+ * This folder is under the MIT licence (LICENSE beside this file), not under that of the player.
  */
 ;(() => {
   const listeners = new Set()
