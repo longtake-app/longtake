@@ -7,6 +7,7 @@ import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
 import { audioTracks, chosenAudio, chosenSubtitles, subtitleTracks } from '../engine/tracks'
 import { useWords } from '../language/words'
+import { SubtitleSearch } from '../extensions/SubtitleSearch'
 import { liftStore, ownPosition, placeSubtitles } from '../player/subtitleLift'
 import { SubtitleStylePage } from '../subtitles/SubtitleStylePage'
 import { withSign } from '../text/numbers'
@@ -73,6 +74,7 @@ function SubtitleSection({ onStyle }: { onStyle: () => void }) {
       <Button icon={FilePlus} onPress={() => void addSubtitleFiles()}>
         {say('tracks.addSubtitles')}
       </Button>
+      <SubtitleSearch />
     </PanelSection>
   )
 }

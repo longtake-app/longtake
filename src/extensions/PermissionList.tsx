@@ -1,4 +1,17 @@
-import { Eye, Globe, Notebook, Palette, Play, ShieldAlert, type LucideIcon } from 'lucide-react'
+import {
+  Captions,
+  Command,
+  Eye,
+  Globe,
+  Layers,
+  ListVideo,
+  Notebook,
+  Palette,
+  Play,
+  ShieldAlert,
+  SlidersHorizontal,
+  type LucideIcon,
+} from 'lucide-react'
 
 import { useWords, type Say } from '../language/words'
 import styles from './PermissionList.module.css'
@@ -15,6 +28,11 @@ const icons: Record<Permission, LucideIcon> = {
   controlPlayback: Play,
   storage: Notebook,
   network: Globe,
+  overlay: Layers,
+  commands: Command,
+  queue: ListVideo,
+  subtitles: Captions,
+  engine: SlidersHorizontal,
 }
 
 /** What an extension can do, said plainly. A script can do everything, so nothing else is said. */

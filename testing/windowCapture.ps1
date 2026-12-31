@@ -6,7 +6,7 @@
 # Dot-source it, then use the functions:
 #   . (Join-Path $PSScriptRoot "windowCapture.ps1")
 #   $process = Start-AppWindow 'C:\path\App.exe' @('--demo') 1360 860
-#   $handle  = $process.MainWindowHandle
+#   $handle  = $script:handle
 #   $window  = Get-WindowElement $handle
 #   Show-ElementTree $window 4                    # read-only: what can be found and invoked
 #   [void](Click-Element $handle $window 'id' 'AddButton')
@@ -61,18 +61,31 @@ function Start-AppWindow(
     $start = @{ FilePath = $executable; PassThru = $true }
     if ($arguments.Count -gt 0) { $start.ArgumentList = $arguments }
     $process = Start-Process @start
+    $script:handle = $null
     $deadline = (Get-Date).AddSeconds($timeoutSeconds)
-    while ($process.MainWindowHandle -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline) {
-        Start-Sleep -Milliseconds 200
-        $process.Refresh()
+    # By its title: Windows may call a helper window without one the main window.
+    while (-not $script:handle -and (Get-Date) -lt $deadline) {
+        Start-Sleep -Milliseconds 100
+        $script:handle = Find-AppWindow $process.Id
     }
-    if ($process.MainWindowHandle -eq [IntPtr]::Zero) {
+    if (-not $script:handle) {
         Stop-Process -Id $process.Id -ErrorAction SilentlyContinue
         throw "No main window from $executable within $timeoutSeconds s."
     }
+    Move-WindowBehind $script:handle $left $top $width $height
     Start-Sleep -Seconds 2
-    Move-WindowBehind $process.MainWindowHandle $left $top $width $height
     return $process
+}
+
+function Find-AppWindow([int]$process) {
+    $condition = New-Object System.Windows.Automation.AndCondition(
+        (New-Object System.Windows.Automation.PropertyCondition(
+            [System.Windows.Automation.AutomationElement]::ProcessIdProperty, $process)),
+        (New-Object System.Windows.Automation.PropertyCondition(
+            [System.Windows.Automation.AutomationElement]::ClassNameProperty, 'Tauri Window')))
+    $window = [System.Windows.Automation.AutomationElement]::RootElement.FindFirst(
+        [System.Windows.Automation.TreeScope]::Children, $condition)
+    if ($window) { [IntPtr]$window.Current.NativeWindowHandle }
 }
 
 # Places an existing window (for example one the app opened later) behind the others.
@@ -213,7 +226,7 @@ function Save-Window([IntPtr]$handle, [string]$path, [int]$settleMilliseconds = 
 # Closes a window the script opened: WindowPattern.Close (no activation), then the process.
 function Close-AppWindow($process, [int]$graceSeconds = 3) {
     try {
-        $window = Get-WindowElement $process.MainWindowHandle
+        $window = Get-WindowElement $script:handle
         $found = $null
         if ($window.TryGetCurrentPattern(
                 [System.Windows.Automation.WindowPattern]::Pattern, [ref]$found)) {

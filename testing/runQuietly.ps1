@@ -22,7 +22,7 @@ $arguments = @('--ao=null') + ($films | ForEach-Object { "`"$_`"" })
 $program = Start-AppWindow (Join-Path $project "src-tauri\target\$build\longtake.exe") $arguments 1280 760
 try {
     $opened = Get-FrontProgram
-    if ($steps) { node (Join-Path $PSScriptRoot $steps) $program.MainWindowHandle }
+    if ($steps) { node (Join-Path $PSScriptRoot $steps) $script:handle }
     "in front: $before before, $opened once open, $(Get-FrontProgram) at the end"
 } finally {
     Close-AppWindow $program

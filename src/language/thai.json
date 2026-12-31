@@ -232,6 +232,11 @@
   "permission.controlPlayback": "สั่งเล่น หยุด และเลื่อนเวลา",
   "permission.storage": "จำข้อมูลของตัวเอง",
   "permission.network": "ติดต่อ {addresses}",
+  "permission.overlay": "แสดงผลทับบนวิดีโอ",
+  "permission.commands": "เพิ่มคำสั่งและปุ่มลัด",
+  "permission.queue": "ดูและแก้ไขคิว",
+  "permission.subtitles": "ค้นหาคำบรรยาย",
+  "permission.engine": "อ่านและเปลี่ยนค่าการเล่นของ mpv",
   "permission.everything": "เข้าถึงเครื่องนี้ได้ทั้งหมด",
   "permission.effect": "เปลี่ยนแค่ภาพ",
   "settings.view.watching": "การเล่น",
@@ -327,5 +332,10 @@
   "cast.preparing": "กำลังเตรียมบน {name}…",
   "cast.converted": "แปลงเป็น 1080p พร้อมฝังคำบรรยายในภาพ",
   "cast.stop": "หยุดส่ง",
-  "cast.firewall": "Windows อาจถามครั้งแรกว่าอนุญาตให้ Longtake ใช้เครือข่ายหรือไม่ ให้เลือกเครือข่ายส่วนตัว"
+  "cast.firewall": "Windows อาจถามครั้งแรกว่าอนุญาตให้ Longtake ใช้เครือข่ายหรือไม่ ให้เลือกเครือข่ายส่วนตัว",
+  "extensions.notRunning": "{name} ไม่ได้ทำงานอยู่",
+  "found.search": "ค้นหาด้วย {name}",
+  "found.searching": "กำลังค้นหา…",
+  "found.none": "ไม่พบคำบรรยาย",
+  "found.failed": "ค้นหาคำบรรยายไม่สำเร็จ"
 }

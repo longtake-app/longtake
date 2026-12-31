@@ -30,6 +30,16 @@ pub enum Permission {
     Storage,
     /// Reach the addresses it names, and no others.
     Network,
+    /// Draw over the film.
+    Overlay,
+    /// Bring entries for the menu, with keys.
+    Commands,
+    /// See and change what plays next.
+    Queue,
+    /// Look for subtitles.
+    Subtitles,
+    /// Read and set what `config/extension-engine.json` lists of mpv.
+    Engine,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -51,6 +61,22 @@ pub struct Manifest {
     pub addresses: Vec<String>,
     /// The page of a panel, or the files mpv loads for an effect or a script.
     pub files: Vec<String>,
+    /// The page that is drawn over the film.
+    #[serde(default)]
+    pub overlay: Option<String>,
+    #[serde(default)]
+    pub commands: Vec<Command>,
+}
+
+/// Something a person can start, from the card of the extension or with a key.
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Command {
+    pub identifier: String,
+    pub name: Words,
+    pub icon: String,
+    #[serde(default)]
+    pub key: Option<String>,
 }
 
 impl Manifest {
@@ -71,7 +97,7 @@ impl Manifest {
         if self.files.is_empty() {
             return Err("it names no files".to_string());
         }
-        for file in &self.files {
+        for file in self.files.iter().chain(&self.overlay) {
             if !is_inside(file) || !folder.join(file).is_file() {
                 return Err(format!("it names a file that is not in it: {file}"));
             }

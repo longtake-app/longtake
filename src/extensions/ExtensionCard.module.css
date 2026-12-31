@@ -128,3 +128,40 @@
 .actions > div {
   width: 100%;
 }
+
+.commands {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 10px -6px -4px;
+}
+
+.commands button {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border-radius: var(--radius-small);
+  color: var(--ink-soft);
+}
+
+.commands button:hover {
+  background: var(--surface-high);
+  color: var(--ink);
+}
+
+.commands span {
+  flex: 1;
+}
+
+.commands kbd {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--surface-high);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: var(--text-small);
+  text-align: center;
+}

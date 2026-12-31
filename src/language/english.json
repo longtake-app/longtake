@@ -232,6 +232,11 @@
   "permission.controlPlayback": "Play, pause and seek",
   "permission.storage": "Remember its own things",
   "permission.network": "Reach {addresses}",
+  "permission.overlay": "Draw over the video",
+  "permission.commands": "Add commands and shortcuts",
+  "permission.queue": "View and change the queue",
+  "permission.subtitles": "Search for subtitles",
+  "permission.engine": "Read and change mpv playback settings",
   "permission.everything": "Full access to this PC",
   "permission.effect": "Changes the picture only",
   "settings.view.watching": "Playback",
@@ -327,5 +332,10 @@
   "cast.preparing": "Preparing on {name}…",
   "cast.converted": "Converted to 1080p with subtitles in the picture",
   "cast.stop": "Stop casting",
-  "cast.firewall": "Windows may ask once whether Longtake may use the network. Allow private networks."
+  "cast.firewall": "Windows may ask once whether Longtake may use the network. Allow private networks.",
+  "extensions.notRunning": "{name} is not running",
+  "found.search": "Search with {name}",
+  "found.searching": "Searching…",
+  "found.none": "No subtitles found",
+  "found.failed": "Subtitle search failed"
 }

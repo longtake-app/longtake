@@ -1,0 +1,29 @@
+body {
+  margin: 0;
+  background: transparent;
+}
+
+#clock {
+  position: fixed;
+  top: 58px;
+  left: 24px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: #ffffff;
+  font:
+    500 17px 'Segoe UI Variable Text',
+    'Leelawadee UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.75);
+}
+
+#clock[hidden] {
+  display: none;
+}
+
+#clock strong {
+  font-size: 26px;
+  font-weight: 600;
+}

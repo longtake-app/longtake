@@ -1,0 +1,23 @@
+{
+  "identifier": "longtake.on-screen-clock",
+  "version": "1.0.0",
+  "kind": "panel",
+  "name": { "en": "On-screen clock", "th": "นาฬิกาบนวิดีโอ" },
+  "description": {
+    "en": "Shows the time and when the video ends in a corner of the picture.",
+    "th": "แสดงเวลาปัจจุบันและเวลาจบที่มุมภาพ"
+  },
+  "author": "Longtake",
+  "icon": "clock",
+  "permissions": ["readPlayback", "overlay", "commands", "storage"],
+  "files": ["index.html"],
+  "overlay": "overlay.html",
+  "commands": [
+    {
+      "identifier": "toggle",
+      "name": { "en": "Show or hide the clock", "th": "แสดงหรือซ่อนนาฬิกา" },
+      "icon": "clock",
+      "key": "Ctrl+KeyK"
+    }
+  ]
+}

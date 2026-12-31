@@ -58,6 +58,34 @@ A script is as powerful as a program. Add only those whose author you trust.
 | `controlPlayback` | to play, pause, seek, set the volume and show a message                         |
 | `storage`         | to remember things of its own                                                   |
 | `network`         | to reach the `addresses` it names, such as `https://example.com`, and no others |
+| `overlay`         | to draw over the film with the page named in `overlay`                          |
+| `commands`        | to bring the entries of `commands`, each with a key if it likes                 |
+| `queue`           | to see and change what plays next, and to add addresses of the web              |
+| `subtitles`       | to offer subtitles for the film that is open                                    |
+| `engine`          | to read and set what `config/extension-engine.json` lists of mpv                |
+
+### Over the film, and commands
+
+```json
+{
+  "permissions": ["readPlayback", "overlay", "commands"],
+  "files": ["index.html"],
+  "overlay": "overlay.html",
+  "commands": [
+    {
+      "identifier": "toggle",
+      "name": { "en": "Show or hide" },
+      "icon": "clock",
+      "key": "Ctrl+KeyK"
+    }
+  ]
+}
+```
+
+`overlay` is a second page, as large as the window and see-through, below the controls. It hears no
+pointer. It lives for as long as the film plays, so it is also the place for `onCommand` and
+`offerSubtitles`. Keys are named as in `config/shortcuts.json`; those of the player and of the
+person's `input.conf` go first.
 
 ### Icons
 
@@ -87,15 +115,17 @@ longtake.onPlayback(({ position, duration, speed }) => {
 `/host/longtake.css` brings the colours and the shapes of the player. Nothing can be loaded from
 elsewhere: every script, picture and font belongs in the folder.
 
-| Call                                                      | Permission        |
-| --------------------------------------------------------- | ----------------- |
-| `onPlayback(listener)`                                    | `readPlayback`    |
-| `play()`, `pause()`, `seek(seconds)`, `setVolume(volume)` | `controlPlayback` |
-| `showMessage(text)`                                       | `controlPlayback` |
-| `readStorage()`, `writeStorage(content)`                  | `storage`         |
+`extension-host/longtake.d.ts` names everything there is, with what it means and which permission it
+needs. Point your editor at it and it completes the calls:
+
+```js
+/// <reference path="longtake.d.ts" />
+longtake.onCommand('toggle', () => longtake.showMessage('Hello'))
+const brightness = await longtake.engine.read('brightness')
+```
 
 `onPlayback` gives `title`, `file`, `position`, `duration`, `isPaused`, `speed`, `volume` and
 `chapters`. The other calls return a promise, which fails when the permission was not agreed to. The
 event `longtake-ready` on `window` brings the `language`.
 
-`extensions/sleep-timer` and `extensions/bookmarks` are whole examples.
+`extensions/sleep-timer`, `extensions/bookmarks` and `extensions/on-screen-clock` are whole examples.

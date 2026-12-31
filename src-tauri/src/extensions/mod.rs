@@ -12,3 +12,4 @@ pub mod personal;
 pub mod registry;
 pub mod sources;
 pub mod store;
+pub mod subtitles;

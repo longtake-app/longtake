@@ -1,5 +1,22 @@
 export type ExtensionKind = 'panel' | 'effect' | 'script'
-export type Permission = 'readPlayback' | 'controlPlayback' | 'storage' | 'network'
+export type Permission =
+  | 'readPlayback'
+  | 'controlPlayback'
+  | 'storage'
+  | 'network'
+  | 'overlay'
+  | 'commands'
+  | 'queue'
+  | 'subtitles'
+  | 'engine'
+
+export interface ExtensionCommand {
+  identifier: string
+  name: Record<string, string>
+  icon: string
+  /** As in config/shortcuts.json, such as "Ctrl+KeyB". */
+  key: string | null
+}
 export type ExtensionSource = 'shipped' | 'installed' | 'personal'
 
 export interface ExtensionManifest {
@@ -14,6 +31,9 @@ export interface ExtensionManifest {
   permissions: Permission[]
   addresses: string[]
   files: string[]
+  /** The page that is drawn over the film. It lives for as long as the film plays. */
+  overlay: string | null
+  commands: ExtensionCommand[]
 }
 
 export interface Extension extends ExtensionManifest {

@@ -22,6 +22,8 @@ const project: ExtensionManifest = {
   permissions: [],
   addresses: [],
   files: ['seek-back.lua'],
+  overlay: null,
+  commands: [],
 }
 
 /** Stands in for the network: the shipped list, one project and one update. */
@@ -63,7 +65,7 @@ export function pretendedSources() {
 
   const listed = catalogue.entries.map((entry) => ({
     ...entry,
-    manifest: { permissions: [], addresses: [], ...entry.manifest } as unknown as ExtensionManifest,
+    manifest: { ...project, permissions: [], ...entry.manifest } as unknown as ExtensionManifest,
   }))
   const answers: Record<string, (values: Values) => unknown> = {
     catalogue_read: () => ({ ...catalogue, entries: listed }),

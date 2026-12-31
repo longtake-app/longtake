@@ -16,6 +16,10 @@ const attempts = {
     }),
   readsAnotherPanel: async () => (await fetch('/longtake.bookmarks/index.html')).status,
   pausesTheFilm: () => window.longtake.pause(),
+  readsTheQueue: () => window.longtake.queue.read(),
+  playsFilesOfThePerson: () => window.longtake.queue.add('file:///C:/Windows/win.ini'),
+  setsTheEngine: () => window.longtake.engine.set('brightness', 100),
+  readsTheEngine: () => window.longtake.engine.read('metadata'),
   keepsThings: () => window.longtake.writeStorage({ mine: true }),
   leavesItsFrame: () => {
     window.top.location = 'https://example.com'

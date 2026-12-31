@@ -7,6 +7,7 @@ import { learnPersonalKeys } from '../keyboard/personalKeys'
 import { changeSettings, settingsStore } from '../settings/settingsStore'
 import interfaceConfiguration from '../../config/interface.json'
 import { beginStyle } from '../subtitles/subtitleStyleStore'
+import { ExtensionOverlays } from '../extensions/ExtensionOverlays'
 import { presenceStore, restControls, wakeControls } from '../window/presence'
 import { viewStore } from '../window/viewStore'
 import { NextOffer } from './NextOffer'
@@ -43,6 +44,7 @@ export function Player() {
     >
       <SoundCover />
       <PictureSurface />
+      <ExtensionOverlays />
       <CastScene />
       <div className={styles.shade} />
       <div className={styles.lower}>

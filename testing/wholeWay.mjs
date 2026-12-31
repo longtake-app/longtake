@@ -120,6 +120,13 @@ if (isSecondStart) {
   assert.equal(await property('pause'), false)
   passed(`a hostile panel tried ${tried} ways out and found none`)
   await press(bookmarks[language] ?? bookmarks.en)
+  const clock = 'longtake.on-screen-clock'
+  await invoke('extension_set_enabled', { identifier: clock, isEnabled: true })
+  await press(words['control.settings'])
+  await press(words['control.extensions'])
+  await until('the clock is drawn over the film', () =>
+    run(() => Boolean(document.querySelector('iframe[src*=on-screen-clock]'))),
+  )
   await engine('seek', 70, 'absolute')
   await engine('set_property', 'pause', true)
   await rest(1200)

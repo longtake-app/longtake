@@ -74,6 +74,8 @@ fn script(path: PathBuf) -> Option<PersonalScript> {
         website: None,
         permissions: Vec::new(),
         addresses: Vec::new(),
+        overlay: None,
+        commands: Vec::new(),
         files: Vec::new(),
     };
     let is_on_at_first = !known.is_some_and(|known| known.stands_in_the_way);

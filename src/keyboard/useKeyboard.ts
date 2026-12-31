@@ -3,9 +3,10 @@ import { useEffect } from 'react'
 import interfaceConfiguration from '../../config/interface.json'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
+import { pressExtensionKey } from '../extensions/extensionCommands'
 import { settingsStore } from '../settings/settingsStore'
 import { keyboardActions } from './keyboardActions'
-import { digitOf, engineKey, findShortcut } from './keyNames'
+import { digitOf, engineKey, findShortcut, shortcutName } from './keyNames'
 import { isPersonalKey } from './personalKeys'
 
 const WITHOUT_FILM = ['openFiles', 'showShortcuts', 'goBack', 'togglePanel', 'toggleFullscreen']
@@ -33,6 +34,7 @@ function press(event: KeyboardEvent): boolean {
     keyboardActions[shortcut.action]?.()
     return true
   }
+  if (hasFilm && pressExtensionKey(shortcutName(event))) return true
   const digit = digitOf(event)
   if (hasFilm && digit !== null) {
     void playback.seekToShare(digit / 10)

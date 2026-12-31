@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Extension, Permission } from '../src/extensions/extensionTypes'
-import { answerPanel, panelActions } from '../src/extensions/panelRequests'
+import { panelActions } from '../src/extensions/panelActions'
+import { answerPanel } from '../src/extensions/panelRequests'
 import { pretend } from './support/pretend'
 
 const panel = (permissions: Permission[]) =>
@@ -52,5 +53,37 @@ describe('what a panel asks for', () => {
       identifier: 'example.panel',
       content: { mark: 1 },
     })
+  })
+
+  it('sees and changes the queue, but opens no files of the person', async () => {
+    const queue = panel(['queue'])
+    const entries = (await answerPanel(queue, 'readQueue', {})) as { isCurrent: boolean }[]
+    expect(entries.filter((entry) => entry.isCurrent)).toHaveLength(1)
+    await answerPanel(queue, 'addAddress', { address: 'https://example.com/a.mp4' })
+    expect(asked).toEqual([['loadfile', 'https://example.com/a.mp4', 'append']])
+    for (const address of ['C:\\Windows\\win.ini', 'file:///C:/a.mkv', 'av://lavfi:test']) {
+      await expect(answerPanel(queue, 'addAddress', { address })).rejects.toThrow('address')
+    }
+    await expect(answerPanel(queue, 'removePlace', { place: 99 })).rejects.toThrow('no place')
+  })
+
+  it('reaches of mpv only what is listed', async () => {
+    const engine = panel(['engine'])
+    await answerPanel(engine, 'setEngine', { name: 'brightness', value: 10 })
+    await answerPanel(engine, 'runEngine', { command: 'frame-step' })
+    expect(asked).toEqual([['set_property', 'brightness', 10], ['frame-step']])
+    const refused: [string, object][] = [
+      ['setEngine', { name: 'input-ipc-server', value: 'x' }],
+      ['setEngine', { name: 'scripts', value: 'evil.lua' }],
+      ['setEngine', { name: 'brightness', value: { deep: 1 } }],
+      ['readEngine', { name: 'path' }],
+      ['readEngine', { name: 'options/script-opts' }],
+      ['runEngine', { command: 'run', options: ['calc.exe'] }],
+      ['runEngine', { command: 'loadfile', options: ['C:\\a.mkv'] }],
+      ['runEngine', { command: 'frame-step', options: 'x' }],
+    ]
+    for (const [action, values] of refused) {
+      await expect(answerPanel(engine, action, values), JSON.stringify(values)).rejects.toThrow()
+    }
   })
 })

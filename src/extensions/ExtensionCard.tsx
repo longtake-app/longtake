@@ -1,13 +1,16 @@
 import { Download, FolderOpen, PanelRightOpen, Trash2 } from 'lucide-react'
-import { useState } from 'react'
+import { createElement, useState } from 'react'
 
 import { Button } from '../components/Button'
 import { Switch } from '../components/Switch'
+import { engineStore } from '../engine/engineStore'
 import { tell } from '../feedback/feedbackStore'
+import { shownKeys } from '../keyboard/keyNames'
 import { chooseWords, useWords } from '../language/words'
 import { PanelRow } from '../panels/PanelSection'
 import { EXTENSION_PANEL, openPanel } from '../window/viewStore'
 import styles from './ExtensionCard.module.css'
+import { commandsOf, startCommand } from './extensionCommands'
 import { extensionIcon } from './extensionIcons'
 import { offerUpdate, sourceStore } from './extensionSources'
 import {
@@ -54,6 +57,7 @@ export function ExtensionCard({ extension }: { extension: Extension }) {
       <p>{chooseWords(extension.description, language)}</p>
       <PermissionList manifest={extension} />
       <UpdateOffer identifier={identifier} />
+      <CommandList extension={extension} />
       <div className={styles.fold} inert={!isOpen}>
         <div className={styles.actions}>
           {extension.origin && <UpdateChoice extension={extension} />}
@@ -76,6 +80,28 @@ export function ExtensionCard({ extension }: { extension: Extension }) {
         </div>
       </div>
     </article>
+  )
+}
+
+function CommandList({ extension }: { extension: Extension }) {
+  const { language } = useWords()
+  const isFilmOpen = engineStore.use((engine) => engine.isRunning)
+  const commands = commandsOf(extension)
+  if (commands.length === 0 || !isFilmOpen) return null
+  return (
+    <div className={styles.commands}>
+      {commands.map((command) => (
+        <button
+          key={command.identifier}
+          type="button"
+          onClick={() => startCommand(extension, command)}
+        >
+          {createElement(extensionIcon(command.icon), { size: 16 })}
+          <span>{chooseWords(command.name, language)}</span>
+          {command.key && shownKeys(command.key).map((key) => <kbd key={key}>{key}</kbd>)}
+        </button>
+      ))}
+    </div>
   )
 }
 

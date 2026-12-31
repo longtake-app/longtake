@@ -63,6 +63,7 @@ pub fn run() {
             extensions::sources::commands::extension_updates,
             extensions::sources::commands::github_fetch,
             extensions::sources::commands::website_open,
+            extensions::subtitles::subtitles_keep,
             history::commands::history_forget,
             history::commands::history_list,
             settings::commands::settings_change,

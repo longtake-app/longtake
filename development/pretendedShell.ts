@@ -42,6 +42,8 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
     ...extension,
     files: ['index.html'],
     addresses: [],
+    overlay: null,
+    commands: [],
     website: null,
     folder: `C:\\Extensions\\${extension.identifier}`,
   })) as unknown as Extension[]

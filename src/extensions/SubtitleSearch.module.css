@@ -1,0 +1,36 @@
+.source {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.source > button:not(:first-child) {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: var(--radius-medium);
+  color: var(--ink-soft);
+}
+
+.source > button:not(:first-child):hover {
+  background: var(--surface-low);
+  color: var(--ink);
+}
+
+.source span {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.source small {
+  display: block;
+  color: var(--ink-faint);
+  font-size: var(--text-small);
+}
+
+.source p {
+  margin: 6px 0 0;
+}
