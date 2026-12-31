@@ -1,6 +1,6 @@
 # Opens the built program behind every other window with a folder of its own, takes pictures of it and closes it.
 # The page is asked through the debugging port of its web view, so the pointer and the keyboard stay free.
-param([string[]]$films = @(), [string]$steps = '', [string]$folder = 'data', [string]$build = 'debug')
+param([string[]]$films = @(), [string]$steps = '', [string]$folder = 'data', [string]$build = 'debug', [string]$installed = '')
 . (Join-Path $PSScriptRoot "windowCapture.ps1")
 $project = Split-Path $PSScriptRoot
 $work = Join-Path $PSScriptRoot 'work'
@@ -23,7 +23,9 @@ function Get-FrontProgram {
 $began = Get-Date
 $before = Get-FrontProgram
 $arguments = @('--ao=null') + ($films | ForEach-Object { "`"$_`"" })
-$program = Start-AppWindow (Join-Path $project "src-tauri\target\$build\longtake.exe") $arguments 1280 760
+# `-installed` names the folder of a copy that was put in, instead of one that was built here.
+$executable = if ($installed) { Join-Path $installed 'longtake.exe' } else { Join-Path $project "src-tauri\target\$build\longtake.exe" }
+$program = Start-AppWindow $executable $arguments 1280 760
 try {
     $opened = Get-FrontProgram
     if ($steps) { node (Join-Path $PSScriptRoot $steps) $script:handle }
