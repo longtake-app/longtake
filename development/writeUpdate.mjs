@@ -22,7 +22,9 @@ if (!installer) throw new Error(`there is no installer of ${version}`)
 const file = join(INSTALLERS, installer)
 const signer = join(PROJECT, 'node_modules/@tauri-apps/cli/tauri.js')
 // The key and its password come from the environment, so that no command line shows them.
-execFileSync(process.execPath, [signer, 'signer', 'sign', file], { stdio: 'ignore' })
+execFileSync(process.execPath, [signer, 'signer', 'sign', file], {
+  stdio: ['ignore', 'ignore', 'inherit'],
+})
 const signature = readFileSync(`${file}.sig`, 'utf8').trim()
 const address = `${repository}/releases/download/v${version}/${installer}`
 writeFileSync(join(INSTALLERS, 'update.json'), JSON.stringify({ version, address, signature }))
