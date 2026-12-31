@@ -1,15 +1,51 @@
 {
-  "source": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Spring_-_Blender_Open_Movie.webm",
   "width": 1280,
   "videoBitrate": "330k",
   "audioBitrate": "64k",
   "keyframeEverySeconds": 4,
   "stillEverySeconds": 2,
   "stillWidth": 320,
-  "covers": {
-    "caminandes": "Blender Foundation - Caminandes - Episode 3 - Llamigos - Koro and Oti share more food to eat at night.png",
-    "cosmos": "CosmosLaundromatYouTubeThumbnail.jpg",
-    "tears": "Tears of Steel frame 07 3f.jpg"
-  },
-  "coverWidth": 640
+  "coverWidth": 640,
+  "films": [
+    {
+      "name": "spring",
+      "title": "Spring (2019)",
+      "makers": "Andy Goralczyk, Blender Foundation",
+      "licence": "CC BY 4.0",
+      "licenceAddress": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://studio.blender.org/projects/spring/",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Spring_-_Blender_Open_Movie.webm",
+      "coverAt": 394
+    },
+    {
+      "name": "llama-drama",
+      "title": "Caminandes 1: Llama Drama (2013)",
+      "makers": "Pablo Vazquez, Beorn Leonard, Francesco Siddi",
+      "licence": "CC BY 3.0",
+      "licenceAddress": "https://creativecommons.org/licenses/by/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Caminandes-_Llama_Drama_-_Short_Movie.ogv",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Caminandes-_Llama_Drama_-_Short_Movie.ogv",
+      "coverAt": 30
+    },
+    {
+      "name": "gran-dillama",
+      "title": "Caminandes 2: Gran Dillama (2013)",
+      "makers": "Pablo Vazquez, Beorn Leonard, Francesco Siddi",
+      "licence": "CC BY-SA 3.0",
+      "licenceAddress": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://studio.blender.org/projects/caminandes-2/",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Caminandes_-_Gran_Dillama_-_Blender_Foundation%27s_new_Open_Movie.webm",
+      "coverAt": 40
+    },
+    {
+      "name": "llamigos",
+      "title": "Caminandes 3: Llamigos (2016)",
+      "makers": "Pablo Vazquez, Blender Foundation",
+      "licence": "CC BY 3.0",
+      "licenceAddress": "https://creativecommons.org/licenses/by/3.0/",
+      "page": "https://studio.blender.org/projects/caminandes-3/",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+      "coverAt": 60
+    }
+  ]
 }

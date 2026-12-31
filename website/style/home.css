@@ -83,9 +83,72 @@
   margin-top: 26px;
 }
 
-.try-words small {
+/* Who made the films: quiet, and in the same form for each. */
+.films {
+  display: grid;
+  align-items: baseline;
+  gap: 0 14px;
+  grid-template-columns: auto 1fr;
+  margin-top: 34px;
+}
+
+.films h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 640;
+}
+
+.films small {
   color: var(--soft);
+  font-size: 13.5px;
+}
+
+.films ul {
+  display: grid;
+  gap: 18px 26px;
   grid-column: 1 / -1;
+  grid-template-columns: repeat(4, 1fr);
+  padding-top: 16px;
+  margin-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.films li {
+  display: grid;
+  align-items: start;
+  gap: 12px;
+  grid-template-columns: 72px 1fr;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.films img {
+  width: 72px;
+  height: 46px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.films strong,
+.films span {
+  display: block;
+}
+
+.films strong {
+  font-weight: 600;
+}
+
+.films strong a {
+  text-decoration: none;
+}
+
+.films span {
+  color: var(--soft);
+}
+
+.films div > a {
+  color: var(--soft);
+  font-size: 12.5px;
 }
 
 .try-words h2 {

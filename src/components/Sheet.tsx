@@ -32,7 +32,7 @@ export function Sheet({ title, isShown, onClose, children }: Properties) {
           onPress={onClose}
         />
       </header>
-      {children}
+      <div className={styles.content}>{children}</div>
     </dialog>
   )
 }

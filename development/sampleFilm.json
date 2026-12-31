@@ -103,11 +103,10 @@
     }
   ],
   "queue": [
-    "Caminandes - Llamigos (2016)",
+    "Caminandes 1 - Llama Drama (2013)",
     "Spring (2019)",
-    "Cosmos Laundromat (2015)",
-    "Tears of Steel (2012)",
-    "Sintel (2010)"
+    "Caminandes 2 - Gran Dillama (2013)",
+    "Caminandes 3 - Llamigos (2016)"
   ],
   "properties": {
     "container-fps": 24,
@@ -170,6 +169,11 @@
       "version": "1.0.0",
       "author": "Longtake",
       "permissions": ["readPlayback", "controlPlayback", "storage"]
+    },
+    {
+      "identifier": "longtake.on-screen-clock",
+      "source": "shipped",
+      "isEnabled": false
     },
     {
       "identifier": "example.film-glow",
@@ -263,24 +267,38 @@
   ],
   "history": [
     {
-      "name": "Spring (2019)",
-      "share": 0.72,
-      "cover": "spring"
+      "film": "spring",
+      "share": 0.72
     },
     {
-      "name": "Caminandes - Llamigos (2016)",
-      "share": 0.35,
-      "cover": "caminandes"
+      "film": "gran-dillama",
+      "share": 0.35
     },
     {
-      "name": "Cosmos Laundromat (2015)",
-      "share": 0.12,
-      "cover": "cosmos"
+      "film": "llama-drama",
+      "share": 1
     },
     {
-      "name": "Tears of Steel (2012)",
-      "share": 1,
-      "cover": "tears"
+      "film": "llamigos",
+      "share": 0.12
     }
-  ]
+  ],
+  "others": [
+    {
+      "identifier": "llama-drama",
+      "title": "Caminandes 1 - Llama Drama (2013)",
+      "duration": 89.9
+    },
+    {
+      "identifier": "gran-dillama",
+      "title": "Caminandes 2 - Gran Dillama (2013)",
+      "duration": 146.1
+    },
+    {
+      "identifier": "llamigos",
+      "title": "Caminandes 3 - Llamigos (2016)",
+      "duration": 150.1
+    }
+  ],
+  "identifier": "spring"
 }

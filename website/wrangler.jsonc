@@ -1,0 +1,15 @@
+{
+  // The built website as it is: `npm run website:publish`. Code stands before the film only.
+  "name": "longtake-site",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "main": "server/film.mjs",
+  "assets": {
+    "directory": "output",
+    "binding": "ASSETS",
+    "run_worker_first": ["/try/film/*.webm"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "routes": [{ "pattern": "longtake.phu-space.com", "custom_domain": true }],
+}

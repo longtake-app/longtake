@@ -37,3 +37,19 @@ export function languageBooks(words) {
   })
   return books.join('\n')
 }
+
+/** Who made the films that are shown, and under which licence, as those licences ask for. */
+export function filmCredits() {
+  const credits = readData('website/film/film.json').films.map((film) => {
+    const cover = `/try/film/${film.name}/cover.jpg`
+    return `<li>
+      <img src="${cover}" width="640" height="360" alt="" loading="lazy" />
+      <div>
+        <strong><a href="${film.page}">${escape(film.title)}</a></strong>
+        <span>${escape(film.makers)}</span>
+        <a href="${film.licenceAddress}">${film.licence}</a>
+      </div>
+    </li>`
+  })
+  return credits.join('\n')
+}

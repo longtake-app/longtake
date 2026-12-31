@@ -1,6 +1,7 @@
 @media (max-width: 860px) {
   .home > section,
   .try-words,
+  .films ul,
   .watching,
   .shelf a {
     grid-template-columns: 1fr !important;

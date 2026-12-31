@@ -1,19 +1,19 @@
 import { marked } from 'marked'
 
 import { allLanguages, read, readData, site, write } from './files.mjs'
-import { extensionCards, languageBooks } from './lists.mjs'
+import { extensionCards, filmCredits, languageBooks } from './lists.mjs'
 import { escape, fill, link } from './template.mjs'
 
 const [head, foot] = [read('website/parts/head.html'), read('website/parts/foot.html')]
 const homeOf = (language) => (language === 'en' ? '/' : `/${language}/`)
 
-const mark = read('design/proposals/Longtake.svg')
+export const mark = read('design/proposals/Longtake.svg')
   .replace('<svg ', '<svg aria-hidden="true" ')
   .replaceAll('#1b3bd6', 'currentColor')
   .replace('viewBox="0 0 512 512"', 'viewBox="24 56 440 440"')
 
 /** The words of the program and of the website, English where a language has none yet. */
-function wordsOf(language) {
+export function wordsOf(language) {
   return {
     ...readData('languages/en.json'),
     ...readData(`languages/${language}.json`),
@@ -50,6 +50,7 @@ function valuesOf(language, path, words) {
     home: homeOf(language),
     path: `${homeOf(language)}${path}`,
     address: site.address,
+    contact: site.contact,
     size: site.downloadSize,
     alternates: places
       .map(({ code, place }) => {
@@ -63,6 +64,7 @@ function valuesOf(language, path, words) {
       .join(''),
     extensionCards: extensionCards(language, words),
     languageBooks: languageBooks(words),
+    filmCredits: filmCredits(),
   }
 }
 

@@ -74,6 +74,11 @@ button:disabled {
   width: 12px;
 }
 
+/* A question that is longer than the window: its bar keeps clear of the round corners. */
+dialog::-webkit-scrollbar-track {
+  margin-block: 24px;
+}
+
 ::-webkit-scrollbar-thumb {
   border: 4px solid transparent;
   border-radius: 99px;

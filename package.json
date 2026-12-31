@@ -9,11 +9,13 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node development/gatherLicences.mjs dist/licences.txt",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src development tests website/build website/script --max-warnings 0 && node development/checkStyleRules.mjs",
+    "lint": "eslint src development tests website/build website/server website/script --max-warnings 0 && node development/checkStyleRules.mjs",
     "test": "vitest run",
     "check": "node development/checkEverything.mjs",
     "tauri": "tauri",
     "website": "node website/build/index.mjs",
+    "website:publish": "npm run website && npx wrangler deploy --config website/wrangler.jsonc",
+    "website:cards": "node website/build/drawCards.mjs",
     "website:film": "node website/film/prepare.mjs"
   },
   "dependencies": {

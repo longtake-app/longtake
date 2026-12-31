@@ -1,11 +1,14 @@
 import shippedSettings from '../config/settings.json'
 import bookmarks from '../extensions/bookmarks/extension.json'
+import clock from '../extensions/on-screen-clock/extension.json'
 import sleepTimer from '../extensions/sleep-timer/extension.json'
 import type { Shell } from '../src/bridge/shellTypes'
 import type { Extension } from '../src/extensions/extensionTypes'
 import type { HistoryEntry } from '../src/welcome/historyStore'
 import { PretendedEngine } from './pretendedEngine'
 import sampleFilm from './sampleFilm.json'
+import { sampleFilms } from './sampleFilms'
+import { pretendedCast } from './pretendedCast'
 import { pretendedDownload, soon } from './pretendedNetwork'
 import { pretendedSources } from './pretendedSources'
 import { coverAddress, SampleFootage, stillAddress } from './sampleFootage'
@@ -14,19 +17,24 @@ type Values = Record<string, unknown>
 
 const ENGINE = 'C:\\Program Files\\mpv\\mpv.exe'
 const NEWEST_ENGINE = '0.42.0'
+/** On the website they lie beside the page, because `/extensions/` is a page of its own there. */
+const EXTENSIONS = import.meta.env.DEV ? '/extensions' : './extensions'
 const STEADY_SECONDS = 86400
 const PROGRAM_UPDATE = { installed: '0.1.0', newest: '0.2.0', isNewer: true }
 const nothing = async () => undefined
 
-const sampleHistory: HistoryEntry[] = sampleFilm.history.map(({ name, share, cover }) => ({
-  identifier: cover,
-  film: `D:\\Films\\${name}.mkv`,
-  title: `${name}.mkv`,
-  position: share * sampleFilm.duration,
-  duration: sampleFilm.duration,
-  isWatched: share === 1,
-  openedAt: 0,
-}))
+const sampleHistory: HistoryEntry[] = sampleFilm.history.map(({ film: identifier, share }) => {
+  const { title, file, duration } = sampleFilms.find((film) => film.identifier === identifier)!
+  return {
+    identifier,
+    film: file,
+    title: `${title}.mkv`,
+    position: share * duration,
+    duration,
+    isWatched: share === 1,
+    openedAt: 0,
+  }
+})
 
 /**
  * Stands in for the program when the page is opened in a browser. `?playing` begins with a film,
@@ -43,23 +51,28 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
   let extensions = sampleFilm.extensions.map((extension) => ({
     origin: null,
     updatesItself: false,
-    ...[bookmarks, sleepTimer].find((each) => each.identifier === extension.identifier),
-    ...extension,
     files: ['index.html'],
     addresses: [],
     overlay: null,
     commands: [],
     website: null,
+    ...[bookmarks, sleepTimer, clock].find((each) => each.identifier === extension.identifier),
+    ...extension,
     folder: `C:\\Extensions\\${extension.identifier}`,
   })) as unknown as Extension[]
+  const contents = new Map<unknown, unknown>()
 
   const sources = pretendedSources()
   let hasEngine = !wishes.has('missing')
   let engineVersion = '0.41.0'
   const answers: Record<string, (values: Values) => unknown> = {
     page_ready: () =>
-      wishes.has('playing') && engine.start(Number(wishes.get('playing') || sampleFilm.position)),
-    play_files: () => engine.start(),
+      wishes.has('playing') && engine.start(Number(wishes.get('playing')) || undefined),
+    play_files: ({ files }) => {
+      const [file] = files as string[]
+      const held = history.find(({ film }) => film === file)
+      engine.start(held && !held.isWatched ? held.position : undefined, file)
+    },
     play_again: () => engine.start(),
     stop_playing: () => engine.stop(),
     engine_command: ({ command }) => engine.answer(command as unknown[]),
@@ -103,12 +116,13 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
     extension_install: ({ source }) => (extensions = sources.install(extensions, source)),
     extension_remove: ({ identifier }) =>
       (extensions = extensions.filter((each) => each.identifier !== identifier)),
+    extension_storage_read: ({ identifier }) => contents.get(identifier) ?? {},
+    extension_storage_write: ({ identifier, content }) => void contents.set(identifier, content),
+    website_open: ({ address }) => void window.open(String(address), '_blank', 'noopener'),
+    program_update_restart: () => window.location.reload(),
     media_controls_show: () => undefined,
     cast_find: () => sampleFilm.televisions,
-    cast_begin: ({ wish }) => {
-      const { position } = wish as { position: number }
-      engine.listeners.get('cast-news')?.({ isPaused: false, isWaiting: false, position })
-    },
+    ...pretendedCast(engine),
     default_player_read: () => [{ ending: 'mkv', isOurs: wishes.has('default') }],
     fonts_list: () => sampleFilm.fonts,
     personal_shaders: ({ sets }) => sets,
@@ -116,10 +130,8 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
 
   function pictureAddress(path: string): string {
     const seconds = /seconds=([\d.]+)/.exec(path)?.[1]
-    if (seconds) return stillAddress(Number(seconds))
-    return path === 'history/spring'
-      ? stillAddress(sampleFilm.cover)
-      : coverAddress(path.replace('history/', ''))
+    if (seconds) return stillAddress(engine.film.identifier, Number(seconds))
+    return coverAddress(path.replace('history/', ''))
   }
 
   return {
@@ -130,15 +142,19 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
       return () => void engine.listeners.delete(event)
     },
     pictureAddress,
-    panelAddress: (path) => `/extensions/${path.replace('longtake.', '')}`,
+    panelAddress: (path) => `${EXTENSIONS}/${path.replace('longtake.', '')}`,
     chooseFiles: async () => [sampleFilm.file],
     window: {
       minimize: nothing,
       toggleMaximize: nothing,
       close: nothing,
       startDragging: nothing,
-      setFullscreen: nothing,
-      isFullscreen: async () => false,
+      setFullscreen: async (isFull) => {
+        // A browser may refuse it, and then the page stays as large as it is.
+        if (isFull) await document.documentElement.requestFullscreen().catch(nothing)
+        else if (document.fullscreenElement) await document.exitFullscreen()
+      },
+      isFullscreen: async () => document.fullscreenElement !== null,
       isMaximized: async () => false,
       setStaysOnTop: nothing,
       setTitle: nothing,

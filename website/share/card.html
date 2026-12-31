@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="{{language}}">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: Archivo;
+        src: url('/type/archivo.woff2');
+        font-stretch: 62% 125%;
+        font-weight: 100 900;
+      }
+
+      @font-face {
+        font-family: Anuphan;
+        src: url('/type/anuphan-thai.woff2');
+        font-weight: 100 700;
+        unicode-range: U+0E00-0E7F;
+      }
+
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+        background: #f5f2ec;
+        color: #15131c;
+        font-family: Archivo, Anuphan, sans-serif;
+      }
+
+      .line {
+        position: absolute;
+        inset: 0;
+      }
+
+      .brand {
+        position: absolute;
+        top: 52px;
+        left: 64px;
+        display: flex;
+        align-items: center;
+        color: #1b3bd6;
+        gap: 18px;
+      }
+
+      .brand svg {
+        width: 74px;
+        height: 74px;
+      }
+
+      .brand span {
+        color: #15131c;
+        font-size: 50px;
+        font-weight: 640;
+        letter-spacing: -0.03em;
+      }
+
+      .words {
+        position: absolute;
+        top: 172px;
+        left: 64px;
+        width: 428px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 61px;
+        font-stretch: 80%;
+        font-weight: 660;
+        letter-spacing: -0.025em;
+        line-height: 1.05;
+        text-wrap: balance;
+        white-space: pre-line;
+      }
+
+      :lang(th) h1 {
+        font-size: 52px;
+        letter-spacing: 0;
+        line-height: 1.32;
+      }
+
+      p {
+        width: 420px;
+        margin: 22px 0 0;
+        color: #575262;
+        font-size: 25px;
+        line-height: 1.4;
+      }
+
+      :lang(th) p {
+        width: 372px;
+      }
+
+      img {
+        position: absolute;
+        top: 92px;
+        left: 566px;
+        width: 760px;
+        border-radius: 16px;
+        box-shadow: 0 30px 70px rgb(21 19 28 / 0.34);
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="line" viewBox="0 0 1200 630" fill="none" stroke="#1b3bd6" stroke-width="16">
+      <path d="M26 -20V540q0 48 48 48H1220" />
+    </svg>
+    <div class="brand">{{mark}}<span>longtake</span></div>
+    <div class="words">
+      <h1>{{hero.line}}</h1>
+      <p>{{share.text}}</p>
+    </div>
+    <img src="/pictures/player.png" alt="" />
+  </body>
+</html>

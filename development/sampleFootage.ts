@@ -2,17 +2,17 @@
 const FILMS = import.meta.env.DEV ? '/website/film/ready' : './film'
 const SECONDS_BETWEEN_STILLS = 2
 
-export const coverAddress = (name: string) => `${FILMS}/${name}.jpg`
+export const coverAddress = (film: string) => `${FILMS}/${film}/cover.jpg`
 
-export const stillAddress = (seconds: number) =>
-  `${FILMS}/stills/${Math.round(seconds / SECONDS_BETWEEN_STILLS)}.jpg`
+export const stillAddress = (film: string, seconds: number) =>
+  `${FILMS}/${film}/stills/${Math.floor(seconds / SECONDS_BETWEEN_STILLS)}.jpg`
 
-/** Plays the open film "Spring" behind the page, where mpv draws in the program. */
+/** Plays the open films behind the page, where mpv draws in the program. */
 export class SampleFootage {
   private readonly film = document.createElement('video')
 
   constructor() {
-    Object.assign(this.film, { playsInline: true, loop: true, preload: 'auto' })
+    Object.assign(this.film, { playsInline: true, preload: 'auto', muted: true })
     Object.assign(this.film.style, {
       position: 'fixed',
       zIndex: '-1',
@@ -24,10 +24,9 @@ export class SampleFootage {
   }
 
   /** Browsers let a film begin by itself only without its sound. */
-  begin(position: number) {
-    this.film.src = `${FILMS}/film.webm`
-    this.film.poster = stillAddress(position)
-    this.film.muted = true
+  begin(film: string, position: number) {
+    this.film.src = `${FILMS}/${film}/film.webm`
+    this.film.poster = stillAddress(film, position)
     this.film.currentTime = position
     document.body.append(this.film)
     this.follow({ pause: false })
@@ -50,6 +49,10 @@ export class SampleFootage {
 
   seek(position: number) {
     this.film.currentTime = position
+  }
+
+  get hasEnded(): boolean {
+    return this.film.ended
   }
 
   /** Nothing before the film is there, so that the clock of the page goes on by itself. */

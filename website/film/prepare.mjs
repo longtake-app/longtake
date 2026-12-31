@@ -4,24 +4,30 @@
  */
 import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { setTimeout as pause } from 'node:timers/promises'
+import { extname, join } from 'node:path'
+import { setTimeout as rest } from 'node:timers/promises'
 import { promisify } from 'node:util'
 
 import film from './film.json' with { type: 'json' }
 
 const start = promisify(execFile)
 const FRAMES_PER_SECOND = 24
-const PAUSE_BETWEEN_REQUESTS = 5000
+const TOO_MANY = 429
 const ORIGINALS = join(import.meta.dirname, 'originals')
 const READY = join(import.meta.dirname, 'ready')
-const FILE_PAGE = 'https://commons.wikimedia.org/wiki/Special:FilePath/'
 const headers = { 'User-Agent': 'longtake-website/1.0' }
 
-async function fetchOnce(address, name) {
+async function fetchOnce(address, name, tries = 3) {
   const file = join(ORIGINALS, name)
   if (existsSync(file)) return file
   const answer = await fetch(address, { headers })
+  const patience = Number(answer.headers.get('retry-after'))
+  if (answer.status === TOO_MANY && patience > 0 && tries > 1) {
+    console.log(`the archive wants a rest of ${patience} seconds`)
+    await answer.body?.cancel()
+    await rest((patience + 5) * 1000)
+    return fetchOnce(address, name, tries - 1)
+  }
   if (!answer.ok) throw new Error(`${address} answered ${answer.status}`)
   writeFileSync(file, Buffer.from(await answer.arrayBuffer()))
   return file
@@ -29,31 +35,37 @@ async function fetchOnce(address, name) {
 
 const convert = (options) => start('ffmpeg', ['-v', 'error', '-y', ...options])
 
-const makeFilm = (original) => {
+const makeFilm = (original, folder) => {
   const every = String(film.keyframeEverySeconds * FRAMES_PER_SECOND)
   const picture = ['-vf', `scale=${film.width}:-2`, '-c:v', 'libsvtav1', '-preset', '6']
   const rate = ['-b:v', film.videoBitrate, '-g', every, '-svtav1-params', 'film-grain=6:lp=6']
   const sound = ['-c:a', 'libopus', '-b:a', film.audioBitrate, '-ac', '2']
-  return convert(['-i', original, ...picture, ...rate, ...sound, join(READY, 'film.webm')])
+  return convert(['-i', original, ...picture, ...rate, ...sound, join(folder, 'film.webm')])
 }
 
-const makeStills = (original) => {
+const makeStills = (original, folder) => {
   const picture = `fps=1/${film.stillEverySeconds},scale=${film.stillWidth}:-2`
-  const names = join(READY, 'stills', '%d.jpg')
+  const names = join(folder, 'stills', '%d.jpg')
   return convert(['-i', original, '-vf', picture, '-start_number', '0', '-q:v', '5', names])
 }
 
-async function makeCover([name, title]) {
-  const original = await fetchOnce(FILE_PAGE + encodeURIComponent(title), `cover-${name}`)
-  await pause(PAUSE_BETWEEN_REQUESTS)
+const makeCover = (original, folder, second) => {
   const size = ['-vf', `scale=${film.coverWidth}:-2`, '-q:v', '4', '-frames:v', '1']
-  await convert(['-i', original, ...size, join(READY, `${name}.jpg`)])
+  return convert(['-ss', String(second), '-i', original, ...size, join(folder, 'cover.jpg')])
+}
+
+async function prepare({ name, source, coverAt }) {
+  const folder = join(READY, name)
+  if (existsSync(join(folder, 'film.webm'))) return
+  mkdirSync(join(folder, 'stills'), { recursive: true })
+  const original = await fetchOnce(source, `${name}${extname(source)}`)
+  await Promise.all([makeStills(original, folder), makeCover(original, folder, coverAt)])
+  // Last, because it says that all of this film is there.
+  await makeFilm(original, folder)
+  console.log(`${name} is ready`)
 }
 
 mkdirSync(ORIGINALS, { recursive: true })
-mkdirSync(join(READY, 'stills'), { recursive: true })
-const original = await fetchOnce(film.source, 'spring.webm')
 // One after the other: the archive refuses those who ask for much at once.
-for (const cover of Object.entries(film.covers)) await makeCover(cover)
-await Promise.all([makeFilm(original), makeStills(original)])
+for (const each of film.films) await prepare(each)
 console.log(`the films are in ${READY}`)

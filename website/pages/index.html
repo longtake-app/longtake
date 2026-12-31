@@ -25,16 +25,14 @@
       <h2>{{try.title}}</h2>
       <p>{{try.text}}</p>
       <a href="/try/?playing&amp;language={{language}}" target="_blank">{{try.larger}}</a>
-      <small>
-        {{try.credit.film}} ©
-        <a href="https://studio.blender.org/films/spring/">Blender Foundation</a>,
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-        {{try.credit.pictures}} Caminandes: Llamigos,
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; Cosmos Laundromat,
-        Tears of Steel, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. ©
-        Blender Foundation.
-      </small>
     </div>
+    <aside class="films">
+      <h3>{{try.credit.title}}</h3>
+      <small>{{try.credit.note}}</small>
+      <ul>
+        {{filmCredits}}
+      </ul>
+    </aside>
   </section>
 
   <section class="engine">

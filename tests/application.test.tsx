@@ -52,7 +52,7 @@ afterEach(() => {
 
 describe('the window', () => {
   it('begins with what was watched, and a press goes on with it', async () => {
-    fireEvent.click(await screen.findByRole('button', { name: /Cosmos Laundromat/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /Gran Dillama/ }))
     expect(button(/^Pause/)).toBeTruthy()
   })
 

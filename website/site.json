@@ -33,9 +33,16 @@
     "docs/pictures": "pictures",
     "design/icon.svg": "icon.svg",
     "node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2": "type/archivo.woff2",
-    "node_modules/@fontsource-variable/anuphan/files/anuphan-thai-wght-normal.woff2": "type/anuphan-thai.woff2"
+    "node_modules/@fontsource-variable/anuphan/files/anuphan-thai-wght-normal.woff2": "type/anuphan-thai.woff2",
+    "website/headers.txt": "_headers",
+    "website/share/en.png": "share/en.png",
+    "website/share/th.png": "share/th.png",
+    "src-tauri/icons/icon.ico": "favicon.ico"
   },
   "film": {
-    "website/film/ready": "try/film"
-  }
+    "website/film/ready": "try/film",
+    "extensions": "try/extensions",
+    "extension-host": "host"
+  },
+  "contact": "longtake@phu-space.com"
 }
