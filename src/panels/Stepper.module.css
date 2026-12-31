@@ -29,5 +29,5 @@
 }
 
 .stepper .value[data-changed='true'] {
-  color: var(--accent);
+  color: var(--accent-text);
 }

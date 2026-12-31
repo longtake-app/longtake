@@ -43,7 +43,7 @@ export function CastPanel() {
           {`${say('cast.failed')}: ${problem}`}
         </p>
       )}
-      <Button icon={RefreshCw} isDisabled={isSearching} onPress={() => void findTelevisions()}>
+      <Button icon={RefreshCw} isWorking={isSearching} onPress={() => void findTelevisions()}>
         {say(isSearching ? 'cast.searching' : 'cast.search')}
       </Button>
       <p className={styles.note}>{say('cast.firewall')}</p>

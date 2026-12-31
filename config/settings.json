@@ -20,6 +20,8 @@
   "matchesHdrToScreen": true,
   "checksUpdates": false,
   "updatesEngineItself": false,
+  "updatesProgramItself": false,
+  "updateChannel": "stable",
   "updatesCheckedAt": 0,
   "subtitleStyle": {},
   "extensions": {}

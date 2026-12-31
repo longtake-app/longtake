@@ -6,6 +6,7 @@ import type { Extension } from '../src/extensions/extensionTypes'
 import type { HistoryEntry } from '../src/welcome/historyStore'
 import { PretendedEngine } from './pretendedEngine'
 import sampleFilm from './sampleFilm.json'
+import { pretendedDownload, soon } from './pretendedNetwork'
 import { pretendedSources } from './pretendedSources'
 import { coverAddress, SampleFootage, stillAddress } from './sampleFootage'
 
@@ -14,6 +15,7 @@ type Values = Record<string, unknown>
 const ENGINE = 'C:\\Program Files\\mpv\\mpv.exe'
 const NEWEST_ENGINE = '0.42.0'
 const STEADY_SECONDS = 86400
+const PROGRAM_UPDATE = { installed: '0.1.0', newest: '0.2.0', isNewer: true }
 const nothing = async () => undefined
 
 const sampleHistory: HistoryEntry[] = sampleFilm.history.map(({ name, share, cover }) => ({
@@ -64,6 +66,7 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
     settings_change: ({ changes }) => (settings = { ...settings, ...(changes as Values) }),
     program_facts: () => ({
       version: '0.1.0',
+      renewsItself: true,
       engine: wishes.has('missing') ? null : ENGINE,
       readsWebsites: true,
       panelShader: null,
@@ -90,7 +93,9 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
       isNewer: engineVersion !== NEWEST_ENGINE,
       canInstall: true,
     }),
-    engine_update_install: () => void (engineVersion = NEWEST_ENGINE),
+    engine_update_install: () => soon(() => void (engineVersion = NEWEST_ENGINE)),
+    program_update_look: () => soon(() => PROGRAM_UPDATE),
+    program_update_fetch: () => pretendedDownload(engine),
     extension_inspect: () => ({ ...extensions[0], identifier: 'example.new' }),
     ...sources.answers,
     extension_install: ({ source }) => (extensions = sources.install(extensions, source)),

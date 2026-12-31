@@ -23,6 +23,7 @@ filters work as they do in mpv. Longtake provides the interface around it.
 - **Web addresses**, opened from a field or pasted anywhere. Video websites require yt-dlp.
 - **Extensions** from a reviewed list, a GitHub address or a folder. Each one states its permissions
   before it is installed.
+- **Automatic updates** if you want them, from a stable or a beta channel.
 - **12 themes**, and panels that are solid, transparent or frosted.
 - **38 languages.** 36 of them are machine translations that need review:
   [docs/TRANSLATING.md](docs/TRANSLATING.md).

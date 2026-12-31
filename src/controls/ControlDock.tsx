@@ -37,6 +37,9 @@ const panels: { name: PanelName; icon: LucideIcon; label: WordName }[] = [
   { name: 'settings', icon: Settings, label: 'control.settings' },
 ]
 
+/** Left out where the dock is narrow: every open panel leads to them. */
+const SPARE: PanelName[] = ['cast', 'extensions']
+
 export function ControlDock() {
   return (
     <div className={styles.dock}>
@@ -89,13 +92,15 @@ function PlayingButtons() {
       />
       {hasQueue && (
         <>
-          <IconButton
-            icon={SkipBack}
-            label={say('control.previousFilm')}
-            action="previousFilm"
-            isDisabled={isFirst}
-            onPress={() => void playback.previousFilm()}
-          />
+          <span className={styles.spare}>
+            <IconButton
+              icon={SkipBack}
+              label={say('control.previousFilm')}
+              action="previousFilm"
+              isDisabled={isFirst}
+              onPress={() => void playback.previousFilm()}
+            />
+          </span>
           <IconButton
             icon={SkipForward}
             label={say('control.nextFilm')}
@@ -117,13 +122,14 @@ function PanelButtons() {
   return (
     <div className={styles.group}>
       {panels.map(({ name, icon, label }) => (
-        <IconButton
-          key={name}
-          icon={icon}
-          label={say(label)}
-          isOn={openPanel === name || (name === 'cast' && isCasting)}
-          onPress={() => togglePanel(name)}
-        />
+        <span key={name} className={SPARE.includes(name) ? styles.spare : styles.kept}>
+          <IconButton
+            icon={icon}
+            label={say(label)}
+            isOn={openPanel === name || (name === 'cast' && isCasting)}
+            onPress={() => togglePanel(name)}
+          />
+        </span>
       ))}
       <IconButton
         icon={isFullscreen ? Minimize : Maximize}

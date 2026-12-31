@@ -36,7 +36,7 @@ export function AddressField(properties: AddressFieldProperties) {
         placeholder={placeholder}
         onChange={(event) => setText(event.target.value)}
       />
-      <Button icon={icon} isDisabled={isWorking || !address} onPress={() => give()}>
+      <Button icon={icon} isWorking={isWorking} isDisabled={!address} onPress={() => give()}>
         {buttonText}
       </Button>
     </form>

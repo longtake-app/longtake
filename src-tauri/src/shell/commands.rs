@@ -11,12 +11,14 @@ use super::playing;
 use crate::configuration::{shipped, FileKinds};
 use crate::engine::controller::Controller;
 use crate::engine::{configuration as engine_configuration, locate};
+use crate::renewal;
 use crate::settings::Settings;
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ProgramFacts {
     version: String,
+    renews_itself: bool,
     engine: Option<PathBuf>,
     personal_configuration: Option<PathBuf>,
     panel_shader: PathBuf,
@@ -34,6 +36,7 @@ pub fn program_facts(
     ProgramFacts {
         reads_websites: locate::reads_websites(engine.as_deref(), engine_configuration::shipped()),
         version: app.package_info().version.to_string(),
+        renews_itself: renewal::is_possible(),
         engine,
         personal_configuration: places.personal_configuration(&settings),
         panel_shader: places.panel_shader(),

@@ -1,0 +1,43 @@
+# A tag such as v0.2.0 or v0.2.0-beta.1 becomes a release that installed copies find by themselves.
+# Needs the secrets TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - run: cargo install cargo-audit --locked
+      - run: npm ci
+      - name: The tag is the version of the program
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./src-tauri/tauri.conf.json').version")"
+      - run: npm run check
+      - run: npx tauri build
+      - name: Sign, and say what is new
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: node development/writeUpdate.mjs "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd src-tauri/target/release/bundle/nsis
+          kind=$([[ "$GITHUB_REF_NAME" == *-* ]] && echo --prerelease || echo --latest)
+          gh release create "$GITHUB_REF_NAME" ./*-setup.exe update.json --generate-notes "$kind"
+          # Those on the beta channel get every version, so that they are never left on an old one.
+          gh release view beta-channel >/dev/null 2>&1 ||
+            gh release create beta-channel --prerelease --title "Beta channel" --notes "Read by Longtake."
+          gh release upload beta-channel update.json --clobber

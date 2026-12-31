@@ -41,7 +41,7 @@ function SourceSearch({ source }: { source: Extension }) {
     <div className={styles.source}>
       <Button
         icon={Search}
-        isDisabled={isWorking}
+        isWorking={isWorking}
         onPress={() => void work(async () => setFound(await searchSubtitles(source, language)))}
       >
         {isWorking ? say('found.searching') : say('found.search', { name })}

@@ -11,6 +11,7 @@ import { readExtensions } from './extensions/extensionStore'
 import { readProgramFacts } from './settings/programStore'
 import { loadLanguage } from './language/words'
 import { careForUpdates } from './settings/careForUpdates'
+import { followProgramUpdate } from './settings/programUpdate'
 import { readSettings } from './settings/settingsStore'
 import './styles/tokens.css'
 import './styles/base.css'
@@ -18,6 +19,7 @@ import './styles/base.css'
 async function begin() {
   await connectShell()
   await followEngine()
+  await followProgramUpdate()
   await followScreen()
   await followCast()
   await Promise.all([readSettings(), readProgramFacts(), readExtensions()])

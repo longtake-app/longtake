@@ -6,6 +6,7 @@ mod engine;
 mod extensions;
 mod history;
 mod preview;
+mod renewal;
 mod settings;
 mod shell;
 mod storage;
@@ -19,6 +20,7 @@ use engine::opening::Opening;
 use extensions::registry;
 use history::keeper::History;
 use preview::maker::Previews;
+use renewal::Renewal;
 use settings::Settings;
 use shell::media_controls::{self, MediaControls};
 use shell::places::ProgramPlaces;
@@ -38,6 +40,7 @@ pub fn run() {
         .manage(MediaControls::default())
         .manage(Caster::default())
         .manage(Televisions::default())
+        .manage(Renewal::default())
         .invoke_handler(tauri::generate_handler![
             cast::commands::cast_begin,
             cast::commands::cast_find,
@@ -66,6 +69,9 @@ pub fn run() {
             extensions::subtitles::subtitles_keep,
             history::commands::history_forget,
             history::commands::history_list,
+            renewal::commands::program_update_fetch,
+            renewal::commands::program_update_look,
+            renewal::commands::program_update_restart,
             settings::commands::settings_change,
             settings::commands::settings_read,
             shell::commands::page_ready,

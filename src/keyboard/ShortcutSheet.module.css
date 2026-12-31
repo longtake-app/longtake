@@ -10,7 +10,7 @@
 
 .groups h3 {
   margin-bottom: 4px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 13px;
   font-weight: 600;
 }

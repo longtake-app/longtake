@@ -78,7 +78,7 @@
   "privacy.text": "Longtake collects nothing. It has no accounts, no analytics and no advertising. Your viewing history and settings stay on your PC, in the folder of the program.",
   "privacy.network": "When Longtake uses the internet",
   "privacy.network1": "When you play a video from a web address, it connects to that address.",
-  "privacy.network2": "When you browse, install or update extensions, it connects to GitHub.",
+  "privacy.network2": "When you browse or install extensions, or check for updates, it connects to GitHub. Automatic checks are off until you turn them on.",
   "privacy.network3": "When you cast, it connects to the device you selected on your own network.",
   "privacy.network4": "An extension can connect only to the addresses it listed before installation. mpv scripts are not limited in this way.",
   "privacy.site": "This website",

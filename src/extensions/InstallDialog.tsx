@@ -15,6 +15,7 @@ export function InstallDialog({ candidate }: { candidate: Candidate }) {
   const [problem, setProblem] = useState<string | null>(null)
   const { source, manifest } = candidate
   const isFetching = sourceStore.use((sources) => sources.fetching) !== null
+  const [isAdding, setIsAdding] = useState(false)
   const name = chooseWords(manifest.name, language)
   const isScript = manifest.kind === 'script'
   const asksForNothing = manifest.kind === 'panel' && manifest.permissions.length === 0
@@ -26,11 +27,13 @@ export function InstallDialog({ candidate }: { candidate: Candidate }) {
   }, [])
 
   async function add() {
+    setIsAdding(true)
     try {
       await installExtension(source, manifest.identifier)
       closeCandidate()
     } catch (reason) {
       setProblem(String(reason))
+      setIsAdding(false)
     }
   }
 
@@ -63,7 +66,7 @@ export function InstallDialog({ candidate }: { candidate: Candidate }) {
         <Button look="quiet" onPress={() => dialog.current?.close()}>
           {say('extensions.askCancel')}
         </Button>
-        <Button look="main" isDisabled={isFetching} onPress={() => void add()}>
+        <Button look="main" isWorking={isFetching || isAdding} hasFailed onPress={() => void add()}>
           {say(earlier ? 'extensions.askReplaceNow' : 'extensions.askAdd')}
         </Button>
       </div>

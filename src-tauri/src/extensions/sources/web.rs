@@ -1,5 +1,6 @@
 //! The only way out to the network, and only when the person pressed something that needs it.
 
+use std::io::Read;
 use std::time::Duration;
 
 use serde::Deserialize;
@@ -7,6 +8,8 @@ use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
 use ureq::{Agent, Error};
 
 use crate::configuration::shipped;
+
+const PIECE_BYTES: usize = 64 * 1024;
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -34,6 +37,11 @@ impl From<Problem> for String {
 }
 
 pub fn fetch(address: &str) -> Result<Vec<u8>, Problem> {
+    fetch_telling(address, |_| ())
+}
+
+/// The same, and tells with every piece which share of the whole is there.
+pub fn fetch_telling(address: &str, tell: impl Fn(f64)) -> Result<Vec<u8>, Problem> {
     let configuration = &shipped().web;
     if !is_known(address) {
         return Err(Problem::Other(format!("\"{address}\" is not a place to fetch from")));
@@ -50,8 +58,20 @@ pub fn fetch(address: &str) -> Result<Vec<u8>, Problem> {
         .build()
         .into();
     let mut answer = client.get(address).call().map_err(explain)?;
-    let body = answer.body_mut().with_config().limit(configuration.largest_bytes);
-    body.read_to_vec().map_err(explain)
+    let whole = answer.body().content_length().filter(|length| *length > 0);
+    let mut body = answer.body_mut().with_config().limit(configuration.largest_bytes).reader();
+    let (mut fetched, mut piece) = (Vec::new(), vec![0; PIECE_BYTES]);
+    loop {
+        let length =
+            body.read(&mut piece).map_err(|problem| Problem::Other(problem.to_string()))?;
+        if length == 0 {
+            return Ok(fetched);
+        }
+        fetched.extend_from_slice(&piece[..length]);
+        if let Some(whole) = whole {
+            tell(fetched.len() as f64 / whole as f64);
+        }
+    }
 }
 
 fn explain(problem: Error) -> Problem {

@@ -36,7 +36,7 @@
   width: 20px;
   flex: none;
   place-items: center;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .words {

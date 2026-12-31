@@ -1,6 +1,7 @@
-import { Check, Download, ExternalLink } from 'lucide-react'
+import { Download, ExternalLink } from 'lucide-react'
 
 import { Button } from '../components/Button'
+import { DrawnCheck } from '../components/DrawnCheck'
 import { IconButton } from '../components/IconButton'
 import { chooseWords, useWords } from '../language/words'
 import styles from './ExtensionCard.module.css'
@@ -42,13 +43,13 @@ export function ListedCard({ entry: { manifest, licence } }: { entry: CatalogueE
         <PermissionList manifest={manifest} />
         {isNewest ? (
           <span className={styles.held}>
-            <Check size={16} strokeWidth={2.4} />
+            <DrawnCheck size={16} />
             {say('discover.held')}
           </span>
         ) : (
           <Button
             icon={Download}
-            isDisabled={isFetching}
+            isWorking={isFetching}
             onPress={() => void offerListed(identifier)}
           >
             {say(isFetching ? 'discover.fetching' : addOrUpdate)}

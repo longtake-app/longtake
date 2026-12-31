@@ -41,6 +41,10 @@
   "volumeSaveMilliseconds": 600,
   "aspects": ["-1", "16:9", "4:3", "2.35:1", "1:1"],
   "neverForwardedKeys": ["q", "Q", "Ctrl+c", "Ctrl+w", "ESC", "TAB", "Ctrl+v", "Ctrl+V"],
+  "work": {
+    "shortestMilliseconds": 650,
+    "doneMilliseconds": 1300
+  },
   "opening": {
     "drawMilliseconds": 760,
     "revealMilliseconds": 620

@@ -3,6 +3,8 @@ import { createStore } from '../state/createStore'
 
 export interface ProgramFacts {
   version: string
+  /** It was installed, so a new version of it can be put in. */
+  renewsItself: boolean
   engine: string | null
   personalConfiguration: string | null
   /** Lets mpv blur the film behind an open panel. */
@@ -14,6 +16,7 @@ export interface ProgramFacts {
 
 export const programStore = createStore<ProgramFacts & { isKnown: boolean }>({
   version: '',
+  renewsItself: false,
   engine: null,
   personalConfiguration: null,
   panelShader: null,

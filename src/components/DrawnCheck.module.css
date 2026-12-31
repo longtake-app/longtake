@@ -1,0 +1,19 @@
+.check path {
+  fill: none;
+  animation: draw 380ms var(--ease-out) both;
+  stroke: currentcolor;
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+
+:root[data-motion='reduced'] .check path {
+  animation: none;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

@@ -5,6 +5,8 @@ import { shell } from '../src/bridge/shell'
 import { markStopped } from '../src/engine/engineStore'
 import { extensionStore, readExtensions, setUpdatesItself } from '../src/extensions/extensionStore'
 import { careForUpdates, wantsNoMore } from '../src/settings/careForUpdates'
+import { readProgramFacts } from '../src/settings/programStore'
+import { programUpdateStore } from '../src/settings/programUpdate'
 import { changeSettings } from '../src/settings/settingsStore'
 import { pretend } from './support/pretend'
 
@@ -26,7 +28,13 @@ beforeEach(async () => {
     asked.push(command)
     return invoke(command, values)
   })
-  await changeSettings({ checksUpdates: false, updatesEngineItself: false, updatesCheckedAt: 0 })
+  await changeSettings({
+    checksUpdates: false,
+    updatesEngineItself: false,
+    updatesProgramItself: false,
+    updatesCheckedAt: 0,
+  })
+  await readProgramFacts()
   await readExtensions()
   asked.length = 0
 })
@@ -47,6 +55,19 @@ describe('updates by themselves', () => {
     expect(asked).toEqual([])
     await careForUpdates(now + DAY + 1)
     expect(asked).toContain('extension_updates')
+  })
+
+  it('fetch a new version of the program only where that was ticked', async () => {
+    await changeSettings({ checksUpdates: true })
+    await careForUpdates(now)
+    expect(asked).toContain('program_update_look')
+    expect(asked).not.toContain('program_update_fetch')
+    await changeSettings({ updatesProgramItself: true })
+    await careForUpdates(now + DAY + 1)
+    expect(asked).toContain('program_update_fetch')
+    expect(programUpdateStore.read()).toMatchObject({ isReady: true, problem: null })
+    // It is put in when the window is closed, and never in the middle of a film.
+    expect(asked).not.toContain('program_update_restart')
   })
 
   it('only tell of what is new when looking is all that was ticked', async () => {

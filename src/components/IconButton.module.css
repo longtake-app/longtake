@@ -38,7 +38,7 @@
 
 .on {
   background: color-mix(in oklch, var(--accent) 18%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .on:hover:not(:disabled) {

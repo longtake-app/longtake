@@ -131,7 +131,7 @@ function UpdateOffer({ identifier }: { identifier: string }) {
   return (
     <div className={styles.update}>
       <span>{say('updates.version', { version })}</span>
-      <Button icon={Download} isDisabled={isFetching} onPress={() => void offerUpdate(identifier)}>
+      <Button icon={Download} isWorking={isFetching} onPress={() => void offerUpdate(identifier)}>
         {say(isFetching ? 'discover.fetching' : 'extensions.update')}
       </Button>
     </div>

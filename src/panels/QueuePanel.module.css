@@ -47,7 +47,7 @@
 
 .entry[aria-current='true'] {
   background: color-mix(in oklch, var(--accent) 12%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 560;
 }
 

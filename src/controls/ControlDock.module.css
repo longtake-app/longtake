@@ -75,7 +75,7 @@
 .marks span[data-kind='hdr'],
 .marks span[data-kind='madeHdr'] {
   border-color: color-mix(in oklch, var(--accent) 50%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .speed {
@@ -97,7 +97,7 @@
 }
 
 .speedChanged {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .speedList {
@@ -141,13 +141,25 @@
 }
 
 .speedList button[aria-pressed='true'] {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* In a small window the less needed things leave first. */
 @container (max-width: 860px) {
   .marks,
   .volumeSlider {
+    display: none;
+  }
+}
+
+/* What is left out here is one press away in every open panel, or on the keyboard. */
+.kept,
+.spare {
+  display: contents;
+}
+
+@container (max-width: 620px) {
+  .spare {
     display: none;
   }
 }

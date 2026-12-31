@@ -7,6 +7,7 @@ use crate::cast::conversation::Order;
 use crate::configuration::shipped;
 use crate::engine::controller::Controller;
 use crate::preview::maker::Previews;
+use crate::renewal::Renewal;
 use crate::settings::Settings;
 use crate::shell::appearance;
 
@@ -40,14 +41,15 @@ pub fn build(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     window.on_window_event(move |event| {
         if let WindowEvent::CloseRequested { api, .. } = event {
             api.prevent_close();
-            leave(handle.clone());
+            leave(handle.clone(), false);
         }
     });
     Ok(window)
 }
 
-/// The window is gone at once; what is to be remembered is written behind it.
-fn leave(app: AppHandle) {
+/// The window is gone at once; what is to be remembered is written behind it, and a new version
+/// that waits is put in.
+pub fn leave(app: AppHandle, starts_again: bool) {
     if let Some(window) = app.get_webview_window(MAIN) {
         let _ = window.hide();
     }
@@ -55,6 +57,7 @@ fn leave(app: AppHandle) {
         app.state::<Caster>().order(Order::Stop);
         app.state::<Previews>().rest().await;
         app.state::<Controller>().stop(&app).await;
+        app.state::<Renewal>().finish(starts_again);
         app.exit(0);
     });
 }

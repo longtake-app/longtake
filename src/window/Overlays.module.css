@@ -9,7 +9,7 @@
   border: 3px solid var(--accent);
   border-radius: 10px;
   background: color-mix(in srgb, var(--backdrop) 82%, transparent);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 22px;
   font-weight: 600;
   inset: 0;

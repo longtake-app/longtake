@@ -4,6 +4,7 @@ import { Button } from '../components/Button'
 import { useWords } from '../language/words'
 import { PanelRow, PanelSection } from '../panels/PanelSection'
 import { engineUpdateStore, installEngine, lookForEngine } from './engineUpdate'
+import { ProgramUpdateRows } from './ProgramUpdateRows'
 import { SettingSwitch } from './SettingSwitch'
 import styles from './SettingsPanel.module.css'
 
@@ -13,6 +14,7 @@ export function UpdateSection() {
   return (
     <PanelSection title={say('updates.title')}>
       <SettingSwitch name="checksUpdates" label="updates.daily" hint="updates.dailyHint" />
+      <ProgramUpdateRows />
       <EngineRow />
       {found?.canInstall !== false && (
         <SettingSwitch
@@ -43,7 +45,8 @@ function EngineRow() {
       >
         <Button
           icon={canUpdate ? Download : RefreshCw}
-          isDisabled={isWorking}
+          isWorking={isWorking}
+          hasFailed={problem !== null}
           onPress={() => void (canUpdate ? installEngine() : lookForEngine())}
         >
           {isWorking ? working : usual}

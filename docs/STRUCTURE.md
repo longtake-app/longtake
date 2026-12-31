@@ -22,6 +22,7 @@ testing/          runs of the real program with the real mpv
 | `extensions`          | reads, installs and removes extensions, serves panels with their own rules; `sources` fetches them |
 | `history`             | remembers what was watched and where it stopped                                                    |
 | `preview`             | makes the pictures of the seek bar with a second mpv that has no window                            |
+| `renewal`             | new versions of the program itself: fetched, proven, put in at the end                             |
 | `settings`, `storage` | the person's choices, and files that are written whole or not at all                               |
 | `shell`               | the window, the screen it is on, files that are opened, places on the disk                         |
 

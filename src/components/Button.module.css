@@ -1,4 +1,9 @@
+/* What flows into a button while it works, and the letters on it. */
 .button {
+  --work-colour: var(--accent);
+  --work-ink: var(--accent-ink);
+
+  position: relative;
   display: inline-flex;
   min-height: 42px;
   align-items: center;
@@ -17,11 +22,13 @@
   transform: scale(0.97);
 }
 
-.button:disabled {
+.button:disabled:not([data-phase='working']) {
   opacity: 0.5;
 }
 
 .main {
+  --work-colour: color-mix(in oklch, var(--accent) 72%, var(--accent-ink));
+
   background: var(--accent);
   color: var(--accent-ink);
 }
@@ -50,4 +57,11 @@
 .danger {
   background: color-mix(in oklch, var(--danger) 22%, transparent);
   color: var(--danger);
+}
+
+/* As wide with one digit as with three. */
+.share {
+  min-width: 4ch;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
 }

@@ -1,0 +1,10 @@
+{
+  "publicKey": null,
+  "channels": {
+    "stable": "https://github.com/longtake-app/longtake/releases/latest/download/update.json",
+    "beta": "https://github.com/longtake-app/longtake/releases/download/beta-channel/update.json"
+  },
+  "quietArguments": ["/S", "/UPDATE"],
+  "startAgainArgument": "/R",
+  "uninstaller": "uninstall.exe"
+}

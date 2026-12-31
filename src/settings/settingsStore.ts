@@ -26,6 +26,8 @@ export interface Settings {
   matchesHdrToScreen: boolean
   checksUpdates: boolean
   updatesEngineItself: boolean
+  updatesProgramItself: boolean
+  updateChannel: 'stable' | 'beta'
   /** In milliseconds since 1970. */
   updatesCheckedAt: number
   /** What was changed of the look of subtitles. The rest is as mpv.conf says. */

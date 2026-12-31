@@ -68,7 +68,7 @@ function UpdateCheck() {
       <Button
         icon={RefreshCw}
         look="quiet"
-        isDisabled={isChecking}
+        isWorking={isChecking}
         onPress={() => void checkUpdates()}
       >
         {say(isChecking ? 'updates.checking' : 'updates.check')}
