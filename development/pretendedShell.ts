@@ -1,4 +1,5 @@
 import shippedSettings from '../config/settings.json'
+import { version } from '../package.json'
 import bookmarks from '../extensions/bookmarks/extension.json'
 import clock from '../extensions/on-screen-clock/extension.json'
 import sleepTimer from '../extensions/sleep-timer/extension.json'
@@ -20,7 +21,7 @@ const NEWEST_ENGINE = '0.42.0'
 /** On the website they lie beside the page, because `/extensions/` is a page of its own there. */
 const EXTENSIONS = import.meta.env.DEV ? '/extensions' : './extensions'
 const STEADY_SECONDS = 86400
-const PROGRAM_UPDATE = { installed: '0.1.0', newest: '0.2.0', isNewer: true }
+const PROGRAM_UPDATE = { installed: version, newest: '1.0.0', isNewer: true }
 const nothing = async () => undefined
 
 const sampleHistory: HistoryEntry[] = sampleFilm.history.map(({ film: identifier, share }) => {
@@ -79,7 +80,7 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
     settings_read: () => settings,
     settings_change: ({ changes }) => (settings = { ...settings, ...(changes as Values) }),
     program_facts: () => ({
-      version: '0.1.0',
+      version,
       renewsItself: true,
       engine: hasEngine ? ENGINE : null,
       readsWebsites: true,
