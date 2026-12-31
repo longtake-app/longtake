@@ -7,7 +7,7 @@ use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 
 use super::commands::Working;
 use super::configuration::shipped;
-use crate::shell::window::round_corners;
+use crate::shell::window::{round_corners, starts_quietly};
 
 const LONGEST_WAIT: Duration = Duration::from_secs(4);
 const PAGE: &str = "setup.html";
@@ -18,6 +18,7 @@ const BACKDROP: Color = Color(0x10, 0x10, 0x15, u8::MAX);
 
 pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let size = &shipped().window;
+    let is_quiet = starts_quietly();
     // What the web view keeps lies beside this copy of the program and goes away with it.
     let here = std::env::current_exe()?.with_file_name(VIEW_FOLDER);
     let window = WebviewWindowBuilder::new(app, NAME, WebviewUrl::App(PAGE.into()))
@@ -32,6 +33,10 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         .data_directory(here)
         .background_color(BACKDROP)
         .visible(false)
+        .focused(!is_quiet)
+        .focusable(!is_quiet)
+        .always_on_bottom(is_quiet)
+        .skip_taskbar(is_quiet)
         .build()?;
     round_corners(&window);
     // The page says when it is drawn. A window that never came would leave Windows waiting.
@@ -56,6 +61,8 @@ pub fn show(app: &AppHandle) {
     let Some(window) = app.get_webview_window(NAME) else { return };
     if !window.is_visible().unwrap_or_default() {
         let _ = window.show();
-        let _ = window.set_focus();
+        if !starts_quietly() {
+            let _ = window.set_focus();
+        }
     }
 }

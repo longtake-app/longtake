@@ -17,7 +17,7 @@ const QUIET_VARIABLE: &str = "LONGTAKE_STARTS_QUIETLY";
 
 pub fn build(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     let size = &shipped().window;
-    let is_quiet = std::env::var_os(QUIET_VARIABLE).is_some();
+    let is_quiet = starts_quietly();
     let window = WebviewWindowBuilder::new(app, MAIN, Default::default())
         .title(app.package_info().name.clone())
         .inner_size(size.width, size.height)
@@ -73,6 +73,10 @@ pub fn show(app: &AppHandle) {
         let _ = window.unminimize();
         let _ = window.set_focus();
     }
+}
+
+pub fn starts_quietly() -> bool {
+    std::env::var_os(QUIET_VARIABLE).is_some()
 }
 
 pub fn round_corners(window: &WebviewWindow) {

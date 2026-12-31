@@ -20,7 +20,7 @@ import { setTimeout as rest } from 'node:timers/promises'
 
 import { openWindow } from './ownWindow.mjs'
 
-const [, , given, results, version, before] = process.argv
+const [, , given, results, version, before, only] = process.argv
 const ENTRY = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Longtake'
 const PLACE = join(env.LOCALAPPDATA, 'Longtake')
 const LINK = join(env.USERPROFILE, 'Desktop/Longtake.lnk')
@@ -139,22 +139,49 @@ const trials = {
   },
 }
 
+/** What the screen shows and what runs, for somebody who cannot look into the sandbox. */
+function lookAround(name) {
+  const file = picture(`failed ${name}`)
+  const words = [
+    'Add-Type -AssemblyName System.Windows.Forms, System.Drawing',
+    '$size = [Windows.Forms.SystemInformation]::VirtualScreen',
+    '$picture = New-Object Drawing.Bitmap $size.Width, $size.Height',
+    '[Drawing.Graphics]::FromImage($picture).CopyFromScreen(0, 0, 0, 0, $picture.Size)',
+    `$picture.Save('${file}')`,
+    "Get-CimInstance Win32_Process | Where-Object Name -match 'longtake|webview' |",
+    '  ForEach-Object { $_.CommandLine.Substring(0, [Math]::Min(420, $_.CommandLine.Length)) }',
+    'Get-NetTCPConnection -State Listen | ForEach-Object LocalPort | Sort-Object -Unique',
+  ]
+  tell(
+    execFileSync('powershell', ['-NoProfile', '-Command', words.join('\n')], { encoding: 'utf8' }),
+  )
+}
+
+/** One that hangs holds the lock, and the next would only show it and end. */
+async function endInstallers() {
+  const names = [`Longtake_${version}_x64-setup.exe`, 'longtake-setup.exe', 'Un_A.exe']
+  for (const each of names) {
+    try {
+      execFileSync('taskkill', ['/F', '/T', '/IM', each], { stdio: 'ignore' })
+    } catch {
+      tell(`${each} was not there`)
+    }
+  }
+  await rest(1500)
+}
+
+const wanted = Object.entries(trials).filter(([name]) => !only || name.includes(only))
 tell(`begin, with ${traces().length} traces`)
 let failures = 0
-for (const [name, trial] of Object.entries(trials)) {
+for (const [name, trial] of wanted) {
   try {
     await trial()
     tell(`passed: ${name}`)
   } catch (problem) {
     failures += 1
     tell(`FAILED: ${name}\n${problem.stack}\nleft: ${traces().join(', ')}`)
-    const end = ['/F', '/T', '/IM', 'longtake-setup.exe']
-    await rest(500)
-    try {
-      execFileSync('taskkill', end, { stdio: 'ignore' })
-    } catch {
-      tell('its window was closed already')
-    }
+    lookAround(name)
+    await endInstallers()
   }
 }
 tell(`end, ${failures} failures`)
