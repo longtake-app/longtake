@@ -28,7 +28,7 @@ filters work as they do in mpv. Longtake provides the interface around it.
 - Web addresses. Video sites need yt-dlp
 - [Extensions](docs/EXTENSIONS.md) from the store, from GitHub or from a folder
 - Optional automatic updates, stable or beta
-- 12 themes, and solid, transparent or frosted panels
+- 12 themes, and a solid, transparent or frosted side menu
 - 38 languages. 36 of them are machine translated and
   [need checking](docs/TRANSLATING.md)
 - The shortcuts in your `input.conf` keep working. Press `?` to see the ones Longtake adds
@@ -57,7 +57,7 @@ choice for each file type.
 
 ## Extensions
 
-There are three kinds: panels, picture effects (GLSL shaders) and mpv scripts.
+There are three kinds: tools, picture effects (GLSL shaders) and mpv scripts.
 [docs/EXTENSIONS.md](docs/EXTENSIONS.md) shows how to write one.
 
 ## Development

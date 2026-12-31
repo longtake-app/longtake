@@ -127,6 +127,14 @@
 }
 
 @media (max-width: 860px) {
+  .kinds {
+    gap: 2px;
+  }
+
+  .kinds button {
+    padding: 0 11px;
+  }
+
   .cards > li {
     grid-template-columns: 56px 1fr;
   }

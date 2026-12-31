@@ -43,7 +43,7 @@ turns it off on PCs that have it the next time it loads the list.
 
 | Kind     | What it is                       | What it can do                       |
 | -------- | -------------------------------- | ------------------------------------ |
-| `panel`  | a small page next to the video   | only what its permissions allow      |
+| `panel`  | a tool: a page next to the video | only what its permissions allow      |
 | `effect` | GLSL shaders for mpv             | change the picture, nothing else     |
 | `script` | a Lua or JavaScript file for mpv | anything a program can do on your PC |
 
