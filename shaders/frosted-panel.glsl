@@ -11,16 +11,16 @@
 //!HOOK OUTPUT
 //!BIND HOOKED
 //!SAVE LONGTAKE_SMALL
-//!WIDTH HOOKED.w HOOKED.h / 180 *
-//!HEIGHT 180
+//!WIDTH HOOKED.w HOOKED.h / 120 *
+//!HEIGHT 120
 //!DESC frosted panel (small copy)
 vec4 hook() {
-    vec2 step_size = vec2(HOOKED_size.y / HOOKED_size.x, 1.0) / (6.0 * 180.0);
+    vec2 step_size = vec2(HOOKED_size.y / HOOKED_size.x, 1.0) / (4.0 * 120.0);
     vec4 sum = vec4(0.0);
-    for (int row = 0; row < 6; row++)
-        for (int column = 0; column < 6; column++)
-            sum += HOOKED_tex(HOOKED_pos + (vec2(column, row) - 2.5) * step_size);
-    return sum / 36.0;
+    for (int row = 0; row < 4; row++)
+        for (int column = 0; column < 4; column++)
+            sum += HOOKED_tex(HOOKED_pos + (vec2(column, row) - 1.5) * step_size);
+    return sum / 16.0;
 }
 
 //!HOOK OUTPUT
@@ -32,8 +32,8 @@ vec4 hook() {
 vec4 hook() {
     vec4 sum = vec4(0.0);
     float weights = 0.0;
-    for (int place = -10; place <= 10; place++) {
-        float weight = exp(-float(place * place) / 40.0);
+    for (int place = -7; place <= 7; place++) {
+        float weight = exp(-float(place * place) / 18.0);
         sum += weight * LONGTAKE_SMALL_texOff(vec2(place, 0));
         weights += weight;
     }
@@ -49,8 +49,8 @@ vec4 hook() {
 vec4 hook() {
     vec4 sum = vec4(0.0);
     float weights = 0.0;
-    for (int place = -10; place <= 10; place++) {
-        float weight = exp(-float(place * place) / 40.0);
+    for (int place = -7; place <= 7; place++) {
+        float weight = exp(-float(place * place) / 18.0);
         sum += weight * LONGTAKE_ACROSS_texOff(vec2(0, place));
         weights += weight;
     }

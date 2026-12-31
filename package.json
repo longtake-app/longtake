@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src development tests website/build website/script --max-warnings 0 && node development/checkStyleRules.mjs",
     "test": "vitest run",
+    "check": "node development/checkEverything.mjs",
     "tauri": "tauri",
     "website": "node website/build/index.mjs",
     "website:film": "node website/film/prepare.mjs"

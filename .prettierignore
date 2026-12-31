@@ -1,2 +1,9 @@
 website/parts/foot.html
 website/output/
+dist/
+src-tauri/target/
+src-tauri/gen/
+testing/work/
+website/film/ready/
+package-lock.json
+.playwright-mcp/

@@ -34,10 +34,7 @@ await run(() =>
 await rest(700)
 const words = async () => {
   const language = await run(() => document.documentElement.lang)
-  const file = join(
-    import.meta.dirname,
-    `../languages/${language}.json`,
-  )
+  const file = join(import.meta.dirname, `../languages/${language}.json`)
   return JSON.parse(readFileSync(file, 'utf8'))
 }
 await run(
