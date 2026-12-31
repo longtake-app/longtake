@@ -1,5 +1,5 @@
 {
-  "publicKey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEEwNDczRjNGNkZBNDI5QjcKUldTM0thUnZQejlIb09GMGNHR0RoS1hiWDE1cXFBMWZvSlI4U2lVWC9FblRIalI5TEV6ZnNZSUQK",
+  "publicKey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IENFN0ZBQkY4MEQ5MTREQjEKUldTeFRaRU4rS3QvemtWRmhJM1Bic05qVGs1Lzg0RTlyNDJmQlhlNkZEVkdtNElhbkc0UWlVV3IK",
   "channels": {
     "stable": "https://github.com/longtake-app/longtake/releases/latest/download/update.json",
     "beta": "https://github.com/longtake-app/longtake/releases/download/beta-channel/update.json"
