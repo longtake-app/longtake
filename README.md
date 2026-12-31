@@ -1,11 +1,20 @@
+<div align="center">
+
+<img src="design/icon.svg" alt="The Longtake logo: one line that draws a play sign" width="128" />
+
 # Longtake
 
-A video player for Windows built around [mpv](https://mpv.io).
+**A video player for Windows built around [mpv](https://mpv.io).**
+
+[Features](#features) · [Requirements](#requirements) · [Extensions](docs/EXTENSIONS.md) ·
+[Translating](docs/TRANSLATING.md) · [Development](#development)
+
+</div>
+
+![A video with the controls](docs/pictures/player.png)
 
 Your own copy of mpv decodes and draws the video, so your `mpv.conf`, shaders, HDR and graphics card
 filters work as they do in mpv. Longtake provides the interface around it.
-
-![A video with the controls](docs/pictures/player.png)
 
 ## Features
 
