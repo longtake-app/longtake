@@ -8,7 +8,7 @@ import { engineStore, markStopped } from '../src/engine/engineStore'
 import { readExtensions } from '../src/extensions/extensionStore'
 import { readProgramFacts } from '../src/settings/programStore'
 import { settingsStore } from '../src/settings/settingsStore'
-import { liftStore } from '../src/player/subtitleLift'
+import { liftStore, roomBelow } from '../src/player/subtitleLift'
 import { closePanel } from '../src/window/viewStore'
 import { pretend } from './support/pretend'
 
@@ -106,6 +106,14 @@ describe('the controls', () => {
     expect(asked()).toContain('keypress F9')
     fireEvent.keyDown(window, { code: 'KeyQ', key: 'q' })
     expect(asked()).not.toContain('keypress q')
+  })
+})
+
+describe('the room below a film', () => {
+  it('counts only beside a panel, where plain subtitles stay inside the picture', () => {
+    expect(roomBelow({ w: 1280, h: 750, ml: 0, mr: 390, mb: 150 })).toBe(0.2)
+    expect(roomBelow({ w: 1280, h: 750, ml: 0, mr: 0, mb: 150 })).toBe(0)
+    expect(roomBelow(null)).toBe(0)
   })
 })
 

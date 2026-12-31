@@ -35,9 +35,13 @@ export interface VideoParameters {
   primaries?: string
 }
 
+/** The room for the picture, and what is left free on its right, left and bottom. */
 export interface ScreenSize {
   w?: number
   h?: number
+  mr?: number
+  ml?: number
+  mb?: number
 }
 
 export interface VideoFilter {

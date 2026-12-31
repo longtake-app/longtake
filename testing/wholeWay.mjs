@@ -126,6 +126,7 @@ if (isSecondStart) {
   capture('real-panel')
   assert.ok((await property('video-margin-ratio-right')) > 0.2)
   assert.equal(await property('sub-use-margins'), false)
+  assert.equal(await property('sub-pos'), 100, 'nothing covers them there')
   passed('the panel stands beside the film, and the subtitles stay in the middle of it')
 }
 await rest(600)

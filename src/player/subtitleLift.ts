@@ -1,6 +1,7 @@
 import { useEffect, type RefObject } from 'react'
 
 import { engineStore } from '../engine/engineStore'
+import type { ScreenSize } from '../engine/engineTypes'
 import { playback } from '../engine/playback'
 import { createStore } from '../state/createStore'
 
@@ -15,6 +16,12 @@ export function ownPosition(position: number, lift: number): number {
 /** Sets the place the person wants, and keeps them above the dock while it is there. */
 export function placeSubtitles(own: number): void {
   void playback.setSubtitlePosition(own - liftStore.read().lift)
+}
+
+/** Beside a panel the film is smaller, and ends above the bottom of the window by this share. */
+export function roomBelow(screen: ScreenSize | null): number {
+  const { h: height = 0, ml: left = 0, mr: right = 0, mb: below = 0 } = screen ?? {}
+  return height > 0 && right > left + 1 ? below / height : 0
 }
 
 function liftTo(lift: number) {
@@ -34,11 +41,12 @@ function liftTo(lift: number) {
  */
 export function useSubtitleLift(dock: RefObject<HTMLElement | null>, isDockShown: boolean): void {
   const isRunning = engineStore.use((engine) => engine.isRunning)
+  const room = engineStore.use((engine) => roomBelow(engine.screenSize))
   useEffect(() => {
-    const height = dock.current?.offsetHeight ?? 0
-    const lift = isDockShown && isRunning ? Math.round((height / window.innerHeight) * 100) : 0
+    const covered = (dock.current?.offsetHeight ?? 0) / window.innerHeight - room
+    const lift = isDockShown && isRunning ? Math.max(0, Math.round(covered * 100)) : 0
     liftTo(lift)
-  }, [dock, isDockShown, isRunning])
+  }, [dock, isDockShown, isRunning, room])
   // Without a dock nothing is in their way.
   useEffect(() => () => liftTo(0), [])
 }
