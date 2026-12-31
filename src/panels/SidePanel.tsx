@@ -1,5 +1,6 @@
 import {
   Blocks,
+  Cast,
   ListVideo,
   MessageSquareText,
   MonitorPlay,
@@ -10,6 +11,7 @@ import {
 import { AnimatePresence, motion } from 'motion/react'
 import type { ComponentType } from 'react'
 
+import { CastPanel } from '../cast/CastPanel'
 import { Guarded } from '../components/Guarded'
 import { IconButton } from '../components/IconButton'
 import { engineStore } from '../engine/engineStore'
@@ -50,6 +52,7 @@ const entries: Record<PanelName, PanelEntry> = {
   },
   picture: { icon: MonitorPlay, label: 'control.picture', content: PicturePanel, needsFilm: true },
   queue: { icon: ListVideo, label: 'control.queue', content: QueuePanel, needsFilm: true },
+  cast: { icon: Cast, label: 'control.cast', content: CastPanel, needsFilm: true },
   extensions: {
     icon: Blocks,
     label: 'control.extensions',

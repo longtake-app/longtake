@@ -1,6 +1,7 @@
 //! Every mpv started here ends with this program, even when this program ends in a crash: Windows
 //! itself ends what is in a job once nobody holds the job any more.
 
+use std::os::windows::io::{AsRawHandle, RawHandle};
 use std::sync::OnceLock;
 
 use tokio::process::{Child, Command};
@@ -19,13 +20,24 @@ unsafe impl Sync for Job {}
 
 pub fn spawn(command: &mut Command) -> std::io::Result<Child> {
     let child = command.kill_on_drop(true).spawn()?;
-    if let (Some(job), Some(process)) = (job(), child.raw_handle()) {
+    if let Some(process) = child.raw_handle() {
+        bind_handle(process);
+    }
+    Ok(child)
+}
+
+/// For one that was started without the asynchronous kind of command.
+pub fn bind(child: &std::process::Child) {
+    bind_handle(child.as_raw_handle());
+}
+
+fn bind_handle(process: RawHandle) {
+    if let Some(job) = job() {
         // SAFETY: both handles are open: the job is never closed, and the child is held here.
         if let Err(problem) = unsafe { AssignProcessToJobObject(job.0, HANDLE(process)) } {
             eprintln!("mpv could outlive this program: {problem}");
         }
     }
-    Ok(child)
 }
 
 /// Held until the very end on purpose.

@@ -36,6 +36,7 @@
   "control.tracks": "Sound and subtitles",
   "control.picture": "Picture",
   "control.queue": "Queue",
+  "control.cast": "Cast to a TV",
   "control.extensions": "Extensions",
   "control.settings": "Settings",
   "control.fullscreen": "Full screen",
@@ -314,5 +315,17 @@
   "feedback.skipped": "Skipped",
   "feedback.repeatFrom": "Repeats from here. Mark the end",
   "feedback.repeatsPart": "Repeats this part",
-  "feedback.repeatOff": "No longer repeats"
+  "feedback.repeatOff": "No longer repeats",
+  "cast.title": "Cast to a TV",
+  "cast.hint": "TVs and projectors with Google Cast on the same network.",
+  "cast.searching": "Searching…",
+  "cast.search": "Search again",
+  "cast.none": "No device found. Check that it is on and connected to the same network.",
+  "cast.failed": "Casting failed",
+  "cast.playingHere": "Playing. Press to stop",
+  "cast.playingOn": "Playing on {name}",
+  "cast.preparing": "Preparing on {name}…",
+  "cast.converted": "Converted to 1080p with subtitles in the picture",
+  "cast.stop": "Stop casting",
+  "cast.firewall": "Windows may ask once whether Longtake may use the network. Allow private networks."
 }

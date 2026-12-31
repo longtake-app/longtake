@@ -1,5 +1,6 @@
 import {
   Blocks,
+  Cast,
   ListVideo,
   Maximize,
   MessageSquareText,
@@ -13,6 +14,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
+import { castStore } from '../cast/castStore'
 import { IconButton } from '../components/IconButton'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
@@ -30,6 +32,7 @@ import { VolumeControl } from './VolumeControl'
 const panels: { name: PanelName; icon: LucideIcon; label: WordName }[] = [
   { name: 'tracks', icon: MessageSquareText, label: 'control.tracks' },
   { name: 'queue', icon: ListVideo, label: 'control.queue' },
+  { name: 'cast', icon: Cast, label: 'control.cast' },
   { name: 'extensions', icon: Blocks, label: 'control.extensions' },
   { name: 'settings', icon: Settings, label: 'control.settings' },
 ]
@@ -110,6 +113,7 @@ function PanelButtons() {
   const { say } = useWords()
   const openPanel = viewStore.use((view) => view.panel)
   const isFullscreen = viewStore.use((view) => view.isFullscreen)
+  const isCasting = castStore.use((cast) => cast.television !== null)
   return (
     <div className={styles.group}>
       {panels.map(({ name, icon, label }) => (
@@ -117,7 +121,7 @@ function PanelButtons() {
           key={name}
           icon={icon}
           label={say(label)}
-          isOn={openPanel === name}
+          isOn={openPanel === name || (name === 'cast' && isCasting)}
           onPress={() => togglePanel(name)}
         />
       ))}

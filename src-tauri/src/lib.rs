@@ -1,5 +1,6 @@
 //! A calm, modern window around mpv.
 
+mod cast;
 mod configuration;
 mod engine;
 mod extensions;
@@ -11,6 +12,8 @@ mod storage;
 
 use tauri::{App, Manager};
 
+use cast::caster::Caster;
+use cast::commands::Televisions;
 use engine::controller::Controller;
 use engine::opening::Opening;
 use extensions::registry;
@@ -33,7 +36,15 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .manage(Controller::default())
         .manage(MediaControls::default())
+        .manage(Caster::default())
+        .manage(Televisions::default())
         .invoke_handler(tauri::generate_handler![
+            cast::commands::cast_begin,
+            cast::commands::cast_find,
+            cast::commands::cast_pause,
+            cast::commands::cast_play,
+            cast::commands::cast_seek,
+            cast::commands::cast_stop,
             engine::commands::engine_command,
             engine::commands::engine_update_install,
             engine::commands::engine_update_look,

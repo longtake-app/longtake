@@ -1,7 +1,7 @@
 import { shell } from '../bridge/shell'
 import { createStore } from '../state/createStore'
 
-export type PanelName = 'tracks' | 'picture' | 'queue' | 'extensions' | 'settings'
+export type PanelName = 'tracks' | 'picture' | 'queue' | 'cast' | 'extensions' | 'settings'
 /** An extension's panel is named after the extension, with this in front. */
 export const EXTENSION_PANEL = 'extension:'
 export type OpenPanel = PanelName | `${typeof EXTENSION_PANEL}${string}`

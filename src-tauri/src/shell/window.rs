@@ -2,6 +2,8 @@
 
 use tauri::{AppHandle, Manager, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 
+use crate::cast::caster::Caster;
+use crate::cast::conversation::Order;
 use crate::configuration::shipped;
 use crate::engine::controller::Controller;
 use crate::preview::maker::Previews;
@@ -49,6 +51,7 @@ fn leave(app: AppHandle) {
         let _ = window.hide();
     }
     tauri::async_runtime::spawn(async move {
+        app.state::<Caster>().order(Order::Stop);
         app.state::<Previews>().rest().await;
         app.state::<Controller>().stop(&app).await;
         app.exit(0);

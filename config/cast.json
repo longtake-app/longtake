@@ -1,0 +1,42 @@
+{
+  "service": "_googlecast._tcp.local",
+  "searchMilliseconds": 2500,
+  "application": "CC1AD845",
+  "listenMilliseconds": 200,
+  "statusMilliseconds": 1000,
+  "heartbeatMilliseconds": 4000,
+  "silenceMilliseconds": 15000,
+  "original": {
+    "kinds": { "mp4": "video/mp4", "m4v": "video/mp4", "webm": "video/webm" },
+    "videoCodecs": ["h264", "vp8", "vp9"],
+    "audioCodecs": ["aac", "mp3", "opus", "vorbis"]
+  },
+  "converted": {
+    "kind": "video/x-matroska",
+    "encoders": ["h264_nvenc", "h264_amf", "h264_qsv", "h264_mf", "libx264"],
+    "trialArguments": [
+      "--no-config",
+      "--length=0.2",
+      "--o=NUL",
+      "--of=matroska",
+      "--vf=format=yuv420p",
+      "--media-controls=no",
+      "av://lavfi:color=size=640x360"
+    ],
+    "arguments": [
+      "--no-config",
+      "--terminal=no",
+      "--media-controls=no",
+      "--ytdl=no",
+      "--load-scripts=no",
+      "--o=-",
+      "--of=matroska",
+      "--ovcopts=b=14000000",
+      "--oac=aac",
+      "--oacopts=b=256000",
+      "--audio-channels=stereo"
+    ],
+    "filter": "--vf=lavfi=[scale='min(1920,iw)':-2,format=yuv420p]",
+    "hdrFilter": "--vf=lavfi=[scale='min(1920,iw)':-2,zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p]"
+  }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 
+import { CastScene } from '../cast/CastScene'
 import { ControlDock } from '../controls/ControlDock'
 import { engineStore } from '../engine/engineStore'
 import { learnPersonalKeys } from '../keyboard/personalKeys'
@@ -42,6 +43,7 @@ export function Player() {
     >
       <SoundCover />
       <PictureSurface />
+      <CastScene />
       <div className={styles.shade} />
       <div className={styles.lower}>
         <div className={styles.offers}>

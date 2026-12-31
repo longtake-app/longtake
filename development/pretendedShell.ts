@@ -90,6 +90,11 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
     extension_remove: ({ identifier }) =>
       (extensions = extensions.filter((each) => each.identifier !== identifier)),
     media_controls_show: () => undefined,
+    cast_find: () => sampleFilm.televisions,
+    cast_begin: ({ wish }) => {
+      const { position } = wish as { position: number }
+      engine.listeners.get('cast-news')?.({ isPaused: false, isWaiting: false, position })
+    },
     default_player_read: () => [{ ending: 'mkv', isOurs: wishes.has('default') }],
     fonts_list: () => sampleFilm.fonts,
     personal_shaders: ({ sets }) => sets,

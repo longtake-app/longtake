@@ -1,5 +1,7 @@
 import { shell } from '../bridge/shell'
+import { limit } from '../text/numbers'
 import { engineStore, markStopped } from './engineStore'
+import { currentRemote } from './remote'
 
 type Word = string | number | boolean
 
@@ -15,6 +17,11 @@ const set = (property: string, value: Word) => command('set_property', property,
 const start = (work: Promise<unknown>) => work.then(noProblem, noProblem)
 const noProblem = () => undefined
 
+const setPaused = (isPaused: boolean) =>
+  currentRemote()?.setPaused(isPaused) ?? set('pause', isPaused)
+
+const within = (seconds: number) => limit(seconds, 0, engineStore.read().duration)
+
 export const playback = {
   open: (files: string[]) => start(shell().invoke('play_files', { files })),
   openAgain: () => start(shell().invoke('play_again')),
@@ -22,16 +29,23 @@ export const playback = {
     markStopped()
     await shell().invoke('stop_playing')
   },
-  setPaused: (isPaused: boolean) => set('pause', isPaused),
+  setPaused,
   togglePlaying: () => {
     const { isAtEnd, isPaused } = engineStore.read()
     if (isAtEnd) void command('seek', 0, 'absolute')
-    return set('pause', isAtEnd ? false : !isPaused)
+    return setPaused(isAtEnd ? false : !isPaused)
   },
-  seekTo: (seconds: number) => command('seek', seconds, 'absolute+exact'),
-  seekNear: (seconds: number) => command('seek', seconds, 'absolute+keyframes'),
-  seekBy: (seconds: number) => command('seek', seconds, 'relative+exact'),
-  seekToShare: (share: number) => command('seek', share * 100, 'absolute-percent+exact'),
+  seekTo: (seconds: number) =>
+    currentRemote()?.seekTo(seconds) ?? command('seek', seconds, 'absolute+exact'),
+  /** While the hand still moves. A television is asked only when it lets go. */
+  seekNear: (seconds: number) =>
+    currentRemote() ? Promise.resolve() : command('seek', seconds, 'absolute+keyframes'),
+  seekBy: (seconds: number) =>
+    currentRemote()?.seekTo(within(engineStore.read().position + seconds)) ??
+    command('seek', seconds, 'relative+exact'),
+  seekToShare: (share: number) =>
+    currentRemote()?.seekTo(share * engineStore.read().duration) ??
+    command('seek', share * 100, 'absolute-percent+exact'),
   nextFrame: () => command('frame-step'),
   previousFrame: () => command('frame-back-step'),
   nextFilm: () => command('playlist-next'),

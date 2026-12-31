@@ -23,6 +23,7 @@ use windows::Win32::Foundation::HWND;
 use windows::Win32::System::WinRT::ISystemMediaTransportControlsInterop;
 use windows::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID;
 
+use crate::cast::caster::Caster;
 use crate::engine::controller::Controller;
 use crate::history::keeper::History;
 
@@ -102,6 +103,9 @@ fn command_of(button: Button) -> Option<Vec<Value>> {
 }
 
 fn give(app: &AppHandle, command: Vec<Value>) {
+    if app.state::<Caster>().takes(&command) {
+        return;
+    }
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
         if let Err(problem) = app.state::<Controller>().ask(&app, &command).await {

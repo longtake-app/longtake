@@ -3,6 +3,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import { Application } from './Application'
+import { followCast } from './cast/castStore'
 import { connectShell, shell } from './bridge/shell'
 import { followEngine } from './engine/engineStore'
 import { followScreen } from './engine/trueHdr'
@@ -17,6 +18,7 @@ async function begin() {
   await connectShell()
   await followEngine()
   await followScreen()
+  await followCast()
   await Promise.all([readSettings(), readProgramFacts(), readExtensions()])
   const place = document.getElementById('application')
   if (!place) throw new Error('index.html has no place for the application')

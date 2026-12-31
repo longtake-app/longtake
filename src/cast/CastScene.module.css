@@ -1,0 +1,51 @@
+.scene {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 60px 24px 130px;
+  background: var(--backdrop);
+  inset: 0;
+  transition: right var(--glide) var(--ease-glide);
+}
+
+.scene strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.scene p {
+  color: var(--ink-faint);
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  width: min(520px, 62%);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow);
+}
+
+.screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter var(--slow) linear;
+}
+
+.screen[data-waiting='true'] img {
+  filter: brightness(0.45);
+}
+
+@media (min-width: 952px) {
+  :global([data-panel='true']) > .scene {
+    right: var(--panel-width);
+  }
+}

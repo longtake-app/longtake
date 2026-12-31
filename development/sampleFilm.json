@@ -252,5 +252,17 @@
       "name": "Tahoma",
       "canWrite": true
     }
+  ],
+  "televisions": [
+    {
+      "identifier": "one",
+      "name": "Living room",
+      "model": "Sample TV"
+    },
+    {
+      "identifier": "two",
+      "name": "Bedroom",
+      "model": "Sample Projector"
+    }
   ]
 }

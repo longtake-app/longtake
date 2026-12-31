@@ -1,0 +1,56 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.list button {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  border-radius: var(--radius-medium);
+  background: var(--surface-low);
+  transition: background-color var(--quick) linear;
+}
+
+.list button:hover {
+  background: var(--surface-high);
+}
+
+.list button[aria-pressed='true'] {
+  background: color-mix(in oklch, var(--accent) 18%, transparent);
+}
+
+.list span {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.list strong {
+  font-weight: 580;
+}
+
+.list small {
+  color: var(--ink-faint);
+  font-size: var(--text-small);
+}
+
+.list svg {
+  flex: none;
+  color: var(--ink-soft);
+}
+
+.none,
+.problem,
+.note {
+  margin: 10px 0 0 !important;
+}
+
+.problem {
+  color: var(--danger) !important;
+}

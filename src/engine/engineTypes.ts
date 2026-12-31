@@ -8,6 +8,7 @@ export interface Track {
   'codec-profile'?: string
   selected?: boolean
   external?: boolean
+  'external-filename'?: string
   default?: boolean
   forced?: boolean
   'hearing-impaired'?: boolean

@@ -36,6 +36,7 @@
   "control.tracks": "เสียงและซับ",
   "control.picture": "ภาพ",
   "control.queue": "คิว",
+  "control.cast": "ส่งไปยังทีวี",
   "control.extensions": "ส่วนเสริม",
   "control.settings": "ตั้งค่า",
   "control.fullscreen": "เต็มจอ",
@@ -314,5 +315,17 @@
   "feedback.skipped": "ข้ามแล้ว",
   "feedback.repeatFrom": "เริ่มซ้ำจากตรงนี้ กดอีกครั้งที่จุดจบ",
   "feedback.repeatsPart": "เล่นช่วงนี้ซ้ำ",
-  "feedback.repeatOff": "เลิกเล่นซ้ำแล้ว"
+  "feedback.repeatOff": "เลิกเล่นซ้ำแล้ว",
+  "cast.title": "ส่งไปยังทีวี",
+  "cast.hint": "ทีวีและโปรเจกเตอร์ที่รองรับ Google Cast ในเครือข่ายเดียวกัน",
+  "cast.searching": "กำลังค้นหา…",
+  "cast.search": "ค้นหาอีกครั้ง",
+  "cast.none": "ไม่พบอุปกรณ์ โปรดตรวจสอบว่าเปิดเครื่องและอยู่ในเครือข่ายเดียวกัน",
+  "cast.failed": "ส่งไม่สำเร็จ",
+  "cast.playingHere": "กำลังเล่น กดเพื่อหยุด",
+  "cast.playingOn": "กำลังเล่นบน {name}",
+  "cast.preparing": "กำลังเตรียมบน {name}…",
+  "cast.converted": "แปลงเป็น 1080p พร้อมฝังคำบรรยายในภาพ",
+  "cast.stop": "หยุดส่ง",
+  "cast.firewall": "Windows อาจถามครั้งแรกว่าอนุญาตให้ Longtake ใช้เครือข่ายหรือไม่ ให้เลือกเครือข่ายส่วนตัว"
 }
