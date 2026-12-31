@@ -167,3 +167,18 @@
     transform: none;
   }
 }
+
+/* Another kind is chosen: the head and the page stay, and the rows glide to their places. */
+.changes-list :is(.top, main) {
+  view-transition-name: none;
+}
+
+.changes-list::view-transition-group(*) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--shift);
+}
+
+.changes-list::view-transition-old(*),
+.changes-list::view-transition-new(*) {
+  animation-duration: 220ms;
+}

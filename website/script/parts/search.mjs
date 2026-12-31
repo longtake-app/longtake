@@ -17,9 +17,17 @@ export function searchCards(field) {
     none.hidden = cards.some((card) => !card.hidden)
   }
 
-  function change() {
-    if (isStill || !document.startViewTransition) show()
-    else document.startViewTransition(show)
+  let changes = 0
+
+  /** Only the rows move: the page around them is not a new one. */
+  async function change() {
+    if (isStill || !document.startViewTransition) return show()
+    const root = document.documentElement
+    changes += 1
+    root.classList.add('changes-list')
+    await document.startViewTransition(show).finished
+    changes -= 1
+    if (changes === 0) root.classList.remove('changes-list')
   }
 
   field.addEventListener('input', change)
