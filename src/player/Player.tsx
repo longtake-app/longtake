@@ -14,6 +14,7 @@ import styles from './Player.module.css'
 import { SkipOffer } from './SkipOffer'
 import { SoundCover } from './SoundCover'
 import { useSubtitleLift } from './subtitleLift'
+import { useMediaControls } from './useMediaControls'
 import { useFilmMargin } from './useFilmMargin'
 
 export function Player() {
@@ -25,6 +26,7 @@ export function Player() {
   useKeptVolume()
   useNewFilm()
   useEffect(() => void beginStyle(), [])
+  useMediaControls()
   useFilmMargin()
   useSubtitleLift(lower, areShown)
 

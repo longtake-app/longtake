@@ -10,6 +10,7 @@ use super::places::{holds_all, ProgramPlaces};
 use super::playing;
 use crate::configuration::{shipped, FileKinds};
 use crate::engine::controller::Controller;
+use crate::engine::{configuration as engine_configuration, locate};
 use crate::settings::Settings;
 
 #[derive(Serialize)]
@@ -18,6 +19,7 @@ pub struct ProgramFacts {
     version: String,
     engine: Option<PathBuf>,
     personal_configuration: Option<PathBuf>,
+    reads_websites: bool,
     file_kinds: FileKinds,
 }
 
@@ -27,9 +29,11 @@ pub fn program_facts(
     places: State<'_, ProgramPlaces>,
     settings: State<'_, Settings>,
 ) -> ProgramFacts {
+    let engine = places.engine(&settings);
     ProgramFacts {
+        reads_websites: locate::reads_websites(engine.as_deref(), engine_configuration::shipped()),
         version: app.package_info().version.to_string(),
-        engine: places.engine(&settings),
+        engine,
         personal_configuration: places.personal_configuration(&settings),
         file_kinds: shipped().files.clone(),
     }

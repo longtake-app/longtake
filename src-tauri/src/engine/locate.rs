@@ -17,6 +17,16 @@ pub fn find(chosen: Option<&Path>, configuration: &EngineConfiguration) -> Optio
 }
 
 /// `%ProgramFiles%\mpv` with the variable's value in its place.
+/// mpv looks beside itself and in the folders of PATH.
+pub fn reads_websites(engine: Option<&Path>, configuration: &EngineConfiguration) -> bool {
+    let beside = engine.and_then(Path::parent).map(Path::to_path_buf);
+    let known = std::env::var_os("PATH").unwrap_or_default();
+    let mut folders = beside.into_iter().chain(std::env::split_paths(&known));
+    folders.any(|folder| {
+        configuration.website_readers.iter().any(|reader| folder.join(reader).is_file())
+    })
+}
+
 fn expand(folder: &str) -> String {
     let parts = folder.split(VARIABLE_MARK).enumerate();
     parts

@@ -4,6 +4,7 @@ pub mod appearance;
 pub mod commands;
 pub mod default_player;
 pub mod fonts;
+pub mod media_controls;
 pub mod places;
 pub mod playing;
 pub mod screen;

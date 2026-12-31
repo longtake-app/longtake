@@ -59,6 +59,7 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
     program_facts: () => ({
       version: '0.1.0',
       engine: wishes.has('missing') ? null : ENGINE,
+      readsWebsites: true,
       personalConfiguration: 'C:\\Users\\Somebody\\AppData\\Roaming\\mpv',
       fileKinds: { video: ['mkv', 'mp4'], audio: ['flac'], subtitles: ['ass', 'srt'] },
     }),
@@ -88,6 +89,7 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
     extension_install: ({ source }) => (extensions = sources.install(extensions, source)),
     extension_remove: ({ identifier }) =>
       (extensions = extensions.filter((each) => each.identifier !== identifier)),
+    media_controls_show: () => undefined,
     default_player_read: () => [{ ending: 'mkv', isOurs: wishes.has('default') }],
     fonts_list: () => sampleFilm.fonts,
     personal_shaders: ({ sets }) => sets,

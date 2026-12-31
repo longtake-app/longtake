@@ -10,6 +10,7 @@ use super::news::{News, ENDED, NEWS};
 use crate::configuration::shipped as shipped_application;
 use crate::history::keeper::History;
 use crate::preview::maker::{Moment, Previews};
+use crate::shell::media_controls;
 
 const FILM: &str = "path";
 
@@ -51,5 +52,8 @@ async fn keep_picture(app: AppHandle, film: String, seconds: f64) {
     let moment = Moment { film: film.clone(), step };
     if let Ok(picture) = app.state::<Previews>().picture(&program, moment).await {
         app.state::<History>().keep_picture(&film, &picture);
+        if app.state::<Controller>().film().as_deref() == Some(&film) {
+            media_controls::show_picture(&app, &picture);
+        }
     }
 }

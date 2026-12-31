@@ -17,6 +17,7 @@ use extensions::registry;
 use history::keeper::History;
 use preview::maker::Previews;
 use settings::Settings;
+use shell::media_controls::{self, MediaControls};
 use shell::places::ProgramPlaces;
 use shell::{playing, screen, window};
 
@@ -31,6 +32,7 @@ pub fn run() {
         }))
         .plugin(tauri_plugin_dialog::init())
         .manage(Controller::default())
+        .manage(MediaControls::default())
         .invoke_handler(tauri::generate_handler![
             engine::commands::engine_command,
             engine::commands::engine_update_install,
@@ -63,6 +65,7 @@ pub fn run() {
             shell::default_player::default_player_offer,
             shell::default_player::default_player_read,
             shell::fonts::fonts_list,
+            shell::media_controls::media_controls_show,
         ])
         .register_uri_scheme_protocol(PANEL_SCHEME, |context, request| {
             let app = context.app_handle();
@@ -91,7 +94,11 @@ fn set_up(app: &mut App) -> tauri::Result<()> {
     let folder = std::env::current_dir().unwrap_or_default();
     let opening = Opening::read(std::env::args().skip(1), &folder.to_string_lossy());
     app.manage(playing::Waiting::new(opening));
+    media_controls::name_program(app.handle());
     window::build(app.handle())?;
+    if let Ok(window) = window::handle(app.handle()) {
+        media_controls::attach(app.handle(), window);
+    }
     tauri::async_runtime::spawn(screen::follow(app.handle().clone()));
     Ok(())
 }

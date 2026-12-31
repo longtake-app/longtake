@@ -5,6 +5,8 @@ export interface ProgramFacts {
   version: string
   engine: string | null
   personalConfiguration: string | null
+  /** yt-dlp is there, with which mpv plays what stands on a website. */
+  readsWebsites: boolean
   fileKinds: { video: string[]; audio: string[]; subtitles: string[] }
 }
 
@@ -12,6 +14,7 @@ export const programStore = createStore<ProgramFacts & { isKnown: boolean }>({
   version: '',
   engine: null,
   personalConfiguration: null,
+  readsWebsites: true,
   fileKinds: { video: [], audio: [], subtitles: [] },
   isKnown: false,
 })

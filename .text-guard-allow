@@ -4,3 +4,4 @@ thai docs/EXTENSIONS.md
 thai extensions/*
 thai src/language/thai.json
 word \bAgent\b
+word \bsessions?\b

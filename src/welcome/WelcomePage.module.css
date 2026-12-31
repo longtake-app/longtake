@@ -64,6 +64,18 @@
   margin-top: 24px;
 }
 
+.address {
+  margin-top: 16px;
+  animation: unfold var(--calm) var(--ease-out);
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
 .command {
   display: inline-block;
   padding: 10px 16px;

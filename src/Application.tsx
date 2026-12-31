@@ -15,6 +15,7 @@ import { EngineNotice } from './window/EngineNotice'
 import { OpeningScene } from './window/OpeningScene'
 import { presenceStore } from './window/presence'
 import { TitleBar } from './window/TitleBar'
+import { usePastedAddress } from './window/usePastedAddress'
 import { useNoBrowser } from './window/useNoBrowser'
 import { viewStore } from './window/viewStore'
 
@@ -29,6 +30,7 @@ export function Application() {
   useAppearance()
   useKeyboard()
   useNoBrowser()
+  usePastedAddress()
   return (
     <MotionConfig reducedMotion={reducedMotion[motion]}>
       {isPlaying ? <Player /> : <WelcomePage />}

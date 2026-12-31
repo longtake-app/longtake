@@ -41,7 +41,7 @@
   "previewPauseMilliseconds": 60,
   "volumeSaveMilliseconds": 600,
   "aspects": ["-1", "16:9", "4:3", "2.35:1", "1:1"],
-  "neverForwardedKeys": ["q", "Q", "Ctrl+c", "Ctrl+w", "ESC", "TAB"],
+  "neverForwardedKeys": ["q", "Q", "Ctrl+c", "Ctrl+w", "ESC", "TAB", "Ctrl+v", "Ctrl+V"],
   "opening": {
     "drawMilliseconds": 760,
     "revealMilliseconds": 620
@@ -56,5 +56,7 @@
     "distance": 10,
     "edge": 8
   },
-  "updateCheckHours": 24
+  "updateCheckHours": 24,
+  "mediaPanelSeconds": 5,
+  "addressKinds": ["http", "https", "rtsp", "rtmp", "mms", "srt"]
 }

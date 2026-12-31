@@ -6,8 +6,20 @@ import { setTimeout as rest } from 'node:timers/promises'
 const DEBUGGING = 'http://127.0.0.1:18211/json'
 const [, , windowHandle] = process.argv
 
+/** The first start on a new folder takes the web view a little longer. */
+async function firstAnswer(tries = 40) {
+  for (let number = 1; ; number += 1) {
+    try {
+      return await (await fetch(DEBUGGING)).json()
+    } catch (problem) {
+      if (number === tries) throw problem
+      await rest(250)
+    }
+  }
+}
+
 export async function connect() {
-  const pages = await (await fetch(DEBUGGING)).json()
+  const pages = await firstAnswer()
   const page = pages.find((each) => each.type === 'page')
   const socket = new WebSocket(page.webSocketDebuggerUrl)
   await new Promise((resolve) => (socket.onopen = resolve))

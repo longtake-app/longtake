@@ -13,6 +13,7 @@ export function FilmCover() {
 
 /** "MKV", "FLAC": what kind of file it is. */
 export function FileKind({ file }: { file: string }) {
-  const kind = ending(file)
+  // An address ends in a place and not in a kind.
+  const kind = file.includes('://') ? 'web' : ending(file)
   return kind ? <span className={styles.kind}>{kind.toUpperCase()}</span> : null
 }

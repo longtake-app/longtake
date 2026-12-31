@@ -1,11 +1,12 @@
 import { FileSearch } from 'lucide-react'
 
+import engineConfiguration from '../../config/engine.json'
 import { Button } from '../components/Button'
 import { useWords } from '../language/words'
 import { chooseEngine } from '../settings/SettingsPanel'
 import styles from './WelcomePage.module.css'
 
-const INSTALL_COMMAND = 'winget install mpv'
+const INSTALL_COMMAND = `winget install ${engineConfiguration.updates.package}`
 
 export function EngineMissing() {
   const { say } = useWords()

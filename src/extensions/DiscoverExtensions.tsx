@@ -1,6 +1,6 @@
 import { Download, ExternalLink } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
 
+import { AddressField } from '../components/AddressField'
 import { Button } from '../components/Button'
 import { useWords } from '../language/words'
 import styles from './DiscoverExtensions.module.css'
@@ -34,36 +34,19 @@ export function DiscoverExtensions() {
 
 function ProjectField() {
   const { say } = useWords()
-  const [address, setAddress] = useState('')
-  const fetching = sourceStore.use((sources) => sources.fetching)
-  const isFetching = fetching !== null && fetching === address
-
-  function fetch(event: FormEvent) {
-    event.preventDefault()
-    if (address.trim()) void offerProject(address)
-  }
-
+  const isFetching = sourceStore.use((sources) => sources.fetching) !== null
   return (
-    <form className={styles.project} onSubmit={fetch}>
+    <section className={styles.project}>
       <h3>{say('discover.project')}</h3>
       <p>{say('discover.projectHint')}</p>
-      <div>
-        <input
-          type="text"
-          spellCheck={false}
-          value={address}
-          aria-label={say('discover.project')}
-          placeholder={say('discover.example')}
-          onChange={(event) => setAddress(event.target.value)}
-        />
-        <Button
-          icon={Download}
-          isDisabled={fetching !== null || !address.trim()}
-          onPress={() => void offerProject(address)}
-        >
-          {say(isFetching ? 'discover.fetching' : 'discover.fetch')}
-        </Button>
-      </div>
-    </form>
+      <AddressField
+        label={say('discover.project')}
+        placeholder={say('discover.example')}
+        icon={Download}
+        buttonText={say(isFetching ? 'discover.fetching' : 'discover.fetch')}
+        isWorking={isFetching}
+        onGive={(address) => void offerProject(address)}
+      />
+    </section>
   )
 }

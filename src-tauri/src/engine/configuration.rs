@@ -13,6 +13,8 @@ const SHIPPED: &str = include_str!("../../../config/engine.json");
 #[serde(rename_all = "camelCase")]
 pub struct EngineConfiguration {
     pub updates: EngineUpdates,
+    /// Programs with which mpv plays what stands on a website, the preferred one first.
+    pub website_readers: Vec<String>,
     pub executable_name: String,
     pub search_folders: Vec<String>,
     pub pipe_prefix: String,

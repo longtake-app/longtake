@@ -62,6 +62,10 @@ impl History {
         is_known.then(|| std::fs::read(self.picture_file(identifier)).ok()).flatten()
     }
 
+    pub fn picture_of(&self, film: &str) -> Option<Vec<u8>> {
+        self.picture(&identifier_of(film))
+    }
+
     pub fn keep_picture(&self, film: &str, picture: &[u8]) {
         let file = self.picture_file(&identifier_of(film));
         let written = std::fs::create_dir_all(self.folder.join(PICTURE_FOLDER))

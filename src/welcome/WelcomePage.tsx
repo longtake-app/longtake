@@ -1,11 +1,12 @@
-import { Blocks, FolderOpen, Settings } from 'lucide-react'
-import { useEffect } from 'react'
+import { Blocks, FolderOpen, Link, Settings } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 import { shell } from '../bridge/shell'
 import { Button } from '../components/Button'
 import { IconButton } from '../components/IconButton'
 import { useWords } from '../language/words'
 import { programStore } from '../settings/programStore'
+import { OpenAddress } from '../window/OpenAddress'
 import { openFilms } from '../window/openFiles'
 import { togglePanel, viewStore } from '../window/viewStore'
 import { ContinueWatching } from './ContinueWatching'
@@ -40,6 +41,7 @@ function Ambience({ identifier }: { identifier: string | undefined }) {
 
 function Greeting() {
   const { say } = useWords()
+  const [asksAddress, setAsksAddress] = useState(false)
   return (
     <header className={styles.greeting}>
       <h1>{say('welcome.title')}</h1>
@@ -47,6 +49,9 @@ function Greeting() {
       <div className={styles.actions}>
         <Button icon={FolderOpen} look="main" onPress={() => void openFilms()}>
           {say('welcome.open')}
+        </Button>
+        <Button icon={Link} onPress={() => setAsksAddress(!asksAddress)}>
+          {say('address.open')}
         </Button>
         <IconButton
           icon={Blocks}
@@ -59,6 +64,11 @@ function Greeting() {
           onPress={() => togglePanel('settings')}
         />
       </div>
+      {asksAddress && (
+        <div className={styles.address}>
+          <OpenAddress />
+        </div>
+      )}
     </header>
   )
 }

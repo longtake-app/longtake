@@ -36,6 +36,8 @@
       "--vd-lavc-threads=2",
       "--load-scripts=no",
       "--ytdl=no",
+      "--media-controls=no",
+      "--input-media-keys=no",
       "--terminal=no"
     ]
   },

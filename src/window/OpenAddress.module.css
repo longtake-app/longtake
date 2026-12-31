@@ -1,0 +1,15 @@
+.place {
+  max-width: 560px;
+}
+
+.place p {
+  max-width: none;
+  margin: 8px 0 0;
+  color: var(--ink-faint);
+  font-size: var(--text-small);
+  user-select: text;
+}
+
+.place p[role='alert'] {
+  color: var(--danger);
+}

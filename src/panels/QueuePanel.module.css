@@ -53,3 +53,7 @@
   font-size: var(--text-small);
   font-variant-numeric: tabular-nums;
 }
+
+.address {
+  margin-top: 10px;
+}

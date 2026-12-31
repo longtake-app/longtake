@@ -11,6 +11,7 @@ import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
 import { ending, fileName, plainTitle } from '../text/fileNames'
 import { formatTime } from '../text/formatTime'
+import { OpenAddress } from '../window/OpenAddress'
 import { chooseFilms } from '../window/openFiles'
 import { PanelRow, PanelSection } from './PanelSection'
 import styles from './QueuePanel.module.css'
@@ -119,6 +120,9 @@ function FilmSection() {
       <Button icon={Plus} onPress={() => void add()}>
         {say('queue.add')}
       </Button>
+      <div className={styles.address}>
+        <OpenAddress intoQueue />
+      </div>
     </PanelSection>
   )
 }
