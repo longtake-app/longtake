@@ -40,6 +40,10 @@ await invoke('settings_change', { changes: { language: 'en' } })
 if ((await run(() => document.documentElement.lang)) !== 'en') {
   throw new Error('this folder began in another language: it is English from the next start on')
 }
+// A run that was stopped halfway leaves behind what it had fetched.
+for (const { identifier, source } of await invoke('extensions_list')) {
+  if (source === 'installed') await invoke('extension_remove', { identifier })
+}
 await run(() => {
   const surface = document.querySelector('[class*=surface]')
   surface.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }))

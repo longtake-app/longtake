@@ -31,6 +31,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         .focused(!is_quiet)
         .focusable(!is_quiet)
         .always_on_bottom(is_quiet)
+        .skip_taskbar(is_quiet)
         .build()?;
     round_corners(&window);
     // Before the page is there Windows shows the window as it is, and that would be white.
