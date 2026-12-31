@@ -25,7 +25,7 @@
       "licenceAddress": "https://creativecommons.org/licenses/by/3.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Caminandes-_Llama_Drama_-_Short_Movie.ogv",
       "source": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Caminandes-_Llama_Drama_-_Short_Movie.ogv",
-      "coverAt": 30
+      "coverAt": 20
     },
     {
       "name": "gran-dillama",
@@ -35,7 +35,7 @@
       "licenceAddress": "https://creativecommons.org/licenses/by-sa/3.0/",
       "page": "https://studio.blender.org/projects/caminandes-2/",
       "source": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Caminandes_-_Gran_Dillama_-_Blender_Foundation%27s_new_Open_Movie.webm",
-      "coverAt": 40
+      "coverAt": 20
     },
     {
       "name": "llamigos",
@@ -45,7 +45,7 @@
       "licenceAddress": "https://creativecommons.org/licenses/by/3.0/",
       "page": "https://studio.blender.org/projects/caminandes-3/",
       "source": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
-      "coverAt": 60
+      "coverAt": 128
     }
   ]
 }
