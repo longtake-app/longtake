@@ -6,6 +6,10 @@
   "translate": null,
   "donate": [
     {
+      "name": "Ko-fi",
+      "address": "https://ko-fi.com/phuicmt"
+    },
+    {
       "name": "GitHub Sponsors",
       "address": "https://github.com/sponsors/PHUICMT"
     }
