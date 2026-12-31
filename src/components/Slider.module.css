@@ -28,6 +28,9 @@
   height: 100%;
   border-radius: 99px;
   background: var(--ink);
+  transition:
+    left var(--glide) var(--ease-glide),
+    width var(--glide) var(--ease-glide);
 }
 
 .thumb {
@@ -39,6 +42,17 @@
   background: var(--ink);
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
   transform: translate(-50%, -50%) scale(0.72);
+  transition:
+    left var(--glide) var(--ease-glide),
+    transform var(--quick) var(--ease-out);
+}
+
+/* While it is held, it stays under the pointer. */
+.area:active .fill {
+  transition: none;
+}
+
+.area:active .thumb {
   transition: transform var(--quick) var(--ease-out);
 }
 
