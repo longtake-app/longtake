@@ -80,7 +80,6 @@
   "documentation.structureText": "ตำแหน่งของแต่ละส่วนและกฎของโค้ด",
   "documentation.decisions": "เหตุผลของการออกแบบ",
   "documentation.decisionsText": "ทำไม Longtake ถึงทำแบบนี้",
-  "documentation.english": "เอกสารเป็นภาษาอังกฤษ",
   "privacy.title": "ความเป็นส่วนตัว",
   "privacy.text": "Longtake ไม่เก็บข้อมูลใดๆ ไม่ต้องสมัครบัญชี ไม่วัดการใช้งาน และไม่มีโฆษณา ประวัติการดูและการตั้งค่าอยู่ในเครื่องเท่านั้น",
   "privacy.network": "กรณีที่ Longtake ใช้อินเทอร์เน็ต",

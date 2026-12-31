@@ -6,7 +6,10 @@ import { join } from 'node:path'
 import { OUTPUT, PROJECT, site, write } from './files.mjs'
 import { readSigns } from './signs.mjs'
 import { buildStore, copyStore } from './store.mjs'
-import { buildDocument, buildMissingPage, buildPage } from './pages.mjs'
+import { checkLinks } from './checkLinks.mjs'
+import { buildDocument } from './documents.mjs'
+import { buildMissingPage, buildPage } from './pages.mjs'
+import { buildReference } from './reference.mjs'
 
 function run(program, options) {
   execFileSync(process.execPath, [join(PROJECT, 'node_modules', program), ...options], {
@@ -20,7 +23,9 @@ await readSigns()
 rmSync(OUTPUT, { recursive: true, force: true })
 const places = [
   ...site.languages.flatMap((language) => site.pages.map((page) => buildPage(language, page))),
-  ...Object.entries(site.documents).map(buildDocument),
+  ...site.languages.flatMap((language) =>
+    Object.entries(site.documents).map((document) => buildDocument(language, document)),
+  ),
 ]
 site.languages.forEach(buildMissingPage)
 function copy(places) {
@@ -42,7 +47,8 @@ execFileSync(
     cwd: PROJECT,
   },
 )
-run('typedoc/bin/typedoc', ['--options', 'website/typedoc.json'])
+site.languages.forEach(buildReference)
+checkLinks()
 
 const addresses = places.map((place) => `  <url><loc>${site.address}${place}</loc></url>`)
 write(

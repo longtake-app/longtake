@@ -6,3 +6,5 @@ thai languages/*
 word \bAgent\b
 word \bsessions?\b
 thai website/words/*
+thai docs/th/*
+thai website/words/reference/*

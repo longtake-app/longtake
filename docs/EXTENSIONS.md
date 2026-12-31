@@ -11,9 +11,10 @@ switch, and can be removed again.
 | **Browse**, from a GitHub project    | any project: its newest release, or its newest state                              |
 | **Installed**, from a file or folder | your own, or one that somebody gave you                                           |
 
-**Check for updates** asks when it is pressed, and once a day if you allow it in the settings. Projects made for mpv alone work as well: the
-program looks for `.lua`, `.js`, `.glsl` and `.hook` files in them, and for folders with a `main.lua`
-or `main.js`, and asks which one you want when there are several.
+**Check for updates** asks when it is pressed, and once a day if you allow it in the settings.
+Projects made for mpv alone work as well: the program looks for `.lua`, `.js`, `.glsl` and `.hook`
+files in them, and for folders with a `main.lua` or `main.js`, and asks which one you want when there
+are several.
 
 To put yours on GitHub, place `extension.json` in the top folder of the project and make a release.
 Anybody can add it by the address of the project.

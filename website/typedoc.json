@@ -1,15 +1,6 @@
 {
-  "entryPoints": ["../extension-host/longtake.d.ts"],
-  "tsconfig": "tsconfig.json",
-  "out": "output/documentation/interface",
-  "name": "Longtake interface",
   "readme": "none",
   "hideGenerator": true,
   "disableSources": true,
-  "logLevel": "Error",
-  "navigationLinks": {
-    "Longtake": "/",
-    "Writing extensions": "/documentation/extensions/"
-  },
-  "customCss": "style/interface.css"
+  "logLevel": "Error"
 }

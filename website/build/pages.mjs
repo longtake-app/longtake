@@ -1,12 +1,10 @@
-import { marked } from 'marked'
-
 import { allLanguages, read, readData, site, write } from './files.mjs'
 import { extensionCards } from './extensionCards.mjs'
 import { filmCredits, languageBooks } from './lists.mjs'
 import { escape, fill, link } from './template.mjs'
 
-const frame = read('website/parts/frame.html')
-const homeOf = (language) => (language === 'en' ? '/' : `/${language}/`)
+export const frame = read('website/parts/frame.html')
+export const homeOf = (language) => (language === 'en' ? '/' : `/${language}/`)
 
 export const mark = read('design/proposals/Longtake.svg')
   .replace('<svg ', '<svg aria-hidden="true" ')
@@ -59,7 +57,7 @@ function outwardLinks(words) {
   }
 }
 
-function valuesOf(language, path, words) {
+export function valuesOf(language, path, words) {
   const places = site.languages.map((code) => ({ code, place: `${homeOf(code)}${path}` }))
   const texts = Object.entries(words).map(([name, text]) => [name, escape(text)])
   return {
@@ -112,35 +110,4 @@ export function buildMissingPage(language) {
   const place = `${homeOf(language)}404.html`.slice(1)
   const main = fill(read('website/pages/404.html'), values)
   write(place, fill(frame, { ...values, main }))
-}
-
-/** `docs/EXTENSIONS.md` is `/documentation/extensions/` here, and other files are only named. */
-function withOurAddresses(text) {
-  const addresses = Object.entries(site.documents).map(([name, file]) => [
-    file.replace('docs/', ''),
-    `/documentation/${name}/`,
-  ])
-  const known = Object.fromEntries(addresses)
-  return text.replace(/<a href="(?!https?:|#)([^"]+)">(.*?)<\/a>/g, (_whole, file, name) => {
-    const address = known[file.replace(/^(\.\/|docs\/)/, '')]
-    return address ? `<a href="${address}">${name}</a>` : name
-  })
-}
-
-/** The documents of the project as pages, so that there is one text and not two. */
-export function buildDocument([name, file]) {
-  const words = wordsOf('en')
-  const path = `documentation/${name}/`
-  const text = withOurAddresses(marked.parse(read(file)))
-  const [, title] = /<h1>(.*?)<\/h1>/.exec(text)
-  const values = { ...valuesOf('en', path, words), alternates: '' }
-  // A document exists in one language: the others lead to their list of documents.
-  values.languageLinks = values.languageLinks.replace(
-    new RegExp(`href="(/[\\w-]+/documentation/)${name}/"`, 'g'),
-    'href="$1"',
-  )
-  values.pageTitle = `${title} · Longtake`
-  const main = `<main class="page text">${text}</main>`
-  write(`${path}index.html`, fill(frame, { ...values, main }))
-  return `/${path}`
 }

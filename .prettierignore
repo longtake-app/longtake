@@ -7,4 +7,5 @@ website/film/ready/
 package-lock.json
 .playwright-mcp/
 website/.wrangler/
+website/.reference/
 .wrangler/

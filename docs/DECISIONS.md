@@ -28,8 +28,9 @@ told not to remember it between films.
 **8. RTX HDR rests on a screen without HDR.** The filter turned an ordinary screen glaring. It comes
 back when the screen has HDR. A setting switches this off.
 
-**9. Extensions come from three places, and all end at the same question.** A list that ships with
-the program (`config/catalogue.json`), any project on GitHub, and a folder or zip of one's own.
+**9. Extensions come from three places, and all end at the same question.** The store
+(`longtake-app/extensions`; its last list also ships with the program), any project on GitHub, and a
+folder or zip of one's own.
 Whatever is fetched lies in a waiting folder until the person has seen what it is and may do.
 
 **10. The list names files, not projects.** Each entry stands at one version with a SHA-256 of the
@@ -39,8 +40,8 @@ file that was looked through; another file is refused. A new version comes with 
 in it by their endings and by what they say, and get an `extension.json` of our making. When there
 are several, the person picks.
 
-**12. Nothing goes out to the network by itself.** Not even a look for updates: only after a press,
-only to the hosts in `config/application.json`, and an update asks the same question as a new one.
+**12. Nothing goes out to the network by itself.** Not even a look for updates: only when
+somebody presses a button, opens the store or has ticked a box, only to the hosts in `config/application.json`, and an update asks the same question as a new one.
 
 **13. The default player is chosen in Windows.** Windows seals the choice against programs. We tell it
 what we can open and lead to the page, and do not go around the seal.
