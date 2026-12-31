@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <mask id="crossing" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <path d="M0 0h512v512H0z" fill="#fff" />
+    <path d="M280 326 62 446" stroke="#000" stroke-width="92" />
+  </mask>
+  <mask id="place" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+    <path d="M0 0h1024v1024H0z" fill="#fff" />
+    <circle cx="760" cy="760" r="284" fill="#000" />
+  </mask>
+  <g mask="url(#place)">
+    <rect x="32" y="32" width="960" height="960" rx="224" fill="#1b3bd6" />
+    <g transform="translate(120 84) scale(1.33)" fill="none" stroke="#f5f2ec" stroke-width="58"
+      stroke-linejoin="round">
+      <path mask="url(#crossing)" d="M176 372V150q0-56 49-30l176 94q46 25 0 50l-90 48" />
+      <path d="M401 264 62 446" />
+    </g>
+  </g>
+  <circle cx="760" cy="760" r="236" fill="#1b3bd6" />
+  <g fill="none" stroke="#f5f2ec" stroke-width="64" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M760 640v210M668 766l92 92 92-92" />
+  </g>
+</svg>
