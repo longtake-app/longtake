@@ -49,6 +49,13 @@ it('goes away with a press and stays away until the pointer comes back', () => {
   expect(isExplained()).toBe(true)
 })
 
+it('goes when the window changes its size, for its place would be the old one', () => {
+  fireEvent.pointerOver(screen.getByRole('button'))
+  rest()
+  act(() => void window.dispatchEvent(new Event('resize')))
+  expect(isExplained()).toBe(false)
+})
+
 it('is placed only once it has a size, so that it never leaves the window', () => {
   let isOpen = false
   const bubble = document.querySelector<HTMLElement>('[popover]')!

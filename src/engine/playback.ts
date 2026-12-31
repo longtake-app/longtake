@@ -49,7 +49,6 @@ export const playback = {
   addAudio: (file: string) => command('audio-add', file, 'select'),
   showSubtitles: (areShown: boolean) => set('sub-visibility', areShown),
   setSubtitleDelay: (seconds: number) => set('sub-delay', seconds),
-  setSubtitleScale: (scale: number) => set('sub-scale', scale),
   setSubtitlePosition: (position: number) => set('sub-pos', position),
   setAudioDelay: (seconds: number) => set('audio-delay', seconds),
   repeatFile: (repeats: boolean) => set('loop-file', repeats ? 'inf' : 'no'),

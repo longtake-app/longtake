@@ -23,7 +23,6 @@ const AT_REST: EngineState = {
   chapter: -1,
   queue: [],
   subtitleDelay: 0,
-  subtitleScale: 1,
   subtitlePosition: 100,
   showsSubtitles: true,
   audioDelay: 0,

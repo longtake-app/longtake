@@ -125,7 +125,18 @@
       "samplerate": 48000,
       "channel-count": 2
     },
-    "audio-bitrate": 1411000
+    "audio-bitrate": 1411000,
+    "sub-font": "Tahoma",
+    "sub-font-size": 48,
+    "sub-scale": 1,
+    "sub-bold": true,
+    "sub-color": "#FFFFFFFF",
+    "sub-outline-size": 2.2,
+    "sub-outline-color": "#FF101010",
+    "sub-shadow-offset": 1.4,
+    "sub-back-color": "#90000000",
+    "sub-border-style": "outline-and-shadow",
+    "sub-ass-override": "scale"
   },
   "extensions": [
     {
@@ -218,6 +229,28 @@
         "th": "วาดปุ่มควบคุมของตัวเองทับภาพ จะซ้อนกับปุ่มของหน้าต่างนี้"
       },
       "permissions": []
+    }
+  ],
+  "fonts": [
+    {
+      "name": "Arial",
+      "canWrite": true
+    },
+    {
+      "name": "Consolas",
+      "canWrite": false
+    },
+    {
+      "name": "Leelawadee UI",
+      "canWrite": true
+    },
+    {
+      "name": "Segoe UI",
+      "canWrite": true
+    },
+    {
+      "name": "Tahoma",
+      "canWrite": true
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { Keyboard } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import interfaceConfiguration from '../../config/interface.json'
 import { shell } from '../bridge/shell'
@@ -44,13 +44,29 @@ function SettingSwitch({ name, label, hint }: SettingSwitchProperties) {
   )
 }
 
+const views = ['watching', 'look', 'system'] as const
+
 export function SettingsPanel() {
+  const { say } = useWords()
+  const [view, setView] = useState<(typeof views)[number]>('watching')
   return (
     <>
-      <WatchingSection />
-      <LookSection />
-      <DefaultPlayer />
-      <EngineSection />
+      <div className={styles.views}>
+        <Choice
+          label={say('settings.views')}
+          options={views.map((value) => ({ value, text: say(`settings.view.${value}`) }))}
+          chosen={view}
+          onChoose={setView}
+        />
+      </div>
+      {view === 'watching' && <WatchingSection />}
+      {view === 'look' && <LookSection />}
+      {view === 'system' && (
+        <>
+          <DefaultPlayer />
+          <EngineSection />
+        </>
+      )}
     </>
   )
 }

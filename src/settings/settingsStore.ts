@@ -1,5 +1,6 @@
 import shipped from '../../config/settings.json'
 import { shell } from '../bridge/shell'
+import type { SubtitleStyle } from '../subtitles/subtitleStyle'
 import { createStore } from '../state/createStore'
 
 export interface Settings {
@@ -21,6 +22,8 @@ export interface Settings {
   volume: number | null
   personalKeysFirst: boolean
   matchesHdrToScreen: boolean
+  /** What was changed of the look of subtitles. The rest is as mpv.conf says. */
+  subtitleStyle: Partial<SubtitleStyle>
   extensions: Record<string, { isEnabled: boolean }>
 }
 

@@ -33,8 +33,6 @@
   "speedStep": 0.25,
   "speedLimits": [0.25, 4],
   "delayStepSeconds": 0.1,
-  "subtitleScaleStep": 0.1,
-  "subtitleScaleLimits": [0.4, 2.5],
   "subtitlePositionStep": 5,
   "feedbackMilliseconds": 1100,
   "noticeMilliseconds": 5200,

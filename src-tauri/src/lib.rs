@@ -59,6 +59,7 @@ pub fn run() {
             shell::commands::stop_playing,
             shell::default_player::default_player_offer,
             shell::default_player::default_player_read,
+            shell::fonts::fonts_list,
         ])
         .register_uri_scheme_protocol(PANEL_SCHEME, |context, request| {
             let app = context.app_handle();

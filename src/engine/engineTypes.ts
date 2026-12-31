@@ -79,7 +79,6 @@ export interface EngineState {
   chapter: number
   queue: QueueEntry[]
   subtitleDelay: number
-  subtitleScale: number
   subtitlePosition: number
   showsSubtitles: boolean
   audioDelay: number

@@ -29,7 +29,6 @@ const readers: Record<string, Reader> = {
   chapter: (value) => ({ chapter: numberOr(-1)(value) }),
   playlist: (value) => ({ queue: listOf(value) }),
   'sub-delay': (value) => ({ subtitleDelay: numberOr(0)(value) }),
-  'sub-scale': (value) => ({ subtitleScale: numberOr(1)(value) }),
   'sub-pos': (value) => ({ subtitlePosition: numberOr(100)(value) }),
   'sub-visibility': (value) => ({ showsSubtitles: isOn(value) }),
   'audio-delay': (value) => ({ audioDelay: numberOr(0)(value) }),

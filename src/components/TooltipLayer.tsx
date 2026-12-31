@@ -121,6 +121,7 @@ function useTip(): Tip | null {
     document.addEventListener('focusin', focus)
     document.addEventListener('pointerdown', press)
     document.addEventListener('scroll', hide, true)
+    window.addEventListener('resize', hide)
     document.documentElement.addEventListener('pointerleave', hide)
     return () => {
       clearTimeout(timer)
@@ -128,6 +129,7 @@ function useTip(): Tip | null {
       document.removeEventListener('focusin', focus)
       document.removeEventListener('pointerdown', press)
       document.removeEventListener('scroll', hide, true)
+      window.removeEventListener('resize', hide)
       document.documentElement.removeEventListener('pointerleave', hide)
     }
   }, [])

@@ -1,4 +1,5 @@
-import { FilePlus } from 'lucide-react'
+import { FilePlus, Type } from 'lucide-react'
+import { useState } from 'react'
 
 import interfaceConfiguration from '../../config/interface.json'
 import { Button } from '../components/Button'
@@ -7,30 +8,31 @@ import { playback } from '../engine/playback'
 import { audioTracks, chosenAudio, chosenSubtitles, subtitleTracks } from '../engine/tracks'
 import { useWords } from '../language/words'
 import { liftStore, ownPosition, placeSubtitles } from '../player/subtitleLift'
+import { SubtitleStylePage } from '../subtitles/SubtitleStylePage'
 import { withSign } from '../text/numbers'
 import { addSoundFiles, addSubtitleFiles } from '../window/openFiles'
 import { PanelSection } from './PanelSection'
 import { Stepper } from './Stepper'
 import { TrackList } from './TrackList'
 
-const { delayStepSeconds, subtitleScaleStep, subtitlePositionStep } = interfaceConfiguration
-const [smallest, largest] = interfaceConfiguration.subtitleScaleLimits
+const { delayStepSeconds, subtitlePositionStep } = interfaceConfiguration
 
 export function TracksPanel() {
+  const [isStyling, setIsStyling] = useState(false)
+  if (isStyling) return <SubtitleStylePage onBack={() => setIsStyling(false)} />
   return (
     <>
-      <SubtitleSection />
+      <SubtitleSection onStyle={() => setIsStyling(true)} />
       <SecondSubtitleSection />
       <SoundSection />
     </>
   )
 }
 
-function SubtitleSection() {
+function SubtitleSection({ onStyle }: { onStyle: () => void }) {
   const { say } = useWords()
   const tracks = engineStore.use((engine) => engine.tracks)
   const delay = engineStore.use((engine) => engine.subtitleDelay)
-  const scale = engineStore.use((engine) => engine.subtitleScale)
   const position = engineStore.use((engine) => engine.subtitlePosition)
   const lift = liftStore.use((store) => store.lift)
   const chosen = chosenSubtitles(tracks)
@@ -54,16 +56,6 @@ function SubtitleSection() {
             onChange={(value) => void playback.setSubtitleDelay(value)}
           />
           <Stepper
-            label={say('tracks.size')}
-            value={scale}
-            step={subtitleScaleStep}
-            usual={1}
-            lowest={smallest}
-            highest={largest}
-            show={(value) => `${Math.round(value * 100)}%`}
-            onChange={(value) => void playback.setSubtitleScale(value)}
-          />
-          <Stepper
             label={say('tracks.height')}
             value={100 - ownPosition(position, lift)}
             step={subtitlePositionStep}
@@ -73,6 +65,9 @@ function SubtitleSection() {
             show={(value) => `${Math.round(value)}%`}
             onChange={(value) => placeSubtitles(100 - value)}
           />
+          <Button icon={Type} onPress={onStyle}>
+            {say('style.title')}
+          </Button>
         </>
       )}
       <Button icon={FilePlus} onPress={() => void addSubtitleFiles()}>

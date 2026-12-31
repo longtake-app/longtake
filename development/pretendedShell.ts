@@ -73,6 +73,7 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
     extension_remove: ({ identifier }) =>
       (extensions = extensions.filter((each) => each.identifier !== identifier)),
     default_player_read: () => [{ ending: 'mkv', isOurs: wishes.has('default') }],
+    fonts_list: () => sampleFilm.fonts,
     personal_shaders: ({ sets }) => sets,
   }
 

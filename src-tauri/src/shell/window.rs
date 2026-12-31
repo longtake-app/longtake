@@ -5,6 +5,8 @@ use tauri::{AppHandle, Manager, WebviewWindow, WebviewWindowBuilder, WindowEvent
 use crate::configuration::shipped;
 use crate::engine::controller::Controller;
 use crate::preview::maker::Previews;
+use crate::settings::Settings;
+use crate::shell::appearance;
 
 pub const MAIN: &str = "main";
 /// A test opens the window without taking the focus from whoever works on this PC.
@@ -22,10 +24,15 @@ pub fn build(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         .transparent(true)
         .shadow(true)
         .browser_accelerator_keys(false)
+        .visible(false)
         .focused(!is_quiet)
         .focusable(!is_quiet)
         .build()?;
     round_corners(&window);
+    // Before the page is there Windows shows the window as it is, and that would be white.
+    let backdrop = appearance::backdrop(&app.state::<Settings>());
+    window.as_ref().window().set_background_color(Some(backdrop))?;
+    window.show()?;
     let handle = app.clone();
     window.on_window_event(move |event| {
         if let WindowEvent::CloseRequested { api, .. } = event {

@@ -1,0 +1,95 @@
+{
+  "properties": {
+    "font": "sub-font",
+    "size": "sub-font-size",
+    "scale": "sub-scale",
+    "isBold": "sub-bold",
+    "colour": "sub-color",
+    "outlineSize": "sub-outline-size",
+    "outlineColour": "sub-outline-color",
+    "shadow": "sub-shadow-offset",
+    "backColour": "sub-back-color",
+    "border": "sub-border-style",
+    "override": "sub-ass-override"
+  },
+  "limits": {
+    "scale": {
+      "lowest": 0.5,
+      "highest": 2,
+      "step": 0.05
+    },
+    "outlineSize": {
+      "lowest": 0,
+      "highest": 6,
+      "step": 0.2
+    },
+    "shadow": {
+      "lowest": 0,
+      "highest": 6,
+      "step": 0.2
+    },
+    "backOpacity": {
+      "lowest": 0,
+      "highest": 1,
+      "step": 0.1
+    }
+  },
+  "boxMargin": 6,
+  "colours": [
+    "#ffffff",
+    "#f3ecd8",
+    "#ffe45c",
+    "#ffb454",
+    "#8fe3ff",
+    "#a8f0a0",
+    "#ffb3c7",
+    "#c4c4c4"
+  ],
+  "outlineColours": ["#000000", "#101010", "#2b2735", "#1a2a5c", "#4a1220", "#ffffff"],
+  "presets": [
+    {
+      "identifier": "clear",
+      "style": {
+        "isBold": true,
+        "colour": "#ffffff",
+        "outlineSize": 2.2,
+        "outlineColour": "#101010",
+        "shadow": 1.4,
+        "backOpacity": 0
+      }
+    },
+    {
+      "identifier": "cinema",
+      "style": {
+        "isBold": false,
+        "colour": "#f3ecd8",
+        "outlineSize": 1.2,
+        "outlineColour": "#000000",
+        "shadow": 0.8,
+        "backOpacity": 0
+      }
+    },
+    {
+      "identifier": "yellow",
+      "style": {
+        "isBold": true,
+        "colour": "#ffe45c",
+        "outlineSize": 2.4,
+        "outlineColour": "#000000",
+        "shadow": 0,
+        "backOpacity": 0
+      }
+    },
+    {
+      "identifier": "box",
+      "style": {
+        "isBold": false,
+        "colour": "#ffffff",
+        "outlineSize": 0,
+        "outlineColour": "#000000",
+        "shadow": 0,
+        "backOpacity": 0.7
+      }
+    }
+  ]
+}

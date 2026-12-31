@@ -5,6 +5,7 @@ import { engineStore } from '../engine/engineStore'
 import { learnPersonalKeys } from '../keyboard/personalKeys'
 import { changeSettings, settingsStore } from '../settings/settingsStore'
 import interfaceConfiguration from '../../config/interface.json'
+import { beginStyle } from '../subtitles/subtitleStyleStore'
 import { presenceStore, restControls, wakeControls } from '../window/presence'
 import { viewStore } from '../window/viewStore'
 import { NextOffer } from './NextOffer'
@@ -23,6 +24,7 @@ export function Player() {
   const areShown = isAwake || isPaused || isPanelOpen
   useKeptVolume()
   useNewFilm()
+  useEffect(() => void beginStyle(), [])
   useFilmMargin()
   useSubtitleLift(lower, areShown)
 

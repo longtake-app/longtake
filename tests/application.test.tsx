@@ -165,6 +165,20 @@ describe('the side panel', () => {
     expect(engineStore.read().repeatFrom).toBeNull()
   })
 
+  it('changes how subtitles look, and goes back to mpv.conf', async () => {
+    play()
+    fireEvent.click(button('Sound and subtitles'))
+    fireEvent.click(button('Subtitle appearance'))
+    const sample = await screen.findByText(/The last train/)
+    fireEvent.click(await screen.findByRole('radio', { name: 'Yellow' }))
+    expect(asked()).toContain('set_property sub-color #FFFFE45C')
+    expect(sample.closest('p')!.style.color).toBe('rgb(255, 228, 92)')
+    await waitFor(() => expect(button('Reset to mpv.conf')).toHaveProperty('disabled', false))
+    fireEvent.click(button('Reset to mpv.conf'))
+    expect(asked().at(-1)).toMatch(/^set_property sub-/)
+    expect(asked()).toContain('set_property sub-color #FFFFFFFF')
+  })
+
   it('chooses subtitles and a second line of them', () => {
     play()
     fireEvent.click(button('Sound and subtitles'))
