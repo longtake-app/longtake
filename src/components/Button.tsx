@@ -1,9 +1,11 @@
 import type { LucideIcon } from 'lucide-react'
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
+import { Swap } from '../movement/Swap'
 import styles from './Button.module.css'
 import { DrawnCheck } from './DrawnCheck'
 import { joinNames } from './joinNames'
+import { useGlidingWidth } from './useGlidingWidth'
 import { useWorkPhase } from './useWorkPhase'
 import { WorkFill } from './WorkFill'
 
@@ -24,18 +26,15 @@ export function Button(properties: ButtonProperties) {
   const { children, onPress, icon: Icon, look = 'usual', isDisabled, share = null } = properties
   const { isWorking = false, hasFailed = false } = properties
   const phase = useWorkPhase(isWorking, hasFailed)
-  const button = useRef<HTMLButtonElement>(null)
   const isResting = phase === 'resting'
-  // Its words change while it works, and its neighbours should not move for that.
-  useLayoutEffect(() => {
-    const element = button.current
-    if (!element) return
-    if (isResting) element.style.minWidth = ''
-    else element.style.minWidth ||= `${element.offsetWidth}px`
-  }, [isResting])
+  const button = useGlidingWidth(isResting)
   const content = (
     <>
-      {phase === 'done' ? <DrawnCheck /> : Icon && <Icon size={18} strokeWidth={2} />}
+      {(Icon || phase === 'done') && (
+        <Swap name={phase === 'done' ? 'done' : (Icon?.displayName ?? '')}>
+          {phase === 'done' ? <DrawnCheck /> : Icon && <Icon size={18} strokeWidth={2} />}
+        </Swap>
+      )}
       {children}
       {phase === 'working' && share !== null && (
         <span className={styles.share}>{Math.round(share * 100)}%</span>

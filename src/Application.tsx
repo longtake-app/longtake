@@ -1,10 +1,11 @@
-import { MotionConfig } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 
 import { TooltipLayer } from './components/TooltipLayer'
 import { engineStore } from './engine/engineStore'
 import { FeedbackBubble } from './feedback/FeedbackBubble'
 import { ShortcutSheet } from './keyboard/ShortcutSheet'
 import { useKeyboard } from './keyboard/useKeyboard'
+import { leaving } from './movement/movement'
 import { SidePanel } from './panels/SidePanel'
 import { PreviewBeside } from './subtitles/PreviewBeside'
 import { Player } from './player/Player'
@@ -23,7 +24,7 @@ import { viewStore } from './window/viewStore'
 const reducedMotion = { automatic: 'user', full: 'never', reduced: 'always' } as const
 
 export function Application() {
-  const motion = settingsStore.use((settings) => settings.motion)
+  const chosenMotion = settingsStore.use((settings) => settings.motion)
   const isPlaying = engineStore.use((engine) => engine.isRunning && !engine.isStarting)
   const isPaused = engineStore.use((engine) => engine.isPaused || engine.isAtEnd)
   const isAwake = presenceStore.use((presence) => presence.isAwake)
@@ -33,8 +34,15 @@ export function Application() {
   useNoBrowser()
   usePastedAddress()
   return (
-    <MotionConfig reducedMotion={reducedMotion[motion]}>
-      {isPlaying ? <Player /> : <WelcomePage />}
+    <MotionConfig reducedMotion={reducedMotion[chosenMotion]}>
+      <AnimatePresence initial={false}>
+        {isPlaying && (
+          <motion.div key="player" {...leaving}>
+            <Player />
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {!isPlaying && <WelcomePage />}
       <OpeningScene />
       <EngineNotice />
       <TitleBar isShown={!isPlaying || isAwake || isPaused || isPanelOpen} />

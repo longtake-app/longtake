@@ -1,6 +1,8 @@
 .place {
   position: absolute;
   bottom: calc(100% + 6px);
+  /* At both ends of the film it stays above the bar instead of leaving the window. */
+  left: clamp(118px, var(--share), 100% - 118px);
   width: 0;
   pointer-events: none;
 }

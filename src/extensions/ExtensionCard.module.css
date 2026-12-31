@@ -77,6 +77,11 @@
   padding: 0 14px;
 }
 
+.answer {
+  display: flex;
+  flex: none;
+}
+
 .held {
   display: flex;
   min-height: 38px;

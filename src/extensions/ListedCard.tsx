@@ -1,9 +1,11 @@
 import { Download, ExternalLink } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 
 import { Button } from '../components/Button'
 import { DrawnCheck } from '../components/DrawnCheck'
 import { IconButton } from '../components/IconButton'
 import { chooseWords, useWords } from '../language/words'
+import { fading } from '../movement/movement'
 import styles from './ExtensionCard.module.css'
 import { offerListed, openWebsite, sourceStore, type CatalogueEntry } from './extensionSources'
 import { extensionStore } from './extensionStore'
@@ -43,20 +45,24 @@ export function ListedCard({ entry: { manifest, licence, pictures } }: { entry: 
       <p>{chooseWords(manifest.description, language)}</p>
       <div className={styles.foot}>
         <PermissionList manifest={manifest} />
-        {isNewest ? (
-          <span className={styles.held}>
-            <DrawnCheck size={16} />
-            {say('discover.held')}
-          </span>
-        ) : (
-          <Button
-            icon={Download}
-            isWorking={isFetching}
-            onPress={() => void offerListed(identifier)}
-          >
-            {say(isFetching ? 'discover.fetching' : addOrUpdate)}
-          </Button>
-        )}
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span key={isNewest ? 'held' : 'button'} className={styles.answer} {...fading}>
+            {isNewest ? (
+              <span className={styles.held}>
+                <DrawnCheck size={16} />
+                {say('discover.held')}
+              </span>
+            ) : (
+              <Button
+                icon={Download}
+                isWorking={isFetching}
+                onPress={() => void offerListed(identifier)}
+              >
+                {say(isFetching ? 'discover.fetching' : addOrUpdate)}
+              </Button>
+            )}
+          </motion.span>
+        </AnimatePresence>
       </div>
     </article>
   )

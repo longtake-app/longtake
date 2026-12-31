@@ -9,6 +9,8 @@ export async function connectShell(): Promise<void> {
     chosen = createTauriShell()
   } else {
     const { createPretendedShell } = await import('../../development/pretendedShell')
+    const { waitForSight } = await import('../../development/waitForSight')
+    await waitForSight()
     chosen = createPretendedShell()
   }
 }

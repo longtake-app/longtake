@@ -18,6 +18,9 @@ import { chooseFilms } from '../window/openFiles'
 import { PanelRow, PanelSection } from './PanelSection'
 import styles from './QueuePanel.module.css'
 
+/** The same as between the rows in QueuePanel.module.css. */
+const ROW_GAP = 2
+
 export function QueuePanel() {
   const { say } = useWords()
   const repeats = engineStore.use((engine) => engine.repeatsFile)
@@ -63,27 +66,29 @@ function ChapterSection() {
       {sections.length > 1 && (
         <PanelSection title={say('queue.chapters')}>
           <div className={styles.list}>
-            {sections.map((section, number) => (
-              <button
-                key={section.start}
-                type="button"
-                className={styles.entry}
-                aria-current={section.start <= position && position < section.end}
-                onClick={() => void playback.seekTo(section.start)}
-              >
-                <span>{section.title ?? say('queue.chapter', { number: number + 1 })}</span>
-                <time>{formatTime(section.start)}</time>
-              </button>
-            ))}
+            <FoldingRows
+              rows={sections}
+              keyOf={({ start, title }) => `${start} ${title}`}
+              gap={ROW_GAP}
+            >
+              {(section, number) => (
+                <button
+                  type="button"
+                  className={styles.entry}
+                  aria-current={section.start <= position && position < section.end}
+                  onClick={() => void playback.seekTo(section.start)}
+                >
+                  <span>{section.title ?? say('queue.chapter', { number: number + 1 })}</span>
+                  <time>{formatTime(section.start)}</time>
+                </button>
+              )}
+            </FoldingRows>
           </div>
         </PanelSection>
       )}
     </Fold>
   )
 }
-
-/** The same as between the rows in QueuePanel.module.css. */
-const ROW_GAP = 2
 
 function FilmSection() {
   const { say } = useWords()

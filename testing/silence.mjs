@@ -41,7 +41,7 @@ await browser.open(`${base}/`, 3000)
 await run(() => {
   document.querySelector('iframe').scrollIntoView({ block: 'center', behavior: 'instant' })
 })
-await rest(1200)
+await rest(3500)
 const before = await state()
 assert.equal(before.muted, true)
 await turnWheel(3, 120)

@@ -12,6 +12,8 @@ const { shortestMilliseconds, doneMilliseconds } = interfaceConfiguration.work
  */
 export function useWorkPhase(isWorking: boolean, hasFailed: boolean): WorkPhase {
   const [phase, setPhase] = useState<WorkPhase>('resting')
+  // Also when it is over before the next picture: it is shown for its shortest time all the same.
+  if (isWorking && phase !== 'working') setPhase('working')
   const began = useRef<number | null>(null)
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = []
@@ -19,7 +21,6 @@ export function useWorkPhase(isWorking: boolean, hasFailed: boolean): WorkPhase 
       timers.push(setTimeout(() => setPhase(next), milliseconds))
     if (isWorking) {
       began.current ??= performance.now()
-      later('working', 0)
     } else if (began.current !== null) {
       const left = Math.max(0, shortestMilliseconds - (performance.now() - began.current))
       began.current = null
@@ -31,5 +32,5 @@ export function useWorkPhase(isWorking: boolean, hasFailed: boolean): WorkPhase 
       if (isWorking) timers.forEach(clearTimeout)
     }
   }, [isWorking, hasFailed])
-  return isWorking ? 'working' : phase
+  return phase
 }

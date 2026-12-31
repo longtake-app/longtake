@@ -8,6 +8,9 @@ export const fading = {
   exit: { opacity: 0, transition: { duration: 0.16, ease: 'linear' } },
 } as const
 
+/** What is there at once, and only takes its leave: the controls, when the film is closed. */
+export const leaving = { exit: fading.exit } as const
+
 /** A card of a grid. Those that stay glide to where it was. */
 export const cardLeaving = {
   initial: { opacity: 0, scale: 0.92 },

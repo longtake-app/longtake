@@ -24,7 +24,8 @@
 .take path {
   fill: none;
   stroke: var(--fill);
-  stroke-dasharray: var(--drawn, 1) 1;
+  /* Nothing of it is there until the script knows how far the visitor has read. */
+  stroke-dasharray: var(--drawn, 0) 1;
   stroke-linejoin: round;
   stroke-width: 14;
   vector-effect: non-scaling-stroke;

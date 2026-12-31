@@ -4,6 +4,11 @@
   border-radius: inherit;
   inset: 0;
   pointer-events: none;
+  transition: opacity var(--quick) linear;
+
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 .fill {
@@ -17,6 +22,11 @@
   gap: var(--space-2);
   inset: 0;
   transition: clip-path 260ms linear;
+
+  /* Work of unknown length is over at once: the colour still flows in from its beginning. */
+  @starting-style {
+    clip-path: inset(0 100% 0 0 round var(--radius-medium));
+  }
 }
 
 /* It stays whole for a moment, and then the button is itself again. */

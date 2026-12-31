@@ -1,3 +1,4 @@
+import interfaceConfiguration from '../../config/interface.json'
 import { shell } from '../bridge/shell'
 import { createStore } from '../state/createStore'
 import type { EngineProblem, EngineNews, EngineState } from './engineTypes'
@@ -64,17 +65,23 @@ export async function followEngine(): Promise<void> {
   await shell().listen<EngineNews>('engine-news', hear)
   await shell().listen('engine-starting', markStarting)
   await shell().listen<EngineProblem>('engine-failed', markFailed)
-  await shell().listen('engine-ended', () => engineStore.change(AT_REST))
+  await shell().listen('engine-ended', markStopped)
 }
 
 function markStarting(): void {
-  engineStore.change({ isStarting: true, problem: null })
+  const { isRunning } = engineStore.read()
+  engineStore.change({ ...(!isRunning && AT_REST), isStarting: true, problem: null })
 }
 
 function markFailed(problem: EngineProblem): void {
   engineStore.change({ isStarting: false, problem })
 }
 
+/** What was known of the film stays until the controls that show it have faded away. */
 export function markStopped(): void {
-  engineStore.change(AT_REST)
+  engineStore.change({ isRunning: false, isStarting: false })
+  setTimeout(() => {
+    const { isRunning, isStarting } = engineStore.read()
+    if (!isRunning && !isStarting) engineStore.change(AT_REST)
+  }, interfaceConfiguration.farewellMilliseconds)
 }

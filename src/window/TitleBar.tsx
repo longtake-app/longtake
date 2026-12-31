@@ -1,4 +1,5 @@
 import { ArrowLeft, Pin } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
 import { describe } from '../components/describe'
@@ -7,6 +8,7 @@ import { LongtakeMark } from '../components/LongtakeMark'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
+import { fading } from '../movement/movement'
 import { fileName, plainTitle } from '../text/fileNames'
 import styles from './TitleBar.module.css'
 import { closePanel, setStaysOnTop, viewStore } from './viewStore'
@@ -25,7 +27,16 @@ export function TitleBar({ isShown }: { isShown: boolean }) {
       data-tauri-drag-region
     >
       <div className={styles.left} data-tauri-drag-region>
-        {isRunning ? <FilmTitle /> : <ProgramName />}
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div
+            key={isRunning ? 'film' : 'program'}
+            className={styles.words}
+            data-tauri-drag-region
+            {...fading}
+          >
+            {isRunning ? <FilmTitle /> : <ProgramName />}
+          </motion.div>
+        </AnimatePresence>
       </div>
       <div className={styles.right} data-tauri-drag-region>
         {isFullscreen && <Clock />}
@@ -69,6 +80,7 @@ function FilmTitle() {
         onPress={goToStart}
       />
       <strong
+        key={file}
         className={styles.title}
         data-tauri-drag-region
         {...describe({ text: fileName(file ?? title), side: 'below' })}
@@ -76,7 +88,7 @@ function FilmTitle() {
         {plainTitle(title)}
       </strong>
       {queue.length > 1 && place > 0 && (
-        <span className={styles.place} data-tauri-drag-region>
+        <span key={`place of ${file}`} className={styles.place} data-tauri-drag-region>
           {say('window.place', { place, count: queue.length })}
         </span>
       )}

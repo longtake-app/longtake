@@ -60,7 +60,8 @@
 
 .list {
   display: flex;
-  max-height: 260px;
+  /* As high before the fonts are read as after it. */
+  height: 260px;
   flex-direction: column;
   overflow-y: auto;
 }

@@ -3,6 +3,7 @@
     "giveMilliseconds": 60,
     "step": 0.02
   },
+  "farewellMilliseconds": 300,
   "panelTabs": 9,
   "searchedExtensions": 9,
   "accents": {

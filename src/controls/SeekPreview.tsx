@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 
 import { FilmCover } from '../components/FilmCover'
 import { formatTime } from '../text/formatTime'
@@ -23,7 +23,7 @@ export function SeekPreview({ seconds, share, title, file, showsPicture }: SeekP
   const [isTall, setIsTall] = useState(false)
   const picture = useMomentPicture(showsPicture ? seconds : null, file)
   return (
-    <div className={styles.place} style={{ left: `${share * 100}%` }}>
+    <div className={styles.place} style={{ '--share': `${share * 100}%` } as CSSProperties}>
       <motion.div
         className={styles.card}
         initial={HIDDEN}

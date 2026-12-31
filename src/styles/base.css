@@ -5,6 +5,8 @@
 }
 
 html {
+  /* So that a width can glide to and from what its content needs. */
+  interpolate-size: allow-keywords;
   -webkit-tap-highlight-color: transparent;
 }
 

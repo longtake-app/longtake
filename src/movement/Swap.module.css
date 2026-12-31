@@ -1,0 +1,5 @@
+.sign {
+  display: grid;
+  flex: none;
+  place-items: center;
+}

@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 
+import { Swap } from '../movement/Swap'
 import styles from './IconButton.module.css'
 import { joinNames } from './joinNames'
 import { Tooltip } from './Tooltip'
@@ -30,7 +31,9 @@ export function IconButton(properties: IconButtonProperties) {
         disabled={properties.isDisabled}
         onClick={onPress}
       >
-        <Icon size={ICON_SIZES[size]} strokeWidth={2} fill={isFilled ? 'currentColor' : 'none'} />
+        <Swap name={Icon.displayName ?? label}>
+          <Icon size={ICON_SIZES[size]} strokeWidth={2} fill={isFilled ? 'currentColor' : 'none'} />
+        </Swap>
       </button>
     </Tooltip>
   )

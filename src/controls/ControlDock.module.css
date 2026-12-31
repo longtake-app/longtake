@@ -32,6 +32,7 @@
 }
 
 .time {
+  overflow: clip;
   height: 36px;
   margin-left: 14px;
   padding: 0 8px;
@@ -144,33 +145,63 @@
   color: var(--accent-text);
 }
 
-/* In a small window the less needed things leave first. */
-@container (max-width: 860px) {
-  .marks,
-  .volumeSlider {
-    display: none;
-  }
+.marks,
+.volumeSlider,
+.speed,
+.spare,
+.time span {
+  transition:
+    width var(--glide) var(--ease-glide),
+    padding var(--glide) var(--ease-glide),
+    opacity var(--quick) linear,
+    visibility var(--glide);
+}
+
+.time span {
+  display: inline-block;
+  vertical-align: bottom;
 }
 
 /* What is left out here is one press away in every open panel, or on the keyboard. */
-.kept,
-.spare {
+.kept {
   display: contents;
 }
 
-@container (max-width: 620px) {
-  .spare {
-    display: none;
+.spare {
+  display: flex;
+}
+
+/* In a small window the less needed things leave first, and close their place behind them. */
+@container (max-width: 860px) {
+  .marks,
+  .volumeSlider {
+    overflow: clip;
+    width: 0;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
 @container (max-width: 700px) {
   .time span,
   .speed {
-    display: none;
+    overflow: clip;
+    width: 0;
+    opacity: 0;
+    visibility: hidden;
   }
 
   .time {
     margin-left: 4px;
+  }
+}
+
+@container (max-width: 620px) {
+  .spare {
+    overflow: clip;
+    width: 0;
+    opacity: 0;
+    visibility: hidden;
   }
 }
