@@ -1,40 +1,92 @@
 # A tag such as v0.2.0 or v0.2.0-beta.1 becomes a release that installed copies find by themselves.
+# The checks and the installer are made side by side; only when both are well is anything signed.
 # Needs the secrets TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
 name: Release
 on:
   push:
     tags: ['v*']
 permissions:
-  contents: write
+  contents: read
+env:
+  NODE_VERSION: 24
+  INSTALLERS: src-tauri/target/release/bundle/nsis
+defaults:
+  run:
+    shell: bash
 jobs:
-  release:
+  check:
     runs-on: windows-latest
-    defaults:
-      run:
-        shell: bash
+    env:
+      # Ready made by its authors: building it here took longer than everything else together.
+      AUDIT_VERSION: v0.23.0
+      AUDIT_SHA256: aafeb61206730029601a72e669a12231f8674427e6248d02f6cb382cb36d56b4
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
-      - run: rustup toolchain install stable --profile minimal --component clippy
-      - run: cargo install cargo-audit --locked
-      - run: npm ci
       - name: The tag is the version of the program
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./src-tauri/tauri.conf.json').version")"
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - name: Fetch cargo-audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="cargo-audit-x86_64-pc-windows-msvc-$AUDIT_VERSION"
+          cd "$RUNNER_TEMP"
+          gh release download "cargo-audit/$AUDIT_VERSION" --repo rustsec/rustsec --pattern "$name.zip"
+          echo "$AUDIT_SHA256  $name.zip" | sha256sum --check
+          7z e "$name.zip" -ocargo-audit cargo-audit.exe -r
+          cygpath -w "$PWD/cargo-audit" >> "$GITHUB_PATH"
+      - run: npm ci
       - run: npm run check
+
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: rustup toolchain install stable --profile minimal
+      - run: npm ci
       - run: npx tauri build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer
+          path: ${{ env.INSTALLERS }}/*-setup.exe
+          if-no-files-found: error
+
+  publish:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: installer
+          path: ${{ env.INSTALLERS }}
       - name: Sign, and say what is new
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: node development/writeUpdate.mjs "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+      - name: Prove it as an installed copy does
+        run: node testing/proveRelease.mjs "$INSTALLERS"
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd src-tauri/target/release/bundle/nsis
+          cd "$INSTALLERS"
           kind=$([[ "$GITHUB_REF_NAME" == *-* ]] && echo --prerelease || echo --latest)
           gh release create "$GITHUB_REF_NAME" ./*-setup.exe update.json --generate-notes "$kind"
           # Those on the beta channel get every version, so that they are never left on an old one.
