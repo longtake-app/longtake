@@ -30,6 +30,7 @@ import {
 } from '../window/viewStore'
 import { PicturePanel } from './PicturePanel'
 import { QueuePanel } from './QueuePanel'
+import { panelGlide } from './panelGlide'
 import styles from './SidePanel.module.css'
 import { TracksPanel } from './TracksPanel'
 
@@ -69,10 +70,10 @@ export function SidePanel() {
       {panel && (
         <motion.aside
           className={styles.panel}
-          initial={{ x: 48, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          exit={{ x: 32, opacity: 0 }}
-          transition={{ duration: 0.26, ease: [0.2, 0.8, 0.2, 1] }}
+          initial={{ x: '100%' }}
+          animate={{ x: 0 }}
+          exit={{ x: '100%' }}
+          transition={panelGlide}
         >
           <PanelContent panel={panel} />
         </motion.aside>

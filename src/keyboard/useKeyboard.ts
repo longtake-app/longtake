@@ -46,7 +46,7 @@ function press(event: KeyboardEvent): boolean {
 export function useKeyboard(): void {
   useEffect(() => {
     function hear(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.isComposing || belongsToControl(event)) return
+      if (event.isComposing || belongsToControl(event)) return
       if (press(event)) event.preventDefault()
     }
     window.addEventListener('keydown', hear)

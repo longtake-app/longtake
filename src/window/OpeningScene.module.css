@@ -1,0 +1,171 @@
+/* How much of the line is there, from its beginning (0) to its end (1), and where it starts. */
+@property --head {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --tail {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.scene {
+  --size: 176px;
+  --mark-unit: calc(var(--size) / 440);
+
+  position: absolute;
+  z-index: 2;
+  background: var(--backdrop);
+  inset: 0;
+}
+
+.mark {
+  position: absolute;
+  top: calc(50% - var(--size) / 2);
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  animation:
+    draw var(--draw) cubic-bezier(0.55, 0, 0.2, 1) both,
+    travel 2.6s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--draw) + 500ms) infinite;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  stroke-width: 56;
+}
+
+/* The line goes round the sign first (0 to 0.6) and then crosses its own beginning. */
+.first {
+  --from: clamp(0, var(--tail) / 0.6, 1);
+  --until: clamp(0, var(--head) / 0.6, 1);
+}
+
+.last,
+.gap {
+  --from: clamp(0, (var(--tail) - 0.6) / 0.4, 1);
+  --until: clamp(0, (var(--head) - 0.6) / 0.4, 1);
+}
+
+.mark path {
+  stroke-dasharray: 0 var(--from) calc(var(--until) - var(--from)) 2;
+}
+
+/* Keeps the crossing apart: the same line, wider, in the colour behind it. */
+.mark .gap {
+  clip-path: polygon(0 0, 240px 0, 240px 512px, 0 512px);
+  stroke: var(--backdrop);
+  stroke-width: 92;
+}
+
+.scene p {
+  position: absolute;
+  top: calc(50% + var(--size) / 2 + 28px);
+  width: 100%;
+  color: var(--ink-faint);
+  text-align: center;
+  opacity: 0;
+  animation: appear var(--slow) linear 1.6s forwards;
+}
+
+/* The inside of the sign opens onto the film and grows past the edges of the window. */
+.scene[data-leaving='true'] {
+  pointer-events: none;
+  animation: open var(--reveal) cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+
+.scene[data-leaving='true'] .mark,
+.scene[data-leaving='true'] p {
+  opacity: 0;
+  transform: scale(1.5);
+  transform-origin: 55% 42%;
+  transition:
+    opacity calc(var(--reveal) * 0.42) linear,
+    transform calc(var(--reveal) * 0.6) cubic-bezier(0.7, 0, 0.6, 1);
+}
+
+:root[data-motion='reduced'] .mark {
+  --head: 1;
+
+  animation: none;
+}
+
+:root[data-motion='reduced'] .scene[data-leaving='true'] {
+  animation: fade var(--reveal) linear both;
+}
+
+@keyframes draw {
+  to {
+    --head: 1;
+  }
+}
+
+/* One take after the other: the end of the line follows its beginning, and it is drawn again. */
+@keyframes travel {
+  0% {
+    --head: 1;
+    --tail: 0;
+  }
+
+  42% {
+    --head: 1;
+    --tail: 1;
+  }
+
+  42.01% {
+    --head: 0;
+    --tail: 0;
+  }
+
+  84%,
+  100% {
+    --head: 1;
+    --tail: 0;
+  }
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Around everything, then around the hole: its corners are the inner corners of the sign. */
+@keyframes open {
+  from {
+    clip-path: polygon(
+      evenodd,
+      0 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 0,
+      calc(50% - 40 * var(--mark-unit)) calc(50% - 126 * var(--mark-unit)),
+      calc(50% + 131 * var(--mark-unit)) calc(50% - 37 * var(--mark-unit)),
+      calc(50% - 40 * var(--mark-unit)) calc(50% + 62 * var(--mark-unit)),
+      calc(50% - 40 * var(--mark-unit)) calc(50% - 126 * var(--mark-unit))
+    );
+  }
+
+  to {
+    clip-path: polygon(
+      evenodd,
+      0 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 0,
+      calc(50% - 100vmax) calc(50% - 142vmax),
+      calc(50% + 161vmax) calc(50% - 4vmax),
+      calc(50% - 100vmax) calc(50% + 146vmax),
+      calc(50% - 100vmax) calc(50% - 142vmax)
+    );
+  }
+}

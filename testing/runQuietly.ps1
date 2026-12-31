@@ -6,7 +6,7 @@ $project = Split-Path $PSScriptRoot
 $work = Join-Path $PSScriptRoot 'work'
 $env:LONGTAKE_DATA_FOLDER = Join-Path $work $folder
 $env:LONGTAKE_STARTS_QUIETLY = '1'
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=18211'
+$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=18211 --disable-features=CalculateNativeWinOcclusion'
 $env:WEBVIEW2_USER_DATA_FOLDER = Join-Path $work 'web-view'
 # Whose window is in front: a test that shows up here as longtake or mpv has taken the focus.
 Add-Type -Namespace Longtake -Name Front -MemberDefinition @'

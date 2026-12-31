@@ -55,6 +55,8 @@ export class PretendedEngine {
   /** The commands of mpv that the page uses, as far as they can be seen. */
   answer(command: unknown[]): unknown {
     this.asked.push(command)
+    // An engine that was stopped hears nothing any more.
+    if (!this.properties.path) return null
     const [name, first, second] = command as [string, string, unknown]
     if (name === 'set_property') this.set(first, second)
     if (name === 'seek') this.seek(Number(first), String(second))

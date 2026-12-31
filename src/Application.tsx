@@ -11,8 +11,10 @@ import { useAppearance } from './settings/useAppearance'
 import { WelcomePage } from './welcome/WelcomePage'
 import { DropTarget } from './window/DropTarget'
 import { EngineNotice } from './window/EngineNotice'
+import { OpeningScene } from './window/OpeningScene'
 import { presenceStore } from './window/presence'
 import { TitleBar } from './window/TitleBar'
+import { useNoBrowser } from './window/useNoBrowser'
 import { viewStore } from './window/viewStore'
 
 const reducedMotion = { automatic: 'user', full: 'never', reduced: 'always' } as const
@@ -25,9 +27,11 @@ export function Application() {
   const isPanelOpen = viewStore.use((view) => view.panel !== null)
   useAppearance()
   useKeyboard()
+  useNoBrowser()
   return (
     <MotionConfig reducedMotion={reducedMotion[motion]}>
       {isPlaying ? <Player /> : <WelcomePage />}
+      <OpeningScene />
       <EngineNotice />
       <TitleBar isShown={!isPlaying || isAwake || isPaused || isPanelOpen} />
       <SidePanel />

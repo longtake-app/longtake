@@ -21,6 +21,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         .decorations(false)
         .transparent(true)
         .shadow(true)
+        .browser_accelerator_keys(false)
         .focused(!is_quiet)
         .focusable(!is_quiet)
         .build()?;

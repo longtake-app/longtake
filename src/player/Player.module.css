@@ -31,7 +31,8 @@
   gap: 14px;
   padding: 0 20px;
   pointer-events: none;
-  transition: right var(--calm) var(--ease-out);
+  /* The same as src/panels/panelGlide.ts: the dock keeps its place under the film. */
+  transition: right var(--glide) var(--ease-glide);
 }
 
 .offers {

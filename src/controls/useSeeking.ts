@@ -2,10 +2,12 @@ import { useEffect, useRef, useState, type PointerEvent, type RefObject } from '
 
 import interfaceConfiguration from '../../config/interface.json'
 import { engineStore } from '../engine/engineStore'
+import { onlyLatest } from '../engine/onlyLatest'
 import { playback } from '../engine/playback'
 import { limit } from '../text/numbers'
 
 const { arrowSeconds, fineSeconds } = interfaceConfiguration
+const seekNear = onlyLatest(playback.seekNear)
 /** With Shift held, the bar moves a tenth as far as the pointer. */
 const FINE_SHARE = 0.1
 
@@ -54,7 +56,7 @@ export function useSeeking(bar: RefObject<HTMLElement | null>, duration: number)
       lastX.current = event.clientX
       setDragged(next)
       setHovered(next)
-      void playback.seekNear(next * duration)
+      seekNear(next * duration)
     },
     release: () => {
       if (dragged === null) return

@@ -43,30 +43,3 @@
   gap: 8px;
   margin-top: 12px;
 }
-
-/* Only seen when it takes a while: a film on a fast drive opens before. */
-.notice[role='status'] > * {
-  opacity: 0;
-  animation: appear var(--calm) linear 250ms forwards;
-}
-
-.turning svg {
-  animation: turn 2.4s linear infinite;
-  transform-origin: 40.6% 50%;
-}
-
-:root[data-motion='reduced'] .turning svg {
-  animation: none;
-}
-
-@keyframes appear {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes turn {
-  to {
-    transform: rotate(360deg);
-  }
-}

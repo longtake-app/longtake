@@ -18,7 +18,9 @@ const play = (position?: number) => act(() => engine.start(position))
 const asked = () => engine.asked.map((command) => command.join(' '))
 
 beforeEach(async () => {
-  vi.useFakeTimers({ shouldAdvanceTime: true })
+  // Not the pictures of the screen: one that is asked for and never comes would stop all motion.
+  const toFake = ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] as const
+  vi.useFakeTimers({ shouldAdvanceTime: true, toFake: [...toFake] })
   const wish = { matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }
   vi.stubGlobal('matchMedia', () => wish)
   // As the web view does it since its version 140: these give something back.
@@ -51,6 +53,20 @@ describe('the window', () => {
   it('begins with what was watched, and a press goes on with it', async () => {
     fireEvent.click(await screen.findByRole('button', { name: /Night Train/ }))
     expect(button(/^Pause/)).toBeTruthy()
+  })
+
+  it('is no browser: nothing reloads, prints or zooms it, and its own keys still work', () => {
+    const press = (key: string, more = {}) =>
+      fireEvent.keyDown(window, { key, code: key, cancelable: true, ...more })
+    // False says that the browser may not do what it usually does.
+    expect(press('F5')).toBe(false)
+    for (const letter of ['r', 'R', 'p', '+']) expect(press(letter, { ctrlKey: true })).toBe(false)
+    expect(press('ArrowLeft', { altKey: true })).toBe(false)
+    expect(fireEvent.wheel(window, { ctrlKey: true, cancelable: true })).toBe(false)
+    expect(fireEvent.contextMenu(document.body)).toBe(false)
+    play()
+    press('F5')
+    expect(asked()).toContain('keypress F5')
   })
 
   it('goes back to the start page', () => {

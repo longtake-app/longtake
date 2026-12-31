@@ -44,6 +44,8 @@
   --quick: 130ms;
   --calm: 240ms;
   --slow: 420ms;
+  --glide: 320ms;
+  --ease-glide: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);
 
@@ -55,4 +57,5 @@
   --quick: 1ms;
   --calm: 1ms;
   --slow: 1ms;
+  --glide: 1ms;
 }
