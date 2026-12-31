@@ -78,6 +78,20 @@ await rest(600)
 capture('real-discover')
 passed('an effect of the list is fetched, asked about, added and drawn with')
 
+const STORED = 'longtake.go-to-time'
+const isDrawn = () =>
+  run((name) => {
+    const picture = document.querySelector(`img[src*="/store/pictures/${name}/icon"]`)
+    return Boolean(picture?.complete && picture.naturalWidth > 0)
+  }, STORED)
+const { madeAt, entries } = await invoke('catalogue_renew')
+assert.ok(entries.some(({ manifest }) => manifest.identifier === STORED))
+await until('the icon comes from the store', isDrawn)
+const stored = await invoke('catalogue_fetch', { identifier: STORED })
+await invoke('extension_install', { source: stored.source })
+assert.equal((await held(STORED)).origin.from, 'catalogue')
+passed(`a package of the store of ${madeAt} is proven and put in, and its icon is shown`)
+
 const project = { address: 'https://github.com/po5/thumbfast', file: null }
 const { manifest, source } = await invoke('github_fetch', project)
 assert.equal(manifest.kind, 'script')

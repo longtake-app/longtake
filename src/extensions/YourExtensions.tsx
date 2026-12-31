@@ -1,14 +1,18 @@
 import { FileArchive, FolderPlus, RefreshCw } from 'lucide-react'
 import { useState } from 'react'
 
+import interfaceConfiguration from '../../config/interface.json'
 import { shell } from '../bridge/shell'
 import { Button } from '../components/Button'
 import { useWords } from '../language/words'
 import { Fold, FoldingRows } from '../movement/Fold'
 import { ExtensionCard } from './ExtensionCard'
+import { ExtensionSearch } from './ExtensionSearch'
 import { checkUpdates, offerFile, sourceStore } from './extensionSources'
 import styles from './ExtensionsPanel.module.css'
 import { extensionStore, restartForScripts } from './extensionStore'
+import type { Extension } from './extensionTypes'
+import { isMeant } from './isMeant'
 import { KindFilter, type ShownKind } from './KindFilter'
 
 /** The same as between the rows in ExtensionsPanel.module.css. */
@@ -18,12 +22,16 @@ const PACKED_ENDINGS = ['zip', 'longtake']
 /** Everything that is there already, with a switch each. */
 export function YourExtensions() {
   const { say } = useWords()
+  const [text, setText] = useState('')
   const [filter, setFilter] = useState<ShownKind>('all')
   const extensions = extensionStore.use((store) => store.extensions)
   const needsRestart = extensionStore.use((store) => store.needsRestart)
-  const shown = extensions.filter((each) => filter === 'all' || each.kind === filter)
+  const isLong = extensions.length >= interfaceConfiguration.searchedExtensions
+  const isOfKind = ({ kind }: Extension) => filter === 'all' || kind === filter
+  const shown = extensions.filter((each) => isOfKind(each) && (!isLong || isMeant(each, text)))
   return (
     <>
+      <Fold gap={ROW_GAP}>{isLong && <ExtensionSearch text={text} onChange={setText} />}</Fold>
       <KindFilter chosen={filter} onChoose={setFilter} />
       <Fold gap={ROW_GAP}>
         {needsRestart && (
@@ -40,7 +48,9 @@ export function YourExtensions() {
         {(extension) => <ExtensionCard extension={extension} />}
       </FoldingRows>
       <Fold gap={ROW_GAP}>
-        {shown.length === 0 && <p className={styles.none}>{say('extensions.none')}</p>}
+        {shown.length === 0 && (
+          <p className={styles.none}>{say(text ? 'discover.noMatch' : 'extensions.none')}</p>
+        )}
       </Fold>
       <AddButtons />
     </>

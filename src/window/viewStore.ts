@@ -5,6 +5,7 @@ export type PanelName = 'tracks' | 'picture' | 'queue' | 'cast' | 'extensions' |
 /** An extension's panel is named after the extension, with this in front. */
 export const EXTENSION_PANEL = 'extension:'
 export type OpenPanel = PanelName | `${typeof EXTENSION_PANEL}${string}`
+export const panelOf = (identifier: string): OpenPanel => `${EXTENSION_PANEL}${identifier}`
 
 interface View {
   panel: OpenPanel | null

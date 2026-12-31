@@ -61,6 +61,7 @@
   "window.back": "ホームに戻る",
   "window.stayOnTop": "常に手前に表示",
   "panel.close": "閉じる",
+  "panel.more": "その他",
   "panel.broken": "このパネルで問題が発生しました。再生には影響ありません。",
   "tracks.sound": "音声",
   "tracks.subtitles": "字幕",

@@ -1,0 +1,56 @@
+.place {
+  flex: none;
+  padding-block: 0 10px;
+  padding-inline: 16px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  margin: 0 5px;
+  background: var(--line);
+}
+
+/* What found no place in the row, with its name. */
+.rest {
+  display: grid;
+  max-height: 212px;
+  padding-top: 8px;
+  gap: 2px;
+  grid-template-columns: 1fr 1fr;
+  overflow-y: auto;
+}
+
+.rest button {
+  display: flex;
+  min-width: 0;
+  min-height: 40px;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-small);
+  color: var(--ink-soft);
+  gap: 10px;
+  transition: background-color var(--quick) linear;
+}
+
+.rest button:hover {
+  background: var(--surface-high);
+  color: var(--ink);
+}
+
+.rest svg {
+  flex: none;
+}
+
+.rest span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

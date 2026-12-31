@@ -1,0 +1,44 @@
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { afterEach, beforeEach, expect, it } from 'vitest'
+
+import interfaceConfiguration from '../config/interface.json'
+import { extensionStore, readExtensions } from '../src/extensions/extensionStore'
+import { SidePanel } from '../src/panels/SidePanel'
+import { settingsStore } from '../src/settings/settingsStore'
+import { closePanel, openPanel } from '../src/window/viewStore'
+import { pretend } from './support/pretend'
+
+const NUMBERS = Array.from({ length: 12 }, (_nothing, number) => number + 1)
+const tabs = () => within(screen.getByRole('navigation')).getAllByRole('button')
+const tab = (name: string) => within(screen.getByRole('navigation')).getByRole('button', { name })
+
+beforeEach(async () => {
+  await pretend()
+  settingsStore.change({ language: 'en' })
+  await readExtensions()
+  const sample = extensionStore.read().extensions.find(({ kind }) => kind === 'panel')!
+  const extensions = NUMBERS.map((number) => ({
+    ...sample,
+    identifier: `example.${number}`,
+    name: { en: `Panel ${number}` },
+    isEnabled: true,
+  }))
+  extensionStore.change({ extensions })
+  act(() => openPanel('settings'))
+  render(<SidePanel />)
+})
+
+afterEach(() => {
+  act(closePanel)
+  cleanup()
+})
+
+it('stand in one row, and the rest waits behind one button', async () => {
+  expect(tabs()).toHaveLength(interfaceConfiguration.panelTabs)
+  fireEvent.click(tab('More'))
+  expect(tabs()).toHaveLength(interfaceConfiguration.panelTabs + NUMBERS.length - 6)
+  fireEvent.click(tab('Panel 12'))
+  await waitFor(() => expect(tabs()).toHaveLength(interfaceConfiguration.panelTabs))
+  // The one that is open has a place in the row.
+  expect(tab('Panel 12').getAttribute('aria-pressed')).toBe('true')
+})

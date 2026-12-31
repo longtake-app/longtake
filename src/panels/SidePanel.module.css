@@ -41,23 +41,6 @@
   font-weight: 620;
 }
 
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  padding-block: 0 10px;
-  padding-inline: 16px 14px;
-  border-bottom: 1px solid var(--line);
-}
-
-.divider {
-  width: 1px;
-  height: 18px;
-  margin: 0 5px;
-  background: var(--line);
-}
-
 .header h2 span {
   display: inline-block;
 }

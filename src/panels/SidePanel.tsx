@@ -15,26 +15,17 @@ import { CastPanel } from '../cast/CastPanel'
 import { Guarded } from '../components/Guarded'
 import { IconButton } from '../components/IconButton'
 import { engineStore } from '../engine/engineStore'
-import { extensionIcon } from '../extensions/extensionIcons'
 import { extensionStore } from '../extensions/extensionStore'
 import { ExtensionFrame } from '../extensions/ExtensionFrame'
 import { ExtensionsPanel } from '../extensions/ExtensionsPanel'
-import type { Extension } from '../extensions/extensionTypes'
 import { chooseWords, useWords, type WordName } from '../language/words'
-import { FoldingRows } from '../movement/Fold'
 import { fading } from '../movement/movement'
 import { Turn } from '../movement/Turn'
 import { SettingsPanel } from '../settings/SettingsPanel'
-import {
-  closePanel,
-  EXTENSION_PANEL,
-  openPanel,
-  viewStore,
-  type OpenPanel,
-  type PanelName,
-} from '../window/viewStore'
+import { closePanel, panelOf, viewStore, type OpenPanel, type PanelName } from '../window/viewStore'
 import { PanelPage } from './PanelPage'
 import { PanelMemory } from './panelMemory'
+import { PanelTabs } from './PanelTabs'
 import { PicturePanel } from './PicturePanel'
 import { QueuePanel } from './QueuePanel'
 import { panelGlide } from './panelGlide'
@@ -78,7 +69,6 @@ const entries: Record<PanelName, PanelEntry> = {
 }
 
 const names = Object.keys(entries) as PanelName[]
-const panelOf = ({ identifier }: Extension): OpenPanel => `${EXTENSION_PANEL}${identifier}`
 
 export function SidePanel() {
   const panel = viewStore.use((view) => view.panel)
@@ -103,7 +93,11 @@ function PanelContent({ panel }: { panel: OpenPanel }) {
   const { say, language } = useWords()
   const [memory] = useState(() => new Map<string, unknown>())
   const extensions = extensionStore.use((store) => store.extensions)
-  const extension = extensions.find((each) => panelOf(each) === panel)
+  const extension = extensions.find((each) => panelOf(each.identifier) === panel)
+  const hasFilm = engineStore.use((engine) => engine.isRunning)
+  const own = names
+    .filter((name) => hasFilm || !entries[name].needsFilm)
+    .map((name) => ({ name, icon: entries[name].icon, label: say(entries[name].label) }))
   const entry = entries[panel as PanelName] as PanelEntry | undefined
   const title = extension ? chooseWords(extension.name, language) : entry && say(entry.label)
   return (
@@ -125,8 +119,8 @@ function PanelContent({ panel }: { panel: OpenPanel }) {
           onPress={closePanel}
         />
       </header>
-      <PanelTabs panel={panel} />
-      <Turn page={panel} pages={[...names, ...extensions.map(panelOf)]}>
+      <PanelTabs panel={panel} own={own} />
+      <Turn page={panel} pages={[...names, ...extensions.map((each) => panelOf(each.identifier))]}>
         {extension ? <ExtensionFrame extension={extension} /> : entry && <OwnPanel {...entry} />}
       </Turn>
     </PanelMemory>
@@ -141,53 +135,4 @@ function OwnPanel({ label, content: Content, hasPages }: PanelEntry) {
     </Guarded>
   )
   return hasPages ? content : <PanelPage name={label}>{content}</PanelPage>
-}
-
-interface Tab {
-  name: OpenPanel
-  icon: LucideIcon
-  label: string
-}
-
-const TAB_GAP = 4
-
-function PanelTabs({ panel }: { panel: OpenPanel }) {
-  const { say, language } = useWords()
-  const hasFilm = engineStore.use((engine) => engine.isRunning)
-  const extensions = extensionStore.use((store) => store.extensions)
-  const own = names
-    .filter((name) => hasFilm || !entries[name].needsFilm)
-    .map((name): Tab => ({ name, icon: entries[name].icon, label: say(entries[name].label) }))
-  const added = extensions
-    .filter((each) => each.kind === 'panel' && each.isEnabled)
-    .map((each): Tab => ({
-      name: panelOf(each),
-      icon: extensionIcon(each.icon),
-      label: chooseWords(each.name, language),
-    }))
-  return (
-    <nav className={styles.tabs}>
-      <FoldingRows
-        rows={[...own, ...(added.length > 0 ? ['divider' as const] : []), ...added]}
-        keyOf={(tab) => (tab === 'divider' ? tab : tab.name)}
-        way="across"
-        gap={TAB_GAP}
-      >
-        {(tab) =>
-          tab === 'divider' ? (
-            <span className={styles.divider} />
-          ) : (
-            <IconButton
-              icon={tab.icon}
-              size="small"
-              side="below"
-              label={tab.label}
-              isOn={panel === tab.name}
-              onPress={() => openPanel(tab.name)}
-            />
-          )
-        }
-      </FoldingRows>
-    </nav>
-  )
 }
