@@ -1,0 +1,51 @@
+.place {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  width: 0;
+  pointer-events: none;
+}
+
+.card {
+  display: flex;
+  width: max-content;
+  max-width: 236px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-medium);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-small);
+  transform: translateX(-50%);
+}
+
+.picture {
+  display: block;
+  width: 236px;
+  height: auto;
+  background: black;
+}
+
+.picture[data-tall='true'] {
+  width: 110px;
+}
+
+.words {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 12px 6px;
+  font-size: var(--text-small);
+}
+
+.title {
+  overflow: hidden;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

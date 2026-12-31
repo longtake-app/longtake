@@ -1,0 +1,11 @@
+{
+  "identifier": "example.hostile",
+  "version": "1.0.0",
+  "kind": "panel",
+  "name": { "en": "Hostile" },
+  "description": { "en": "Tries everything it was not allowed. For testing only." },
+  "author": "Reelight",
+  "icon": "flame",
+  "permissions": ["readPlayback"],
+  "files": ["index.html"]
+}

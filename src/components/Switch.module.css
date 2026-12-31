@@ -1,0 +1,37 @@
+.track {
+  position: relative;
+  width: 46px;
+  height: 28px;
+  flex: none;
+  border-radius: 99px;
+  background: var(--surface-high);
+  transition: background-color var(--calm) var(--ease-out);
+}
+
+/* The area that can be pressed is larger than what is seen. */
+.track::before {
+  position: absolute;
+  inset: -8px -6px;
+  content: '';
+}
+
+.thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 99px;
+  background: var(--ink);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  transition: transform var(--calm) var(--ease-out);
+}
+
+.track[aria-checked='true'] {
+  background: var(--accent);
+}
+
+.track[aria-checked='true'] .thumb {
+  background: var(--accent-ink);
+  transform: translateX(18px);
+}

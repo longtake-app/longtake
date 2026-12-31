@@ -1,0 +1,45 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0 6px;
+}
+
+.section h3 {
+  margin-bottom: 8px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section p {
+  margin: -4px 0 10px;
+  color: var(--ink-faint);
+  font-size: var(--text-small);
+}
+
+/* What stands alone below rows needs some air above it. */
+.section > button {
+  margin-top: 8px;
+}
+
+.row {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  font-weight: 500;
+}
+
+.label small {
+  color: var(--ink-faint);
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: 1.4;
+}

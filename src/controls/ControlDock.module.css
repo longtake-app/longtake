@@ -1,0 +1,164 @@
+.dock {
+  width: min(1180px, 100%);
+  padding: 4px 14px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  container-type: inline-size;
+}
+
+.row,
+.group,
+.volume {
+  display: flex;
+  align-items: center;
+}
+
+.group {
+  gap: 2px;
+}
+
+.gap {
+  flex: 1;
+}
+
+.volume {
+  margin-left: 6px;
+}
+
+.volumeSlider {
+  width: 92px;
+}
+
+.time {
+  height: 36px;
+  margin-left: 14px;
+  padding: 0 8px;
+  border-radius: var(--radius-small);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.time span {
+  color: var(--ink-faint);
+}
+
+.time:hover {
+  background: var(--surface-low);
+}
+
+.marks {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  border-radius: var(--radius-small);
+}
+
+.marks:hover {
+  background: var(--surface-low);
+}
+
+.marks span {
+  padding: 1px 7px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-radius: 6px;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.marks span[data-kind='hdr'],
+.marks span[data-kind='madeHdr'] {
+  border-color: color-mix(in oklch, var(--accent) 50%, transparent);
+  color: var(--accent);
+}
+
+.speed {
+  position: relative;
+}
+
+.speedButton {
+  min-width: var(--control-size);
+  height: var(--control-size);
+  padding: 0 8px;
+  border-radius: var(--radius-medium);
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.speedButton:hover {
+  background: var(--surface-high);
+}
+
+.speedChanged {
+  color: var(--accent);
+}
+
+.speedList {
+  position: absolute;
+  right: 50%;
+  bottom: calc(100% + 18px);
+  display: flex;
+  min-width: 96px;
+  flex-direction: column-reverse;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-medium);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-small);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(50%, 6px) scale(0.97);
+  transform-origin: bottom;
+  transition:
+    opacity var(--quick) linear,
+    transform var(--quick) var(--ease-out);
+}
+
+.speedList[data-open='true'] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(50%, 0);
+}
+
+.speedList button {
+  min-height: 34px;
+  border-radius: var(--radius-small);
+  color: var(--ink-soft);
+  font-weight: 560;
+  text-align: center;
+}
+
+.speedList button:hover {
+  background: var(--surface-low);
+  color: var(--ink);
+}
+
+.speedList button[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+/* In a small window the less needed things leave first. */
+@container (max-width: 860px) {
+  .marks,
+  .volumeSlider {
+    display: none;
+  }
+}
+
+@container (max-width: 700px) {
+  .time span,
+  .speed {
+    display: none;
+  }
+
+  .time {
+    margin-left: 4px;
+  }
+}

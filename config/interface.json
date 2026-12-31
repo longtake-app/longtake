@@ -1,0 +1,28 @@
+{
+  "accents": {
+    "amber": "#ffb454",
+    "coral": "#ff8a75",
+    "mint": "#6fdcb0",
+    "sky": "#74b8ff",
+    "violet": "#b79bff"
+  },
+  "languages": ["en", "th"],
+  "volumeStep": 5,
+  "arrowSeconds": 5,
+  "fineSeconds": 1,
+  "speeds": [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2],
+  "speedStep": 0.25,
+  "speedLimits": [0.25, 4],
+  "delayStepSeconds": 0.1,
+  "subtitleScaleStep": 0.1,
+  "subtitleScaleLimits": [0.4, 2.5],
+  "subtitlePositionStep": 5,
+  "feedbackMilliseconds": 1100,
+  "noticeMilliseconds": 5200,
+  "nextEpisodeSeconds": 25,
+  "dragDistance": 6,
+  "previewPauseMilliseconds": 60,
+  "volumeSaveMilliseconds": 600,
+  "aspects": ["-1", "16:9", "4:3", "2.35:1", "1:1"],
+  "neverForwardedKeys": ["q", "Q", "Ctrl+c", "Ctrl+w", "ESC", "TAB"]
+}

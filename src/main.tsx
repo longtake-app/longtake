@@ -1,0 +1,30 @@
+import '@fontsource-variable/anuphan'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+
+import { Application } from './Application'
+import { connectShell, shell } from './bridge/shell'
+import { followEngine } from './engine/engineStore'
+import { followScreen } from './engine/trueHdr'
+import { readExtensions } from './extensions/extensionStore'
+import { readProgramFacts } from './settings/programStore'
+import { readSettings } from './settings/settingsStore'
+import './styles/tokens.css'
+import './styles/base.css'
+
+async function begin() {
+  await connectShell()
+  await followEngine()
+  await followScreen()
+  await Promise.all([readSettings(), readProgramFacts(), readExtensions()])
+  const place = document.getElementById('application')
+  if (!place) throw new Error('index.html has no place for the application')
+  createRoot(place).render(
+    <StrictMode>
+      <Application />
+    </StrictMode>,
+  )
+  await shell().invoke('page_ready')
+}
+
+void begin()

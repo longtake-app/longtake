@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2735" />
+      <stop offset="1" stop-color="#0d0c12" />
+    </linearGradient>
+    <linearGradient id="reel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffcb7d" />
+      <stop offset="1" stop-color="#f59a34" />
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.2" stop-color="#ffb454" stop-opacity="0.75" />
+      <stop offset="1" stop-color="#ffb454" stop-opacity="0.12" />
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#tile)" />
+  <path d="M430 512 928 262v500z" fill="url(#light)" />
+  <circle cx="430" cy="512" r="300" fill="url(#reel)" />
+  <g fill="#17141d">
+    <circle cx="430" cy="352" r="74" />
+    <circle cx="569" cy="592" r="74" />
+    <circle cx="291" cy="592" r="74" />
+    <circle cx="430" cy="512" r="34" />
+  </g>
+</svg>

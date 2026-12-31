@@ -1,0 +1,66 @@
+{
+  "window": {
+    "width": 1280,
+    "height": 760,
+    "minimumWidth": 640,
+    "minimumHeight": 400
+  },
+  "screen": {
+    "lookMilliseconds": 1200
+  },
+  "history": {
+    "entries": 60,
+    "saveEverySeconds": 10,
+    "shortestSeconds": 30,
+    "watchedShare": 0.95
+  },
+  "preview": {
+    "width": 400,
+    "quality": 82,
+    "waitMilliseconds": 6000,
+    "restMilliseconds": 60000,
+    "keptPictures": 240,
+    "stepSeconds": 2,
+    "arguments": [
+      "--no-config",
+      "--idle=yes",
+      "--vo=null",
+      "--ao=null",
+      "--no-audio",
+      "--no-sub",
+      "--pause=yes",
+      "--hr-seek=no",
+      "--hwdec=no",
+      "--vd-lavc-skiploopfilter=all",
+      "--vd-lavc-fast=yes",
+      "--vd-lavc-threads=2",
+      "--load-scripts=no",
+      "--ytdl=no",
+      "--terminal=no"
+    ]
+  },
+  "files": {
+    "video": [
+      "mkv",
+      "mp4",
+      "m4v",
+      "webm",
+      "avi",
+      "mov",
+      "ts",
+      "m2ts",
+      "mts",
+      "wmv",
+      "flv",
+      "mpg",
+      "mpeg",
+      "vob",
+      "ogv",
+      "3gp",
+      "rmvb",
+      "y4m"
+    ],
+    "audio": ["flac", "mp3", "m4a", "opus", "ogg", "wav", "aac", "ac3", "dts", "mka"],
+    "subtitles": ["ass", "ssa", "srt", "vtt", "sub", "idx", "sup"]
+  }
+}

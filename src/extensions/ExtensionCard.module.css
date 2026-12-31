@@ -1,0 +1,84 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 12px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: var(--surface-low);
+  transition: border-color var(--calm) linear;
+}
+
+.card[data-open='true'] {
+  border-color: var(--line);
+}
+
+.card p {
+  margin: 10px 0 8px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+
+.card p:empty {
+  margin: 4px 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.opener {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  border-radius: 13px;
+}
+
+.words {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.words strong {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.words span {
+  color: var(--ink-faint);
+  font-size: var(--text-small);
+}
+
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--calm) var(--ease-out),
+    opacity var(--calm) linear;
+}
+
+.card[data-open='true'] .fold {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.actions {
+  display: flex;
+  min-height: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.actions > * {
+  margin-top: 12px;
+}

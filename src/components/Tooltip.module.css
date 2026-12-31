@@ -1,0 +1,85 @@
+.anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.bubble {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-small);
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--quick) linear,
+    transform var(--quick) var(--ease-out);
+}
+
+.bubble kbd {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--surface-high);
+  color: var(--ink-soft);
+  font: inherit;
+  text-align: center;
+}
+
+.anchor[data-side='above'] .bubble {
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+}
+
+.anchor[data-side='above'][data-align='end'] .bubble {
+  right: 0;
+  left: auto;
+  transform: translate(0, 4px);
+}
+
+.anchor[data-side='below'] .bubble {
+  top: calc(100% + 8px);
+  right: 0;
+  transform: translate(0, -4px);
+}
+
+.anchor[data-side='left'] .bubble {
+  top: 50%;
+  right: calc(100% + 10px);
+  transform: translate(4px, -50%);
+}
+
+/* A moment of rest first: a pointer that only passes by lights nothing up. */
+.anchor:hover .bubble,
+.anchor:has(:focus-visible) .bubble {
+  opacity: 1;
+  transition-delay: 350ms;
+}
+
+.anchor[data-side='above']:hover .bubble,
+.anchor[data-side='above']:has(:focus-visible) .bubble {
+  transform: translate(-50%, 0);
+}
+
+.anchor[data-side='above'][data-align='end']:hover .bubble,
+.anchor[data-side='above'][data-align='end']:has(:focus-visible) .bubble,
+.anchor[data-side='below']:hover .bubble,
+.anchor[data-side='below']:has(:focus-visible) .bubble {
+  transform: translate(0, 0);
+}
+
+.anchor[data-side='left']:hover .bubble,
+.anchor[data-side='left']:has(:focus-visible) .bubble {
+  transform: translate(0, -50%);
+}

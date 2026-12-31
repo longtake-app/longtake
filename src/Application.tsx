@@ -1,0 +1,39 @@
+import { MotionConfig } from 'motion/react'
+
+import { engineStore } from './engine/engineStore'
+import { FeedbackBubble } from './feedback/FeedbackBubble'
+import { ShortcutSheet } from './keyboard/ShortcutSheet'
+import { useKeyboard } from './keyboard/useKeyboard'
+import { SidePanel } from './panels/SidePanel'
+import { Player } from './player/Player'
+import { settingsStore } from './settings/settingsStore'
+import { useAppearance } from './settings/useAppearance'
+import { WelcomePage } from './welcome/WelcomePage'
+import { DropTarget } from './window/DropTarget'
+import { EngineNotice } from './window/EngineNotice'
+import { presenceStore } from './window/presence'
+import { TitleBar } from './window/TitleBar'
+import { viewStore } from './window/viewStore'
+
+const reducedMotion = { automatic: 'user', full: 'never', reduced: 'always' } as const
+
+export function Application() {
+  const motion = settingsStore.use((settings) => settings.motion)
+  const isPlaying = engineStore.use((engine) => engine.isRunning && !engine.isStarting)
+  const isPaused = engineStore.use((engine) => engine.isPaused || engine.isAtEnd)
+  const isAwake = presenceStore.use((presence) => presence.isAwake)
+  const isPanelOpen = viewStore.use((view) => view.panel !== null)
+  useAppearance()
+  useKeyboard()
+  return (
+    <MotionConfig reducedMotion={reducedMotion[motion]}>
+      {isPlaying ? <Player /> : <WelcomePage />}
+      <EngineNotice />
+      <TitleBar isShown={!isPlaying || isAwake || isPaused || isPanelOpen} />
+      <SidePanel />
+      <FeedbackBubble />
+      <ShortcutSheet />
+      <DropTarget />
+    </MotionConfig>
+  )
+}

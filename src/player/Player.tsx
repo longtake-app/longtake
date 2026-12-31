@@ -1,0 +1,72 @@
+import { useEffect, useRef } from 'react'
+
+import { ControlDock } from '../controls/ControlDock'
+import { engineStore } from '../engine/engineStore'
+import { learnPersonalKeys } from '../keyboard/personalKeys'
+import { changeSettings, settingsStore } from '../settings/settingsStore'
+import interfaceConfiguration from '../../config/interface.json'
+import { presenceStore, restControls, wakeControls } from '../window/presence'
+import { viewStore } from '../window/viewStore'
+import { NextOffer } from './NextOffer'
+import { PictureSurface } from './PictureSurface'
+import styles from './Player.module.css'
+import { SkipOffer } from './SkipOffer'
+import { useSubtitleLift } from './subtitleLift'
+import { useFilmMargin } from './useFilmMargin'
+
+export function Player() {
+  const isAwake = presenceStore.use((presence) => presence.isAwake)
+  const isPaused = engineStore.use((engine) => engine.isPaused || engine.isAtEnd)
+  const isPanelOpen = viewStore.use((view) => view.panel !== null)
+  const lower = useRef<HTMLDivElement>(null)
+  const areShown = isAwake || isPaused || isPanelOpen
+  useKeptVolume()
+  useNewFilm()
+  useFilmMargin()
+  useSubtitleLift(lower, areShown)
+
+  return (
+    <div
+      className={styles.player}
+      data-controls={areShown}
+      data-panel={isPanelOpen}
+      onPointerMove={wakeControls}
+      onPointerDown={wakeControls}
+      onKeyDown={(event) => event.target !== document.body && wakeControls()}
+      onPointerLeave={restControls}
+    >
+      <PictureSurface />
+      <div className={styles.shade} />
+      <div className={styles.lower}>
+        <div className={styles.offers}>
+          <NextOffer />
+          <SkipOffer />
+        </div>
+        <div ref={lower} className={styles.dockPlace}>
+          <ControlDock />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** The next film begins as loud as this one was. */
+function useKeptVolume() {
+  const volume = engineStore.use((engine) => Math.round(engine.volume))
+  useEffect(() => {
+    const keep = () => {
+      if (settingsStore.read().volume !== volume) void changeSettings({ volume })
+    }
+    const timer = setTimeout(keep, interfaceConfiguration.volumeSaveMilliseconds)
+    return () => clearTimeout(timer)
+  }, [volume])
+}
+
+function useNewFilm() {
+  const file = engineStore.use((engine) => engine.file)
+  useEffect(() => {
+    if (!file) return
+    wakeControls()
+    void learnPersonalKeys()
+  }, [file])
+}

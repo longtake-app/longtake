@@ -1,0 +1,21 @@
+import { shell } from '../bridge/shell'
+import { createStore } from '../state/createStore'
+
+export interface ProgramFacts {
+  version: string
+  engine: string | null
+  personalConfiguration: string | null
+  fileKinds: { video: string[]; audio: string[]; subtitles: string[] }
+}
+
+export const programStore = createStore<ProgramFacts & { isKnown: boolean }>({
+  version: '',
+  engine: null,
+  personalConfiguration: null,
+  fileKinds: { video: [], audio: [], subtitles: [] },
+  isKnown: false,
+})
+
+export async function readProgramFacts(): Promise<void> {
+  programStore.change({ ...(await shell().invoke<ProgramFacts>('program_facts')), isKnown: true })
+}

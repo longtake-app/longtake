@@ -1,0 +1,7 @@
+.frame {
+  width: 100%;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color-scheme: dark;
+}

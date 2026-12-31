@@ -1,0 +1,81 @@
+.page {
+  position: absolute;
+  overflow: hidden auto;
+  background: var(--backdrop);
+  inset: 0;
+}
+
+.ambience {
+  position: fixed;
+  overflow: hidden;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ambience img {
+  width: 100%;
+  height: 100%;
+  filter: blur(90px) saturate(1.5);
+  object-fit: cover;
+  opacity: 0.34;
+  transform: scale(1.25);
+}
+
+.ambience::after {
+  position: absolute;
+  background: linear-gradient(rgb(12 11 15 / 0.25), var(--backdrop) 78%);
+  content: '';
+  inset: 0;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  max-width: 1180px;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 52px;
+  margin: 0 auto;
+  padding: clamp(84px, 15vh, 150px) 40px 48px;
+  transition: padding var(--calm) var(--ease-out);
+}
+
+.greeting h1 {
+  font-size: var(--text-title);
+  font-weight: 640;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.greeting p {
+  max-width: 54ch;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.command {
+  display: inline-block;
+  padding: 10px 16px;
+  margin-top: 18px;
+  border-radius: var(--radius-medium);
+  background: var(--surface-low);
+  font:
+    500 14px 'Cascadia Mono',
+    Consolas,
+    monospace;
+  user-select: text;
+}
+
+@media (min-width: 952px) {
+  .page[data-panel='true'] .content {
+    padding-right: calc(var(--panel-width) + 40px);
+  }
+}

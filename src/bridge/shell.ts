@@ -1,0 +1,24 @@
+import type { Shell } from './shellTypes'
+
+let chosen: Shell | null = null
+
+/** Called once before anything is drawn. */
+export async function connectShell(): Promise<void> {
+  if ('__TAURI_INTERNALS__' in window) {
+    const { createTauriShell } = await import('./tauriShell')
+    chosen = createTauriShell()
+  } else {
+    const { createPretendedShell } = await import('../../development/pretendedShell')
+    chosen = createPretendedShell()
+  }
+}
+
+/** For tests, which bring their own. */
+export function setShellForTest(shell: Shell): void {
+  chosen = shell
+}
+
+export function shell(): Shell {
+  if (!chosen) throw new Error('the shell is not connected yet')
+  return chosen
+}

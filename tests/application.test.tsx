@@ -1,0 +1,150 @@
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { StrictMode } from 'react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import type { PretendedEngine } from '../development/pretendedEngine'
+import { Application } from '../src/Application'
+import { engineStore, markStopped } from '../src/engine/engineStore'
+import { readExtensions } from '../src/extensions/extensionStore'
+import { readProgramFacts } from '../src/settings/programStore'
+import { settingsStore } from '../src/settings/settingsStore'
+import { liftStore } from '../src/player/subtitleLift'
+import { closePanel } from '../src/window/viewStore'
+import { pretend } from './support/pretend'
+
+let engine: PretendedEngine
+const button = (name: string | RegExp) => screen.getByRole('button', { name })
+const play = (position?: number) => act(() => engine.start(position))
+const asked = () => engine.asked.map((command) => command.join(' '))
+
+beforeEach(async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  const wish = { matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }
+  vi.stubGlobal('matchMedia', () => wish)
+  // As the web view does it since its version 140: these give something back.
+  Element.prototype.scrollIntoView = vi.fn(() => Promise.resolve()) as never
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false
+  }
+  engine = (await pretend()).engine
+  settingsStore.change({ language: 'en' })
+  await readProgramFacts()
+  await readExtensions()
+  // Twice, as in development: whatever an effect does has to be undone by its own end.
+  render(<Application />, { wrapper: StrictMode })
+})
+
+afterEach(() => {
+  act(() => {
+    engine.stop()
+    markStopped()
+    closePanel()
+  })
+  cleanup()
+  vi.useRealTimers()
+})
+
+describe('the window', () => {
+  it('begins with what was watched, and a press goes on with it', async () => {
+    fireEvent.click(await screen.findByRole('button', { name: /Night Train/ }))
+    expect(button(/^Pause/)).toBeTruthy()
+  })
+
+  it('goes back to the start page', () => {
+    play()
+    fireEvent.click(button('Back to the start page'))
+    expect(screen.getByText('What are we watching?')).toBeTruthy()
+  })
+})
+
+describe('the controls', () => {
+  it('let every film of the queue be reached', () => {
+    play()
+    expect(button('Next')).toHaveProperty('disabled', false)
+    expect(button('Previous')).toHaveProperty('disabled', false)
+  })
+
+  it('offer to skip an intro, and only then', async () => {
+    play(100)
+    fireEvent.click(button(/Skip intro/))
+    expect(asked()).toContain('seek 162 absolute+exact')
+    act(() => engine.answer(['seek', 400, 'absolute']))
+    // It fades away first, so it is gone a moment later.
+    await waitFor(() => expect(screen.queryByRole('button', { name: /Skip/ })).toBeNull())
+  })
+
+  it('offer the next one near the end', async () => {
+    play(1405)
+    expect(screen.getByText('Up next')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /Skip preview/ })).toBeNull()
+    fireEvent.click(button('Not now'))
+    await waitFor(() => expect(screen.queryByText('Up next')).toBeNull())
+  })
+
+  it('lift the subtitles while they are shown, and no higher than asked for', async () => {
+    const height = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(96)
+    vi.stubGlobal('innerHeight', 960)
+    play()
+    fireEvent.pointerMove(window)
+    await waitFor(() => expect(engineStore.read().subtitlePosition).toBe(90))
+    expect(liftStore.read().lift).toBe(10)
+    fireEvent.click(button('Back to the start page'))
+    await waitFor(() => expect(liftStore.read().lift).toBe(0))
+    height.mockRestore()
+  })
+
+  it('answer to keys', () => {
+    play(500)
+    fireEvent.keyDown(window, { code: 'Space', key: ' ' })
+    expect(engineStore.read().isPaused).toBe(true)
+    fireEvent.keyDown(window, { code: 'Digit5', key: '5' })
+    expect(engineStore.read().position).toBe(711)
+    fireEvent.keyDown(window, { code: 'F9', key: 'F9' })
+    expect(asked()).toContain('keypress F9')
+    fireEvent.keyDown(window, { code: 'KeyQ', key: 'q' })
+    expect(asked()).not.toContain('keypress q')
+  })
+})
+
+describe('the side panel', () => {
+  it('opens every one of its parts', () => {
+    play()
+    fireEvent.click(button('Queue'))
+    const tabs = within(screen.getByRole('navigation')).getAllByRole('button')
+    expect(tabs.length).toBeGreaterThan(5)
+    for (const tab of tabs) {
+      fireEvent.click(tab)
+      expect(screen.queryByText(/went wrong/), tab.ariaLabel ?? '').toBeNull()
+    }
+  })
+
+  it('switches an extension, and says when that needs a new start', async () => {
+    play()
+    fireEvent.click(button('Extensions'))
+    await act(async () => fireEvent.click(screen.getByRole('switch', { name: 'uosc' })))
+    expect(screen.getByRole('switch', { name: 'uosc' }).ariaChecked).toBe('true')
+    expect(button('Open again now')).toBeTruthy()
+  })
+
+  it('repeats a part between two marks, until it is told to stop', () => {
+    play(300)
+    fireEvent.click(button('Queue'))
+    fireEvent.click(button('From here'))
+    act(() => engine.answer(['seek', 320, 'absolute']))
+    fireEvent.click(button('To here'))
+    const { repeatFrom, repeatUntil } = engineStore.read()
+    expect([repeatFrom, repeatUntil]).toEqual([300, 320])
+    fireEvent.click(button('Stop'))
+    expect(engineStore.read().repeatFrom).toBeNull()
+  })
+
+  it('chooses subtitles and a second line of them', () => {
+    play()
+    fireEvent.click(button('Sound and subtitles'))
+    fireEvent.click(screen.getAllByRole('radio', { name: /English/ })[1]!)
+    expect(asked()).toContain('set_property secondary-sid 2')
+  })
+})

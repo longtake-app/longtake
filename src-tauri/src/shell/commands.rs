@@ -1,0 +1,75 @@
+//! What the page asks of the program itself.
+
+use std::path::PathBuf;
+
+use serde::Serialize;
+use serde_json::Value;
+use tauri::{AppHandle, State};
+
+use super::places::{holds_all, ProgramPlaces};
+use super::playing;
+use crate::configuration::{shipped, FileKinds};
+use crate::engine::controller::Controller;
+use crate::settings::Settings;
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProgramFacts {
+    version: String,
+    engine: Option<PathBuf>,
+    personal_configuration: Option<PathBuf>,
+    file_kinds: FileKinds,
+}
+
+#[tauri::command]
+pub fn program_facts(
+    app: AppHandle,
+    places: State<'_, ProgramPlaces>,
+    settings: State<'_, Settings>,
+) -> ProgramFacts {
+    ProgramFacts {
+        version: app.package_info().version.to_string(),
+        engine: places.engine(&settings),
+        personal_configuration: places.personal_configuration(&settings),
+        file_kinds: shipped().files.clone(),
+    }
+}
+
+#[tauri::command]
+pub fn page_ready(app: AppHandle) {
+    playing::page_is_ready(&app);
+}
+
+#[tauri::command]
+pub async fn play_files(app: AppHandle, files: Vec<String>) -> Result<(), String> {
+    playing::play(&app, playing::opening_of(files)).await
+}
+
+#[tauri::command]
+pub async fn play_again(app: AppHandle) -> Result<(), String> {
+    playing::play_again(&app).await
+}
+
+#[tauri::command]
+pub async fn stop_playing(app: AppHandle, controller: State<'_, Controller>) -> Result<(), String> {
+    controller.stop(&app).await;
+    Ok(())
+}
+
+/// Of these lists of shader files, given with the folder they lie in below the person's mpv
+/// folder, the ones that are there whole.
+#[tauri::command]
+pub fn personal_shaders(
+    places: State<'_, ProgramPlaces>,
+    settings: State<'_, Settings>,
+    folder: String,
+    sets: Vec<Vec<String>>,
+) -> Vec<Value> {
+    let Some(place) = places.personal_configuration(&settings) else { return Vec::new() };
+    let place = place.join(folder);
+    let whole = |files: Vec<String>| match holds_all(&place, &files) {
+        true => files.iter().map(|file| Value::from(place.join(file).to_string_lossy())).collect(),
+        false => Value::Null,
+    };
+    sets.into_iter().map(whole).collect()
+}

@@ -1,0 +1,14 @@
+{
+  "identifier": "reelight.bookmarks",
+  "version": "1.0.0",
+  "kind": "panel",
+  "name": { "en": "Bookmarks", "th": "ที่คั่น" },
+  "description": {
+    "en": "Marks moments of a film with a note, to come back to.",
+    "th": "จำจุดที่ชอบพร้อมโน้ต แล้วกดกลับมาดูได้"
+  },
+  "author": "Reelight",
+  "icon": "bookmark",
+  "permissions": ["readPlayback", "controlPlayback", "storage"],
+  "files": ["index.html"]
+}

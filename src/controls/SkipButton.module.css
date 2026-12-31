@@ -1,0 +1,29 @@
+.arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  transform-origin: 14px 14px;
+  transition: rotate var(--calm) var(--ease-out);
+}
+
+.button[data-direction='forward'] .arrow {
+  scale: -1 1;
+}
+
+.button text {
+  fill: currentColor;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* The arrow gives a little in its own direction. */
+.button[data-direction='back']:active .arrow {
+  rotate: -40deg;
+}
+
+.button[data-direction='forward']:active .arrow {
+  rotate: 40deg;
+}

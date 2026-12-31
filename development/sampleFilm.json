@@ -1,0 +1,190 @@
+{
+  "file": "D:\\Films\\Sample Camp\\Sample Camp - 04.mkv",
+  "title": "Sample Camp - 04 The Lake in the Evening",
+  "duration": 1422,
+  "chapters": [
+    {
+      "title": "Prologue",
+      "time": 0
+    },
+    {
+      "title": "OP",
+      "time": 72
+    },
+    {
+      "title": "The lake",
+      "time": 162
+    },
+    {
+      "title": "Supper",
+      "time": 731
+    },
+    {
+      "title": "ED",
+      "time": 1266
+    },
+    {
+      "title": "Preview",
+      "time": 1356
+    }
+  ],
+  "tracks": [
+    {
+      "id": 1,
+      "type": "video",
+      "codec": "h264",
+      "selected": true
+    },
+    {
+      "id": 1,
+      "type": "audio",
+      "lang": "jpn",
+      "codec": "flac",
+      "demux-channel-count": 2,
+      "selected": true
+    },
+    {
+      "id": 2,
+      "type": "audio",
+      "lang": "tha",
+      "codec": "aac",
+      "demux-channel-count": 2
+    },
+    {
+      "id": 1,
+      "type": "sub",
+      "lang": "tha",
+      "title": "Signs and dialogue",
+      "codec": "ass",
+      "selected": true,
+      "main-selection": 0
+    },
+    {
+      "id": 2,
+      "type": "sub",
+      "lang": "eng",
+      "title": "Full",
+      "codec": "ass"
+    },
+    {
+      "id": 3,
+      "type": "sub",
+      "lang": "jpn",
+      "codec": "subrip",
+      "external": true
+    }
+  ],
+  "queue": ["03", "04", "05", "06", "07"],
+  "properties": {
+    "container-fps": 23.976,
+    "hwdec-current": "d3d11va",
+    "video-params": {
+      "w": 1920,
+      "h": 1080,
+      "gamma": "bt.1886"
+    },
+    "osd-dimensions": {
+      "w": 3840,
+      "h": 2160
+    },
+    "glsl-shaders": ["Anime4K_Upscale_CNN_x2_VL.glsl"],
+    "vf": [
+      {
+        "name": "d3d11vpp",
+        "params": {
+          "nvidia-true-hdr": "yes"
+        }
+      }
+    ]
+  },
+  "extensions": [
+    {
+      "identifier": "reelight.sleep-timer",
+      "kind": "panel",
+      "source": "shipped",
+      "isEnabled": true,
+      "icon": "moon",
+      "version": "1.0.0",
+      "author": "Reelight",
+      "name": {
+        "en": "Sleep timer",
+        "th": "ตั้งเวลาหลับ"
+      },
+      "description": {
+        "en": "Pauses the film after a while, or at the end of this one.",
+        "th": "หยุดเล่นเองเมื่อครบเวลา หรือเมื่อจบเรื่องนี้"
+      },
+      "permissions": ["readPlayback", "controlPlayback"]
+    },
+    {
+      "identifier": "reelight.bookmarks",
+      "kind": "panel",
+      "source": "shipped",
+      "isEnabled": false,
+      "icon": "bookmark",
+      "version": "1.0.0",
+      "author": "Reelight",
+      "name": {
+        "en": "Bookmarks",
+        "th": "ที่คั่น"
+      },
+      "description": {
+        "en": "Marks moments of a film with a note, to come back to.",
+        "th": "จำจุดที่ชอบพร้อมโน้ต แล้วกดกลับมาดูได้"
+      },
+      "permissions": ["readPlayback", "controlPlayback", "storage"]
+    },
+    {
+      "identifier": "example.film-glow",
+      "kind": "effect",
+      "source": "installed",
+      "isEnabled": true,
+      "icon": "sparkles",
+      "version": "0.4.0",
+      "author": "Somebody",
+      "name": {
+        "en": "Film glow",
+        "th": "แสงฟุ้งแบบฟิล์ม"
+      },
+      "description": {
+        "en": "A soft light around bright places.",
+        "th": "แสงนุ่มรอบจุดสว่าง"
+      },
+      "permissions": []
+    },
+    {
+      "identifier": "personal.watch-progress",
+      "kind": "script",
+      "source": "personal",
+      "isEnabled": true,
+      "icon": "library",
+      "version": "",
+      "author": "",
+      "name": {
+        "en": "watch-progress"
+      },
+      "description": {
+        "en": "Tells another program how far each episode was watched.",
+        "th": "บอก another program ว่าดูแต่ละตอนถึงไหนแล้ว"
+      },
+      "permissions": []
+    },
+    {
+      "identifier": "personal.uosc",
+      "kind": "script",
+      "source": "personal",
+      "isEnabled": false,
+      "icon": "layout-panel-top",
+      "version": "",
+      "author": "",
+      "name": {
+        "en": "uosc"
+      },
+      "description": {
+        "en": "Draws its own controls over the picture, on top of the ones of this window.",
+        "th": "วาดปุ่มควบคุมของตัวเองทับภาพ จะซ้อนกับปุ่มของหน้าต่างนี้"
+      },
+      "permissions": []
+    }
+  ]
+}

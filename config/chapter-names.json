@@ -1,0 +1,6 @@
+{
+  "introduction": ["^op$", "^op\\b", "opening", "^intro$", "introduction", "เพลงเปิด"],
+  "ending": ["^ed$", "^ed\\b", "ending", "credits", "outro", "เพลงปิด"],
+  "recap": ["recap", "previously"],
+  "preview": ["preview", "next episode", "pv$"]
+}

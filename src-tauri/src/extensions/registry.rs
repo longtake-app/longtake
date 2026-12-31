@@ -1,0 +1,153 @@
+//! Every extension there is, and which of them are on.
+
+use std::path::{Path, PathBuf};
+
+use serde::Serialize;
+use serde_json::{json, Map, Value};
+
+use super::manifest::{Kind, Manifest};
+use super::personal;
+use crate::settings::Settings;
+
+const SETTING: &str = "extensions";
+const ENABLED: &str = "isEnabled";
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Source {
+    /// Came with the program.
+    Shipped,
+    /// The person put it in.
+    Installed,
+    /// Lies in the person's mpv folder.
+    Personal,
+}
+
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Extension {
+    #[serde(flatten)]
+    pub manifest: Manifest,
+    pub source: Source,
+    pub is_enabled: bool,
+    pub folder: PathBuf,
+}
+
+pub struct Places {
+    pub shipped: PathBuf,
+    pub installed: PathBuf,
+    pub personal: Option<PathBuf>,
+}
+
+pub fn list(places: &Places, settings: &Settings) -> Vec<Extension> {
+    let choices = choices(settings);
+    let mut extensions = Vec::new();
+    for (folder, source) in
+        [(&places.shipped, Source::Shipped), (&places.installed, Source::Installed)]
+    {
+        for manifest_folder in folders_in(folder) {
+            match Manifest::read(&manifest_folder) {
+                Ok(manifest) => {
+                    let is_enabled = is_enabled(&choices, &manifest.identifier, false);
+                    extensions.push(Extension {
+                        manifest,
+                        source,
+                        is_enabled,
+                        folder: manifest_folder,
+                    });
+                }
+                Err(problem) => eprintln!("{}: {problem}", manifest_folder.display()),
+            }
+        }
+    }
+    let personal = places.personal.as_deref().map(personal::scripts).unwrap_or_default();
+    extensions.extend(personal.into_iter().map(|script| Extension {
+        is_enabled: is_enabled(&choices, &script.manifest.identifier, script.is_on_at_first),
+        manifest: script.manifest,
+        source: Source::Personal,
+        folder: script.path,
+    }));
+    extensions
+}
+
+pub fn set_enabled(settings: &Settings, identifier: &str, is_enabled: bool) -> Result<(), String> {
+    let mut choices = choices(settings);
+    choices.insert(identifier.to_string(), json!({ ENABLED: is_enabled }));
+    settings.change(Map::from_iter([(SETTING.to_string(), Value::Object(choices))])).map(drop)
+}
+
+/// The files mpv is to load for everything of this kind that is on.
+pub fn engine_files(extensions: &[Extension], kind: Kind) -> Vec<String> {
+    let chosen = extensions.iter().filter(|each| each.is_enabled && each.manifest.kind == kind);
+    chosen.flat_map(files_of).map(|file| file.to_string_lossy().into_owned()).collect()
+}
+
+fn files_of(extension: &Extension) -> Vec<PathBuf> {
+    match extension.source {
+        Source::Personal => vec![extension.folder.clone()],
+        _ => extension.manifest.files.iter().map(|file| extension.folder.join(file)).collect(),
+    }
+}
+
+fn choices(settings: &Settings) -> Map<String, Value> {
+    settings.whole().get(SETTING).and_then(Value::as_object).cloned().unwrap_or_default()
+}
+
+fn is_enabled(choices: &Map<String, Value>, identifier: &str, at_first: bool) -> bool {
+    let choice = choices.get(identifier).and_then(|choice| choice.get(ENABLED));
+    choice.and_then(Value::as_bool).unwrap_or(at_first)
+}
+
+fn folders_in(folder: &Path) -> Vec<PathBuf> {
+    let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();
+    let paths = entries.map(|entry| entry.path());
+    let mut folders: Vec<_> = paths.filter(|path| path.is_dir()).collect();
+    folders.sort();
+    folders
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::extensions::manifest::tests::{sample, write};
+    use crate::storage::test_folder::TestFolder;
+
+    fn places(folder: &Path) -> Places {
+        Places { shipped: folder.join("shipped"), installed: folder.join("own"), personal: None }
+    }
+
+    #[test]
+    fn an_extension_is_off_until_it_is_switched_on() {
+        let folder = TestFolder::new("registry");
+        let places = places(&folder.0);
+        write(&places.shipped.join("clock"), &sample());
+        let settings = Settings::open(&folder.0);
+        assert!(!list(&places, &settings)[0].is_enabled);
+        set_enabled(&settings, "example.clock", true).unwrap();
+        assert!(list(&places, &settings)[0].is_enabled);
+    }
+
+    #[test]
+    fn only_what_is_on_reaches_the_engine() {
+        let folder = TestFolder::new("registry-files");
+        let places = places(&folder.0);
+        let mut effect = sample();
+        effect["kind"] = json!("effect");
+        write(&places.installed.join("glow"), &effect);
+        let settings = Settings::open(&folder.0);
+        assert!(engine_files(&list(&places, &settings), Kind::Effect).is_empty());
+        set_enabled(&settings, "example.clock", true).unwrap();
+        let extensions = list(&places, &settings);
+        assert_eq!(engine_files(&extensions, Kind::Effect).len(), 1);
+        assert!(engine_files(&extensions, Kind::Script).is_empty());
+    }
+
+    #[test]
+    fn a_broken_one_does_not_hide_the_others() {
+        let folder = TestFolder::new("registry-broken");
+        let places = places(&folder.0);
+        write(&places.installed.join("good"), &sample());
+        std::fs::create_dir_all(places.installed.join("empty")).unwrap();
+        assert_eq!(list(&places, &Settings::open(&folder.0)).len(), 1);
+    }
+}

@@ -1,0 +1,42 @@
+import shipped from '../../config/settings.json'
+import { shell } from '../bridge/shell'
+import { createStore } from '../state/createStore'
+
+export interface Settings {
+  language: string
+  accent: string
+  motion: 'automatic' | 'full' | 'reduced'
+  enginePath: string | null
+  usesPersonalConfiguration: boolean
+  fillsQueueFromFolder: boolean
+  resumes: boolean
+  hideControlsSeconds: number
+  skipSeconds: number
+  showsPreview: boolean
+  introduction: 'button' | 'automatic' | 'off'
+  showsNextEpisode: boolean
+  showsPictureFacts: boolean
+  staysOnTop: boolean
+  volume: number | null
+  personalKeysFirst: boolean
+  matchesHdrToScreen: boolean
+  extensions: Record<string, { isEnabled: boolean }>
+}
+
+export const settingsStore = createStore<Settings>(shipped as unknown as Settings)
+
+export async function readSettings(): Promise<void> {
+  settingsStore.change(await shell().invoke<Settings>('settings_read'))
+}
+
+/** Shown at once; when it cannot be kept, what was there before comes back. */
+export async function changeSettings(changes: Partial<Settings>): Promise<void> {
+  const before = settingsStore.read()
+  settingsStore.change(changes)
+  try {
+    settingsStore.change(await shell().invoke<Settings>('settings_change', { changes }))
+  } catch (problem) {
+    settingsStore.change(before)
+    throw problem
+  }
+}

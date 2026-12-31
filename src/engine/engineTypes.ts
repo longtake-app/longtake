@@ -1,0 +1,95 @@
+/** The properties of mpv that the page follows, under mpv's own names. */
+export interface Track {
+  id: number
+  type: 'video' | 'audio' | 'sub'
+  title?: string
+  lang?: string
+  codec?: string
+  selected?: boolean
+  external?: boolean
+  default?: boolean
+  forced?: boolean
+  albumart?: boolean
+  'main-selection'?: number
+  'demux-channel-count'?: number
+}
+
+export interface Chapter {
+  title?: string
+  time: number
+}
+
+export interface QueueEntry {
+  filename: string
+  title?: string
+  current?: boolean
+  playing?: boolean
+}
+
+export interface VideoParameters {
+  w?: number
+  h?: number
+  dw?: number
+  dh?: number
+  gamma?: string
+  primaries?: string
+}
+
+export interface ScreenSize {
+  w?: number
+  h?: number
+}
+
+export interface VideoFilter {
+  name: string
+  enabled?: boolean
+  params?: Record<string, string>
+}
+
+export interface EngineState {
+  isRunning: boolean
+  isStarting: boolean
+  isPaused: boolean
+  isIdle: boolean
+  isAtEnd: boolean
+  isWaiting: boolean
+  position: number
+  duration: number
+  bufferedUntil: number
+  volume: number
+  isMuted: boolean
+  speed: number
+  file: string | null
+  title: string
+  tracks: Track[]
+  chapters: Chapter[]
+  chapter: number
+  queue: QueueEntry[]
+  subtitleDelay: number
+  subtitleScale: number
+  subtitlePosition: number
+  showsSubtitles: boolean
+  audioDelay: number
+  repeatsFile: boolean
+  /** The part that is played again and again, once both ends are marked. */
+  repeatFrom: number | null
+  repeatUntil: number | null
+  aspect: string
+  fillsScreen: number
+  brightness: number
+  contrast: number
+  saturation: number
+  hardwareDecoder: string | null
+  video: VideoParameters | null
+  screen: VideoParameters | null
+  screenSize: ScreenSize | null
+  frameRate: number | null
+  shaders: string[]
+  filters: VideoFilter[]
+  problem: string | null
+}
+
+export interface EngineNews {
+  properties: Record<string, unknown>
+  events: { event: string; reason?: string; file_error?: string }[]
+}

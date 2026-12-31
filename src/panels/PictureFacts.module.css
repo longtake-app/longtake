@@ -1,0 +1,24 @@
+.facts {
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: var(--radius-medium);
+  background: var(--surface-low);
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+}
+
+.facts dt {
+  color: var(--ink-soft);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

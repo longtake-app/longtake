@@ -1,0 +1,85 @@
+//! A calm, modern window around mpv.
+
+mod configuration;
+mod engine;
+mod extensions;
+mod history;
+mod preview;
+mod settings;
+mod shell;
+mod storage;
+
+use tauri::{App, Manager};
+
+use engine::controller::Controller;
+use engine::opening::Opening;
+use extensions::registry;
+use history::keeper::History;
+use preview::maker::Previews;
+use settings::Settings;
+use shell::places::ProgramPlaces;
+use shell::{playing, screen, window};
+
+const PANEL_SCHEME: &str = "extension";
+const PICTURE_SCHEME: &str = "picture";
+
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_single_instance::init(|app, arguments, folder| {
+            playing::open(app, Opening::read(arguments.into_iter().skip(1), &folder));
+            window::show(app);
+        }))
+        .plugin(tauri_plugin_dialog::init())
+        .manage(Controller::default())
+        .invoke_handler(tauri::generate_handler![
+            engine::commands::engine_command,
+            extensions::commands::extension_inspect,
+            extensions::commands::extension_install,
+            extensions::commands::extension_remove,
+            extensions::commands::extension_set_enabled,
+            extensions::commands::extension_show_folder,
+            extensions::commands::extension_storage_read,
+            extensions::commands::extension_storage_write,
+            extensions::commands::extensions_list,
+            history::commands::history_forget,
+            history::commands::history_list,
+            settings::commands::settings_change,
+            settings::commands::settings_read,
+            shell::commands::page_ready,
+            shell::commands::personal_shaders,
+            shell::commands::play_again,
+            shell::commands::play_files,
+            shell::commands::program_facts,
+            shell::commands::stop_playing,
+        ])
+        .register_uri_scheme_protocol(PANEL_SCHEME, |context, request| {
+            let app = context.app_handle();
+            let settings = app.state::<Settings>();
+            let places = app.state::<ProgramPlaces>().extensions(&settings);
+            let extensions = registry::list(&places, &settings);
+            extensions::pages::answer(request.uri().path(), &extensions)
+        })
+        .register_asynchronous_uri_scheme_protocol(PICTURE_SCHEME, |context, request, responder| {
+            let app = context.app_handle().clone();
+            tauri::async_runtime::spawn(async move {
+                responder.respond(preview::pages::answer(&app, &request).await);
+            });
+        })
+        .setup(|app| set_up(app).map_err(Into::into))
+        .run(tauri::generate_context!())
+        .expect("the program could not be started");
+}
+
+fn set_up(app: &mut App) -> tauri::Result<()> {
+    let places = ProgramPlaces::find(app.handle())?;
+    app.manage(Settings::open(&places.data));
+    app.manage(History::open(&places.data));
+    app.manage(Previews::new(places.data.clone()));
+    app.manage(places);
+    let folder = std::env::current_dir().unwrap_or_default();
+    let opening = Opening::read(std::env::args().skip(1), &folder.to_string_lossy());
+    app.manage(playing::Waiting::new(opening));
+    window::build(app.handle())?;
+    tauri::async_runtime::spawn(screen::follow(app.handle().clone()));
+    Ok(())
+}

@@ -1,0 +1,89 @@
+.bar {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  height: var(--title-bar-height);
+  align-items: center;
+  gap: 6px;
+  padding-left: 12px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity var(--calm) linear,
+    transform var(--calm) var(--ease-in);
+}
+
+.bar::before {
+  position: absolute;
+  z-index: -1;
+  height: 96px;
+  background: linear-gradient(rgb(6 5 8 / 0.62), transparent);
+  content: '';
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+/* A panel is dark already and needs no shade for the buttons above it. */
+.bar[data-beside-panel='true']::before {
+  right: var(--panel-width);
+}
+
+.bar[data-shown='true'] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--quick) linear,
+    transform var(--calm) var(--ease-out);
+}
+
+.bar[data-shown='false'] {
+  pointer-events: none;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 4px;
+  font-weight: 620;
+}
+
+.title {
+  overflow: hidden;
+  font-weight: 560;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.5);
+  white-space: nowrap;
+}
+
+.gap {
+  height: 100%;
+  flex: 1;
+}
+
+.windowButtons {
+  display: flex;
+  height: 100%;
+  margin-left: 4px;
+}
+
+.windowButtons button {
+  display: grid;
+  width: 46px;
+  height: 100%;
+  place-items: center;
+  color: var(--ink-soft);
+  transition: background-color var(--quick) linear;
+}
+
+.windowButtons button:hover {
+  background: var(--surface-high);
+  color: var(--ink);
+}
+
+.windowButtons .close:hover {
+  background: #d63a3a;
+}

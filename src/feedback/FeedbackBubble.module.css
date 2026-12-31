@@ -1,0 +1,40 @@
+.place {
+  position: absolute;
+  z-index: 6;
+  top: 62px;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.bubble {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  box-shadow: var(--shadow-small);
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+
+.level {
+  width: 96px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--surface-high);
+}
+
+.level span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform var(--quick) var(--ease-out);
+}

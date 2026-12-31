@@ -1,0 +1,58 @@
+/* Every colour, size and duration of the player. Components use these names only. */
+:root {
+  --accent: #ffb454;
+  --accent-ink: #1b1408;
+
+  --ink: #f4f2ee;
+  --ink-soft: #bdbac4;
+  --ink-faint: #8d8a97;
+
+  /* The film shines through these a little. Blurring it is not possible: the picture belongs to
+     another window, below this one. */
+  --backdrop: #0c0b0f;
+  --surface: rgb(18 17 22 / 0.92);
+  --surface-solid: #16151b;
+  --surface-low: rgb(255 255 255 / 0.055);
+  --surface-high: rgb(255 255 255 / 0.11);
+  --line: rgb(255 255 255 / 0.09);
+  --shade: rgb(8 7 10 / 0.72);
+  --danger: #ff7f7f;
+
+  --radius-small: 10px;
+  --radius-medium: 14px;
+  --radius-large: 22px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 36px;
+
+  --title-bar-height: 46px;
+  --panel-width: 392px;
+  --control-size: 44px;
+
+  --text-small: 12.5px;
+  --text-body: 14px;
+  --text-large: 17px;
+  --text-title: clamp(26px, 3.4vw, 40px);
+
+  --shadow: 0 18px 50px rgb(0 0 0 / 0.45);
+  --shadow-small: 0 6px 20px rgb(0 0 0 / 0.35);
+
+  --quick: 130ms;
+  --calm: 240ms;
+  --slow: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);
+
+  color-scheme: dark;
+}
+
+/* Little motion: things fade in their place instead of travelling. */
+:root[data-motion='reduced'] {
+  --quick: 1ms;
+  --calm: 1ms;
+  --slow: 1ms;
+}

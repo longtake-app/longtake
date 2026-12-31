@@ -1,0 +1,20 @@
+{
+  "language": "automatic",
+  "accent": "amber",
+  "motion": "automatic",
+  "enginePath": null,
+  "usesPersonalConfiguration": true,
+  "fillsQueueFromFolder": true,
+  "resumes": true,
+  "hideControlsSeconds": 2.5,
+  "skipSeconds": 10,
+  "showsPreview": true,
+  "introduction": "button",
+  "showsNextEpisode": true,
+  "showsPictureFacts": true,
+  "staysOnTop": false,
+  "volume": null,
+  "personalKeysFirst": true,
+  "matchesHdrToScreen": true,
+  "extensions": {}
+}

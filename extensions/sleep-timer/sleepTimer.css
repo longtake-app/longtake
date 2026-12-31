@@ -1,0 +1,35 @@
+.dial {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dial strong {
+  font-size: 52px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.dial span {
+  color: var(--ink-soft);
+}
+
+.choices {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.choices button:last-child {
+  grid-column: 1 / -1;
+}
+
+#stop {
+  width: 100%;
+  margin-top: 8px;
+  background: none;
+  color: var(--ink-soft);
+}
