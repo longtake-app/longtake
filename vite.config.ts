@@ -39,5 +39,9 @@ export default defineConfig({
     },
     target: 'chrome120',
   },
-  test: { include: ['tests/**/*.test.{ts,tsx}'], environment: 'jsdom' },
+  test: {
+    include: ['tests/**/*.test.{ts,tsx}'],
+    environment: 'jsdom',
+    setupFiles: ['tests/support/browser.ts'],
+  },
 })

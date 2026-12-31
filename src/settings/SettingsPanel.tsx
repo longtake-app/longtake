@@ -1,7 +1,6 @@
 import { Keyboard } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 
-import interfaceConfiguration from '../../config/interface.json'
 import { shell } from '../bridge/shell'
 import { Button } from '../components/Button'
 import { Choice } from '../components/Choice'
@@ -9,6 +8,8 @@ import { useWords } from '../language/words'
 import { PanelRow, PanelSection } from '../panels/PanelSection'
 import { viewStore } from '../window/viewStore'
 import { DefaultPlayer } from './DefaultPlayer'
+import { LanguageChoice } from './LanguageChoice'
+import { Licences } from './Licences'
 import { programStore, readProgramFacts } from './programStore'
 import { UpdateSection } from './UpdateSection'
 import { SettingSwitch } from './SettingSwitch'
@@ -18,8 +19,8 @@ import { AccentChoice, ThemeChoice } from './ThemeChoice'
 
 const SKIP_CHOICES = [5, 10, 15, 30]
 const introductions = ['button', 'automatic', 'off'] as const
+const panelBackgrounds = ['solid', 'clear', 'frosted'] as const
 const motions = ['automatic', 'full', 'reduced'] as const
-const LANGUAGE_NAMES: Record<string, string> = { en: 'English', th: 'ไทย' }
 
 const views = ['watching', 'look', 'system'] as const
 
@@ -96,9 +97,8 @@ function WatchingSection() {
 
 function LookSection() {
   const { say } = useWords()
-  const language = settingsStore.use((settings) => settings.language)
+  const panelBackground = settingsStore.use((settings) => settings.panelBackground)
   const motion = settingsStore.use((settings) => settings.motion)
-  const languages = ['automatic', ...interfaceConfiguration.languages]
   return (
     <PanelSection title={say('settings.look')}>
       <Block label={say('settings.theme')}>
@@ -108,14 +108,17 @@ function LookSection() {
         <AccentChoice />
       </Block>
       <Block label={say('settings.language')}>
+        <LanguageChoice />
+      </Block>
+      <Block label={say('settings.panelBackground')} hint={say('settings.panelBackgroundHint')}>
         <Choice
-          label={say('settings.language')}
-          options={languages.map((value) => ({
+          label={say('settings.panelBackground')}
+          options={panelBackgrounds.map((value) => ({
             value,
-            text: LANGUAGE_NAMES[value] ?? say('settings.language.automatic'),
+            text: say(`settings.panelBackground.${value}`),
           }))}
-          chosen={language}
-          onChoose={(value) => void changeSettings({ language: value })}
+          chosen={panelBackground}
+          onChoose={(value) => void changeSettings({ panelBackground: value })}
         />
       </Block>
       <Block label={say('settings.motion')}>
@@ -165,6 +168,7 @@ function EngineSection() {
         hint="settings.matchesHdrHint"
       />
       <p className={styles.version}>{say('settings.version', { version })}</p>
+      <Licences />
     </PanelSection>
   )
 }

@@ -1,0 +1,101 @@
+<main class="home">
+  <svg class="take" aria-hidden="true" preserveAspectRatio="none"><path pathLength="1" /></svg>
+
+  <section class="hero">
+    <h1>{{hero.line}}</h1>
+    <div class="hero-words">
+      <p>{{hero.text}}</p>
+      <div class="actions">
+        {{downloadButton}}
+        <a class="button quiet" href="#try">{{hero.try}}</a>
+      </div>
+      <small>{{hero.needs}}</small>
+    </div>
+  </section>
+
+  <section class="try" id="try">
+    <div class="screen">
+      <iframe
+        src="/try/?playing&amp;steady&amp;language={{language}}"
+        title="{{try.title}}"
+        allow="fullscreen"
+      ></iframe>
+    </div>
+    <div class="try-words">
+      <h2>{{try.title}}</h2>
+      <p>{{try.text}}</p>
+      <a href="/try/?playing&amp;language={{language}}" target="_blank">{{try.larger}}</a>
+      <small>
+        {{try.credit.film}} ©
+        <a href="https://studio.blender.org/films/spring/">Blender Foundation</a>,
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        {{try.credit.pictures}} Caminandes: Llamigos,
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; Cosmos Laundromat,
+        Tears of Steel, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. ©
+        Blender Foundation.
+      </small>
+    </div>
+  </section>
+
+  <section class="engine">
+    <div>
+      <h2>{{engine.title}}</h2>
+      <p>{{engine.text}}</p>
+    </div>
+    <dl>
+      <div>
+        <dt>180 fps</dt>
+        <dd>{{engine.frames}}</dd>
+      </div>
+      <div>
+        <dt>25 ms</dt>
+        <dd>{{engine.thumbnail}}</dd>
+      </div>
+      <div>
+        <dt>{{size}}</dt>
+        <dd>{{engine.size}}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="watching">
+    <h2>{{watching.title}}</h2>
+    <img src="/pictures/welcome.png" width="1280" height="760" alt="" loading="lazy" />
+    <ul>
+      <li>{{watching.resume}}</li>
+      <li>{{watching.skip}}</li>
+      <li>{{watching.next}}</li>
+      <li>{{watching.subtitles}}</li>
+    </ul>
+  </section>
+
+  <section class="subtitles">
+    <img src="/pictures/subtitles.png" width="392" height="760" alt="" loading="lazy" />
+    <div>
+      <h2>{{subtitles.title}}</h2>
+      <p>{{subtitles.text}}</p>
+    </div>
+  </section>
+
+  <section class="extensions">
+    <div>
+      <h2>{{extensions.title}}</h2>
+      <p>{{extensions.text}}</p>
+      <div class="actions">
+        <a class="button" href="{{home}}extensions/">{{extensions.browse}}</a>
+        <a class="button quiet" href="{{home}}documentation/">{{extensions.write}}</a>
+      </div>
+    </div>
+    <img src="/pictures/question.png" width="440" height="360" alt="" loading="lazy" />
+  </section>
+
+  <section class="open">
+    <h2>{{open.title}}</h2>
+    <p>{{open.text}}</p>
+    <ul>
+      <li>{{codeLink}}</li>
+      <li><a href="{{home}}translate/">{{open.translate}}</a></li>
+      <li><a href="{{home}}support/">{{open.support}}</a></li>
+    </ul>
+  </section>
+</main>

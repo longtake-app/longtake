@@ -1,6 +1,6 @@
 import { shell } from '../bridge/shell'
 import { createStore } from '../state/createStore'
-import type { EngineNews, EngineState } from './engineTypes'
+import type { EngineProblem, EngineNews, EngineState } from './engineTypes'
 import { readProperties } from './readProperties'
 
 const AT_REST: EngineState = {
@@ -56,14 +56,14 @@ function hear({ properties, events }: EngineNews) {
     ...readProperties(properties),
     isRunning: true,
     ...(isOpened && { isStarting: false, problem: null }),
-    ...(failure && { isStarting: false, problem: failure.file_error ?? 'unknown' }),
+    ...(failure && { isStarting: false, problem: { reason: failure.file_error ?? 'unknown' } }),
   })
 }
 
 export async function followEngine(): Promise<void> {
   await shell().listen<EngineNews>('engine-news', hear)
   await shell().listen('engine-starting', markStarting)
-  await shell().listen<string>('engine-failed', markFailed)
+  await shell().listen<EngineProblem>('engine-failed', markFailed)
   await shell().listen('engine-ended', () => engineStore.change(AT_REST))
 }
 
@@ -71,7 +71,7 @@ function markStarting(): void {
   engineStore.change({ isStarting: true, problem: null })
 }
 
-function markFailed(problem: string): void {
+function markFailed(problem: EngineProblem): void {
   engineStore.change({ isStarting: false, problem })
 }
 

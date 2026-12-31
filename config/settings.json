@@ -3,6 +3,7 @@
   "theme": "longtake",
   "accent": "theme",
   "motion": "automatic",
+  "panelBackground": "solid",
   "enginePath": null,
   "usesPersonalConfiguration": true,
   "fillsQueueFromFolder": true,

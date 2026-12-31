@@ -1,25 +1,23 @@
 import shippedSettings from '../config/settings.json'
+import bookmarks from '../extensions/bookmarks/extension.json'
+import sleepTimer from '../extensions/sleep-timer/extension.json'
 import type { Shell } from '../src/bridge/shellTypes'
 import type { Extension } from '../src/extensions/extensionTypes'
 import type { HistoryEntry } from '../src/welcome/historyStore'
 import { PretendedEngine } from './pretendedEngine'
 import sampleFilm from './sampleFilm.json'
 import { pretendedSources } from './pretendedSources'
-import { sampleScene } from './sampleScene'
+import { coverAddress, SampleFootage, stillAddress } from './sampleFootage'
 
 type Values = Record<string, unknown>
 
 const ENGINE = 'C:\\Program Files\\mpv\\mpv.exe'
 const NEWEST_ENGINE = '0.42.0'
+const STEADY_SECONDS = 86400
 const nothing = async () => undefined
 
-const sampleHistory: HistoryEntry[] = [
-  { name: 'Sample Camp - 04 The Lake in the Evening', share: 0.35 },
-  { name: 'Night Train to the Sea (2024)', share: 0.71 },
-  { name: 'The Lamp Maker - 11', share: 0.08 },
-  { name: 'Two Days of Rain (2019)', share: 1 },
-].map(({ name, share }, number) => ({
-  identifier: String(number),
+const sampleHistory: HistoryEntry[] = sampleFilm.history.map(({ name, share, cover }) => ({
+  identifier: cover,
   film: `D:\\Films\\${name}.mkv`,
   title: `${name}.mkv`,
   position: share * sampleFilm.duration,
@@ -30,15 +28,20 @@ const sampleHistory: HistoryEntry[] = [
 
 /**
  * Stands in for the program when the page is opened in a browser. `?playing` begins with a film,
- * `?missing` without mpv, `?language=th` in Thai.
+ * `?missing` without mpv, `?language=th` in Thai, `?steady` with controls that stay.
  */
-export function createPretendedShell(engine = new PretendedEngine()): Shell {
+export function createPretendedShell(engine = new PretendedEngine(new SampleFootage())): Shell {
   const wishes = new URLSearchParams(window.location.search)
-  let settings: Values = { ...shippedSettings, language: wishes.get('language') ?? 'automatic' }
+  let settings: Values = {
+    ...shippedSettings,
+    language: wishes.get('language') ?? 'automatic',
+    ...(wishes.has('steady') && { hideControlsSeconds: STEADY_SECONDS }),
+  }
   let history = wishes.has('empty') ? [] : sampleHistory
   let extensions = sampleFilm.extensions.map((extension) => ({
     origin: null,
     updatesItself: false,
+    ...[bookmarks, sleepTimer].find((each) => each.identifier === extension.identifier),
     ...extension,
     files: ['index.html'],
     addresses: [],
@@ -51,7 +54,8 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
   const sources = pretendedSources()
   let engineVersion = '0.41.0'
   const answers: Record<string, (values: Values) => unknown> = {
-    page_ready: () => wishes.has('playing') && engine.start(Number(wishes.get('playing') || 500)),
+    page_ready: () =>
+      wishes.has('playing') && engine.start(Number(wishes.get('playing') || sampleFilm.position)),
     play_files: () => engine.start(),
     play_again: () => engine.start(),
     stop_playing: () => engine.stop(),
@@ -62,6 +66,7 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
       version: '0.1.0',
       engine: wishes.has('missing') ? null : ENGINE,
       readsWebsites: true,
+      panelShader: null,
       personalConfiguration: 'C:\\Users\\Somebody\\AppData\\Roaming\\mpv',
       fileKinds: { video: ['mkv', 'mp4'], audio: ['flac'], subtitles: ['ass', 'srt'] },
     }),
@@ -104,8 +109,10 @@ export function createPretendedShell(engine = new PretendedEngine()): Shell {
 
   function pictureAddress(path: string): string {
     const seconds = /seconds=([\d.]+)/.exec(path)?.[1]
-    const entry = history.find((each) => path === `history/${each.identifier}`)
-    return sampleScene(Number(seconds ?? entry?.position ?? 0) / sampleFilm.duration)
+    if (seconds) return stillAddress(Number(seconds))
+    return path === 'history/spring'
+      ? stillAddress(sampleFilm.cover)
+      : coverAddress(path.replace('history/', ''))
   }
 
   return {

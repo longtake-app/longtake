@@ -1,0 +1,52 @@
+/** Builds the website into `website/output`: `npm run website`. */
+import { execFileSync } from 'node:child_process'
+import { cpSync, rmSync } from 'node:fs'
+import { join } from 'node:path'
+
+import { OUTPUT, PROJECT, site, write } from './files.mjs'
+import { buildDocument, buildMissingPage, buildPage } from './pages.mjs'
+
+function run(program, options) {
+  execFileSync(process.execPath, [join(PROJECT, 'node_modules', program), ...options], {
+    cwd: PROJECT,
+    stdio: ['ignore', 'ignore', 'inherit'],
+  })
+}
+
+rmSync(OUTPUT, { recursive: true, force: true })
+const places = [
+  ...site.languages.flatMap((language) => site.pages.map((page) => buildPage(language, page))),
+  ...Object.entries(site.documents).map(buildDocument),
+]
+buildMissingPage()
+function copy(places) {
+  for (const [from, to] of Object.entries(places)) {
+    cpSync(join(PROJECT, from), join(OUTPUT, to), { recursive: true })
+  }
+}
+copy(site.copies)
+
+const demonstration = ['--base=/try/', '--outDir=website/output/try', '--logLevel=error']
+run('vite/bin/vite.js', ['build', ...demonstration])
+// After it, because it empties its folder.
+copy(site.film)
+execFileSync(
+  process.execPath,
+  ['development/gatherLicences.mjs', 'website/output/try/licences.txt'],
+  {
+    cwd: PROJECT,
+  },
+)
+run('typedoc/bin/typedoc', ['--options', 'website/typedoc.json'])
+
+const addresses = places.map((place) => `  <url><loc>${site.address}${place}</loc></url>`)
+write(
+  'sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${addresses.join('\n')}
+</urlset>
+`,
+)
+write('robots.txt', `User-agent: *\nDisallow: /try/\nSitemap: ${site.address}/sitemap.xml\n`)
+console.log(`${places.length} pages in website/output`)

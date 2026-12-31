@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "lib": ["ES2023", "DOM"], "types": [], "noEmit": true, "strict": true },
+  "include": ["../extension-host/longtake.d.ts"]
+}

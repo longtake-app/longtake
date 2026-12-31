@@ -10,13 +10,25 @@
   position: relative;
   min-width: 0;
   min-height: 34px;
-  flex: 1 1 auto;
-  padding: 0 10px;
+  flex: 1 1 0;
+  padding: 0 12px;
   border-radius: 11px;
   color: var(--ink-soft);
   font-weight: 500;
   text-align: center;
   transition: color var(--quick) linear;
+}
+
+.row[data-shape='own'] .option {
+  flex: 1 0 auto;
+}
+
+.row[data-shape='stacked'] {
+  flex-direction: column;
+}
+
+.row[data-shape='stacked'] .option {
+  flex: none;
 }
 
 .option:hover,

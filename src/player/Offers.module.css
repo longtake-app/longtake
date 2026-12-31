@@ -1,3 +1,22 @@
+.offers {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+  transition: transform var(--slow) var(--ease-glide);
+}
+
+.offers > * {
+  pointer-events: auto;
+}
+
+/* With the dock gone, what is offered moves down into its place. */
+[data-controls='false'] .offers {
+  transform: translateY(96px);
+}
+
 .skip {
   display: flex;
   min-height: 46px;

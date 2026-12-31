@@ -3,27 +3,6 @@ const TICK_MILLISECONDS = 500
 /** The film stops a breath before its end, so that the next one does not begin. */
 const BEFORE_END_SECONDS = 1.5
 
-const words = {
-  en: {
-    off: 'Off',
-    choose: 'When should the film pause?',
-    left: 'until the film pauses',
-    end: 'At the end of this film',
-    minutes: (number) => `${number} min`,
-    stop: 'Do not pause',
-    good: 'Good night',
-  },
-  th: {
-    off: 'ปิดอยู่',
-    choose: 'ให้หยุดเล่นเมื่อไหร่ดี',
-    left: 'แล้วจะหยุดเล่นให้',
-    end: 'เมื่อจบเรื่องนี้',
-    minutes: (number) => `${number} นาที`,
-    stop: 'ไม่ต้องหยุดแล้ว',
-    good: 'ฝันดีนะ',
-  },
-}
-
 const element = (identifier) => document.getElementById(identifier)
 const twoDigits = (number) => String(number).padStart(2, '0')
 
@@ -62,7 +41,10 @@ function draw() {
 }
 
 function drawChoices() {
-  const buttons = MINUTE_CHOICES.map((minutes) => [book.minutes(minutes), { minutes }])
+  const buttons = MINUTE_CHOICES.map((minutes) => [
+    book.minutes.replace('{count}', minutes),
+    { minutes },
+  ])
   buttons.push([book.end, { end: true }])
   element('choices').replaceChildren(
     ...buttons.map(([text, choice]) => {

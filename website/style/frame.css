@@ -1,0 +1,226 @@
+@font-face {
+  font-family: Archivo;
+  src: url('/type/archivo.woff2') format('woff2');
+  font-display: swap;
+  font-stretch: 62% 125%;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: Anuphan;
+  src: url('/type/anuphan-thai.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 100 700;
+  unicode-range: U+0E00-0E7F;
+}
+
+:root {
+  --paper: #f5f2ec;
+  --ink: #15131c;
+  --soft: #575262;
+  --line: #1b3bd6;
+  --rule: rgb(21 19 28 / 0.14);
+  --edge: clamp(20px, 5vw, 72px);
+  --wide: 1240px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 17px/1.6 Archivo,
+    Anuphan,
+    'Leelawadee UI',
+    'Yu Gothic UI',
+    sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-stretch: 88%;
+  font-weight: 640;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+:lang(th) :is(h1, h2) {
+  line-height: 1.32;
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, 50px);
+}
+
+p {
+  max-width: 58ch;
+  color: var(--soft);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--line);
+}
+
+:focus-visible {
+  outline: 3px solid var(--line);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* The frame of every page. */
+.top,
+.bottom {
+  display: flex;
+  max-width: calc(var(--wide) + 2 * var(--edge));
+  align-items: center;
+  gap: 28px;
+  padding: 20px var(--edge);
+  margin: 0 auto;
+}
+
+.top nav,
+.bottom nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-inline-start: auto;
+}
+
+.top nav a,
+.bottom nav a {
+  font-size: 15.5px;
+  text-decoration: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 30px;
+  height: 30px;
+  color: var(--line);
+}
+
+.languages {
+  position: relative;
+  font-size: 15.5px;
+}
+
+.languages summary {
+  cursor: pointer;
+}
+
+.languages ul {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  padding: 8px;
+  margin-top: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.languages a {
+  display: block;
+  padding: 6px 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bottom {
+  flex-wrap: wrap;
+  padding-block: 44px;
+  border-top: 1px solid var(--rule);
+}
+
+.bottom p {
+  flex: 1 1 320px;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: var(--line);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 140ms;
+}
+
+.button:hover {
+  background: #1430b4;
+  color: #fff;
+}
+
+.button.quiet {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  color: var(--ink);
+}
+
+.button.quiet:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button[aria-disabled='true'] {
+  background: #c9cde0;
+  color: #30364d;
+  cursor: default;
+}

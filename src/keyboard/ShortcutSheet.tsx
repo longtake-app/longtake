@@ -1,8 +1,5 @@
-import { X } from 'lucide-react'
-import { useEffect, useRef } from 'react'
-
 import shortcuts from '../../config/shortcuts.json'
-import { IconButton } from '../components/IconButton'
+import { Sheet } from '../components/Sheet'
 import { useWords, type WordName } from '../language/words'
 import { viewStore } from '../window/viewStore'
 import { shownKeys } from './keyNames'
@@ -13,18 +10,9 @@ const close = () => viewStore.change({ showsShortcuts: false })
 
 export function ShortcutSheet() {
   const { say } = useWords()
-  const dialog = useRef<HTMLDialogElement>(null)
   const isShown = viewStore.use((view) => view.showsShortcuts)
-  useEffect(() => {
-    if (isShown) dialog.current?.showModal()
-    else dialog.current?.close()
-  }, [isShown])
   return (
-    <dialog ref={dialog} className={styles.sheet} onClose={close}>
-      <header>
-        <h2>{say('shortcuts.title')}</h2>
-        <IconButton icon={X} size="small" side="left" label={say('panel.close')} onPress={close} />
-      </header>
+    <Sheet title={say('shortcuts.title')} isShown={isShown} onClose={close}>
       <div className={styles.groups}>
         {groups.map((group) => (
           <section key={group}>
@@ -40,7 +28,7 @@ export function ShortcutSheet() {
           </section>
         ))}
       </div>
-    </dialog>
+    </Sheet>
   )
 }
 

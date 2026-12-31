@@ -75,7 +75,7 @@
   display: grid;
   width: 52px;
   height: 52px;
-  padding-left: 3px;
+  padding-inline-start: 3px;
   border-radius: 99px;
   background: color-mix(in srgb, var(--backdrop) 78%, transparent);
   opacity: 0;

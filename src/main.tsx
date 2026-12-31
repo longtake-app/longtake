@@ -9,6 +9,7 @@ import { followEngine } from './engine/engineStore'
 import { followScreen } from './engine/trueHdr'
 import { readExtensions } from './extensions/extensionStore'
 import { readProgramFacts } from './settings/programStore'
+import { loadLanguage } from './language/words'
 import { careForUpdates } from './settings/careForUpdates'
 import { readSettings } from './settings/settingsStore'
 import './styles/tokens.css'
@@ -20,6 +21,7 @@ async function begin() {
   await followScreen()
   await followCast()
   await Promise.all([readSettings(), readProgramFacts(), readExtensions()])
+  await loadLanguage()
   const place = document.getElementById('application')
   if (!place) throw new Error('index.html has no place for the application')
   createRoot(place).render(

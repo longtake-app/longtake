@@ -35,19 +35,6 @@
   transition: right var(--glide) var(--ease-glide);
 }
 
-.offers {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-  pointer-events: none;
-  transition: transform var(--calm) var(--ease-out);
-}
-
-.offers > * {
-  pointer-events: auto;
-}
-
 .dockPlace {
   display: flex;
   justify-content: center;
@@ -71,11 +58,6 @@
   transition:
     opacity var(--quick) linear,
     transform var(--calm) var(--ease-out);
-}
-
-/* With the dock gone, what is offered moves down into its place. */
-.player[data-controls='false'] .offers {
-  transform: translateY(96px);
 }
 
 @media (min-width: 952px) {

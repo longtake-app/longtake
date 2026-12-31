@@ -26,6 +26,15 @@ body {
   cursor: default;
 }
 
+:root[data-direction='rtl'] :is(aside, main, dialog, [popover]) {
+  direction: rtl;
+}
+
+/* The controls stay as they are, but a sentence in them runs its own way. */
+:root[data-direction='rtl'] :is(button, span, strong) {
+  unicode-bidi: plaintext;
+}
+
 h1,
 h2,
 h3,

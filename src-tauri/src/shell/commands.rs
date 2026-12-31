@@ -19,6 +19,7 @@ pub struct ProgramFacts {
     version: String,
     engine: Option<PathBuf>,
     personal_configuration: Option<PathBuf>,
+    panel_shader: PathBuf,
     reads_websites: bool,
     file_kinds: FileKinds,
 }
@@ -35,6 +36,7 @@ pub fn program_facts(
         version: app.package_info().version.to_string(),
         engine,
         personal_configuration: places.personal_configuration(&settings),
+        panel_shader: places.panel_shader(),
         file_kinds: shipped().files.clone(),
     }
 }

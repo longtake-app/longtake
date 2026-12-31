@@ -22,7 +22,7 @@ const press = (label) =>
   }, label)
 const read = (file) => JSON.parse(readFileSync(join(import.meta.dirname, '..', file), 'utf8'))
 const language = await run(() => document.documentElement.lang)
-const words = read(`src/language/${language === 'th' ? 'thai' : 'english'}.json`)
+const words = read(`languages/${language}.json`)
 const bookmarks = read('extensions/bookmarks/extension.json').name
 const skip = words['control.skipIntroduction']
 async function until(what, isTrue, seconds = 8) {

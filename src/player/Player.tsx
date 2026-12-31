@@ -10,14 +10,13 @@ import { beginStyle } from '../subtitles/subtitleStyleStore'
 import { ExtensionOverlays } from '../extensions/ExtensionOverlays'
 import { presenceStore, restControls, wakeControls } from '../window/presence'
 import { viewStore } from '../window/viewStore'
-import { NextOffer } from './NextOffer'
+import { Offers } from './Offers'
 import { PictureSurface } from './PictureSurface'
 import styles from './Player.module.css'
-import { SkipOffer } from './SkipOffer'
 import { SoundCover } from './SoundCover'
 import { useSubtitleLift } from './subtitleLift'
 import { useMediaControls } from './useMediaControls'
-import { useFilmMargin } from './useFilmMargin'
+import { usePanelRoom } from './usePanelRoom'
 
 export function Player() {
   const isAwake = presenceStore.use((presence) => presence.isAwake)
@@ -29,7 +28,7 @@ export function Player() {
   useNewFilm()
   useEffect(() => void beginStyle(), [])
   useMediaControls()
-  useFilmMargin()
+  usePanelRoom()
   useSubtitleLift(lower, areShown)
 
   return (
@@ -48,10 +47,7 @@ export function Player() {
       <CastScene />
       <div className={styles.shade} />
       <div className={styles.lower}>
-        <div className={styles.offers}>
-          <NextOffer />
-          <SkipOffer />
-        </div>
+        <Offers />
         <div ref={lower} className={styles.dockPlace}>
           <ControlDock />
         </div>

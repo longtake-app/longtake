@@ -7,8 +7,20 @@ export default typescript.config(
   typescript.configs.recommended,
   reactHooks.configs.flat.recommended,
   {
-    files: ['development/**/*.mjs', 'extension-host/**', 'extensions/**'],
-    languageOptions: { globals: { console: 'readonly', process: 'readonly' } },
+    files: ['development/**/*.mjs', 'extension-host/**', 'extensions/**', 'website/build/**'],
+    languageOptions: { globals: { console: 'readonly', process: 'readonly', URL: 'readonly' } },
+  },
+  {
+    files: ['website/script/**'],
+    languageOptions: {
+      globals: {
+        document: 'readonly',
+        innerHeight: 'readonly',
+        scrollY: 'readonly',
+        addEventListener: 'readonly',
+        ResizeObserver: 'readonly',
+      },
+    },
   },
   {
     rules: {

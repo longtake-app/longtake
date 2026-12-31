@@ -68,7 +68,7 @@ describe('casting', () => {
       return invoke(name, values)
     })
     await followCast()
-    engine.start(500)
+    engine.start(300)
     await findTelevisions()
     await beginCast(television())
   })
@@ -85,7 +85,7 @@ describe('casting', () => {
     await playback.seekBy(10)
     await playback.seekToShare(0.5)
     expect(asked.map(([name]) => name)).toEqual(['cast_pause', 'cast_seek', 'cast_seek'])
-    expect(asked[1]![1]).toEqual({ seconds: 510 })
+    expect(asked[1]![1]).toEqual({ seconds: 310 })
   })
 
   it('goes on here where the television stood', async () => {

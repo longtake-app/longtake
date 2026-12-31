@@ -1,4 +1,3 @@
-const words = { en: 'Ends at', th: 'จบเวลา' }
 const clock = document.getElementById('clock')
 const [now, end] = ['now', 'end'].map((name) => document.getElementById(name))
 
@@ -7,7 +6,7 @@ const timeOf = (date) =>
 
 function show({ position, duration, speed }) {
   const left = Math.max(0, (duration - position) / speed) * 1000
-  const word = words[document.documentElement.lang] ?? words.en
+  const { end: word } = words[document.documentElement.lang] ?? words.en
   now.textContent = timeOf(new Date())
   end.textContent = duration > 0 ? `${word} ${timeOf(new Date(Date.now() + left))}` : ''
 }

@@ -1,0 +1,15 @@
+{
+  "source": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Spring_-_Blender_Open_Movie.webm",
+  "width": 1280,
+  "videoBitrate": "330k",
+  "audioBitrate": "64k",
+  "keyframeEverySeconds": 4,
+  "stillEverySeconds": 2,
+  "stillWidth": 320,
+  "covers": {
+    "caminandes": "Blender Foundation - Caminandes - Episode 3 - Llamigos - Koro and Oti share more food to eat at night.png",
+    "cosmos": "CosmosLaundromatYouTubeThumbnail.jpg",
+    "tears": "Tears of Steel frame 07 3f.jpg"
+  },
+  "coverWidth": 640
+}

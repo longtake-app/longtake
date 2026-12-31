@@ -3,8 +3,10 @@
   height: 36px;
   align-items: center;
   gap: 8px;
-  padding: 0 12px 0 8px;
-  margin: 4px 0 8px -8px;
+  padding-block: 0 0;
+  padding-inline: 8px 12px;
+  margin-block: 4px 8px;
+  margin-inline: -8px 0;
   border-radius: var(--radius-small);
   color: var(--ink-soft);
   font-weight: 560;

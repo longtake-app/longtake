@@ -1,8 +1,3 @@
-const words = {
-  en: { note: 'A note, if you like', add: 'Mark', none: 'No marks in this film yet.' },
-  th: { note: 'ใส่โน้ตได้ถ้าอยาก', add: 'คั่นตรงนี้', none: 'เรื่องนี้ยังไม่มีที่คั่น' },
-}
-
 const element = (identifier) => document.getElementById(identifier)
 const twoDigits = (number) => String(number).padStart(2, '0')
 

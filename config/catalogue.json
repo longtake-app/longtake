@@ -16,12 +16,11 @@
         "version": "1.6.2",
         "kind": "effect",
         "name": {
-          "en": "ArtCNN",
-          "th": "ArtCNN"
+          "en": "ArtCNN"
         },
         "description": {
-          "en": "Makes 1080p anime sharper on a larger screen. Wants a good graphics card.",
-          "th": "ขยายอนิเมะ 1080p ให้คมขึ้นบนจอที่ใหญ่กว่า ต้องใช้การ์ดจอดีพอสมควร"
+          "en": "Neural upscaling for anime. Best for 1080p sources on larger displays. Requires a capable graphics card.",
+          "th": "เพิ่มความละเอียดภาพอนิเมะด้วยโครงข่ายประสาทเทียม เหมาะกับไฟล์ 1080p บนจอขนาดใหญ่ ต้องใช้การ์ดจอประสิทธิภาพสูง"
         },
         "author": "Artoriuz",
         "icon": "sparkles",
@@ -43,12 +42,11 @@
         "version": "1.6.2",
         "kind": "effect",
         "name": {
-          "en": "ArtCNN, for soft sources",
-          "th": "ArtCNN สำหรับภาพที่ไม่คม"
+          "en": "ArtCNN Denoise"
         },
         "description": {
-          "en": "Like ArtCNN, and also cleans noise and sharpens. For streams and older releases.",
-          "th": "เหมือน ArtCNN แต่ลดนอยส์และเพิ่มความคมด้วย เหมาะกับไฟล์สตรีมหรือไฟล์เก่า"
+          "en": "Neural upscaling with noise reduction and sharpening. Best for streams and older releases.",
+          "th": "เพิ่มความละเอียดพร้อมลดสัญญาณรบกวนและเพิ่มความคมชัด เหมาะกับไฟล์สตรีมและไฟล์เก่า"
         },
         "author": "Artoriuz",
         "icon": "brush",
@@ -70,12 +68,11 @@
         "version": "4.0.1",
         "kind": "effect",
         "name": {
-          "en": "Anime4K, restored lines",
-          "th": "Anime4K ซ่อมลายเส้น"
+          "en": "Anime4K Restore"
         },
         "description": {
-          "en": "Brings blurred lines of anime back without changing its size.",
-          "th": "ทำให้ลายเส้นอนิเมะที่เบลอกลับมาชัด โดยไม่เปลี่ยนขนาดภาพ"
+          "en": "Restores blurred line art without changing the resolution.",
+          "th": "ฟื้นฟูลายเส้นที่เบลอโดยไม่เปลี่ยนความละเอียด"
         },
         "author": "bloc97",
         "icon": "wand",
@@ -97,12 +94,11 @@
         "version": "4.0.1",
         "kind": "effect",
         "name": {
-          "en": "Anime4K, thinner lines",
-          "th": "Anime4K เส้นบางลง"
+          "en": "Anime4K Thin Lines"
         },
         "description": {
-          "en": "Draws the outlines of anime a little finer.",
-          "th": "ทำให้เส้นขอบในอนิเมะบางและคมขึ้นเล็กน้อย"
+          "en": "Renders outlines thinner.",
+          "th": "ทำให้เส้นขอบบางลง"
         },
         "author": "bloc97",
         "icon": "scissors",
@@ -124,12 +120,11 @@
         "version": "0.42.0",
         "kind": "script",
         "name": {
-          "en": "Cut black bars away",
-          "th": "ตัดขอบดำออก"
+          "en": "Auto Crop"
         },
         "description": {
-          "en": "Finds black bars that belong to the picture and cuts them away. Shift+C does it by hand.",
-          "th": "หาขอบดำที่ติดมากับภาพแล้วตัดออกให้ กด Shift+C เพื่อสั่งเอง"
+          "en": "Detects and removes black bars. Shift+C toggles cropping.",
+          "th": "ตรวจหาและตัดแถบสีดำออก กด Shift+C เพื่อเปิดหรือปิด"
         },
         "author": "mpv",
         "icon": "scan-eye",
@@ -151,12 +146,11 @@
         "version": "0.42.0",
         "kind": "script",
         "name": {
-          "en": "Remove combing",
-          "th": "แก้ภาพเป็นเส้นหวี"
+          "en": "Auto Deinterlace"
         },
         "description": {
-          "en": "For old recordings with torn lines: Ctrl+D looks for the fault and repairs it.",
-          "th": "สำหรับไฟล์เก่าที่ภาพเป็นเส้นๆ ตอนเคลื่อนไหว กด Ctrl+D ให้ตรวจแล้วแก้"
+          "en": "Detects interlaced video and applies the matching filter. Press Ctrl+D to run.",
+          "th": "ตรวจหาวิดีโอแบบอินเตอร์เลซและใช้ตัวกรองที่เหมาะสม กด Ctrl+D เพื่อเริ่ม"
         },
         "author": "mpv",
         "icon": "waves",

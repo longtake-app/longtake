@@ -1,0 +1,32 @@
+{
+  "address": "https://longtake.phu-space.com",
+  "repository": null,
+  "download": null,
+  "downloadSize": "2 MB",
+  "translate": null,
+  "donate": [],
+  "languages": ["en", "th"],
+  "maintained": ["en", "th"],
+  "pages": ["index", "extensions", "documentation", "translate", "support", "privacy"],
+  "titles": {
+    "extensions": "list"
+  },
+  "documents": {
+    "extensions": "docs/EXTENSIONS.md",
+    "translating": "docs/TRANSLATING.md",
+    "structure": "docs/STRUCTURE.md",
+    "decisions": "docs/DECISIONS.md",
+    "research": "docs/RESEARCH.md"
+  },
+  "copies": {
+    "website/style": "style",
+    "website/script": "script",
+    "docs/pictures": "pictures",
+    "design/icon.svg": "icon.svg",
+    "node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2": "type/archivo.woff2",
+    "node_modules/@fontsource-variable/anuphan/files/anuphan-thai-wght-normal.woff2": "type/anuphan-thai.woff2"
+  },
+  "film": {
+    "website/film/ready": "try/film"
+  }
+}

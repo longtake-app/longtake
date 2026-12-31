@@ -1,7 +1,8 @@
 import { motion } from 'motion/react'
-import { useId } from 'react'
+import { useId, useRef } from 'react'
 
 import styles from './Choice.module.css'
+import { useFittingRow } from './useFittingRow'
 
 export interface ChoiceOption<Value> {
   value: Value
@@ -19,8 +20,10 @@ interface ChoiceProperties<Value> {
 export function Choice<Value extends string | number>(properties: ChoiceProperties<Value>) {
   const { label, options, chosen, onChoose } = properties
   const light = useId()
+  const row = useRef<HTMLDivElement>(null)
+  const shape = useFittingRow(row, options.map(({ text }) => text).join())
   return (
-    <div className={styles.row} role="radiogroup" aria-label={label}>
+    <div ref={row} className={styles.row} data-shape={shape} role="radiogroup" aria-label={label}>
       {options.map(({ value, text }) => (
         <button
           key={value}

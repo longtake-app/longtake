@@ -16,6 +16,7 @@ const PACKAGE_MANAGER: &str = "winget";
 #[serde(rename_all = "camelCase")]
 pub struct EngineUpdates {
     latest_release: String,
+    needed_version: String,
     package: String,
     find_arguments: Vec<String>,
     install_arguments: Vec<String>,
@@ -36,12 +37,23 @@ pub struct EngineUpdate {
     can_install: bool,
 }
 
-pub async fn look(engine: &Path) -> Result<EngineUpdate, String> {
-    let updates = &shipped().updates;
+async fn version_of(engine: &Path) -> Result<Version, String> {
     let answer = Command::new(engine).arg("--version").creation_flags(CREATE_NO_WINDOW).output();
     let answer = answer.await.map_err(|problem| problem.to_string())?;
     let text = String::from_utf8_lossy(&answer.stdout).into_owned();
-    let installed = Version::read(&text).ok_or("mpv does not say which version it is")?;
+    Version::read(&text).ok_or_else(|| "mpv does not say which version it is".to_string())
+}
+
+/// The version that is there and the one that is needed, when it is too old for this window.
+pub async fn too_old(engine: &Path) -> Option<(String, String)> {
+    let needed = Version::read(&shipped().updates.needed_version)?;
+    let installed = version_of(engine).await.ok()?;
+    (installed < needed).then(|| (installed.to_string(), needed.to_string()))
+}
+
+pub async fn look(engine: &Path) -> Result<EngineUpdate, String> {
+    let updates = &shipped().updates;
+    let installed = version_of(engine).await?;
     let address = &updates.latest_release;
     let release = tauri::async_runtime::spawn_blocking(move || web::fetch(address)).await;
     let release = release.map_err(|problem| problem.to_string())??;

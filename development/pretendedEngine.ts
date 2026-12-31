@@ -1,5 +1,5 @@
 import sampleFilm from './sampleFilm.json'
-import { sampleScene } from './sampleScene'
+import type { SampleFootage } from './sampleFootage'
 
 type Listener = (payload: unknown) => void
 type Properties = Record<string, unknown>
@@ -7,14 +7,16 @@ type Properties = Record<string, unknown>
 const STEP_SECONDS = 0.1
 const NUMBERS: Record<string, string> = { no: '-1', inf: 'inf' }
 
-/** Behaves like mpv as far as the page can tell, with a drawn film. For the browser and tests. */
+/** Behaves like mpv as far as the page can tell, For the browser, with footage, and for tests. */
 export class PretendedEngine {
   readonly listeners = new Map<string, Listener>()
   readonly asked: unknown[][] = []
   private properties: Properties = {}
   private timer: ReturnType<typeof setInterval> | undefined
 
-  start(position = 500) {
+  constructor(private readonly footage?: SampleFootage) {}
+
+  start(position = sampleFilm.position) {
     const { file, title, duration, chapters, tracks, queue } = sampleFilm
     const folder = file.slice(0, file.lastIndexOf('\\'))
     this.tell('engine-starting', null)
@@ -26,13 +28,14 @@ export class PretendedEngine {
       'time-pos': position,
       'demuxer-cache-time': position + 180,
       volume: 70,
+      mute: this.footage !== undefined,
       speed: 1,
       'track-list': tracks,
       'chapter-list': chapters,
-      playlist: queue.map((number) => ({
-        filename: `${folder}\\Sample Camp - ${number}.mkv`,
+      playlist: queue.map((name) => ({
+        filename: `${folder}\\${name}.mkv`,
         // Like mpv, which says it of the one that plays and says nothing of the others.
-        ...(file.includes(`- ${number}`) && { current: true }),
+        ...(file.includes(name) && { current: true }),
       })),
       'sub-visibility': true,
       'ab-loop-a': 'no',
@@ -42,13 +45,13 @@ export class PretendedEngine {
     this.tell('engine-news', { properties: {}, events: [{ event: 'file-loaded' }] })
     clearInterval(this.timer)
     this.timer = setInterval(() => this.move(), STEP_SECONDS * 1000)
-    this.draw()
+    this.footage?.begin(position)
   }
 
   stop() {
     clearInterval(this.timer)
     this.properties = {}
-    document.documentElement.style.background = ''
+    this.footage?.end()
     this.tell('engine-ended', null)
   }
 
@@ -70,6 +73,7 @@ export class PretendedEngine {
     if (name in lines) return this.choose('sub', value, lines[name]!)
     if (name === 'aid') return this.choose('audio', value, 0)
     this.change({ [name]: NUMBERS[String(value)] ?? value })
+    this.footage?.follow({ [name]: value })
   }
 
   private choose(type: string, identifier: unknown, line: number) {
@@ -95,24 +99,21 @@ export class PretendedEngine {
     const duration = Number(this.properties.duration)
     const from = way.startsWith('relative') ? Number(this.properties['time-pos']) : 0
     const target = way.startsWith('absolute-percent') ? (amount / 100) * duration : from + amount
-    this.change({ 'time-pos': Math.min(duration, Math.max(0, target)) })
-    this.draw()
+    const position = Math.min(duration, Math.max(0, target))
+    this.change({ 'time-pos': position })
+    this.footage?.seek(position)
   }
 
   private move() {
     if (this.properties.pause) return
-    const next = Number(this.properties['time-pos']) + STEP_SECONDS * Number(this.properties.speed)
+    const { 'time-pos': here, speed } = this.properties
+    const next = this.footage?.position ?? Number(here) + STEP_SECONDS * Number(speed)
     this.change({ 'time-pos': Math.min(next, sampleFilm.duration) })
   }
 
   private change(properties: Properties) {
     Object.assign(this.properties, properties)
     this.tell('engine-news', { properties, events: [] })
-  }
-
-  private draw() {
-    const share = Number(this.properties['time-pos']) / sampleFilm.duration
-    document.documentElement.style.background = `url("${sampleScene(share)}") center / cover`
   }
 
   private tell(event: string, payload: unknown) {

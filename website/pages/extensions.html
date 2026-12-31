@@ -1,0 +1,12 @@
+<main class="page">
+  <h1>{{list.title}}</h1>
+  <p class="lead">{{list.text}}</p>
+  <input class="search" type="search" placeholder="{{list.search}}" aria-label="{{list.search}}" />
+  <ul class="cards">
+    {{extensionCards}}
+  </ul>
+  <p class="none" hidden>{{list.none}}</p>
+  <h2>{{list.publish}}</h2>
+  <p>{{list.publishText}}</p>
+  <a class="button quiet" href="{{home}}documentation/">{{extensions.write}}</a>
+</main>

@@ -10,9 +10,13 @@ import rules from './styleRules.json' with { type: 'json' }
 const project = join(import.meta.dirname, '..')
 
 function filesBelow(folder) {
-  return readdirSync(join(project, folder), { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && rules.endings.includes(extname(entry.name)))
-    .map((entry) => join(entry.parentPath, entry.name))
+  return (
+    readdirSync(join(project, folder), { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile() && rules.endings.includes(extname(entry.name)))
+      // Nothing but sentences in many languages, as long as those are.
+      .filter((entry) => !rules.textOnly.includes(entry.name))
+      .map((entry) => join(entry.parentPath, entry.name))
+  )
 }
 
 /** `openSpeedMenu`, `open_speed_menu` and `open-speed-menu` are the same three words. */

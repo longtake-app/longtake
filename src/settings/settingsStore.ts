@@ -8,6 +8,8 @@ export interface Settings {
   theme: string
   accent: string
   motion: 'automatic' | 'full' | 'reduced'
+  /** What is behind an open panel: nothing, the film, or the film as through frosted glass. */
+  panelBackground: 'solid' | 'clear' | 'frosted'
   enginePath: string | null
   usesPersonalConfiguration: boolean
   fillsQueueFromFolder: boolean

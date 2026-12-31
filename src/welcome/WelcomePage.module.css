@@ -91,6 +91,6 @@
 
 @media (min-width: 952px) {
   .page[data-panel='true'] .content {
-    padding-right: calc(var(--panel-width) + 40px);
+    padding-inline-end: calc(var(--panel-width) + 40px);
   }
 }

@@ -47,14 +47,14 @@ await run(() => {
 await rest(500)
 await press('button', 'Extensions')
 await rest(400)
-await press('button', 'Discover')
-await until('the list is there', () => isShown('Anime4K, thinner lines'))
+await press('button', 'Browse')
+await until('the list is there', () => isShown('Anime4K Thin Lines'))
 await run(() => {
   const name = [...document.querySelectorAll('strong')].find((each) =>
-    each.textContent.includes('thinner lines'),
+    each.textContent.includes('Thin Lines'),
   )
   const card = name.closest('article')
-  ;[...card.querySelectorAll('button')].find((each) => each.textContent === 'Add').click()
+  ;[...card.querySelectorAll('button')].find((each) => each.textContent === 'Install').click()
 })
 await until('the question', () => run(() => Boolean(document.querySelector('dialog[open]'))))
 assert.equal(await held('catalogue.anime4k-thin'), undefined)
@@ -62,7 +62,7 @@ await rest(500)
 capture('real-question')
 const [open] = ['dialog[open] button']
 await run((buttons) => {
-  ;[...document.querySelectorAll(buttons)].find((each) => each.textContent === 'Add').click()
+  ;[...document.querySelectorAll(buttons)].find((each) => each.textContent === 'Install').click()
 }, open)
 await until('it is on', async () => (await held('catalogue.anime4k-thin'))?.isEnabled)
 await until('mpv draws with it', async () =>

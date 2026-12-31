@@ -119,6 +119,7 @@
     "ytdl-raw-options"
   ],
   "updates": {
+    "neededVersion": "0.39.0",
     "latestRelease": "https://api.github.com/repos/mpv-player/mpv/releases/latest",
     "package": "shinchiro.mpv",
     "findArguments": [

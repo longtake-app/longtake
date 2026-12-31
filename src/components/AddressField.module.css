@@ -1,18 +1,24 @@
 .row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .row input {
   min-width: 0;
   height: 42px;
-  flex: 1;
+  flex: 100 1 180px;
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-medium);
   background: var(--surface-low);
   color: var(--ink);
   font: inherit;
+}
+
+/* Beside the address when both have room, otherwise below it and as wide. */
+.row > button {
+  flex: 1 0 auto;
 }
 
 .row input::placeholder {

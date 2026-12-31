@@ -3,8 +3,8 @@
 **1. mpv runs as its own program, under a see-through page.** Its window is a child of ours
 (`--wid`), below the web view. The person's configuration, HDR and driver filters work as they do in
 mpv alone, mpv can be updated by itself, and its licence does not reach this code. The price: the
-page cannot blur the film behind it, because Windows does not let one window read the other. The
-surfaces are solid and a little see-through instead.
+page cannot blur the film behind it, because Windows does not let one window read the other. Where
+frosted glass is wanted, mpv blurs that part of the picture itself (`shaders/frosted-panel.glsl`).
 
 **2. The command line is mpv's.** Whatever starts mpv today can start Longtake tomorrow.
 

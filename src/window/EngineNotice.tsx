@@ -12,11 +12,12 @@ export function EngineNotice() {
   const { say } = useWords()
   const problem = engineStore.use((engine) => engine.problem)
   if (!problem) return null
+  const { needed, installed = '' } = problem
   return (
     <div className={styles.notice} role="alert">
       <CircleAlert size={36} strokeWidth={1.7} />
-      <h2>{say('engine.failed')}</h2>
-      <p>{say('engine.failedHint')}</p>
+      <h2>{say(needed ? 'engine.tooOld' : 'engine.failed')}</h2>
+      <p>{needed ? say('engine.tooOldHint', { needed, installed }) : say('engine.failedHint')}</p>
       <div>
         <Button onPress={() => void playback.stop()}>{say('window.back')}</Button>
         <Button icon={FolderOpen} look="main" onPress={() => void openFilms()}>

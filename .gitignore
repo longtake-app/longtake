@@ -4,3 +4,6 @@ testing/work/
 src-tauri/target/
 src-tauri/gen/schemas/
 *.log
+website/output/
+website/film/originals/
+website/film/ready/

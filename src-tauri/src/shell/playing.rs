@@ -9,7 +9,7 @@ use super::places::ProgramPlaces;
 use super::window;
 use crate::engine::controller::{Controller, Setup};
 use crate::engine::opening::Opening;
-use crate::engine::personal_pipe;
+use crate::engine::{personal_pipe, updates};
 use crate::extensions::manifest::Kind;
 use crate::extensions::registry;
 use crate::settings::Settings;
@@ -68,11 +68,21 @@ fn play_soon(app: &AppHandle, opening: Opening) {
 
 pub async fn play(app: &AppHandle, opening: Opening) -> Result<(), String> {
     let _ = app.emit(STARTING, ());
-    let started = match setup(app) {
-        Ok(setup) => app.state::<Controller>().start(app, setup, &opening).await,
-        Err(problem) => Err(problem),
+    let (engine, started) = match setup(app) {
+        Ok(setup) => {
+            let engine = setup.program.clone();
+            (Some(engine), app.state::<Controller>().start(app, setup, &opening).await)
+        }
+        Err(problem) => (None, Err(problem)),
     };
-    if let Err(problem) = &started {
+    if let Err(reason) = &started {
+        // Only now, because asking costs a moment that nobody should wait for otherwise.
+        let too_old = match &engine {
+            Some(engine) => updates::too_old(engine).await,
+            None => None,
+        };
+        let (installed, needed) = too_old.unzip();
+        let problem = json!({ "reason": reason, "installed": installed, "needed": needed });
         let _ = app.emit(FAILED, problem);
     }
     started

@@ -2,6 +2,7 @@ thai config/*
 thai development/sampleFilm.json
 thai docs/EXTENSIONS.md
 thai extensions/*
-thai src/language/thai.json
+thai languages/*
 word \bAgent\b
 word \bsessions?\b
+thai website/words/*

@@ -102,7 +102,14 @@ export interface EngineState {
   frameRate: number | null
   shaders: string[]
   filters: VideoFilter[]
-  problem: string | null
+  problem: EngineProblem | null
+}
+
+export interface EngineProblem {
+  reason: string
+  /** Set when the mpv of this PC is older than what is needed. */
+  installed?: string
+  needed?: string
 }
 
 export interface EngineNews {

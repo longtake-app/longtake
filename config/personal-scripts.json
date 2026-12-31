@@ -3,40 +3,40 @@
     "icon": "layout-panel-top",
     "standsInTheWay": true,
     "description": {
-      "en": "Draws its own controls over the picture, on top of the ones of this window.",
-      "th": "วาดปุ่มควบคุมของตัวเองทับภาพ จะซ้อนกับปุ่มของหน้าต่างนี้"
+      "en": "Alternative on-screen controls. Overlaps with the controls of Longtake.",
+      "th": "ปุ่มควบคุมอีกแบบบนหน้าจอ ซ้อนทับกับปุ่มของ Longtake"
     }
   },
   "modernz": {
     "icon": "layout-panel-top",
     "standsInTheWay": true,
     "description": {
-      "en": "Draws its own controls over the picture, on top of the ones of this window.",
-      "th": "วาดปุ่มควบคุมของตัวเองทับภาพ จะซ้อนกับปุ่มของหน้าต่างนี้"
+      "en": "Alternative on-screen controls. Overlaps with the controls of Longtake.",
+      "th": "ปุ่มควบคุมอีกแบบบนหน้าจอ ซ้อนทับกับปุ่มของ Longtake"
     }
   },
   "thumbfast": {
     "icon": "images",
     "standsInTheWay": true,
     "description": {
-      "en": "Pictures while seeking. This window makes its own.",
-      "th": "ภาพตัวอย่างตอนเลื่อนเวลา หน้าต่างนี้ทำให้อยู่แล้ว"
+      "en": "Seek bar thumbnails. Already included in Longtake.",
+      "th": "ภาพตัวอย่างบนแถบเวลา มีอยู่แล้วใน Longtake"
     }
   },
   "autoload": {
     "icon": "list-plus",
     "standsInTheWay": true,
     "description": {
-      "en": "Fills the queue from the folder. This window does it already.",
-      "th": "เติมคิวจากไฟล์ในโฟลเดอร์เดียวกัน หน้าต่างนี้ทำให้อยู่แล้ว"
+      "en": "Adds files in the same folder to the queue. Already included in Longtake.",
+      "th": "เพิ่มไฟล์ในโฟลเดอร์เดียวกันลงในคิว มีอยู่แล้วใน Longtake"
     }
   },
   "watch-progress": {
     "icon": "library",
     "standsInTheWay": false,
     "description": {
-      "en": "Tells another program how far each episode was watched.",
-      "th": "บอก another program ว่าดูแต่ละตอนถึงไหนแล้ว"
+      "en": "Reports viewing progress to another program.",
+      "th": "ส่งความคืบหน้าการรับชมไปยัง another program"
     }
   }
 }

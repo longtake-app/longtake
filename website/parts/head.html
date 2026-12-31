@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{language}}" dir="{{direction}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{pageTitle}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="theme-color" content="#f5f2ec" />
+    <link rel="canonical" href="{{address}}{{path}}" />
+    {{alternates}}
+    <meta property="og:title" content="{{pageTitle}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:image" content="{{address}}/pictures/player.png" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style/frame.css" />
+    <link rel="stylesheet" href="/style/home.css" />
+    <link rel="stylesheet" href="/style/pages.css" />
+    <link rel="stylesheet" href="/style/small.css" />
+    <script src="/script/site.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="{{home}}">{{mark}}<span>longtake</span></a>
+      <nav>
+        <a href="{{home}}extensions/">{{nav.extensions}}</a>
+        <a href="{{home}}documentation/">{{nav.documentation}}</a>
+        <a href="{{home}}translate/">{{nav.translate}}</a>
+        <a href="{{home}}support/">{{nav.support}}</a>
+      </nav>
+      <details class="languages">
+        <summary aria-label="{{nav.language}}">{{languageName}}</summary>
+        <ul>
+          {{languageLinks}}
+        </ul>
+      </details>
+    </header>
+  </body>
+</html>

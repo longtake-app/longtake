@@ -6,6 +6,9 @@ src/              the page (React): one folder for each part of the window
 src-tauri/src/    the program (Rust): one folder for each job
 extension-host/   what a panel can use to speak with the player
 extensions/       the extensions that come with it
+languages/        every text of the interface, one file for each language
+shaders/          what mpv draws for the interface: the film blurred behind a panel
+website/          the website, built with `npm run website`
 development/      a pretended engine for the browser, and the style rules
 tests/            tests of the page
 testing/          runs of the real program with the real mpv

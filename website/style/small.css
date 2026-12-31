@@ -1,0 +1,58 @@
+@media (max-width: 860px) {
+  .home > section,
+  .try-words,
+  .watching,
+  .shelf a {
+    grid-template-columns: 1fr !important;
+  }
+
+  .watching img {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .top {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .top nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+  }
+
+  .languages {
+    margin-inline-start: auto;
+  }
+
+  .subtitles img {
+    max-width: 300px;
+  }
+
+  /* The controls need more room than a telephone has, so the window is shown smaller there. */
+  .screen {
+    aspect-ratio: 4 / 3;
+  }
+
+  .try iframe {
+    width: 200%;
+    height: 200%;
+    transform: scale(0.5);
+    transform-origin: 0 0;
+  }
+
+  .take path {
+    stroke-width: 8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .take path {
+    stroke-dasharray: none;
+  }
+}

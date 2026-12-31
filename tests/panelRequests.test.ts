@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import sampleFilm from '../development/sampleFilm.json'
 import type { Extension, Permission } from '../src/extensions/extensionTypes'
 import { panelActions } from '../src/extensions/panelActions'
 import { answerPanel } from '../src/extensions/panelRequests'
@@ -38,7 +39,7 @@ describe('what a panel asks for', () => {
   it('stays within the film', async () => {
     const control = panel(['controlPlayback'])
     await answerPanel(control, 'seek', { seconds: 1e9 })
-    expect(asked[0]).toEqual(['seek', 1422, 'absolute+exact'])
+    expect(asked[0]).toEqual(['seek', sampleFilm.duration, 'absolute+exact'])
     await expect(answerPanel(control, 'seek', { seconds: 'soon' })).rejects.toThrow('a number')
   })
 

@@ -1,5 +1,18 @@
 {
-  "folders": ["src", "src-tauri/src", "development", "tests", "extensions", "extension-host"],
+  "folders": [
+    "src",
+    "src-tauri/src",
+    "development",
+    "tests",
+    "extensions",
+    "extension-host",
+    "website/build",
+    "website/script",
+    "website/style",
+    "website/pages",
+    "website/parts"
+  ],
+  "textOnly": ["words.js"],
   "endings": [".ts", ".tsx", ".mjs", ".js", ".css", ".html", ".rs"],
   "longestFile": 300,
   "longestLine": 100,

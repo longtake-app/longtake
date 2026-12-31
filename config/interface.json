@@ -25,7 +25,6 @@
       "light": "#6a3fd0"
     }
   },
-  "languages": ["en", "th"],
   "volumeStep": 5,
   "arrowSeconds": 5,
   "fineSeconds": 1,

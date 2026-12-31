@@ -31,19 +31,19 @@ afterEach(() => {
   cleanup()
 })
 
-const discover = () => fireEvent.click(screen.getByRole('radio', { name: 'Discover' }))
+const discover = () => fireEvent.click(screen.getByRole('radio', { name: 'Browse' }))
 const dialog = () => screen.findByRole('dialog')
 
 describe('the list', () => {
   it('adds one only after the person has seen what it may do', async () => {
     discover()
-    const card = screen.getByText('Cut black bars away').closest('article')!
-    fireEvent.click(within(card).getByRole('button', { name: 'Add' }))
+    const card = screen.getByText('Auto Crop').closest('article')!
+    fireEvent.click(within(card).getByRole('button', { name: 'Install' }))
     const asked = await dialog()
     expect(held('catalogue.autocrop')).toBeUndefined()
-    expect(asked.textContent).toContain('whatever you can do on this PC')
-    fireEvent.click(within(asked).getByRole('button', { name: 'Add' }))
-    await within(card).findByText('Added')
+    expect(asked.textContent).toContain('full access to this PC')
+    fireEvent.click(within(asked).getByRole('button', { name: 'Install' }))
+    await within(card).findByText('Installed')
     expect(held('catalogue.autocrop')?.isEnabled).toBe(true)
   })
 })
@@ -56,14 +56,14 @@ describe('a project on GitHub', () => {
     fireEvent.submit(field.closest('form')!)
     const choice = await screen.findByRole('radio', { name: 'shaders/Paper.glsl' })
     fireEvent.click(choice)
-    await screen.findByText('Add "Paper"?')
-    expect((await dialog()).textContent).toContain('Changes the picture only')
+    await screen.findByText('Install "Paper"?')
+    expect((await dialog()).textContent).toContain('Modify the picture only')
   })
 
   it('says why nothing came', async () => {
     discover()
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'nonsense' } })
-    fireEvent.click(button('Fetch'))
+    fireEvent.click(button('Get'))
     expect((await screen.findByRole('alert')).textContent).toContain('not the address of a project')
     expect(sourceStore.read().fetching).toBeNull()
   })
@@ -74,12 +74,12 @@ describe('updates', () => {
     expect(sourceStore.read().updates).toBeNull()
     act(() => engine.start())
     fireEvent.click(button('Check for updates'))
-    await screen.findByText('Version v0.5 is out')
+    await screen.findByText('Version v0.5 is available')
     fireEvent.click(button('Update'))
     fireEvent.click(within(await dialog()).getByRole('button', { name: 'Replace' }))
     // An effect that is in use is read again only when the film is opened again.
-    await screen.findByRole('button', { name: 'Open again now' })
+    await screen.findByRole('button', { name: 'Reopen now' })
     expect(held('example.film-glow')).toMatchObject({ version: 'v2.1', isEnabled: true })
-    expect(screen.queryByText('Version v0.5 is out')).toBeNull()
+    expect(screen.queryByText('Version v0.5 is available')).toBeNull()
   })
 })

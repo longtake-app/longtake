@@ -1,0 +1,56 @@
+.choice {
+  border-radius: var(--radius-medium);
+  background: var(--surface-low);
+}
+
+.choice > button {
+  display: flex;
+  width: 100%;
+  height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+
+.choice > button strong {
+  font-weight: 540;
+}
+
+.choice > button svg {
+  color: var(--ink-faint);
+  transition: transform var(--calm) var(--ease-out);
+}
+
+.choice > button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.list {
+  display: flex;
+  max-height: 300px;
+  flex-direction: column;
+  padding: 0 8px 8px;
+  overflow-y: auto;
+}
+
+.list button {
+  display: grid;
+  min-height: 40px;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  grid-template-columns: 24px 1fr auto;
+  padding: 0 10px;
+  border-radius: var(--radius-small);
+  color: var(--ink-soft);
+}
+
+.list button:hover,
+.list button[aria-checked='true'] {
+  background: var(--surface-low);
+  color: var(--ink);
+}
+
+.list svg {
+  color: var(--accent);
+}

@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { StrictMode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import sampleFilm from '../development/sampleFilm.json'
 import type { PretendedEngine } from '../development/pretendedEngine'
 import { Application } from '../src/Application'
 import { engineStore, markStopped } from '../src/engine/engineStore'
@@ -51,7 +52,7 @@ afterEach(() => {
 
 describe('the window', () => {
   it('begins with what was watched, and a press goes on with it', async () => {
-    fireEvent.click(await screen.findByRole('button', { name: /Night Train/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /Cosmos Laundromat/ }))
     expect(button(/^Pause/)).toBeTruthy()
   })
 
@@ -71,8 +72,8 @@ describe('the window', () => {
 
   it('goes back to the start page', () => {
     play()
-    fireEvent.click(button('Back to the start page'))
-    expect(screen.getByText('What are we watching?')).toBeTruthy()
+    fireEvent.click(button('Back to home'))
+    expect(screen.getByText('Open a video')).toBeTruthy()
   })
 })
 
@@ -84,10 +85,10 @@ describe('the controls', () => {
   })
 
   it('offer to skip an intro, and only then', async () => {
-    play(100)
+    play(15)
     fireEvent.click(button(/Skip intro/))
-    expect(asked()).toContain('seek 162 absolute+exact')
-    act(() => engine.answer(['seek', 400, 'absolute']))
+    expect(asked()).toContain('seek 24 absolute+exact')
+    act(() => engine.answer(['seek', 200, 'absolute']))
     // It fades away first, so it is gone a moment later.
     await waitFor(() => expect(screen.queryByRole('button', { name: /Skip/ })).toBeNull())
   })
@@ -96,7 +97,7 @@ describe('the controls', () => {
     play(1405)
     expect(screen.getByText('Up next')).toBeTruthy()
     expect(screen.queryByRole('button', { name: /Skip preview/ })).toBeNull()
-    fireEvent.click(button('Not now'))
+    fireEvent.click(button('Dismiss'))
     await waitFor(() => expect(screen.queryByText('Up next')).toBeNull())
   })
 
@@ -107,7 +108,7 @@ describe('the controls', () => {
     fireEvent.pointerMove(window)
     await waitFor(() => expect(engineStore.read().subtitlePosition).toBe(90))
     expect(liftStore.read().lift).toBe(10)
-    fireEvent.click(button('Back to the start page'))
+    fireEvent.click(button('Back to home'))
     await waitFor(() => expect(liftStore.read().lift).toBe(0))
     height.mockRestore()
   })
@@ -117,7 +118,7 @@ describe('the controls', () => {
     fireEvent.keyDown(window, { code: 'Space', key: ' ' })
     expect(engineStore.read().isPaused).toBe(true)
     fireEvent.keyDown(window, { code: 'Digit5', key: '5' })
-    expect(engineStore.read().position).toBe(711)
+    expect(engineStore.read().position).toBe(sampleFilm.duration / 2)
     fireEvent.keyDown(window, { code: 'F9', key: 'F9' })
     expect(asked()).toContain('keypress F9')
     fireEvent.keyDown(window, { code: 'KeyQ', key: 'q' })
@@ -141,7 +142,7 @@ describe('the side panel', () => {
     expect(tabs.length).toBeGreaterThan(5)
     for (const tab of tabs) {
       fireEvent.click(tab)
-      expect(screen.queryByText(/went wrong/), tab.ariaLabel ?? '').toBeNull()
+      expect(screen.queryByText(/encountered a problem/), tab.ariaLabel ?? '').toBeNull()
     }
   })
 
@@ -150,39 +151,39 @@ describe('the side panel', () => {
     fireEvent.click(button('Extensions'))
     await act(async () => fireEvent.click(screen.getByRole('switch', { name: 'uosc' })))
     expect(screen.getByRole('switch', { name: 'uosc' }).ariaChecked).toBe('true')
-    expect(button('Open again now')).toBeTruthy()
+    expect(button('Reopen now')).toBeTruthy()
   })
 
   it('repeats a part between two marks, until it is told to stop', () => {
     play(300)
     fireEvent.click(button('Queue'))
-    fireEvent.click(button('From here'))
+    fireEvent.click(button('Set start'))
     act(() => engine.answer(['seek', 320, 'absolute']))
-    fireEvent.click(button('To here'))
+    fireEvent.click(button('Set end'))
     const { repeatFrom, repeatUntil } = engineStore.read()
     expect([repeatFrom, repeatUntil]).toEqual([300, 320])
-    fireEvent.click(button('Stop'))
+    fireEvent.click(button('Clear'))
     expect(engineStore.read().repeatFrom).toBeNull()
   })
 
   it('changes how subtitles look, and goes back to mpv.conf', async () => {
     play()
-    fireEvent.click(button('Sound and subtitles'))
+    fireEvent.click(button('Audio and subtitles'))
     fireEvent.click(button('Subtitle appearance'))
     const sample = await screen.findByText(/The last train/)
     fireEvent.click(await screen.findByRole('radio', { name: 'Yellow' }))
     expect(asked()).toContain('set_property sub-color #FFFFE45C')
     expect(sample.closest('p')!.style.color).toBe('rgb(255, 228, 92)')
-    await waitFor(() => expect(button('Reset to mpv.conf')).toHaveProperty('disabled', false))
-    fireEvent.click(button('Reset to mpv.conf'))
+    await waitFor(() => expect(button('Restore mpv.conf values')).toHaveProperty('disabled', false))
+    fireEvent.click(button('Restore mpv.conf values'))
     expect(asked().at(-1)).toMatch(/^set_property sub-/)
     expect(asked()).toContain('set_property sub-color #FFFFFFFF')
   })
 
   it('chooses subtitles and a second line of them', () => {
     play()
-    fireEvent.click(button('Sound and subtitles'))
-    const second = screen.getByRole('heading', { name: 'Second line' }).closest('section')!
+    fireEvent.click(button('Audio and subtitles'))
+    const second = screen.getByRole('heading', { name: 'Secondary subtitles' }).closest('section')!
     fireEvent.click(within(second).getAllByRole('radio', { name: /English/ })[0]!)
     expect(asked()).toContain('set_property secondary-sid 2')
   })

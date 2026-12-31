@@ -1,31 +1,37 @@
 {
-  "file": "D:\\Films\\Sample Camp\\Sample Camp - 04.mkv",
-  "title": "Sample Camp - 04 The Lake in the Evening",
-  "duration": 1422,
+  "file": "D:\\Films\\Blender Studio\\Spring (2019).mkv",
+  "title": "Spring (2019)",
+  "duration": 464.14,
+  "position": 336,
+  "cover": 394,
   "chapters": [
     {
       "title": "Prologue",
       "time": 0
     },
     {
-      "title": "OP",
-      "time": 72
+      "title": "Opening",
+      "time": 12
     },
     {
-      "title": "The lake",
-      "time": 162
+      "title": "Above the clouds",
+      "time": 24
     },
     {
-      "title": "Supper",
-      "time": 731
+      "title": "The forest",
+      "time": 80
     },
     {
-      "title": "ED",
-      "time": 1266
+      "title": "The staff",
+      "time": 232
     },
     {
-      "title": "Preview",
-      "time": 1356
+      "title": "Morning",
+      "time": 336
+    },
+    {
+      "title": "Credits",
+      "time": 416
     }
   ],
   "tracks": [
@@ -96,13 +102,19 @@
       "codec": "hdmv_pgs_subtitle"
     }
   ],
-  "queue": ["03", "04", "05", "06", "07"],
+  "queue": [
+    "Caminandes - Llamigos (2016)",
+    "Spring (2019)",
+    "Cosmos Laundromat (2015)",
+    "Tears of Steel (2012)",
+    "Sintel (2010)"
+  ],
   "properties": {
-    "container-fps": 23.976,
+    "container-fps": 24,
     "hwdec-current": "d3d11va",
     "video-params": {
-      "w": 1920,
-      "h": 1080,
+      "w": 2048,
+      "h": 858,
       "gamma": "bt.1886",
       "pixelformat": "d3d11",
       "hw-pixelformat": "p010"
@@ -111,7 +123,7 @@
       "w": 3840,
       "h": 2160
     },
-    "glsl-shaders": ["Anime4K_Upscale_CNN_x2_VL.glsl"],
+    "glsl-shaders": [],
     "vf": [
       {
         "name": "d3d11vpp",
@@ -147,14 +159,6 @@
       "icon": "moon",
       "version": "1.0.0",
       "author": "Longtake",
-      "name": {
-        "en": "Sleep timer",
-        "th": "ตั้งเวลาหลับ"
-      },
-      "description": {
-        "en": "Pauses the film after a while, or at the end of this one.",
-        "th": "หยุดเล่นเองเมื่อครบเวลา หรือเมื่อจบเรื่องนี้"
-      },
       "permissions": ["readPlayback", "controlPlayback"]
     },
     {
@@ -165,14 +169,6 @@
       "icon": "bookmark",
       "version": "1.0.0",
       "author": "Longtake",
-      "name": {
-        "en": "Bookmarks",
-        "th": "ที่คั่น"
-      },
-      "description": {
-        "en": "Marks moments of a film with a note, to come back to.",
-        "th": "จำจุดที่ชอบพร้อมโน้ต แล้วกดกลับมาดูได้"
-      },
       "permissions": ["readPlayback", "controlPlayback", "storage"]
     },
     {
@@ -188,8 +184,8 @@
         "th": "แสงฟุ้งแบบฟิล์ม"
       },
       "description": {
-        "en": "A soft light around bright places.",
-        "th": "แสงนุ่มรอบจุดสว่าง"
+        "en": "Adds a soft glow around bright areas.",
+        "th": "เพิ่มแสงฟุ้งนุ่มรอบบริเวณสว่าง"
       },
       "permissions": [],
       "origin": {
@@ -197,7 +193,7 @@
       }
     },
     {
-      "identifier": "personal.watch-progress",
+      "identifier": "personal.watch-log",
       "kind": "script",
       "source": "personal",
       "isEnabled": true,
@@ -205,11 +201,11 @@
       "version": "",
       "author": "",
       "name": {
-        "en": "watch-progress"
+        "en": "watch-log"
       },
       "description": {
-        "en": "Tells another program how far each episode was watched.",
-        "th": "บอก another program ว่าดูแต่ละตอนถึงไหนแล้ว"
+        "en": "Writes the videos you finish to a text file.",
+        "th": "บันทึกวิดีโอที่ดูจบลงในไฟล์ข้อความ"
       },
       "permissions": []
     },
@@ -263,6 +259,28 @@
       "identifier": "two",
       "name": "Bedroom",
       "model": "Sample Projector"
+    }
+  ],
+  "history": [
+    {
+      "name": "Spring (2019)",
+      "share": 0.72,
+      "cover": "spring"
+    },
+    {
+      "name": "Caminandes - Llamigos (2016)",
+      "share": 0.35,
+      "cover": "caminandes"
+    },
+    {
+      "name": "Cosmos Laundromat (2015)",
+      "share": 0.12,
+      "cover": "cosmos"
+    },
+    {
+      "name": "Tears of Steel (2012)",
+      "share": 1,
+      "cover": "tears"
     }
   ]
 }

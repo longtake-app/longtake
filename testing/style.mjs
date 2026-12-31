@@ -36,7 +36,7 @@ const words = async () => {
   const language = await run(() => document.documentElement.lang)
   const file = join(
     import.meta.dirname,
-    `../src/language/${language === 'th' ? 'thai' : 'english'}.json`,
+    `../languages/${language}.json`,
   )
   return JSON.parse(readFileSync(file, 'utf8'))
 }

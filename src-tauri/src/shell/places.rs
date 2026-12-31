@@ -11,6 +11,7 @@ use crate::settings::Settings;
 /// A test gives a folder of its own here, so that it never meets the person's choices.
 const DATA_FOLDER_VARIABLE: &str = "LONGTAKE_DATA_FOLDER";
 const SHIPPED_EXTENSIONS: &str = "extensions";
+const PANEL_SHADER: &str = "shaders/frosted-panel.glsl";
 const INSTALLED_EXTENSIONS: &str = "extensions";
 const EXTENSION_STORAGE: &str = "extension-storage";
 const OWN_ENGINE_CONFIGURATION: &str = "engine-configuration";
@@ -51,6 +52,11 @@ impl ProgramPlaces {
             installed: self.data.join(INSTALLED_EXTENSIONS),
             personal: self.personal_configuration(settings),
         }
+    }
+
+    /// Lets mpv blur the film behind an open panel.
+    pub fn panel_shader(&self) -> PathBuf {
+        self.resources.join(PANEL_SHADER)
     }
 
     pub fn extension_storage(&self) -> PathBuf {
