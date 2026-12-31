@@ -1,0 +1,49 @@
+{
+  "window": {
+    "width": 740,
+    "height": 468
+  },
+  "programFolder": "Longtake",
+  "program": "longtake.exe",
+  "uninstaller": "uninstall.exe",
+  "shortcut": "Longtake.lnk",
+  "parts": ["longtake.exe", "uninstall.exe", "extensions", "shaders"],
+  "registry": {
+    "entry": "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Longtake"
+  },
+  "installer": {
+    "quiet": "/S",
+    "update": "/UPDATE",
+    "folder": "/D=",
+    "removeData": "/DELETEAPPDATA",
+    "longestSeconds": 300,
+    "lookMilliseconds": 60
+  },
+  "neededBytes": 41943040,
+  "engine": {
+    "folder": "WinGet",
+    "removeArguments": [
+      "uninstall",
+      "--id",
+      "{package}",
+      "--exact",
+      "--silent",
+      "--accept-source-agreements",
+      "--disable-interactivity"
+    ],
+    "pages": {
+      "source": "https://github.com/shinchiro/mpv-winbuild-cmake",
+      "download": "https://mpv.io/installation/"
+    }
+  },
+  "languages": ["en", "th", "ja", "ko", "zh-Hans", "zh-Hant"],
+  "shownKinds": ["mp4", "mkv", "avi", "mov", "webm"],
+  "movement": {
+    "wholeMilliseconds": 1800,
+    "undoMilliseconds": 1200,
+    "engineShare": 0.56,
+    "engineAddingShare": 0.14,
+    "lookForChoiceMilliseconds": 800
+  },
+  "shownMegabytes": 10
+}

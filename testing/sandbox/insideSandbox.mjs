@@ -1,0 +1,160 @@
+/**
+ * Runs inside Windows Sandbox (`testing/sandbox/run.ps1` starts it): puts the program in, mends,
+ * renews, cancels and takes it out through the real window, and looks what is left on the PC.
+ */
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
+import { join } from 'node:path'
+import { env } from 'node:process'
+import { setTimeout as rest } from 'node:timers/promises'
+
+import { openWindow } from './ownWindow.mjs'
+
+const [, , given, results, version, before] = process.argv
+const ENTRY = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Longtake'
+const PLACE = join(env.LOCALAPPDATA, 'Longtake')
+const LINK = join(env.USERPROFILE, 'Desktop/Longtake.lnk')
+const setupOf = (number) => join(given, `Longtake_${number}_x64-setup.exe`)
+const english = JSON.parse(readFileSync(join(given, 'en.json'), 'utf8'))
+const words = (name) => english[name].replace('{version}', version).replace('{installed}', before)
+const tell = (text) => appendFileSync(join(results, 'result.txt'), `${text}\n`)
+const picture = (name) => join(results, `${name}.png`)
+
+function query(place, ...more) {
+  try {
+    return execFileSync('reg', ['query', place, ...more], { encoding: 'utf8', stdio: 'pipe' })
+  } catch {
+    return ''
+  }
+}
+const installed = () => query(ENTRY, '/v', 'DisplayVersion').match(/REG_SZ\s+(\S+)/)?.[1] ?? null
+const sumOf = (file) => createHash('sha256').update(readFileSync(file)).digest('hex')
+
+/** Everything of ours that could be left: files, links and keys. */
+function traces() {
+  const programs = join(env.APPDATA, 'Microsoft/Windows/Start Menu/Programs')
+  const places = [env.LOCALAPPDATA, env.APPDATA, env.TEMP, join(LINK, '..'), programs]
+  const isOurs = (name) => /longtake|^ns[a-z0-9]+\.tmp$|^~ns/i.test(name)
+  const files = places.flatMap((place) =>
+    (existsSync(place) ? readdirSync(place) : []).filter(isOurs).map((name) => join(place, name)),
+  )
+  const keys = ['HKCU\\Software\\Longtake', 'HKCU\\Software\\Classes\\Longtake.Film', ENTRY]
+  const known = query('HKCU\\Software\\RegisteredApplications').includes('Longtake')
+  return [...files, ...keys.filter((each) => query(each)), ...(known ? ['a known program'] : [])]
+}
+const nothingLeft = (name) => assert.deepEqual(traces(), [], `${name} leaves nothing`)
+
+async function quietly(program, ...more) {
+  execFileSync(program, ['/S', ...more])
+  await rest(2500)
+}
+
+async function through(program, first, press, last, name) {
+  const window = await openWindow(program)
+  await window.untilTitle(words(first))
+  if (name) await window.take(picture(`${name}-asked`))
+  await window.press(words(press))
+  await window.untilTitle(words(last))
+  if (name) await window.take(picture(`${name}-done`))
+  await window.close()
+}
+
+async function cancelled(program, first, press, milliseconds, last) {
+  const window = await openWindow(program)
+  await window.untilTitle(words(first))
+  await window.press(words(press))
+  await rest(milliseconds)
+  await window.press(words('work.cancel'))
+  await window.untilTitle(words(last))
+  await window.close()
+}
+
+const takeOut = (folder = PLACE) =>
+  through(
+    join(folder, 'uninstall.exe'),
+    'uninstall.title',
+    'uninstall.main',
+    'end.uninstall.title',
+    'uninstall',
+  )
+
+const trials = {
+  async 'put in, mended and taken out'() {
+    const setup = setupOf(version)
+    await through(setup, 'fresh.title', 'fresh.main', 'end.withoutEngine.title', 'fresh')
+    assert.equal(installed(), version)
+    assert.ok(existsSync(join(PLACE, 'longtake.exe')) && existsSync(LINK))
+    const shader = join(PLACE, 'shaders/frosted-panel.glsl')
+    writeFileSync(shader, 'broken')
+    await through(setup, 'same.title', 'same.repair', 'end.repair.title', 'same')
+    assert.ok(statSync(shader).size > 100, 'the broken file is whole again')
+    await takeOut()
+    nothingLeft('taking it out')
+  },
+  async 'cancelled in the middle'() {
+    await cancelled(setupOf(version), 'fresh.title', 'fresh.main', 700, 'end.cancelled.title')
+    assert.equal(installed(), null)
+    nothingLeft('cancelling')
+  },
+  async 'an update that is cancelled, and one that is not'() {
+    await quietly(setupOf(before))
+    const program = join(PLACE, 'longtake.exe')
+    const old = sumOf(program)
+    await cancelled(setupOf(version), 'older.title', 'older.main', 1100, 'end.kept.title')
+    assert.equal(installed(), before)
+    assert.equal(sumOf(program), old, 'the old program is there as it was')
+    await through(setupOf(version), 'older.title', 'older.main', 'end.update.title', 'older')
+    assert.equal(installed(), version)
+    assert.notEqual(sumOf(program), old)
+    await takeOut()
+    nothingLeft('taking out an updated one')
+  },
+  async 'films in the same folder stay'() {
+    const films = join(env.USERPROFILE, 'Videos/Films')
+    mkdirSync(join(films, 'extensions'), { recursive: true })
+    writeFileSync(join(films, 'Film.mkv'), 'film')
+    writeFileSync(join(films, 'extensions/mine.txt'), 'mine')
+    await quietly(setupOf(version), `/D=${films}`)
+    assert.ok(existsSync(join(films, 'longtake.exe')))
+    await takeOut(films)
+    assert.ok(existsSync(join(films, 'Film.mkv')) && existsSync(join(films, 'extensions/mine.txt')))
+    assert.ok(!existsSync(join(films, 'longtake.exe')))
+    nothingLeft('taking it out from between films')
+  },
+  async 'without a window, as updates and winget do it'() {
+    await quietly(setupOf(version))
+    assert.equal(installed(), version)
+    await quietly(join(PLACE, 'uninstall.exe'))
+    nothingLeft('the quiet way')
+  },
+}
+
+tell(`begin, with ${traces().length} traces`)
+let failures = 0
+for (const [name, trial] of Object.entries(trials)) {
+  try {
+    await trial()
+    tell(`passed: ${name}`)
+  } catch (problem) {
+    failures += 1
+    tell(`FAILED: ${name}\n${problem.stack}\nleft: ${traces().join(', ')}`)
+    const end = ['/F', '/T', '/IM', 'longtake-setup.exe']
+    await rest(500)
+    try {
+      execFileSync('taskkill', end, { stdio: 'ignore' })
+    } catch {
+      tell('its window was closed already')
+    }
+  }
+}
+tell(`end, ${failures} failures`)

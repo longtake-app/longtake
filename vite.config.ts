@@ -21,7 +21,11 @@ function extensionHost(): Plugin {
   }
 }
 
-export default defineConfig({
+/** The player, and the window of its installer, which the website has no use for. */
+const pages = (mode: string) =>
+  mode === 'demonstration' ? ['index.html'] : ['index.html', 'setup.html']
+
+export default defineConfig(({ mode }) => ({
   plugins: [react(), extensionHost()],
   server: {
     host: '127.0.0.1',
@@ -35,6 +39,7 @@ export default defineConfig({
     // 267 flags inside the script would be read at every start; as files only the shown ones are.
     assetsInlineLimit: (file) => (file.endsWith('.svg') ? false : undefined),
     rolldownOptions: {
+      input: pages(mode),
       output: {
         codeSplitting: {
           groups: [
@@ -51,4 +56,4 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['tests/support/browser.ts'],
   },
-})
+}))

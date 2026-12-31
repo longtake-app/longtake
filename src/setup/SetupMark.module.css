@@ -1,0 +1,40 @@
+.mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tile {
+  fill: var(--accent);
+  fill-opacity: 0;
+  stroke: var(--accent);
+  stroke-opacity: 0.35;
+  stroke-width: 10;
+  transition:
+    fill-opacity var(--slow) var(--ease-glide),
+    stroke-opacity var(--slow) var(--ease-glide);
+}
+
+.mark[data-filled='true'] .tile {
+  fill-opacity: 1;
+  stroke-opacity: 1;
+}
+
+.way {
+  opacity: 0.13;
+  stroke: var(--ink);
+  transition: opacity var(--slow) linear;
+}
+
+.line {
+  stroke: var(--ink);
+  transition: stroke var(--slow) linear;
+}
+
+.mark[data-filled='true'] :is(.line, .way) {
+  stroke: var(--accent-ink);
+}
+
+.mark[data-filled='true'] .way {
+  opacity: 0.3;
+}

@@ -42,24 +42,11 @@ pub fn fetch(address: &str) -> Result<Vec<u8>, Problem> {
 
 /// The same, and tells with every piece which share of the whole is there.
 pub fn fetch_telling(address: &str, tell: impl Fn(f64)) -> Result<Vec<u8>, Problem> {
-    let configuration = &shipped().web;
-    if !is_known(address) {
-        return Err(Problem::Other(format!("\"{address}\" is not a place to fetch from")));
-    }
-    let secure = TlsConfig::builder()
-        .provider(TlsProvider::NativeTls)
-        .root_certs(RootCerts::PlatformVerifier)
-        .build();
-    let client: Agent = Agent::config_builder()
-        .https_only(true)
-        .tls_config(secure)
-        .user_agent(&configuration.user_agent)
-        .timeout_global(Some(Duration::from_secs(configuration.timeout_seconds)))
-        .build()
-        .into();
+    let client = client_for(address)?;
     let mut answer = client.get(address).call().map_err(explain)?;
     let whole = answer.body().content_length().filter(|length| *length > 0);
-    let mut body = answer.body_mut().with_config().limit(configuration.largest_bytes).reader();
+    let largest = shipped().web.largest_bytes;
+    let mut body = answer.body_mut().with_config().limit(largest).reader();
     let (mut fetched, mut piece) = (Vec::new(), vec![0; PIECE_BYTES]);
     loop {
         let length =
@@ -72,6 +59,31 @@ pub fn fetch_telling(address: &str, tell: impl Fn(f64)) -> Result<Vec<u8>, Probl
             tell(fetched.len() as f64 / whole as f64);
         }
     }
+}
+
+/// How large the file at the address is, without fetching it.
+pub fn size_of(address: &str) -> Result<Option<u64>, Problem> {
+    let answer = client_for(address)?.head(address).call().map_err(explain)?;
+    let length = answer.headers().get("content-length");
+    Ok(length.and_then(|length| length.to_str().ok()?.parse().ok()))
+}
+
+fn client_for(address: &str) -> Result<Agent, Problem> {
+    let configuration = &shipped().web;
+    if !is_known(address) {
+        return Err(Problem::Other(format!("\"{address}\" is not a place to fetch from")));
+    }
+    let secure = TlsConfig::builder()
+        .provider(TlsProvider::NativeTls)
+        .root_certs(RootCerts::PlatformVerifier)
+        .build();
+    Ok(Agent::config_builder()
+        .https_only(true)
+        .tls_config(secure)
+        .user_agent(&configuration.user_agent)
+        .timeout_global(Some(Duration::from_secs(configuration.timeout_seconds)))
+        .build()
+        .into())
 }
 
 fn explain(problem: Error) -> Problem {

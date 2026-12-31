@@ -1,0 +1,70 @@
+.language {
+  position: relative;
+}
+
+.language > button {
+  display: flex;
+  height: 34px;
+  align-items: center;
+  padding: 0 11px;
+  border-radius: var(--radius-small);
+  color: var(--ink);
+  gap: 9px;
+}
+
+.language button {
+  transition: background-color var(--quick) var(--ease-out);
+}
+
+.language button:hover {
+  background: var(--surface-high);
+}
+
+.language > button svg {
+  color: var(--ink-soft);
+  transition: transform var(--calm) var(--ease-glide);
+}
+
+.language[data-open='true'] > button svg {
+  transform: rotate(180deg);
+}
+
+.list {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  display: grid;
+  min-width: 172px;
+  padding: 6px;
+  border-radius: var(--radius-medium);
+  background: var(--surface-solid);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--shadow);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition:
+    opacity var(--quick) linear,
+    transform var(--calm) var(--ease-glide);
+}
+
+.language[data-open='true'] .list {
+  opacity: 1;
+  transform: none;
+}
+
+.list button {
+  display: grid;
+  height: 38px;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: var(--radius-small);
+  color: var(--ink);
+  gap: 11px;
+  grid-template-columns: auto 1fr 16px;
+}
+
+.list button[aria-selected='true'] {
+  background: var(--surface-low);
+}

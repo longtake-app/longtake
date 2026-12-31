@@ -23,7 +23,9 @@ describe('words', () => {
   })
 
   it('have no book that nobody can choose', () => {
-    const books = readdirSync('languages').map((file) => file.replace('.json', ''))
+    const books = readdirSync('languages')
+      .filter((file) => file.endsWith('.json'))
+      .map((file) => file.replace('.json', ''))
     expect(books.toSorted()).toEqual(Object.keys(languages).toSorted())
   })
 

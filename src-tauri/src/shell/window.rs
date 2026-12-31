@@ -75,7 +75,7 @@ pub fn show(app: &AppHandle) {
     }
 }
 
-fn round_corners(window: &WebviewWindow) {
+pub fn round_corners(window: &WebviewWindow) {
     use windows::Win32::Foundation::HWND;
     use windows::Win32::Graphics::Dwm::{
         DwmSetWindowAttribute, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND,

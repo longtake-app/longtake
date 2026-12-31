@@ -10,7 +10,7 @@ use super::configuration::shipped;
 use crate::extensions::sources::web;
 
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-const PACKAGE_MANAGER: &str = "winget";
+pub const PACKAGE_MANAGER: &str = "winget";
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -79,11 +79,22 @@ pub async fn add() -> Result<(), String> {
     manage(&shipped().updates.add_arguments).await
 }
 
+pub fn package() -> &'static str {
+    &shipped().updates.package
+}
+
+/// For the installer of this program, which shows how far it is.
+pub fn adding_arguments() -> Vec<String> {
+    named(&shipped().updates.add_arguments).collect()
+}
+
+fn named(arguments: &[String]) -> impl Iterator<Item = String> + '_ {
+    arguments.iter().map(|argument| argument.replace("{package}", package()))
+}
+
 async fn manage(arguments: &[String]) -> Result<(), String> {
-    let package = &shipped().updates.package;
-    let arguments = arguments.iter().map(|argument| argument.replace("{package}", package));
     let done = Command::new(PACKAGE_MANAGER)
-        .args(arguments)
+        .args(named(arguments))
         .stdin(Stdio::null())
         .creation_flags(CREATE_NO_WINDOW)
         .output()

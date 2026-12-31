@@ -8,6 +8,7 @@ mod history;
 mod preview;
 mod renewal;
 mod settings;
+mod setup;
 mod shell;
 mod storage;
 
@@ -22,6 +23,7 @@ use history::keeper::History;
 use preview::maker::Previews;
 use renewal::Renewal;
 use settings::Settings;
+use setup::Job;
 use shell::media_controls::{self, MediaControls};
 use shell::places::ProgramPlaces;
 use shell::{playing, screen, window};
@@ -29,7 +31,16 @@ use shell::{playing, screen, window};
 const PANEL_SCHEME: &str = "extension";
 const PICTURE_SCHEME: &str = "picture";
 
+/// The same program is its own installer window: see `setup`.
 pub fn run() {
+    let context = tauri::generate_context!();
+    match Job::read(std::env::args().skip(1)) {
+        Some(job) => setup::run(job, context),
+        None => play(context),
+    }
+}
+
+fn play(context: tauri::Context) {
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, arguments, folder| {
             playing::open(app, Opening::read(arguments.into_iter().skip(1), &folder));
@@ -101,7 +112,7 @@ pub fn run() {
             });
         })
         .setup(|app| set_up(app).map_err(Into::into))
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("the program could not be started");
 }
 

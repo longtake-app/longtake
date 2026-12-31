@@ -35,7 +35,12 @@ function copy(places) {
 }
 copy(site.copies)
 
-const demonstration = ['--base=/try/', '--outDir=website/output/try', '--logLevel=error']
+const demonstration = [
+  '--base=/try/',
+  '--mode=demonstration',
+  '--outDir=website/output/try',
+  '--logLevel=error',
+]
 run('vite/bin/vite.js', ['build', ...demonstration])
 // After it, because it empties its folder. Ours last, so that no name can take their place.
 copyStore()

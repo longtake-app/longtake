@@ -1,0 +1,65 @@
+.window {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  background: var(--backdrop);
+}
+
+.mark {
+  position: absolute;
+  top: 136px;
+  left: 64px;
+  width: 204px;
+  height: 204px;
+  transition: transform var(--slow) var(--ease-glide);
+}
+
+.window[data-stage='working'] .mark {
+  transform: translate(204px, -64px) scale(1.04);
+}
+
+/* mpv has a line of its own below the number, so the logo makes a little room. */
+.window[data-stage='working'][data-adds='true'] .mark {
+  transform: translate(204px, -76px) scale(0.96);
+}
+
+.beside,
+.below {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+
+.beside {
+  top: 0;
+  right: 48px;
+  left: 316px;
+  height: 100%;
+  justify-content: center;
+  padding-top: 22px;
+}
+
+.below {
+  right: 0;
+  bottom: 26px;
+  left: 0;
+  align-items: center;
+}
+
+.window:lang(ja) {
+  font-family: 'Anuphan Variable', 'Yu Gothic UI', Meiryo, sans-serif;
+  word-break: auto-phrase;
+}
+
+.window:lang(ko) {
+  font-family: 'Anuphan Variable', 'Malgun Gothic', sans-serif;
+  word-break: keep-all;
+}
+
+.window:lang(zh-Hans) {
+  font-family: 'Anuphan Variable', 'Microsoft YaHei UI', sans-serif;
+}
+
+.window:lang(zh-Hant) {
+  font-family: 'Anuphan Variable', 'Microsoft JhengHei UI', sans-serif;
+}

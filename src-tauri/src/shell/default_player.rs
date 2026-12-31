@@ -44,8 +44,13 @@ pub fn default_player_read() -> Vec<FileKindOwner> {
 #[tauri::command]
 pub fn default_player_offer() -> Result<(), String> {
     let program = std::env::current_exe().map_err(|problem| problem.to_string())?;
+    offer(&program)
+}
+
+/// The installer offers the copy that it has just put in, and not itself.
+pub fn offer(program: &Path) -> Result<(), String> {
     let endings = shipped().files.video.iter().chain(&shipped().files.audio);
-    for Entry { key, name, value } in entries(&program, endings) {
+    for Entry { key, name, value } in entries(program, endings) {
         let place = CURRENT_USER.create(key).map_err(|problem| problem.to_string())?;
         place.set_string(name, value).map_err(|problem| problem.to_string())?;
     }
