@@ -24,8 +24,7 @@
     "extensions": "docs/EXTENSIONS.md",
     "translating": "docs/TRANSLATING.md",
     "structure": "docs/STRUCTURE.md",
-    "decisions": "docs/DECISIONS.md",
-    "research": "docs/RESEARCH.md"
+    "decisions": "docs/DECISIONS.md"
   },
   "copies": {
     "website/style": "style",
