@@ -8,6 +8,14 @@ const UPDATED = 'example.film-glow'
 const PROJECT_FILES = ['scripts/seek-back.lua', 'scripts/night-sound.lua', 'shaders/Paper.glsl']
 const WAIT_MILLISECONDS = 500
 
+/** The store lies on the same website as the demonstration, and is asked where that stands. */
+const STORE = 'https://longtake.phu-space.com'
+const here = (address: string) => address.replace(STORE, '')
+const inPlace = ({ icon, pictures }: (typeof catalogue)['entries'][number]) => ({
+  icon: icon && here(icon),
+  pictures: pictures.map(here),
+})
+
 const wait = () => new Promise((resolve) => setTimeout(resolve, WAIT_MILLISECONDS))
 
 const project: ExtensionManifest = {
@@ -65,10 +73,12 @@ export function pretendedSources() {
 
   const listed = catalogue.entries.map((entry) => ({
     ...entry,
+    ...inPlace(entry),
     manifest: { ...project, permissions: [], ...entry.manifest } as unknown as ExtensionManifest,
   }))
   const answers: Record<string, (values: Values) => unknown> = {
     catalogue_read: () => ({ ...catalogue, entries: listed }),
+    catalogue_renew: () => wait().then(() => ({ ...catalogue, entries: listed })),
     catalogue_fetch: ({ identifier }) =>
       offer(listed.find(({ manifest }) => manifest.identifier === identifier)!.manifest),
     github_fetch: fetchProject,

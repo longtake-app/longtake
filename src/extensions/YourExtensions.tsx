@@ -1,19 +1,16 @@
 import { FileArchive, FolderPlus, RefreshCw } from 'lucide-react'
-import { motion } from 'motion/react'
-import { useId, useState } from 'react'
+import { useState } from 'react'
 
 import { shell } from '../bridge/shell'
 import { Button } from '../components/Button'
 import { useWords } from '../language/words'
 import { Fold, FoldingRows } from '../movement/Fold'
-import { choiceGlide } from '../movement/movement'
 import { ExtensionCard } from './ExtensionCard'
 import { checkUpdates, offerFile, sourceStore } from './extensionSources'
 import styles from './ExtensionsPanel.module.css'
 import { extensionStore, restartForScripts } from './extensionStore'
-import type { ExtensionKind } from './extensionTypes'
+import { KindFilter, type ShownKind } from './KindFilter'
 
-const filters = ['all', 'panel', 'effect', 'script'] as const
 /** The same as between the rows in ExtensionsPanel.module.css. */
 const ROW_GAP = 10
 const PACKED_ENDINGS = ['zip', 'longtake']
@@ -21,29 +18,13 @@ const PACKED_ENDINGS = ['zip', 'longtake']
 /** Everything that is there already, with a switch each. */
 export function YourExtensions() {
   const { say } = useWords()
-  const [filter, setFilter] = useState<'all' | ExtensionKind>('all')
-  const light = useId()
+  const [filter, setFilter] = useState<ShownKind>('all')
   const extensions = extensionStore.use((store) => store.extensions)
   const needsRestart = extensionStore.use((store) => store.needsRestart)
   const shown = extensions.filter((each) => filter === 'all' || each.kind === filter)
   return (
     <>
-      <div className={styles.filters} role="radiogroup" aria-label={say('extensions.filter')}>
-        {filters.map((value) => (
-          <button
-            key={value}
-            type="button"
-            role="radio"
-            aria-checked={value === filter}
-            onClick={() => setFilter(value)}
-          >
-            {value === filter && (
-              <motion.span layoutId={light} className={styles.light} transition={choiceGlide} />
-            )}
-            <span>{say(`extensions.${value}`)}</span>
-          </button>
-        ))}
-      </div>
+      <KindFilter chosen={filter} onChoose={setFilter} />
       <Fold gap={ROW_GAP}>
         {needsRestart && (
           <div className={styles.restart}>

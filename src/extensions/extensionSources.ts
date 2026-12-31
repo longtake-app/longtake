@@ -2,15 +2,24 @@ import { shell } from '../bridge/shell'
 import { createStore } from '../state/createStore'
 import type { ExtensionManifest } from './extensionTypes'
 
+/** What the code of a script was seen to do when it was looked through. */
+export type Reach = 'files' | 'network' | 'programs' | 'surroundings'
+
 export interface CatalogueEntry {
   manifest: ExtensionManifest
   licence: string
+  reaches: Reach[]
+  /** Addresses of the store. Without an icon of its own the one of the manifest stands there. */
+  icon: string | null
+  pictures: string[]
 }
 
 export interface Catalogue {
   entries: CatalogueEntry[]
   /** Lists by others, to look around in. */
   moreSources: { name: string; address: string }[]
+  /** Those that turned out to be harmful. */
+  withdrawn: { identifier: string }[]
 }
 
 export interface Updates {
@@ -33,6 +42,8 @@ export interface Candidate {
 
 interface Sources {
   catalogue: Catalogue | null
+  /** The store did not answer, and what is shown was kept from before. */
+  isSaved: boolean
   /** Null until the person asks: nothing goes out to the network by itself. */
   updates: Updates | null
   isChecking: boolean
@@ -44,6 +55,7 @@ interface Sources {
 
 const atFirst: Sources = {
   catalogue: null,
+  isSaved: false,
   updates: null,
   isChecking: false,
   fetching: null,
@@ -55,6 +67,21 @@ export const sourceStore = createStore<Sources>(atFirst)
 
 export async function readCatalogue(): Promise<void> {
   sourceStore.change({ catalogue: await shell().invoke<Catalogue>('catalogue_read') })
+}
+
+/** Asks the store itself, for when the person looks through it. */
+export async function renewCatalogue(): Promise<void> {
+  try {
+    const catalogue = await shell().invoke<Catalogue>('catalogue_renew')
+    sourceStore.change({ catalogue, isSaved: false })
+  } catch {
+    sourceStore.change({ isSaved: true })
+  }
+}
+
+/** What the list says of an extension, whether it is installed or not. */
+export function listedAs(catalogue: Catalogue | null, identifier: string) {
+  return catalogue?.entries.find((entry) => entry.manifest.identifier === identifier)
 }
 
 /** One at a time: a second one fetched would take the place of the first. */
@@ -106,6 +133,8 @@ export async function checkUpdates(): Promise<void> {
   sourceStore.change({ isChecking: true, problem: null })
   try {
     sourceStore.change({ updates: await shell().invoke<Updates>('extension_updates') })
+    // The list was renewed on the way.
+    await readCatalogue()
   } catch (reason) {
     sourceStore.change({ problem: String(reason) })
   } finally {

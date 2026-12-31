@@ -7,6 +7,8 @@ use tauri::State;
 
 use super::manifest::Manifest;
 use super::registry::{self, Extension};
+use super::sources::catalogue::Catalogue;
+use super::sources::origin::Origin;
 use super::{installer, store};
 use crate::settings::Settings;
 use crate::shell::places::ProgramPlaces;
@@ -26,8 +28,22 @@ pub fn extension_set_enabled(
     identifier: String,
     is_enabled: bool,
 ) -> Result<Vec<Extension>, String> {
+    let all = registry::list(&places.extensions(&settings), &settings);
+    let extension = all.iter().find(|each| each.manifest.identifier == identifier);
+    if is_enabled && extension.is_some_and(|each| is_withdrawn(each, &places)) {
+        return Err(format!("\"{identifier}\" was withdrawn because it is harmful"));
+    }
     registry::set_enabled(&settings, &identifier, is_enabled)?;
     Ok(registry::list(&places.extensions(&settings), &settings))
+}
+
+fn is_withdrawn(extension: &Extension, places: &ProgramPlaces) -> bool {
+    match &extension.origin {
+        Some(Origin::Catalogue { identifier }) => {
+            Catalogue::current(&places.data).has_withdrawn(identifier)
+        }
+        _ => false,
+    }
 }
 
 #[tauri::command]

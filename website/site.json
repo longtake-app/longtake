@@ -47,5 +47,9 @@
     "extensions": "try/extensions",
     "extension-host": "host"
   },
+  "store": {
+    "project": "../longtake-extensions",
+    "address": null
+  },
   "contact": "longtake@phu-space.com"
 }

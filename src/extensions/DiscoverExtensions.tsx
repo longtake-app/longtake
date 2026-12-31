@@ -5,18 +5,15 @@ import { Button } from '../components/Button'
 import { useWords } from '../language/words'
 import styles from './DiscoverExtensions.module.css'
 import { offerProject, openWebsite, sourceStore } from './extensionSources'
-import { ListedCard } from './ListedCard'
+import { StoreList } from './StoreList'
 
-/** What can be added: a list that was looked through, and any project on GitHub. */
+/** What can be added: the store, and any project on GitHub. */
 export function DiscoverExtensions() {
   const { say } = useWords()
   const catalogue = sourceStore.use((sources) => sources.catalogue)
   return (
     <>
-      <p className={styles.hint}>{say('discover.hint')}</p>
-      {catalogue?.entries.map((entry) => (
-        <ListedCard key={entry.manifest.identifier} entry={entry} />
-      ))}
+      <StoreList />
       <ProjectField />
       <section className={styles.more}>
         <h3>{say('discover.more')}</h3>

@@ -49,7 +49,6 @@ mod tests {
     use super::*;
     use crate::extensions::manifest::tests::sample;
     use crate::extensions::registry::Source;
-    use crate::extensions::sources::catalogue::shipped;
 
     fn installed(identifier: &str, version: &str, origin: Option<Origin>) -> Extension {
         let mut manifest = sample();
@@ -72,7 +71,8 @@ mod tests {
 
     #[test]
     fn only_what_changed_is_offered() {
-        let listed = &shipped().entries[0].manifest;
+        let catalogue = Catalogue::shipped();
+        let listed = &catalogue.entries[0].manifest;
         let of_the_list = Some(Origin::Catalogue { identifier: listed.identifier.clone() });
         let extensions = [
             installed("own", "1", None),
@@ -82,7 +82,7 @@ mod tests {
             installed("github.new", "v1", from_github("one/still")),
             installed("github.gone", "v1", from_github("one/gone")),
         ];
-        let updates = find(&extensions, shipped(), |repository| match repository.name.as_str() {
+        let updates = find(&extensions, &catalogue, |repository| match repository.name.as_str() {
             "moved" => Ok(Revision { name: "v2".into(), shown: "v2".into() }),
             "still" => Ok(Revision { name: "v1".into(), shown: "v1".into() }),
             _ => Err("gone".to_string()),

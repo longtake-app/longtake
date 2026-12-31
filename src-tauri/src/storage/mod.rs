@@ -3,6 +3,7 @@
 use std::fs;
 use std::io::{self, Write};
 use std::path::Path;
+use std::time::Duration;
 
 use serde::de::DeserializeOwned;
 use serde::Serialize;
@@ -32,6 +33,11 @@ pub fn write<Content: Serialize>(file: &Path, content: &Content) -> io::Result<(
     opened.write_all(serde_json::to_string_pretty(content)?.as_bytes())?;
     opened.sync_all()?;
     fs::rename(arriving, file)
+}
+
+/// How long ago it was written.
+pub fn age(file: &Path) -> Option<Duration> {
+    fs::metadata(file).ok()?.modified().ok()?.elapsed().ok()
 }
 
 #[cfg(test)]

@@ -63,6 +63,7 @@ pub fn run() {
             extensions::commands::extensions_list,
             extensions::sources::commands::catalogue_fetch,
             extensions::sources::commands::catalogue_read,
+            extensions::sources::commands::catalogue_renew,
             extensions::sources::commands::extension_fetch_update,
             extensions::sources::commands::extension_updates,
             extensions::sources::commands::github_fetch,

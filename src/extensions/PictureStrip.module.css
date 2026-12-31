@@ -1,0 +1,25 @@
+.strip {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.strip img {
+  width: 86%;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: var(--surface-low);
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+
+.strip[data-single='true'] img {
+  width: 100%;
+}

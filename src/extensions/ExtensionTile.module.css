@@ -6,12 +6,23 @@
   height: 44px;
   flex: none;
   place-items: center;
+  overflow: hidden;
   border-radius: 13px;
   background: color-mix(in oklch, var(--tile) 20%, transparent);
   color: var(--tile);
   transition:
     background-color var(--calm) linear,
     color var(--calm) linear;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  transition: filter var(--calm) linear;
+}
+
+.tile[data-lit='false'] img {
+  filter: grayscale(1) opacity(0.6);
 }
 
 .tile[data-kind='effect'] {

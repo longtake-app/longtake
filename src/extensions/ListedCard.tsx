@@ -8,10 +8,11 @@ import styles from './ExtensionCard.module.css'
 import { offerListed, openWebsite, sourceStore, type CatalogueEntry } from './extensionSources'
 import { extensionStore } from './extensionStore'
 import { ExtensionTile } from './ExtensionTile'
+import { PictureStrip } from './PictureStrip'
 import { PermissionList } from './PermissionList'
 
 /** One of the list: who made it, what it does and may do, and whether it is there already. */
-export function ListedCard({ entry: { manifest, licence } }: { entry: CatalogueEntry }) {
+export function ListedCard({ entry: { manifest, licence, pictures } }: { entry: CatalogueEntry }) {
   const { say, language } = useWords()
   const { identifier, website } = manifest
   const isFetching = sourceStore.use((sources) => sources.fetching) === identifier
@@ -38,6 +39,7 @@ export function ListedCard({ entry: { manifest, licence } }: { entry: CatalogueE
           />
         )}
       </div>
+      <PictureStrip pictures={pictures} />
       <p>{chooseWords(manifest.description, language)}</p>
       <div className={styles.foot}>
         <PermissionList manifest={manifest} />

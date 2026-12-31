@@ -1,4 +1,6 @@
 {
+  "format": 1,
+  "madeAt": "2026-12-31T12:14:09.000Z",
   "moreSources": [
     {
       "name": "awesome-mpv",
@@ -10,58 +12,6 @@
     }
   ],
   "entries": [
-    {
-      "manifest": {
-        "identifier": "catalogue.artcnn",
-        "version": "1.6.2",
-        "kind": "effect",
-        "name": {
-          "en": "ArtCNN"
-        },
-        "description": {
-          "en": "Neural upscaling for anime. Best for 1080p sources on larger displays. Requires a capable graphics card.",
-          "th": "เพิ่มความละเอียดภาพอนิเมะด้วยโครงข่ายประสาทเทียม เหมาะกับไฟล์ 1080p บนจอขนาดใหญ่ ต้องใช้การ์ดจอประสิทธิภาพสูง"
-        },
-        "author": "Artoriuz",
-        "icon": "sparkles",
-        "website": "https://github.com/Artoriuz/ArtCNN",
-        "files": ["ArtCNN_C4F16.glsl"]
-      },
-      "licence": "MIT",
-      "downloads": [
-        {
-          "file": "ArtCNN_C4F16.glsl",
-          "address": "https://raw.githubusercontent.com/Artoriuz/ArtCNN/v1.6.2/GLSL/ArtCNN_C4F16.glsl",
-          "checksum": "03d0b3d31cb82c898a94a46663021a3e8f02c5a21d69c5cfdf0208de4bfd453e"
-        }
-      ]
-    },
-    {
-      "manifest": {
-        "identifier": "catalogue.artcnn-clean",
-        "version": "1.6.2",
-        "kind": "effect",
-        "name": {
-          "en": "ArtCNN Denoise"
-        },
-        "description": {
-          "en": "Neural upscaling with noise reduction and sharpening. Best for streams and older releases.",
-          "th": "เพิ่มความละเอียดพร้อมลดสัญญาณรบกวนและเพิ่มความคมชัด เหมาะกับไฟล์สตรีมและไฟล์เก่า"
-        },
-        "author": "Artoriuz",
-        "icon": "brush",
-        "website": "https://github.com/Artoriuz/ArtCNN",
-        "files": ["ArtCNN_C4F16_DS.glsl"]
-      },
-      "licence": "MIT",
-      "downloads": [
-        {
-          "file": "ArtCNN_C4F16_DS.glsl",
-          "address": "https://raw.githubusercontent.com/Artoriuz/ArtCNN/v1.6.2/GLSL/ArtCNN_C4F16_DS.glsl",
-          "checksum": "57df650fddec3969e17799f5522c9b03dd2d33b1aeace237fef216bf3858125a"
-        }
-      ]
-    },
     {
       "manifest": {
         "identifier": "catalogue.anime4k-restore",
@@ -80,13 +30,17 @@
         "files": ["Anime4K_Restore_CNN_M.glsl"]
       },
       "licence": "MIT",
+      "reaches": [],
       "downloads": [
         {
           "file": "Anime4K_Restore_CNN_M.glsl",
           "address": "https://raw.githubusercontent.com/bloc97/Anime4K/v4.0.1/glsl/Restore/Anime4K_Restore_CNN_M.glsl",
           "checksum": "67ea3ed26539e8de3b7d307688535d2ff17e8d147e11dda0247da7770dbecf41"
         }
-      ]
+      ],
+      "package": null,
+      "icon": null,
+      "pictures": []
     },
     {
       "manifest": {
@@ -106,13 +60,77 @@
         "files": ["Anime4K_Thin_HQ.glsl"]
       },
       "licence": "MIT",
+      "reaches": [],
       "downloads": [
         {
           "file": "Anime4K_Thin_HQ.glsl",
           "address": "https://raw.githubusercontent.com/bloc97/Anime4K/v4.0.1/glsl/Experimental-Effects/Anime4K_Thin_HQ.glsl",
           "checksum": "026e245fb49b1d7ab549043d75fcfe9c1b6a5e3170323861fa9abfdbad5abe61"
         }
-      ]
+      ],
+      "package": null,
+      "icon": null,
+      "pictures": []
+    },
+    {
+      "manifest": {
+        "identifier": "catalogue.artcnn",
+        "version": "1.6.2",
+        "kind": "effect",
+        "name": {
+          "en": "ArtCNN"
+        },
+        "description": {
+          "en": "Neural upscaling for anime. Best for 1080p sources on larger displays. Requires a capable graphics card.",
+          "th": "เพิ่มความละเอียดภาพอนิเมะด้วยโครงข่ายประสาทเทียม เหมาะกับไฟล์ 1080p บนจอขนาดใหญ่ ต้องใช้การ์ดจอประสิทธิภาพสูง"
+        },
+        "author": "Artoriuz",
+        "icon": "sparkles",
+        "website": "https://github.com/Artoriuz/ArtCNN",
+        "files": ["ArtCNN_C4F16.glsl"]
+      },
+      "licence": "MIT",
+      "reaches": [],
+      "downloads": [
+        {
+          "file": "ArtCNN_C4F16.glsl",
+          "address": "https://raw.githubusercontent.com/Artoriuz/ArtCNN/v1.6.2/GLSL/ArtCNN_C4F16.glsl",
+          "checksum": "03d0b3d31cb82c898a94a46663021a3e8f02c5a21d69c5cfdf0208de4bfd453e"
+        }
+      ],
+      "package": null,
+      "icon": null,
+      "pictures": []
+    },
+    {
+      "manifest": {
+        "identifier": "catalogue.artcnn-clean",
+        "version": "1.6.2",
+        "kind": "effect",
+        "name": {
+          "en": "ArtCNN Denoise"
+        },
+        "description": {
+          "en": "Neural upscaling with noise reduction and sharpening. Best for streams and older releases.",
+          "th": "เพิ่มความละเอียดพร้อมลดสัญญาณรบกวนและเพิ่มความคมชัด เหมาะกับไฟล์สตรีมและไฟล์เก่า"
+        },
+        "author": "Artoriuz",
+        "icon": "brush",
+        "website": "https://github.com/Artoriuz/ArtCNN",
+        "files": ["ArtCNN_C4F16_DS.glsl"]
+      },
+      "licence": "MIT",
+      "reaches": [],
+      "downloads": [
+        {
+          "file": "ArtCNN_C4F16_DS.glsl",
+          "address": "https://raw.githubusercontent.com/Artoriuz/ArtCNN/v1.6.2/GLSL/ArtCNN_C4F16_DS.glsl",
+          "checksum": "57df650fddec3969e17799f5522c9b03dd2d33b1aeace237fef216bf3858125a"
+        }
+      ],
+      "package": null,
+      "icon": null,
+      "pictures": []
     },
     {
       "manifest": {
@@ -131,14 +149,18 @@
         "website": "https://github.com/mpv-player/mpv",
         "files": ["autocrop.lua"]
       },
-      "licence": "LGPL-2.1+",
+      "licence": "LGPL-2.1-or-later",
+      "reaches": [],
       "downloads": [
         {
           "file": "autocrop.lua",
           "address": "https://raw.githubusercontent.com/mpv-player/mpv/v0.42.0/TOOLS/lua/autocrop.lua",
           "checksum": "2e7afdc366b4c54451b4faab1e350a3f6119a4cd4a1c6d984d98e2347a6fbb20"
         }
-      ]
+      ],
+      "package": null,
+      "icon": null,
+      "pictures": []
     },
     {
       "manifest": {
@@ -157,14 +179,47 @@
         "website": "https://github.com/mpv-player/mpv",
         "files": ["autodeint.lua"]
       },
-      "licence": "LGPL-2.1+",
+      "licence": "LGPL-2.1-or-later",
+      "reaches": [],
       "downloads": [
         {
           "file": "autodeint.lua",
           "address": "https://raw.githubusercontent.com/mpv-player/mpv/v0.42.0/TOOLS/lua/autodeint.lua",
           "checksum": "429d67e3a465a986c741997522df96d04ea1b69ee025e1e0ac9571a1c726b161"
         }
-      ]
+      ],
+      "package": null,
+      "icon": null,
+      "pictures": []
+    },
+    {
+      "manifest": {
+        "identifier": "longtake.go-to-time",
+        "version": "1.0.0",
+        "kind": "panel",
+        "name": {
+          "en": "Go to time",
+          "th": "ไปยังเวลา"
+        },
+        "description": {
+          "en": "Type a time and playback continues from there. Buttons jump by minutes or to a part of the video.",
+          "th": "พิมพ์เวลาเพื่อเล่นต่อจากจุดนั้น พร้อมปุ่มข้ามทีละนาทีหรือไปยังช่วงต่างๆ ของวิดีโอ"
+        },
+        "author": "Longtake",
+        "icon": "clock",
+        "permissions": ["readPlayback", "controlPlayback"],
+        "files": ["index.html"]
+      },
+      "licence": "MIT",
+      "reaches": [],
+      "downloads": [],
+      "package": {
+        "address": "https://longtake.phu-space.com/store/packages/longtake.go-to-time-1.0.0.zip",
+        "checksum": "0e7f4f1f236714e9bea27038c63a40543439d19df60b95af6dfbe4c81da47a4b"
+      },
+      "icon": "https://longtake.phu-space.com/store/pictures/longtake.go-to-time/icon-e82ea6badf19.png",
+      "pictures": []
     }
-  ]
+  ],
+  "withdrawn": []
 }

@@ -52,41 +52,6 @@
   overflow-wrap: anywhere;
 }
 
-.filters {
-  display: flex;
-  gap: 4px;
-  padding: 0 4px;
-}
-
-.filters button {
-  position: relative;
-  min-height: 32px;
-  padding: 0 12px;
-  border-radius: 99px;
-  color: var(--ink-faint);
-  font-size: 13px;
-  transition: color var(--quick) linear;
-}
-
-.filters button:hover {
-  color: var(--ink);
-}
-
-.filters button[aria-checked='true'] {
-  color: var(--ink);
-}
-
-.filters span {
-  position: relative;
-}
-
-.filters .light {
-  position: absolute;
-  border-radius: 99px;
-  background: var(--surface-high);
-  inset: 0;
-}
-
 .check {
   display: flex;
   flex-wrap: wrap;

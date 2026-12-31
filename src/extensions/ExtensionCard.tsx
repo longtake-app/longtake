@@ -23,6 +23,7 @@ import {
 import { ExtensionTile } from './ExtensionTile'
 import type { Extension } from './extensionTypes'
 import { PermissionList } from './PermissionList'
+import { isWithdrawn } from './withdrawn'
 
 /** The same as between the buttons in ExtensionCard.module.css. */
 const BUTTON_GAP = 6
@@ -31,6 +32,7 @@ export function ExtensionCard({ extension }: { extension: Extension }) {
   const { say, language } = useWords()
   const [isOpen, setIsOpen] = useState(false)
   const { identifier, isEnabled, kind, source, author, version } = extension
+  const isHarmful = sourceStore.use(({ catalogue }) => isWithdrawn(extension, catalogue))
   const name = chooseWords(extension.name, language)
   const isInstalled = source === 'installed'
   const origin = isInstalled ? say('extensions.by', { author }) : say(`extensions.${source}`)
@@ -56,8 +58,17 @@ export function ExtensionCard({ extension }: { extension: Extension }) {
             <span>{[origin, version].filter(Boolean).join('  ·  ')}</span>
           </span>
         </button>
-        <Switch label={name} isOn={isEnabled} onChange={(isOn) => void change(isOn)} />
+        {!isHarmful && (
+          <Switch label={name} isOn={isEnabled} onChange={(isOn) => void change(isOn)} />
+        )}
       </div>
+      <Fold>
+        {isHarmful && (
+          <p className={styles.harmful} role="alert">
+            {say('extensions.withdrawn')}
+          </p>
+        )}
+      </Fold>
       <p>{chooseWords(extension.description, language)}</p>
       <PermissionList manifest={extension} />
       <UpdateOffer identifier={identifier} />

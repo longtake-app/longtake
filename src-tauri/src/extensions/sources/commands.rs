@@ -3,11 +3,12 @@
 use std::path::PathBuf;
 
 use serde::Serialize;
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Manager, State};
 
+use super::catalogue::Catalogue;
 use super::origin::Origin;
 use super::updates::{self, Updates};
-use super::{catalogue, github, waiting, web};
+use super::{github, waiting, web};
 use crate::extensions::manifest::{Manifest, FILE_NAME};
 use crate::extensions::registry;
 use crate::settings::Settings;
@@ -23,16 +24,24 @@ pub struct Candidate {
     choices: Vec<String>,
 }
 
+/// What is known of the store without asking it.
 #[tauri::command]
-pub fn catalogue_read() -> &'static catalogue::Catalogue {
-    catalogue::shipped()
+pub fn catalogue_read(places: State<'_, ProgramPlaces>) -> Catalogue {
+    Catalogue::current(&places.data)
+}
+
+/// The same after asking the store, which happens when the person looks through it.
+#[tauri::command]
+pub async fn catalogue_renew(app: AppHandle) -> Result<Catalogue, String> {
+    aside(move || Catalogue::renewed(&app.state::<ProgramPlaces>().data)).await
 }
 
 #[tauri::command]
 pub async fn catalogue_fetch(app: AppHandle, identifier: String) -> Result<Candidate, String> {
     aside(move || {
-        let folder = waiting::next(&app.state::<ProgramPlaces>().data)?;
-        catalogue::fetch(&identifier, &folder)?;
+        let data = &app.state::<ProgramPlaces>().data;
+        let folder = waiting::next(data)?;
+        Catalogue::current(data).fetch(&identifier, &folder)?;
         candidate(folder, Vec::new())
     })
     .await
@@ -75,7 +84,12 @@ pub async fn extension_fetch_update(
 #[tauri::command]
 pub async fn extension_updates(app: AppHandle) -> Result<Updates, String> {
     let extensions = installed(&app);
-    aside(move || Ok(updates::find(&extensions, catalogue::shipped(), |each| each.latest()))).await
+    aside(move || {
+        let data = &app.state::<ProgramPlaces>().data;
+        let catalogue = Catalogue::renewed(data).unwrap_or_else(|_| Catalogue::current(data));
+        Ok(updates::find(&extensions, &catalogue, |each| each.latest()))
+    })
+    .await
 }
 
 /// Opens a page in the person's browser, on one of the hosts extensions come from.

@@ -69,7 +69,18 @@
     "userAgent": "Longtake",
     "timeoutSeconds": 60,
     "largestBytes": 52428800,
-    "hosts": ["github.com", "api.github.com", "codeload.github.com", "raw.githubusercontent.com"]
+    "hosts": [
+      "github.com",
+      "api.github.com",
+      "codeload.github.com",
+      "raw.githubusercontent.com",
+      "longtake.phu-space.com"
+    ]
+  },
+  "store": {
+    "address": "https://longtake.phu-space.com/store/",
+    "list": "catalogue.json",
+    "restMinutes": 30
   },
   "adoption": {
     "scriptEndings": ["lua", "js"],
