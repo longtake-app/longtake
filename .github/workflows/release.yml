@@ -93,3 +93,13 @@ jobs:
           gh release view beta-channel >/dev/null 2>&1 ||
             gh release create beta-channel --prerelease --title "Beta channel" --notes "Read by Longtake."
           gh release upload beta-channel update.json --clobber
+
+  scan:
+    needs: publish
+    permissions:
+      contents: write
+    uses: ./.github/workflows/scan.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets:
+      VT_API_KEY: ${{ secrets.VT_API_KEY }}

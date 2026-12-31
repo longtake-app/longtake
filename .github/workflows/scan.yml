@@ -1,0 +1,37 @@
+# Has the installer of a release looked at by VirusTotal and writes the result under its notes.
+# After each release, or by hand for one tag. Needs the secret VT_API_KEY.
+name: Scan
+on:
+  workflow_call:
+    inputs:
+      tag: { type: string, required: true }
+    secrets:
+      VT_API_KEY: { required: false }
+  workflow_dispatch:
+    inputs:
+      tag: { type: string, required: true, description: 'Such as v0.2.1' }
+permissions:
+  contents: write
+defaults:
+  run:
+    shell: bash
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      VT_API_KEY: ${{ secrets.VT_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Scan the installer
+        run: |
+          gh release download "$TAG" --dir "$RUNNER_TEMP/release" --pattern '*-setup.exe'
+          gh release view "$TAG" --json body --jq .body | sed '/^## Checks$/,$d' > "$RUNNER_TEMP/notes.md"
+          node development/scanRelease.mjs "$RUNNER_TEMP/release" "$RUNNER_TEMP/notes.md"
+          gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md" >> "$GITHUB_STEP_SUMMARY"
