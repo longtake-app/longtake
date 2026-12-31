@@ -21,6 +21,19 @@ export class SampleFootage {
       height: '100%',
       background: '#000',
     })
+    this.leaveWheelToPage()
+  }
+
+  /**
+   * Whoever scrolls past on the website means the page and not the volume. A film that is silent
+   * stays so until its button or its slider is used.
+   */
+  private leaveWheelToPage() {
+    const isEmbedded = window.parent !== window
+    const leave = (event: WheelEvent) => {
+      if (isEmbedded || this.film.muted) event.stopPropagation()
+    }
+    window.addEventListener('wheel', leave, { capture: true, passive: true })
   }
 
   /** Browsers let a film begin by itself only without its sound. */

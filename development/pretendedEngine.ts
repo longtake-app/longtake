@@ -7,6 +7,9 @@ type Properties = Record<string, unknown>
 
 const STEP_SECONDS = 0.1
 const SECONDS_AHEAD = 180
+const USUAL_VOLUME = 70
+/** What a visitor of the website hears first when they switch the sound on. */
+const QUIET_VOLUME = 30
 const NUMBERS: Record<string, string> = { no: '-1', inf: 'inf' }
 
 /** Behaves like mpv as far as the page can tell, for the browser, with footage, and for tests. */
@@ -27,7 +30,9 @@ export class PretendedEngine {
   start(position?: number, file?: string) {
     const film = filmOf(file)
     const begin = position ?? film.position
-    const { volume = 70, mute = this.footage !== undefined, speed = 1 } = this.properties
+    const isHeard = this.footage !== undefined
+    const usual = isHeard ? QUIET_VOLUME : USUAL_VOLUME
+    const { volume = usual, mute = isHeard, speed = 1 } = this.properties
     this.tell('engine-starting', null)
     this.change({
       ...sampleFilm.properties,
