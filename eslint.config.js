@@ -17,6 +17,9 @@ export default typescript.config(
     languageOptions: {
       globals: {
         console: 'readonly',
+        fetch: 'readonly',
+        FormData: 'readonly',
+        Blob: 'readonly',
         process: 'readonly',
         URL: 'readonly',
         globalThis: 'readonly',

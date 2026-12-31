@@ -14,6 +14,7 @@ const PAGE = 'https://www.virustotal.com/gui/file'
 const PAUSE_MILLISECONDS = 16_000
 const MOST_LOOKS = 60
 const ALARMS = ['malicious', 'suspicious']
+const ANSWERS = [...ALARMS, 'undetected', 'harmless']
 
 const [, , folder, result] = process.argv
 const { VT_API_KEY: secret } = process.env
@@ -46,16 +47,15 @@ if (!(await ask(`/files/${checksum}`))) await send(name, content)
 
 const { attributes } = await ask(`/files/${checksum}`)
 const verdicts = Object.entries(attributes.last_analysis_results)
-const asked = verdicts.filter(([, { category }]) =>
-  [...ALARMS, 'undetected', 'harmless'].includes(category),
-)
+const asked = verdicts.filter(([, { category }]) => ANSWERS.includes(category))
 const alarms = verdicts.filter(([, { category }]) => ALARMS.includes(category))
 const named = alarms.map(([engine, verdict]) => `${engine} (${verdict.result})`).join(', ')
+const objections = named && `: ${named}`
 const text = `
 ## Checks
 
 - SHA-256 of the installer: \`${checksum}\`
-- [VirusTotal](${PAGE}/${checksum}): ${alarms.length} of ${asked.length} engines object${named && `: ${named}`}
+- [VirusTotal](${PAGE}/${checksum}): ${alarms.length} of ${asked.length} engines object${objections}
 `
 appendFileSync(result, text)
 console.log(text)
