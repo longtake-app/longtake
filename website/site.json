@@ -7,11 +7,15 @@
   "donate": [
     {
       "name": "Ko-fi",
-      "address": "https://ko-fi.com/phuicmt"
+      "address": "https://ko-fi.com/phuicmt",
+      "icon": "kofi",
+      "colour": "#ff5a16"
     },
     {
       "name": "GitHub Sponsors",
-      "address": "https://github.com/sponsors/PHUICMT"
+      "address": "https://github.com/sponsors/PHUICMT",
+      "icon": "githubsponsors",
+      "colour": "#d33a8c"
     }
   ],
   "languages": ["en", "th"],

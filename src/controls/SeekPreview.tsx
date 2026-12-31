@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { useState } from 'react'
 
 import { FilmCover } from '../components/FilmCover'
@@ -13,13 +14,22 @@ interface SeekPreviewProperties {
   showsPicture: boolean
 }
 
+const HIDDEN = { opacity: 0, x: '-50%', y: 8, scale: 0.94 }
+const arrival = { duration: 0.18, ease: [0.2, 0.8, 0.2, 1] } as const
+const departure = { duration: 0.12, ease: 'linear' } as const
+
 /** What waits at the place of the pointer: the picture, the chapter and the time. */
 export function SeekPreview({ seconds, share, title, file, showsPicture }: SeekPreviewProperties) {
   const [isTall, setIsTall] = useState(false)
   const picture = useMomentPicture(showsPicture ? seconds : null, file)
   return (
     <div className={styles.place} style={{ left: `${share * 100}%` }}>
-      <div className={styles.card}>
+      <motion.div
+        className={styles.card}
+        initial={HIDDEN}
+        animate={{ opacity: 1, x: '-50%', y: 0, scale: 1, transition: arrival }}
+        exit={{ ...HIDDEN, transition: departure }}
+      >
         {picture && (
           <img
             className={styles.picture}
@@ -40,7 +50,7 @@ export function SeekPreview({ seconds, share, title, file, showsPicture }: SeekP
           {title && <span className={styles.title}>{title}</span>}
           <span className={styles.time}>{formatTime(seconds)}</span>
         </div>
-      </div>
+      </motion.div>
     </div>
   )
 }

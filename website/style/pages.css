@@ -15,6 +15,10 @@
   font-size: 30px;
 }
 
+.page > p + .button {
+  margin-top: 22px;
+}
+
 .page .lead {
   margin-top: 18px;
   font-size: 20px;
@@ -27,7 +31,7 @@
   margin: 36px 0 8px;
   border: 1.5px solid var(--ink);
   border-radius: 10px;
-  background: #fff;
+  background: var(--raised);
   color: var(--ink);
   font: inherit;
 }
@@ -67,7 +71,7 @@
 code {
   padding: 2px 7px;
   border-radius: 6px;
-  background: rgb(21 19 28 / 0.07);
+  background: light-dark(rgb(21 19 28 / 0.07), rgb(244 242 238 / 0.11));
   font:
     500 0.88em 'Cascadia Mono',
     Consolas,
@@ -137,7 +141,7 @@ code {
   padding: 18px 20px;
   margin-top: 16px;
   border-radius: 12px;
-  background: var(--ink);
+  background: var(--code);
   color: #f5f2ec;
   overflow-x: auto;
 }

@@ -1,4 +1,4 @@
-import { Check, EarOff, FileText, Image, MessagesSquare, Palette, Signpost } from 'lucide-react'
+import { EarOff, FileText, Image, MessagesSquare, Palette, Signpost } from 'lucide-react'
 import { Bot, FileInput, Gem, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
@@ -9,6 +9,8 @@ import type { Track } from '../engine/engineTypes'
 import { formOf, isMachineMade, purposeOf, regionOf } from '../engine/trackFacts'
 import { describeTrack } from '../engine/tracks'
 import { useWords, type Say } from '../language/words'
+import { FoldingRows } from '../movement/Fold'
+import { Tick } from '../movement/Tick'
 import styles from './TrackList.module.css'
 
 interface TrackListProperties {
@@ -18,6 +20,9 @@ interface TrackListProperties {
   /** Whether nothing at all can be chosen, as with subtitles. */
   canBeOff?: boolean
 }
+
+/** The same as between the rows in TrackList.module.css. */
+const ROW_GAP = 2
 
 export function TrackList({ tracks, chosen, onChoose, canBeOff }: TrackListProperties) {
   const { say } = useWords()
@@ -29,12 +34,14 @@ export function TrackList({ tracks, chosen, onChoose, canBeOff }: TrackListPrope
           <span className={styles.words}>{say('tracks.off')}</span>
         </TrackRow>
       )}
-      {tracks.map((track) => (
-        <TrackRow key={track.id} isChosen={track.id === chosen} onPress={() => onChoose(track.id)}>
-          <TrackWords track={track} />
-          <TrackBadges track={track} />
-        </TrackRow>
-      ))}
+      <FoldingRows rows={tracks} keyOf={({ id }) => id} gap={ROW_GAP}>
+        {(track) => (
+          <TrackRow isChosen={track.id === chosen} onPress={() => onChoose(track.id)}>
+            <TrackWords track={track} />
+            <TrackBadges track={track} />
+          </TrackRow>
+        )}
+      </FoldingRows>
     </div>
   )
 }
@@ -54,7 +61,9 @@ function TrackRow({ isChosen, onPress, children }: TrackRowProperties) {
       className={styles.track}
       onClick={onPress}
     >
-      <span className={styles.mark}>{isChosen && <Check size={17} strokeWidth={2.6} />}</span>
+      <span className={styles.mark}>
+        <Tick isShown={isChosen} size={17} />
+      </span>
       {children}
     </button>
   )

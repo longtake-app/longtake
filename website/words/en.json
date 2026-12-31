@@ -7,6 +7,7 @@
   "nav.translate": "Translate",
   "nav.support": "Support",
   "nav.language": "Language",
+  "nav.dark": "Dark theme",
   "hero.line": "A video player\nbuilt on mpv",
   "hero.text": "Longtake plays your files with the mpv on your PC. It has buttons, subtitle menus, a queue and your watch history, and it uses the mpv.conf you already have.",
   "hero.download": "Download for Windows",
@@ -83,6 +84,7 @@
   "privacy.site": "This website",
   "privacy.siteText": "This website sets no cookies and loads nothing from other companies.",
   "footer.engine": "mpv is a separate program with its own licence and is not included.",
-  "missing.title": "This page does not exist",
+  "missing.title": "This page isn't here",
+  "missing.text": "The link may be old, or there is a typo in the address.",
   "missing.home": "Go to the first page"
 }

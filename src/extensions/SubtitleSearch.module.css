@@ -5,7 +5,7 @@
   margin-top: 8px;
 }
 
-.source > button:not(:first-child) {
+.source > [data-way] > button {
   display: flex;
   min-height: 44px;
   align-items: center;
@@ -15,7 +15,7 @@
   color: var(--ink-soft);
 }
 
-.source > button:not(:first-child):hover {
+.source > [data-way] > button:hover {
   background: var(--surface-low);
   color: var(--ink);
 }

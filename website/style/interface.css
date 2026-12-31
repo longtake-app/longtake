@@ -1,0 +1,85 @@
+/* Laid over the pages that TypeDoc makes, so that they belong to the rest of the website. */
+@import url('/style/scrolling.css');
+
+@font-face {
+  font-family: Archivo;
+  src: url('/type/archivo.woff2') format('woff2');
+  font-display: swap;
+  font-stretch: 62% 125%;
+  font-weight: 100 900;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .container-main {
+    animation: interface-arrives 520ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+}
+
+/* The looks of the website. Its button and the switch of TypeDoc keep the same choice. */
+:root {
+  --paper: light-dark(#f5f2ec, #0f0e13);
+  --ink: light-dark(#15131c, #f4f2ee);
+  --fill: light-dark(#1b3bd6, #3f5cf0);
+
+  color-scheme: light dark;
+
+  --light-color-background: #f5f2ec;
+  --light-color-background-secondary: #ece8df;
+  --light-color-background-navbar: #f5f2ec;
+  --light-color-background-active: #dfe4fb;
+  --light-color-text: #15131c;
+  --light-color-text-aside: #575262;
+  --light-color-link: #1b3bd6;
+  --light-color-accent: #d8d3c7;
+  --light-color-focus-outline: #1b3bd6;
+  --light-code-background: #ece8df;
+  --light-color-contrast-text: #15131c;
+  --light-color-icon-background: #f5f2ec;
+
+  --dark-color-background: #0f0e13;
+  --dark-color-background-secondary: #1a1820;
+  --dark-color-background-navbar: #0f0e13;
+  --dark-color-background-active: #232747;
+  --dark-color-text: #f4f2ee;
+  --dark-color-text-aside: #aaa5b4;
+  --dark-color-link: #8397ff;
+  --dark-color-accent: #34313d;
+  --dark-color-focus-outline: #8397ff;
+  --dark-code-background: #1a1820;
+  --dark-color-contrast-text: #f4f2ee;
+  --dark-color-icon-background: #0f0e13;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  font-family: Archivo, sans-serif;
+}
+
+@keyframes interface-arrives {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+:not(pre) > code {
+  border-radius: 6px;
+}
+
+/* TypeDoc colours the bars in the words of Firefox, which would put out those of the website. */
+@supports selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: auto !important;
+  }
+}

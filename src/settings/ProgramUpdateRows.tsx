@@ -3,6 +3,7 @@ import { Download, RefreshCw, RotateCw } from 'lucide-react'
 import { Button } from '../components/Button'
 import { Choice } from '../components/Choice'
 import { useWords } from '../language/words'
+import { Fold } from '../movement/Fold'
 import { PanelRow } from '../panels/PanelSection'
 import { programStore } from './programStore'
 import {
@@ -79,11 +80,13 @@ function ProgramRow() {
           {say(isWorking ? working : usual)}
         </Button>
       </PanelRow>
-      {problem && (
-        <p className={styles.problem} role="alert">
-          {problem}
-        </p>
-      )}
+      <Fold>
+        {problem && (
+          <p className={styles.problem} role="alert">
+            {problem}
+          </p>
+        )}
+      </Fold>
     </>
   )
 }

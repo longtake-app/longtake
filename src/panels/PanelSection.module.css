@@ -18,8 +18,14 @@
 }
 
 /* What stands alone below rows needs some air above it. */
-.section > button {
+.section > button,
+.section > [data-way] > button {
   margin-top: 8px;
+}
+
+/* A bar of options and the row below it are two matters. */
+.section > [role='radiogroup'] + .row {
+  margin-top: 12px;
 }
 
 .row {

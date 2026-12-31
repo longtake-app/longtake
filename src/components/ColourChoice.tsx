@@ -1,6 +1,6 @@
-import { Check } from 'lucide-react'
 import { useState } from 'react'
 
+import { Tick } from '../movement/Tick'
 import styles from './ColourChoice.module.css'
 
 interface ColourChoiceProperties {
@@ -27,7 +27,7 @@ export function ColourChoice({ label, colours, chosen, onChoose }: ColourChoiceP
             style={{ background: colour }}
             onClick={() => onChoose(colour)}
           >
-            {colour === chosen && <Check size={14} strokeWidth={3} />}
+            <Tick isShown={colour === chosen} size={14} weight={3} />
           </button>
         ))}
       </div>

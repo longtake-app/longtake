@@ -5,6 +5,7 @@ import { Button } from '../components/Button'
 import { Flag } from '../components/Flag'
 import { regionOf } from '../engine/trackFacts'
 import { chooseWords, useWords } from '../language/words'
+import { Fold, FoldingRows } from '../movement/Fold'
 import { extensionStore } from './extensionStore'
 import type { Extension } from './extensionTypes'
 import styles from './SubtitleSearch.module.css'
@@ -22,6 +23,9 @@ export function SubtitleSearch() {
     .filter(isSubtitleSource)
     .map((source) => <SourceSearch key={source.identifier} source={source} />)
 }
+
+/** The same as between the rows in SubtitleSearch.module.css. */
+const ROW_GAP = 4
 
 function SourceSearch({ source }: { source: Extension }) {
   const { say, language } = useWords()
@@ -46,22 +50,25 @@ function SourceSearch({ source }: { source: Extension }) {
       >
         {isWorking ? say('found.searching') : say('found.search', { name })}
       </Button>
-      {problem && <p role="alert">{`${say('found.failed')}: ${problem}`}</p>}
-      {found?.length === 0 && <p>{say('found.none')}</p>}
-      {found?.map((each) => (
-        <button
-          key={each.identifier}
-          type="button"
-          disabled={isWorking}
-          onClick={() => void work(() => takeSubtitles(source, each))}
-        >
-          <Flag region={regionOf(each.language ?? undefined)} code={each.language ?? undefined} />
-          <span>
-            {each.title}
-            {each.detail && <small>{each.detail}</small>}
-          </span>
-        </button>
-      ))}
+      <Fold gap={ROW_GAP}>
+        {problem && <p role="alert">{`${say('found.failed')}: ${problem}`}</p>}
+      </Fold>
+      <Fold gap={ROW_GAP}>{found?.length === 0 && <p>{say('found.none')}</p>}</Fold>
+      <FoldingRows rows={found ?? []} keyOf={({ identifier }) => identifier} gap={ROW_GAP}>
+        {(each) => (
+          <button
+            type="button"
+            disabled={isWorking}
+            onClick={() => void work(() => takeSubtitles(source, each))}
+          >
+            <Flag region={regionOf(each.language ?? undefined)} code={each.language ?? undefined} />
+            <span>
+              {each.title}
+              {each.detail && <small>{each.detail}</small>}
+            </span>
+          </button>
+        )}
+      </FoldingRows>
     </div>
   )
 }

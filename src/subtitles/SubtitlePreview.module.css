@@ -1,12 +1,41 @@
-.film {
+.beside {
+  position: fixed;
+  /* Below the panel, from behind which it comes. */
+  z-index: 3;
+  top: calc(var(--title-bar-height) + 18px);
+  right: calc(var(--panel-width) + 18px);
+  display: none;
+  width: min(460px, calc(100vw - var(--panel-width) - 72px));
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  transform-origin: 100% 50%;
+}
+
+/* Where the panel covers the film there is no room beside it: it stays above the settings. */
+.within {
   position: sticky;
   z-index: 1;
   top: 8px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 952px) {
+  .beside {
+    display: block;
+  }
+
+  .within {
+    display: none;
+  }
+}
+
+.film {
+  position: relative;
   overflow: hidden;
   width: 100%;
-  margin-bottom: 14px;
   aspect-ratio: 16 / 8;
-  border-radius: var(--radius-medium);
+  border-radius: 18px;
   box-shadow: 0 0 0 1px var(--line);
   container-type: size;
 }
@@ -26,6 +55,10 @@
   line-height: 1.28;
   text-align: center;
   white-space: pre-line;
+  transition:
+    color var(--calm) linear,
+    font-size var(--calm) var(--ease-out),
+    bottom var(--calm) var(--ease-out);
 }
 
 .film span {

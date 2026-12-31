@@ -2,6 +2,7 @@ import { Download, RefreshCw } from 'lucide-react'
 
 import { Button } from '../components/Button'
 import { useWords } from '../language/words'
+import { Fold } from '../movement/Fold'
 import { PanelRow, PanelSection } from '../panels/PanelSection'
 import { engineUpdateStore, installEngine, lookForEngine } from './engineUpdate'
 import { ProgramUpdateRows } from './ProgramUpdateRows'
@@ -16,13 +17,15 @@ export function UpdateSection() {
       <SettingSwitch name="checksUpdates" label="updates.daily" hint="updates.dailyHint" />
       <ProgramUpdateRows />
       <EngineRow />
-      {found?.canInstall !== false && (
-        <SettingSwitch
-          name="updatesEngineItself"
-          label="updates.engineItself"
-          hint="updates.engineItselfHint"
-        />
-      )}
+      <Fold>
+        {found?.canInstall !== false && (
+          <SettingSwitch
+            name="updatesEngineItself"
+            label="updates.engineItself"
+            hint="updates.engineItselfHint"
+          />
+        )}
+      </Fold>
     </PanelSection>
   )
 }
@@ -52,11 +55,13 @@ function EngineRow() {
           {isWorking ? working : usual}
         </Button>
       </PanelRow>
-      {problem && (
-        <p className={styles.problem} role="alert">
-          {problem}
-        </p>
-      )}
+      <Fold>
+        {problem && (
+          <p className={styles.problem} role="alert">
+            {problem}
+          </p>
+        )}
+      </Fold>
     </>
   )
 }

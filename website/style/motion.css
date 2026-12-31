@@ -1,0 +1,188 @@
+/*
+ * How the website moves: one curve, short ways, and everything comes from where it belongs. What
+ * follows the scrolling is drawn by the browser itself, without a script. Whoever asked their
+ * system for little motion gets none of it.
+ */
+:root {
+  --glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shift: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* From page to page the head stays, and the page glides past below it. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .top {
+    view-transition-name: top;
+  }
+
+  main {
+    view-transition-name: page;
+  }
+
+  ::view-transition-group(top) {
+    z-index: 2;
+  }
+
+  ::view-transition-old(page) {
+    animation: page-leaves 240ms ease-in both;
+  }
+
+  ::view-transition-new(page) {
+    animation: page-arrives 560ms 90ms var(--shift) both;
+  }
+
+  /* For browsers that cannot do that: script/parts/pages.mjs says when a page is left. */
+  .is-leaving main {
+    animation: page-leaves 200ms ease-in both;
+  }
+
+  .has-no-transitions main {
+    animation: page-arrives 520ms var(--shift) both;
+  }
+
+  /* The first line of the first page rises out of nothing, one row after the other. */
+  .rows > span {
+    display: block;
+    overflow: clip;
+    padding-block: 0.28em 0.16em;
+    margin-block: -0.28em -0.16em;
+  }
+
+  .rows > span > span {
+    display: block;
+    animation: row-rises 900ms calc(var(--row) * 110ms + 80ms) var(--shift) both;
+  }
+
+  .hero-words > *,
+  .page > :is(h1, .lead, .search, .actions, .donate) {
+    animation: rise 700ms var(--glide) both;
+  }
+
+  .hero-words > :nth-child(1) {
+    animation-delay: 300ms;
+  }
+
+  .hero-words > :nth-child(2) {
+    animation-delay: 390ms;
+  }
+
+  .hero-words > :nth-child(3) {
+    animation-delay: 480ms;
+  }
+
+  .page > .lead {
+    animation-delay: 80ms;
+  }
+
+  .page > :is(.search, .actions, .donate) {
+    animation-delay: 160ms;
+  }
+
+  .brand svg {
+    transition: transform 500ms var(--shift);
+  }
+
+  .brand:hover svg {
+    transform: translateX(4px) scale(1.08);
+  }
+
+  @supports (animation-timeline: view()) {
+    .home > section:not(.hero, .try) :is(h2, p, li, dl > div, .actions),
+    .try-words > *,
+    .films li,
+    .cards li,
+    .books li,
+    .shelf li,
+    .steps li,
+    .plain li,
+    .page > h2,
+    .page > h2 ~ p,
+    .text > :is(h2, h3, p, ul, ol, pre, table) {
+      animation: rise linear both;
+      animation-range: entry 0% entry 100%;
+      animation-timeline: view();
+    }
+
+    .books li:nth-child(even),
+    .films li:nth-child(even) {
+      animation-range: entry 15% entry 115%;
+    }
+
+    /* The window of the player stands up while it comes into sight. */
+    .screen {
+      animation: window-stands linear both;
+      animation-range: entry 0% cover 42%;
+      animation-timeline: view();
+      transform-origin: 50% 100%;
+    }
+
+    .watching img,
+    .subtitles img,
+    .extensions img {
+      animation: picture-lands linear both;
+      animation-range: entry 0% cover 38%;
+      animation-timeline: view();
+    }
+
+    .subtitles img {
+      --from: -1;
+    }
+
+    .open {
+      animation: card-grows linear both;
+      animation-range: entry 0% cover 34%;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes page-leaves {
+  to {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes page-arrives {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+}
+
+@keyframes row-rises {
+  from {
+    transform: translateY(125%) rotate(2.5deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+}
+
+@keyframes window-stands {
+  from {
+    transform: perspective(1500px) rotateX(16deg) scale(0.9);
+  }
+}
+
+@keyframes picture-lands {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) translateX(calc(var(--from, 1) * 90px))
+      rotateY(calc(var(--from, 1) * -14deg));
+  }
+}
+
+@keyframes card-grows {
+  from {
+    border-radius: 60px;
+    transform: scale(0.86);
+  }
+}

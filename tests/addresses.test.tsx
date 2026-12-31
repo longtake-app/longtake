@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import { shell } from '../src/bridge/shell'
@@ -42,7 +42,7 @@ it('plays what is given, and says so when it cannot', async () => {
   expect(screen.getByRole('alert')).toBeTruthy()
   fireEvent.change(field, { target: { value: 'https://example.com/a.mp4' } })
   fireEvent.submit(field.closest('form')!)
-  expect(screen.queryByRole('alert')).toBeNull()
+  await waitFor(() => expect(screen.queryByRole('alert')).toBeNull())
   expect(invoke).toHaveBeenCalledWith('play_files', { files: ['https://example.com/a.mp4'] })
 })
 

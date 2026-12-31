@@ -48,6 +48,15 @@
   pointer-events: none;
 }
 
+/* What the bar says changes with what the window shows. */
+:is(.name, .title, .place, .clock, .windowButtons) {
+  transition: opacity var(--calm) linear;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
 .left,
 .right {
   display: flex;

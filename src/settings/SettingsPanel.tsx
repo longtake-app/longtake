@@ -1,10 +1,12 @@
 import { Keyboard } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 import { shell } from '../bridge/shell'
 import { Button } from '../components/Button'
 import { Choice } from '../components/Choice'
 import { useWords } from '../language/words'
+import { useKept } from '../panels/panelMemory'
+import { PanelViews } from '../panels/PanelPage'
 import { PanelRow, PanelSection } from '../panels/PanelSection'
 import { viewStore } from '../window/viewStore'
 import { DefaultPlayer } from './DefaultPlayer'
@@ -26,17 +28,21 @@ const views = ['watching', 'look', 'system'] as const
 
 export function SettingsPanel() {
   const { say } = useWords()
-  const [view, setView] = useState<(typeof views)[number]>('watching')
+  const [view, setView] = useKept<(typeof views)[number]>('settings', 'watching')
   return (
-    <>
-      <div className={styles.views}>
+    <PanelViews
+      name="settings"
+      view={view}
+      views={views}
+      top={
         <Choice
           label={say('settings.views')}
           options={views.map((value) => ({ value, text: say(`settings.view.${value}`) }))}
           chosen={view}
           onChoose={setView}
         />
-      </div>
+      }
+    >
       {view === 'watching' && <WatchingSection />}
       {view === 'look' && <LookSection />}
       {view === 'system' && (
@@ -46,7 +52,7 @@ export function SettingsPanel() {
           <EngineSection />
         </>
       )}
-    </>
+    </PanelViews>
   )
 }
 

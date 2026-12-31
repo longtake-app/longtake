@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { Fold } from '../movement/Fold'
 import styles from './PanelSection.module.css'
 
 interface PanelSectionProperties {
@@ -30,7 +31,7 @@ export function PanelRow({ label, hint, children }: PanelRowProperties) {
     <div className={styles.row}>
       <span className={styles.label}>
         {label}
-        {hint && <small>{hint}</small>}
+        <Fold>{hint && <small>{hint}</small>}</Fold>
       </span>
       {children}
     </div>

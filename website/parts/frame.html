@@ -6,6 +6,7 @@
     <title>{{pageTitle}}</title>
     <meta name="description" content="{{description}}" />
     <meta name="theme-color" content="#f5f2ec" />
+    <script src="/script/look.js"></script>
     <link rel="canonical" href="{{address}}{{path}}" />
     {{alternates}}
     <meta property="og:title" content="{{pageTitle}}" />
@@ -23,7 +24,12 @@
     <link rel="stylesheet" href="/style/home.css" />
     <link rel="stylesheet" href="/style/pages.css" />
     <link rel="stylesheet" href="/style/small.css" />
-    <script src="/script/site.js" defer></script>
+    <link rel="stylesheet" href="/style/touch.css" />
+    <link rel="stylesheet" href="/style/rows.css" />
+    <link rel="stylesheet" href="/style/look.css" />
+    <link rel="stylesheet" href="/style/motion.css" />
+    <link rel="stylesheet" href="/style/scrolling.css" />
+    <script type="module" src="/script/site.mjs"></script>
   </head>
   <body>
     <header class="top">
@@ -34,6 +40,20 @@
         <a href="{{home}}translate/">{{nav.translate}}</a>
         <a href="{{home}}support/">{{nav.support}}</a>
       </nav>
+      <button class="look" type="button" aria-label="{{nav.dark}}" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="look-moon">
+            <rect width="24" height="24" fill="#fff" />
+            <circle r="7" />
+          </mask>
+          <circle class="look-body" cx="12" cy="12" r="5" mask="url(#look-moon)" />
+          <path pathLength="1" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" />
+          <path
+            pathLength="1"
+            d="m4.6 4.6 2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"
+          />
+        </svg>
+      </button>
       <details class="languages">
         <summary aria-label="{{nav.language}}">{{languageName}}</summary>
         <ul>
@@ -41,5 +61,18 @@
         </ul>
       </details>
     </header>
+    {{main}}
+    <footer class="bottom">
+      <a class="brand" href="{{home}}">{{mark}}<span>longtake</span></a>
+      <p>GPL-3.0. {{footer.engine}}</p>
+      <nav>
+        <a href="{{home}}extensions/">{{nav.extensions}}</a>
+        <a href="{{home}}documentation/">{{nav.documentation}}</a>
+        <a href="{{home}}translate/">{{nav.translate}}</a>
+        <a href="{{home}}support/">{{nav.support}}</a>
+        <a href="{{home}}privacy/">{{privacy.title}}</a>
+        <a href="mailto:{{contact}}">{{contact}}</a>
+      </nav>
+    </footer>
   </body>
 </html>

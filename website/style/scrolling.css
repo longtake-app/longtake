@@ -1,0 +1,47 @@
+/* The bars of the website are its own everywhere, also in the reference of the interface. */
+html {
+  scrollbar-gutter: stable;
+}
+
+::-webkit-scrollbar {
+  width: 16px;
+  height: 14px;
+  background: var(--paper);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-corner {
+  display: none;
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 56px;
+  border: 5px solid transparent;
+  border-radius: 99px;
+  background: var(--fill) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  border-width: 3px;
+  background-color: var(--ink);
+}
+
+pre::-webkit-scrollbar {
+  background: transparent;
+}
+
+pre::-webkit-scrollbar-thumb {
+  background-color: rgb(245 242 236 / 0.45);
+}
+
+/* Firefox has other words for it, and Chrome would drop the ones above if it heard them. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: var(--fill) var(--paper);
+    scrollbar-width: thin;
+  }
+}

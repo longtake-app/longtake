@@ -36,6 +36,18 @@ async function runInFrame(port, part, work, ...values) {
   return result.result.value
 }
 
+/** The last helper of Chrome lets go of its files a moment after Chrome itself has ended. */
+async function removeFolder(folder, tries = 40) {
+  for (let number = 1; ; number += 1) {
+    try {
+      return rmSync(folder, { recursive: true, force: true })
+    } catch (problem) {
+      if (number === tries) throw problem
+      await rest(250)
+    }
+  }
+}
+
 export async function openBrowser(port = 18233) {
   const profile = mkdtempSync(join(tmpdir(), 'longtake-browser-'))
   const places = [`--user-data-dir=${profile}`, `--remote-debugging-port=${port}`]
@@ -100,9 +112,10 @@ export async function openBrowser(port = 18233) {
     },
     async close() {
       const gone = new Promise((resolve) => chrome.once('exit', resolve))
-      chrome.kill()
+      // Asked to close, it ends its helpers too. Killed, they would hold the folder a while longer.
+      void ask('Browser.close')
       await gone
-      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
+      await removeFolder(profile)
     },
   }
 }

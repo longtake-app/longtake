@@ -19,6 +19,7 @@ import { IconButton } from '../components/IconButton'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
 import { useWords, type WordName } from '../language/words'
+import { Fold } from '../movement/Fold'
 import { settingsStore } from '../settings/settingsStore'
 import { setFullscreen, togglePanel, viewStore, type PanelName } from '../window/viewStore'
 import styles from './ControlDock.module.css'
@@ -37,6 +38,8 @@ const panels: { name: PanelName; icon: LucideIcon; label: WordName }[] = [
   { name: 'settings', icon: Settings, label: 'control.settings' },
 ]
 
+/** The same as between the buttons in ControlDock.module.css. */
+const BUTTON_GAP = 2
 /** Left out where the dock is narrow: every open panel leads to them. */
 const SPARE: PanelName[] = ['cast', 'extensions']
 
@@ -90,26 +93,28 @@ function PlayingButtons() {
         action="skipForward"
         onPress={() => void playback.seekBy(seconds)}
       />
-      {hasQueue && (
-        <>
-          <span className={styles.spare}>
+      <Fold way="across" gap={BUTTON_GAP}>
+        {hasQueue && (
+          <div className={styles.group}>
+            <span className={styles.spare}>
+              <IconButton
+                icon={SkipBack}
+                label={say('control.previousFilm')}
+                action="previousFilm"
+                isDisabled={isFirst}
+                onPress={() => void playback.previousFilm()}
+              />
+            </span>
             <IconButton
-              icon={SkipBack}
-              label={say('control.previousFilm')}
-              action="previousFilm"
-              isDisabled={isFirst}
-              onPress={() => void playback.previousFilm()}
+              icon={SkipForward}
+              label={say('control.nextFilm')}
+              action="nextFilm"
+              isDisabled={isLast}
+              onPress={() => void playback.nextFilm()}
             />
-          </span>
-          <IconButton
-            icon={SkipForward}
-            label={say('control.nextFilm')}
-            action="nextFilm"
-            isDisabled={isLast}
-            onPress={() => void playback.nextFilm()}
-          />
-        </>
-      )}
+          </div>
+        )}
+      </Fold>
     </div>
   )
 }

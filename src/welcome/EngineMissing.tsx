@@ -3,6 +3,7 @@ import { Download, FileSearch } from 'lucide-react'
 import engineConfiguration from '../../config/engine.json'
 import { Button } from '../components/Button'
 import { useWords } from '../language/words'
+import { Fold } from '../movement/Fold'
 import { addEngine, engineUpdateStore } from '../settings/engineUpdate'
 import { chooseEngine } from '../settings/SettingsPanel'
 import styles from './WelcomePage.module.css'
@@ -35,12 +36,14 @@ export function EngineMissing() {
           {say('welcome.chooseEngine')}
         </Button>
       </div>
-      {problem && (
-        <div className={styles.problem} role="alert">
-          <p>{problem}</p>
-          <code className={styles.command}>{INSTALL_COMMAND}</code>
-        </div>
-      )}
+      <Fold>
+        {problem && (
+          <div className={styles.problem} role="alert">
+            <p>{problem}</p>
+            <code className={styles.command}>{INSTALL_COMMAND}</code>
+          </div>
+        )}
+      </Fold>
     </header>
   )
 }

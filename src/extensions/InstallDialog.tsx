@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '../components/Button'
 import { chooseWords, useWords } from '../language/words'
+import { Fold } from '../movement/Fold'
 import { closeCandidate, offerProject, sourceStore, type Candidate } from './extensionSources'
 import { extensionStore, installExtension } from './extensionStore'
 import { ExtensionTile } from './ExtensionTile'
@@ -30,15 +31,22 @@ export function InstallDialog({ candidate }: { candidate: Candidate }) {
     setIsAdding(true)
     try {
       await installExtension(source, manifest.identifier)
-      closeCandidate()
+      dialog.current?.close()
     } catch (reason) {
       setProblem(String(reason))
       setIsAdding(false)
     }
   }
 
+  /** Forgotten only when it can no longer be seen. */
+  async function forget() {
+    const movements = dialog.current?.getAnimations() ?? []
+    await Promise.allSettled(movements.map((each) => each.finished))
+    closeCandidate()
+  }
+
   return (
-    <dialog ref={dialog} className={styles.dialog} onClose={closeCandidate}>
+    <dialog ref={dialog} className={styles.dialog} onClose={() => void forget()}>
       <div className={styles.head}>
         <ExtensionTile manifest={manifest} />
         <div>
@@ -61,7 +69,9 @@ export function InstallDialog({ candidate }: { candidate: Candidate }) {
           </>
         )}
       </div>
-      {problem && <p className={styles.problem}>{`${say('extensions.failed')}: ${problem}`}</p>}
+      <Fold>
+        {problem && <p className={styles.problem}>{`${say('extensions.failed')}: ${problem}`}</p>}
+      </Fold>
       <div className={styles.actions}>
         <Button look="quiet" onPress={() => dialog.current?.close()}>
           {say('extensions.askCancel')}

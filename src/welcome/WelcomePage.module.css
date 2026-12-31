@@ -3,6 +3,11 @@
   overflow: hidden auto;
   background: var(--backdrop);
   inset: 0;
+  transition: opacity var(--slow) linear;
+
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 .ambience {
@@ -66,14 +71,6 @@
 
 .address {
   margin-top: 16px;
-  animation: unfold var(--calm) var(--ease-out);
-}
-
-@keyframes unfold {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
 }
 
 .command {

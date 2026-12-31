@@ -1,0 +1,13 @@
+.place {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  flex: 1;
+}
+
+.page {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+}

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { AddressField } from '../components/AddressField'
 import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
+import { Fold } from '../movement/Fold'
 import { programStore } from '../settings/programStore'
 import { readAddress } from './addresses'
 import styles from './OpenAddress.module.css'
@@ -30,8 +31,8 @@ export function OpenAddress({ intoQueue = false }: { intoQueue?: boolean }) {
         hasFocus={!intoQueue}
         onGive={give}
       />
-      {isWrong && <p role="alert">{say('address.wrong')}</p>}
-      {!readsWebsites && <p>{say('address.needsReader')}</p>}
+      <Fold>{isWrong && <p role="alert">{say('address.wrong')}</p>}</Fold>
+      <Fold>{!readsWebsites && <p>{say('address.needsReader')}</p>}</Fold>
     </div>
   )
 }

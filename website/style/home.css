@@ -23,7 +23,7 @@
 
 .take path {
   fill: none;
-  stroke: var(--line);
+  stroke: var(--fill);
   stroke-dasharray: var(--drawn, 1) 1;
   stroke-linejoin: round;
   stroke-width: 14;
@@ -43,7 +43,6 @@
   font-stretch: 80%;
   font-weight: 660;
   letter-spacing: -0.03em;
-  white-space: pre-line;
 }
 
 :lang(th) .hero h1 {
@@ -72,7 +71,7 @@
   border: 0;
   border-radius: 14px;
   background: #0c0b0f;
-  box-shadow: 0 30px 80px rgb(21 19 28 / 0.3);
+  box-shadow: 0 30px 80px var(--shade);
 }
 
 .try-words {
@@ -205,7 +204,7 @@
 
 .watching img {
   border-radius: 12px;
-  box-shadow: 0 20px 60px rgb(21 19 28 / 0.22);
+  box-shadow: 0 20px 60px var(--shade);
   grid-column: 2;
   grid-row: 2;
 }
@@ -239,7 +238,7 @@
 .subtitles img,
 .extensions img {
   border-radius: 14px;
-  box-shadow: 0 20px 60px rgb(21 19 28 / 0.25);
+  box-shadow: 0 20px 60px var(--shade);
 }
 
 .extensions img {
@@ -249,7 +248,7 @@
 .open {
   padding: clamp(36px, 6vw, 76px);
   border-radius: 18px;
-  background: var(--line);
+  background: var(--fill);
   color: #fff;
 }
 

@@ -1,3 +1,4 @@
+import { AnimatePresence } from 'motion/react'
 import { useMemo, useRef, type KeyboardEvent } from 'react'
 
 import interfaceConfiguration from '../../config/interface.json'
@@ -64,15 +65,18 @@ export function SeekBar() {
         className={styles.handle}
         style={{ left: `${duration > 0 ? limit(shown / duration, 0, 1) * 100 : 0}%` }}
       />
-      {seeking.hovered !== null && duration > 0 && (
-        <SeekPreview
-          seconds={seeking.hovered * duration}
-          share={seeking.hovered}
-          title={sectionAt(sections, seeking.hovered * duration)?.title ?? null}
-          file={file}
-          showsPicture={showsPicture}
-        />
-      )}
+      <AnimatePresence>
+        {seeking.hovered !== null && duration > 0 && (
+          <SeekPreview
+            key="preview"
+            seconds={seeking.hovered * duration}
+            share={seeking.hovered}
+            title={sectionAt(sections, seeking.hovered * duration)?.title ?? null}
+            file={file}
+            showsPicture={showsPicture}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

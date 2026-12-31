@@ -6,6 +6,7 @@ import { pictureFacts, type PictureFact } from '../engine/pictureFacts'
 import { soundName } from '../engine/soundFacts'
 import { chosenAudio } from '../engine/tracks'
 import { useWords, type Say } from '../language/words'
+import { Fold, FoldingRows } from '../movement/Fold'
 import { settingsStore } from '../settings/settingsStore'
 import { togglePanel } from '../window/viewStore'
 import styles from './ControlDock.module.css'
@@ -14,6 +15,9 @@ function textOf(fact: PictureFact, say: Say): string {
   if (fact.kind === 'size') return fact.name
   return say(`picture.${fact.kind}`)
 }
+
+/** The same as between the marks in ControlDock.module.css. */
+const MARK_GAP = 5
 
 /** What the picture is made of, in a word or two. A press tells more. */
 export function PictureMarks() {
@@ -24,22 +28,26 @@ export function PictureMarks() {
   const areShown = settingsStore.use((settings) => settings.showsPictureFacts)
   const facts = useMemo(() => pictureFacts({ video, shaders, filters }), [video, shaders, filters])
   const sound = engineStore.use((engine) => soundName(chosenAudio(engine.tracks)))
-  if (!areShown || (facts.length === 0 && !sound)) return null
+  const marks = [
+    ...facts.map((fact) => ({ kind: fact.kind, text: textOf(fact, say) })),
+    ...(sound ? [{ kind: 'sound', text: sound }] : []),
+  ]
   return (
-    <Tooltip text={say('control.picture')}>
-      <button
-        type="button"
-        className={styles.marks}
-        aria-label={say('control.picture')}
-        onClick={() => togglePanel('picture')}
-      >
-        {facts.map((fact) => (
-          <span key={fact.kind} data-kind={fact.kind}>
-            {textOf(fact, say)}
-          </span>
-        ))}
-        {sound && <span data-kind="sound">{sound}</span>}
-      </button>
-    </Tooltip>
+    <Fold way="across">
+      {areShown && marks.length > 0 && (
+        <Tooltip text={say('control.picture')}>
+          <button
+            type="button"
+            className={styles.marks}
+            aria-label={say('control.picture')}
+            onClick={() => togglePanel('picture')}
+          >
+            <FoldingRows rows={marks} keyOf={({ kind }) => kind} way="across" gap={MARK_GAP}>
+              {({ kind, text }) => <span data-kind={kind}>{text}</span>}
+            </FoldingRows>
+          </button>
+        </Tooltip>
+      )}
+    </Fold>
   )
 }

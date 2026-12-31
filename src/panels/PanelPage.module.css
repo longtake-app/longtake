@@ -1,0 +1,14 @@
+.page {
+  flex: 1;
+  overflow: hidden auto;
+  min-height: 0;
+  padding-block: 8px 28px;
+  padding-inline: 22px 10px;
+  scrollbar-gutter: stable;
+}
+
+.top {
+  flex: none;
+  padding-block: 14px 4px;
+  padding-inline: 22px;
+}

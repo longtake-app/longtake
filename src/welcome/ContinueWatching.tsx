@@ -1,5 +1,6 @@
 import { Play, X } from 'lucide-react'
-import { useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useState, type Ref } from 'react'
 
 import { shell } from '../bridge/shell'
 import { describe } from '../components/describe'
@@ -7,6 +8,7 @@ import { FileKind, FilmCover } from '../components/FilmCover'
 import { IconButton } from '../components/IconButton'
 import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
+import { cardLeaving } from '../movement/movement'
 import { plainTitle } from '../text/fileNames'
 import { formatTime } from '../text/formatTime'
 import { forgetHistory, type HistoryEntry } from './historyStore'
@@ -23,21 +25,36 @@ export function ContinueWatching({ entries }: { entries: HistoryEntry[] }) {
         </button>
       </header>
       <div className={styles.grid}>
-        {entries.map((entry) => (
-          <FilmCard key={entry.identifier} entry={entry} />
-        ))}
+        <AnimatePresence mode="popLayout" initial={false}>
+          {entries.map((entry) => (
+            <FilmCard key={entry.identifier} entry={entry} all={entries} />
+          ))}
+        </AnimatePresence>
       </div>
     </section>
   )
 }
 
-function FilmCard({ entry }: { entry: HistoryEntry }) {
+interface FilmCardProperties {
+  entry: HistoryEntry
+  /** A card looks for its new place only when these are others. */
+  all: HistoryEntry[]
+  ref?: Ref<HTMLElement>
+}
+
+function FilmCard({ entry, all, ref }: FilmCardProperties) {
   const { say } = useWords()
   const [hasPicture, setHasPicture] = useState(true)
   const { identifier, film, title, position, duration, isWatched } = entry
   const time = formatTime(duration - position)
   return (
-    <article className={styles.card}>
+    <motion.article
+      ref={ref}
+      className={styles.card}
+      layout="position"
+      layoutDependency={all}
+      {...cardLeaving}
+    >
       <button type="button" className={styles.open} onClick={() => void playback.open([film])}>
         <span className={styles.picture}>
           {hasPicture ? (
@@ -71,6 +88,6 @@ function FilmCard({ entry }: { entry: HistoryEntry }) {
           onPress={() => void forgetHistory(identifier)}
         />
       </span>
-    </article>
+    </motion.article>
   )
 }

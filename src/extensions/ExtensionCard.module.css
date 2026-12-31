@@ -126,7 +126,7 @@
   margin-top: 12px;
 }
 
-.actions > div {
+.actions > div:not([data-way]) {
   width: 100%;
 }
 

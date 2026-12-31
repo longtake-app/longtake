@@ -9,7 +9,9 @@ import { PanelRow, PanelSection } from '../panels/PanelSection'
 import { Stepper } from '../panels/Stepper'
 import { settingsStore } from '../settings/settingsStore'
 import { FontChoice } from './FontChoice'
+import { usePreviewBeside } from './PreviewBeside'
 import { SubtitlePreview } from './SubtitlePreview'
+import previewStyles from './SubtitlePreview.module.css'
 import type { SubtitleStyle } from './subtitleStyle'
 import { changeStyle, forgetStyle, styleOf, styleStore } from './subtitleStyleStore'
 import styles from './SubtitleStylePage.module.css'
@@ -23,6 +25,7 @@ const asShare = (value: number) => `${Math.round(value * 100)}%`
 /** Everything here is seen at once: in the preview and on the film itself. */
 export function SubtitleStylePage({ onBack }: { onBack: () => void }) {
   const { say } = useWords()
+  usePreviewBeside()
   const first = styleStore.use((store) => store.first)
   const chosen = settingsStore.use((settings) => settings.subtitleStyle)
   if (!first) return null
@@ -43,7 +46,9 @@ export function SubtitleStylePage({ onBack }: { onBack: () => void }) {
         <ArrowLeft size={17} />
         {say('tracks.subtitles')}
       </button>
-      <SubtitlePreview style={style} />
+      <div className={previewStyles.within}>
+        <SubtitlePreview style={style} />
+      </div>
       <Presets style={style} />
       <PanelSection title={say('style.letters')}>
         <FontChoice chosen={style.font} onChoose={(font) => changeStyle({ font })} />

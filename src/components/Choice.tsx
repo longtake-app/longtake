@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { useId, useRef } from 'react'
 
+import { choiceGlide } from '../movement/movement'
 import styles from './Choice.module.css'
 import { useFittingRow } from './useFittingRow'
 
@@ -34,11 +35,7 @@ export function Choice<Value extends string | number>(properties: ChoiceProperti
           onClick={() => onChoose(value)}
         >
           {value === chosen && (
-            <motion.span
-              layoutId={light}
-              className={styles.light}
-              transition={{ type: 'spring', stiffness: 480, damping: 38 }}
-            />
+            <motion.span layoutId={light} className={styles.light} transition={choiceGlide} />
           )}
           <span className={styles.text}>{text}</span>
         </button>

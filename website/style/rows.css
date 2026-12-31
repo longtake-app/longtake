@@ -1,0 +1,123 @@
+/* Lists: the row that is meant steps forward. */
+.cards li {
+  position: relative;
+  transition: padding 360ms var(--shift);
+}
+
+.cards li::before {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  /* Beside the words, never where they return to. */
+  left: -16px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--line);
+  content: '';
+  transform: scaleY(0);
+  transition: transform 360ms var(--shift);
+}
+
+@media (hover: hover) {
+  .cards li:hover {
+    padding-inline-start: 8px;
+  }
+}
+
+@media (hover: hover) {
+  .cards li:hover::before {
+    transform: none;
+  }
+}
+
+.shelf a strong {
+  transition: transform 360ms var(--shift);
+}
+
+@media (hover: hover) {
+  .shelf a:hover strong {
+    transform: translateX(10px);
+  }
+}
+
+.films img {
+  transition: transform 420ms var(--shift);
+}
+
+@media (hover: hover) {
+  .films li:hover img {
+    transform: scale(1.1);
+  }
+}
+
+.search {
+  transition:
+    border-color 200ms,
+    box-shadow 260ms;
+}
+
+.search:focus-visible {
+  border-color: var(--line);
+  box-shadow: 0 0 0 5px var(--tint);
+  outline: none;
+}
+
+/* Where money can be sent: the sign of each place, its name and its address. */
+.donate {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-top: 30px;
+}
+
+.donate a {
+  display: grid;
+  align-items: center;
+  padding: 20px 22px;
+  border: 1.5px solid var(--rule);
+  border-radius: 16px;
+  background: var(--raised);
+  gap: 2px 18px;
+  grid-template-columns: 46px 1fr;
+  text-decoration: none;
+  transition:
+    border-color 240ms,
+    box-shadow 360ms,
+    transform 360ms var(--shift);
+}
+
+.donate svg {
+  width: 46px;
+  height: 46px;
+  fill: var(--colour);
+  grid-row: 1 / 3;
+  transition: transform 420ms var(--shift);
+}
+
+.donate strong {
+  align-self: end;
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.donate span {
+  align-self: start;
+  color: var(--soft);
+  font-size: 14.5px;
+}
+
+.donate a:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .donate a:hover {
+    border-color: var(--colour);
+    box-shadow: 0 16px 40px var(--shade);
+    transform: translateY(-4px);
+  }
+
+  .donate a:hover svg {
+    transform: scale(1.12) rotate(-5deg);
+  }
+}

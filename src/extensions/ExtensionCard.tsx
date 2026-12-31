@@ -7,6 +7,7 @@ import { engineStore } from '../engine/engineStore'
 import { tell } from '../feedback/feedbackStore'
 import { shownKeys } from '../keyboard/keyNames'
 import { chooseWords, useWords } from '../language/words'
+import { Fold } from '../movement/Fold'
 import { PanelRow } from '../panels/PanelSection'
 import { EXTENSION_PANEL, openPanel } from '../window/viewStore'
 import styles from './ExtensionCard.module.css'
@@ -22,6 +23,9 @@ import {
 import { ExtensionTile } from './ExtensionTile'
 import type { Extension } from './extensionTypes'
 import { PermissionList } from './PermissionList'
+
+/** The same as between the buttons in ExtensionCard.module.css. */
+const BUTTON_GAP = 6
 
 export function ExtensionCard({ extension }: { extension: Extension }) {
   const { say, language } = useWords()
@@ -61,14 +65,16 @@ export function ExtensionCard({ extension }: { extension: Extension }) {
       <div className={styles.fold} inert={!isOpen}>
         <div className={styles.actions}>
           {extension.origin && <UpdateChoice extension={extension} />}
-          {kind === 'panel' && isEnabled && (
-            <Button
-              icon={PanelRightOpen}
-              onPress={() => openPanel(`${EXTENSION_PANEL}${identifier}`)}
-            >
-              {say('extensions.open')}
-            </Button>
-          )}
+          <Fold way="across" gap={BUTTON_GAP}>
+            {kind === 'panel' && isEnabled && (
+              <Button
+                icon={PanelRightOpen}
+                onPress={() => openPanel(`${EXTENSION_PANEL}${identifier}`)}
+              >
+                {say('extensions.open')}
+              </Button>
+            )}
+          </Fold>
           <Button
             icon={FolderOpen}
             look="quiet"
@@ -87,21 +93,24 @@ function CommandList({ extension }: { extension: Extension }) {
   const { language } = useWords()
   const isFilmOpen = engineStore.use((engine) => engine.isRunning)
   const commands = commandsOf(extension)
-  if (commands.length === 0 || !isFilmOpen) return null
   return (
-    <div className={styles.commands}>
-      {commands.map((command) => (
-        <button
-          key={command.identifier}
-          type="button"
-          onClick={() => startCommand(extension, command)}
-        >
-          {createElement(extensionIcon(command.icon), { size: 16 })}
-          <span>{chooseWords(command.name, language)}</span>
-          {command.key && shownKeys(command.key).map((key) => <kbd key={key}>{key}</kbd>)}
-        </button>
-      ))}
-    </div>
+    <Fold>
+      {commands.length > 0 && isFilmOpen && (
+        <div className={styles.commands}>
+          {commands.map((command) => (
+            <button
+              key={command.identifier}
+              type="button"
+              onClick={() => startCommand(extension, command)}
+            >
+              {createElement(extensionIcon(command.icon), { size: 16 })}
+              <span>{chooseWords(command.name, language)}</span>
+              {command.key && shownKeys(command.key).map((key) => <kbd key={key}>{key}</kbd>)}
+            </button>
+          ))}
+        </div>
+      )}
+    </Fold>
   )
 }
 
@@ -125,16 +134,26 @@ function UpdateOffer({ identifier }: { identifier: string }) {
   const version = sourceStore.use((sources) => sources.updates?.versions[identifier])
   const problem = sourceStore.use((sources) => sources.updates?.problems[identifier])
   const isFetching = sourceStore.use((sources) => sources.fetching) === identifier
-  if (problem)
-    return <p className={styles.unanswered}>{`${say('updates.noAnswer')}: ${problem}`}</p>
-  if (!version) return null
   return (
-    <div className={styles.update}>
-      <span>{say('updates.version', { version })}</span>
-      <Button icon={Download} isWorking={isFetching} onPress={() => void offerUpdate(identifier)}>
-        {say(isFetching ? 'discover.fetching' : 'extensions.update')}
-      </Button>
-    </div>
+    <>
+      <Fold>
+        {problem && <p className={styles.unanswered}>{`${say('updates.noAnswer')}: ${problem}`}</p>}
+      </Fold>
+      <Fold>
+        {!problem && version && (
+          <div className={styles.update}>
+            <span>{say('updates.version', { version })}</span>
+            <Button
+              icon={Download}
+              isWorking={isFetching}
+              onPress={() => void offerUpdate(identifier)}
+            >
+              {say(isFetching ? 'discover.fetching' : 'extensions.update')}
+            </Button>
+          </div>
+        )}
+      </Fold>
+    </>
   )
 }
 

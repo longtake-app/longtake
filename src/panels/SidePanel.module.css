@@ -58,18 +58,10 @@
   background: var(--line);
 }
 
-.content {
-  flex: 1;
-  overflow: hidden auto;
-  padding-block: 8px 28px;
-  padding-inline: 22px 10px;
-  animation: arrive var(--calm) var(--ease-out);
-  scrollbar-gutter: stable;
+.header h2 span {
+  display: inline-block;
 }
 
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
+.broken {
+  padding: 20px 22px;
 }

@@ -4,7 +4,7 @@ import { allLanguages, read, readData, site, write } from './files.mjs'
 import { extensionCards, filmCredits, languageBooks } from './lists.mjs'
 import { escape, fill, link } from './template.mjs'
 
-const [head, foot] = [read('website/parts/head.html'), read('website/parts/foot.html')]
+const frame = read('website/parts/frame.html')
 const homeOf = (language) => (language === 'en' ? '/' : `/${language}/`)
 
 export const mark = read('design/proposals/Longtake.svg')
@@ -22,11 +22,29 @@ export function wordsOf(language) {
   }
 }
 
+/** Each row of the first line rises by itself. */
+const rowsOf = (text) =>
+  text
+    .split('\n')
+    .map((row, place) => `<span style="--row: ${place}"><span>${escape(row)}</span></span>`)
+    .join(' ')
+
+/** The signs of the places are from Simple Icons, which gives them away (CC0). */
+function donation({ name, address, icon, colour }) {
+  const sign = read(`website/icons/${icon}.svg`)
+    .replace(/<title>.*?<\/title>/, '')
+    .replace('role="img"', 'aria-hidden="true"')
+  const place = address.replace('https://', '')
+  return `<a href="${address}" style="--colour: ${colour}">
+    ${sign}<strong>${name}</strong><span>${place}</span>
+  </a>`
+}
+
 /** Links that are empty until the owner has said where they lead. */
 function outwardLinks(words) {
   const soon = escape(words['hero.soon'])
   const code = escape(words['open.code'])
-  const donations = site.donate.map(({ name, address }) => link(address, name))
+  const donations = site.donate.map(donation)
   return {
     downloadButton:
       link(site.download, words['hero.download']) ||
@@ -44,6 +62,7 @@ function valuesOf(language, path, words) {
     ...Object.fromEntries(texts),
     ...outwardLinks(words),
     mark,
+    heroRows: rowsOf(words['hero.line']),
     language,
     direction: allLanguages[language].isRightToLeft ? 'rtl' : 'ltr',
     languageName: allLanguages[language].name,
@@ -59,7 +78,9 @@ function valuesOf(language, path, words) {
       .join('\n    '),
     languageLinks: places
       .map(({ code, place }) => {
-        return `<li><a lang="${code}" href="${place}">${allLanguages[code].name}</a></li>`
+        const current = code === language ? ' aria-current="true"' : ''
+        const { name } = allLanguages[code]
+        return `<li><a lang="${code}" href="${place}"${current}>${name}</a></li>`
       })
       .join(''),
     extensionCards: extensionCards(language, words),
@@ -74,16 +95,19 @@ export function buildPage(language, page) {
   const path = isHome ? '' : `${page}/`
   const title = isHome ? words.title : `${words[`${site.titles[page] ?? page}.title`]} · Longtake`
   const values = { ...valuesOf(language, path, words), pageTitle: escape(title) }
-  const whole = head + read(`website/pages/${page}.html`) + foot
-  write(`${values.path.slice(1)}index.html`, fill(whole, values))
+  const main = fill(read(`website/pages/${page}.html`), values)
+  write(`${values.path.slice(1)}index.html`, fill(frame, { ...values, main }))
   return values.path
 }
 
-export function buildMissingPage() {
-  const words = wordsOf('en')
-  const values = { ...valuesOf('en', '', words), alternates: '' }
-  values.pageTitle = values['missing.title']
-  write('404.html', fill(head + read('website/pages/404.html') + foot, values))
+/** One for each language: the nearest one above the address that is not there is given. */
+export function buildMissingPage(language) {
+  const words = wordsOf(language)
+  const values = { ...valuesOf(language, '', words), alternates: '' }
+  values.pageTitle = `${values['missing.title']} · Longtake`
+  const place = `${homeOf(language)}404.html`.slice(1)
+  const main = fill(read('website/pages/404.html'), values)
+  write(place, fill(frame, { ...values, main }))
 }
 
 /** `docs/EXTENSIONS.md` is `/documentation/extensions/` here, and other files are only named. */
@@ -113,6 +137,6 @@ export function buildDocument([name, file]) {
   )
   values.pageTitle = `${title} · Longtake`
   const main = `<main class="page text">${text}</main>`
-  write(`${path}index.html`, fill(head, values) + main + fill(foot, values))
+  write(`${path}index.html`, fill(frame, { ...values, main }))
   return `/${path}`
 }

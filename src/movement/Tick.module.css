@@ -1,0 +1,5 @@
+.tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+}

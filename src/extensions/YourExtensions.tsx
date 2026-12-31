@@ -1,9 +1,12 @@
 import { FileArchive, FolderPlus, RefreshCw } from 'lucide-react'
-import { useState } from 'react'
+import { motion } from 'motion/react'
+import { useId, useState } from 'react'
 
 import { shell } from '../bridge/shell'
 import { Button } from '../components/Button'
 import { useWords } from '../language/words'
+import { Fold, FoldingRows } from '../movement/Fold'
+import { choiceGlide } from '../movement/movement'
 import { ExtensionCard } from './ExtensionCard'
 import { checkUpdates, offerFile, sourceStore } from './extensionSources'
 import styles from './ExtensionsPanel.module.css'
@@ -11,12 +14,15 @@ import { extensionStore, restartForScripts } from './extensionStore'
 import type { ExtensionKind } from './extensionTypes'
 
 const filters = ['all', 'panel', 'effect', 'script'] as const
+/** The same as between the rows in ExtensionsPanel.module.css. */
+const ROW_GAP = 10
 const PACKED_ENDINGS = ['zip', 'longtake']
 
 /** Everything that is there already, with a switch each. */
 export function YourExtensions() {
   const { say } = useWords()
   const [filter, setFilter] = useState<'all' | ExtensionKind>('all')
+  const light = useId()
   const extensions = extensionStore.use((store) => store.extensions)
   const needsRestart = extensionStore.use((store) => store.needsRestart)
   const shown = extensions.filter((each) => filter === 'all' || each.kind === filter)
@@ -31,23 +37,30 @@ export function YourExtensions() {
             aria-checked={value === filter}
             onClick={() => setFilter(value)}
           >
-            {say(`extensions.${value}`)}
+            {value === filter && (
+              <motion.span layoutId={light} className={styles.light} transition={choiceGlide} />
+            )}
+            <span>{say(`extensions.${value}`)}</span>
           </button>
         ))}
       </div>
-      {needsRestart && (
-        <div className={styles.restart}>
-          <span>{say('extensions.restart')}</span>
-          <Button icon={RefreshCw} onPress={() => void restartForScripts()}>
-            {say('extensions.restartNow')}
-          </Button>
-        </div>
-      )}
-      {extensions.some((each) => each.origin) && <UpdateCheck />}
-      {shown.map((extension) => (
-        <ExtensionCard key={extension.identifier} extension={extension} />
-      ))}
-      {shown.length === 0 && <p className={styles.none}>{say('extensions.none')}</p>}
+      <Fold gap={ROW_GAP}>
+        {needsRestart && (
+          <div className={styles.restart}>
+            <span>{say('extensions.restart')}</span>
+            <Button icon={RefreshCw} onPress={() => void restartForScripts()}>
+              {say('extensions.restartNow')}
+            </Button>
+          </div>
+        )}
+      </Fold>
+      <Fold gap={ROW_GAP}>{extensions.some((each) => each.origin) && <UpdateCheck />}</Fold>
+      <FoldingRows rows={shown} keyOf={({ identifier }) => identifier} gap={ROW_GAP}>
+        {(extension) => <ExtensionCard extension={extension} />}
+      </FoldingRows>
+      <Fold gap={ROW_GAP}>
+        {shown.length === 0 && <p className={styles.none}>{say('extensions.none')}</p>}
+      </Fold>
       <AddButtons />
     </>
   )

@@ -15,11 +15,21 @@
 }
 
 :root {
-  --paper: #f5f2ec;
-  --ink: #15131c;
-  --soft: #575262;
-  --line: #1b3bd6;
-  --rule: rgb(21 19 28 / 0.14);
+  /* Light or dark as the system is, until somebody chooses (script/look.js). */
+  color-scheme: light dark;
+
+  --paper: light-dark(#f5f2ec, #0f0e13);
+  --raised: light-dark(#fff, #1a1820);
+  --ink: light-dark(#15131c, #f4f2ee);
+  --soft: light-dark(#575262, #aaa5b4);
+  /* The line and words in its colour, and the same as a surface below white words. */
+  --line: light-dark(#1b3bd6, #8397ff);
+  --fill: light-dark(#1b3bd6, #3f5cf0);
+  --tint: light-dark(rgb(27 59 214 / 0.09), rgb(131 151 255 / 0.17));
+  --rule: light-dark(rgb(21 19 28 / 0.14), rgb(244 242 238 / 0.15));
+  --shade: light-dark(rgb(21 19 28 / 0.2), rgb(0 0 0 / 0.6));
+  --sweep: light-dark(#15131c, #2a41c4);
+  --code: light-dark(#15131c, #1a1820);
   --edge: clamp(20px, 5vw, 72px);
   --wide: 1240px;
 }
@@ -28,7 +38,16 @@
   box-sizing: border-box;
 }
 
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 html {
+  -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
   scroll-behavior: smooth;
 }
@@ -160,7 +179,7 @@ img {
   margin-top: 8px;
   border: 1px solid var(--rule);
   border-radius: 10px;
-  background: #fff;
+  background: var(--raised);
 }
 
 .languages a {
@@ -196,16 +215,11 @@ img {
   gap: 10px;
   padding: 0 22px;
   border-radius: 10px;
-  background: var(--line);
+  background: var(--fill);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
   transition: background-color 140ms;
-}
-
-.button:hover {
-  background: #1430b4;
-  color: #fff;
 }
 
 .button.quiet {
@@ -214,13 +228,8 @@ img {
   color: var(--ink);
 }
 
-.button.quiet:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
 .button[aria-disabled='true'] {
-  background: #c9cde0;
-  color: #30364d;
+  background: light-dark(#c9cde0, #2b2a38);
+  color: light-dark(#30364d, #bdbac8);
   cursor: default;
 }

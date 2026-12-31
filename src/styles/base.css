@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 html,
 body,
 #application {
@@ -72,6 +76,43 @@ button:disabled {
 
 ::-webkit-scrollbar {
   width: 12px;
+}
+
+/* Questions rise into the window and sink out of it again, with the shade behind them. */
+dialog {
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity var(--quick) linear,
+    transform var(--calm) var(--ease-out),
+    overlay var(--calm) allow-discrete,
+    display var(--calm) allow-discrete;
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: none;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--calm) linear,
+    overlay var(--calm) allow-discrete,
+    display var(--calm) allow-discrete;
+}
+
+dialog[open]::backdrop {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 /* A question that is longer than the window: its bar keeps clear of the round corners. */

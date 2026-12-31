@@ -1,9 +1,11 @@
 import { engineStore } from '../engine/engineStore'
 import { codecName, isLossless } from '../engine/codecs'
+import type { Track } from '../engine/engineTypes'
 import { colourBits, isHdr, pictureFacts } from '../engine/pictureFacts'
 import { bitRateName, channelName, sampleRateName } from '../engine/soundFacts'
 import { chosenAudio, chosenVideo } from '../engine/tracks'
 import { useWords } from '../language/words'
+import { Fold } from '../movement/Fold'
 import { rounded } from '../text/numbers'
 import { PanelSection } from './PanelSection'
 import styles from './PictureFacts.module.css'
@@ -48,11 +50,14 @@ export function PictureFacts() {
 
 /** The sound that is chosen, as it lies in the file. */
 export function SoundFacts() {
-  const { say } = useWords()
   const track = engineStore.use((engine) => chosenAudio(engine.tracks))
+  return <Fold>{track && <FactsOfTrack track={track} />}</Fold>
+}
+
+function FactsOfTrack({ track }: { track: Track }) {
+  const { say } = useWords()
   const sound = engineStore.use((engine) => engine.sound)
   const bitRate = engineStore.use((engine) => engine.soundBitRate)
-  if (!track) return null
   const isWhole = isLossless(track)
   const facts = [
     [say('sound.kind'), codecName(track) ?? NOTHING],

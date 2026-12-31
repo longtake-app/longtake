@@ -7,5 +7,9 @@
   "hideGenerator": true,
   "disableSources": true,
   "logLevel": "Error",
-  "navigationLinks": { "Longtake": "/", "Writing extensions": "/documentation/extensions/" }
+  "navigationLinks": {
+    "Longtake": "/",
+    "Writing extensions": "/documentation/extensions/"
+  },
+  "customCss": "style/interface.css"
 }

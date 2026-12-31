@@ -1,5 +1,8 @@
+import { AnimatePresence, motion } from 'motion/react'
+
 import { FileKind, FilmCover } from '../components/FilmCover'
 import { engineStore } from '../engine/engineStore'
+import { fading } from '../movement/movement'
 import { plainTitle } from '../text/fileNames'
 import styles from './SoundCover.module.css'
 
@@ -11,16 +14,20 @@ export function SoundCover() {
   const isKnown = engineStore.use((engine) => engine.tracks.length > 0)
   const file = engineStore.use((engine) => engine.file)
   const title = engineStore.use((engine) => engine.title)
-  if (hasPicture || !isKnown || !file) return null
+  const isWanted = !hasPicture && isKnown && file
   return (
-    <div className={styles.place}>
-      <div className={styles.cover}>
-        <FilmCover />
-        <span className={styles.kind}>
-          <FileKind file={file} />
-        </span>
-      </div>
-      <strong>{plainTitle(title)}</strong>
-    </div>
+    <AnimatePresence>
+      {isWanted && (
+        <motion.div className={styles.place} {...fading}>
+          <div className={styles.cover}>
+            <FilmCover />
+            <span className={styles.kind}>
+              <FileKind file={file} />
+            </span>
+          </div>
+          <strong>{plainTitle(title)}</strong>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }

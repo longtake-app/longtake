@@ -1,5 +1,5 @@
 import { RotateCcw } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 
 import interfaceConfiguration from '../../config/interface.json'
 import { Button } from '../components/Button'
@@ -9,12 +9,8 @@ import { Switch } from '../components/Switch'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
 import { useWords, type WordName } from '../language/words'
-import {
-  chooseAnimePreset,
-  currentPreset,
-  findAnimePresets,
-  type AnimePreset,
-} from './animePresets'
+import { Fold } from '../movement/Fold'
+import { animeStore, chooseAnimePreset, currentPreset, findAnimePresets } from './animePresets'
 import { PanelRow, PanelSection } from './PanelSection'
 import { PictureFacts, SoundFacts } from './PictureFacts'
 
@@ -35,27 +31,28 @@ export function PicturePanel() {
 
 function AnimeSection() {
   const { say } = useWords()
-  const [presets, setPresets] = useState<AnimePreset[]>([])
+  const presets = animeStore.use((store) => store.presets)
   const shaders = engineStore.use((engine) => engine.shaders)
-  useEffect(() => {
-    void findAnimePresets().then(setPresets)
-  }, [])
-  if (presets.length === 0) return null
+  useEffect(() => void findAnimePresets(), [])
   const options = [OFF, ...presets.map((preset) => preset.identifier)].map((value) => ({
     value,
     text: say(`picture.anime.${value}` as WordName),
   }))
   return (
-    <PanelSection title={say('picture.anime')} hint={say('picture.animeHint')}>
-      <Choice
-        label={say('picture.anime')}
-        options={options}
-        chosen={currentPreset(presets, shaders) ?? OFF}
-        onChoose={(value) =>
-          void chooseAnimePreset(presets.find((preset) => preset.identifier === value) ?? null)
-        }
-      />
-    </PanelSection>
+    <Fold>
+      {presets.length > 0 && (
+        <PanelSection title={say('picture.anime')} hint={say('picture.animeHint')}>
+          <Choice
+            label={say('picture.anime')}
+            options={options}
+            chosen={currentPreset(presets, shaders) ?? OFF}
+            onChoose={(value) =>
+              void chooseAnimePreset(presets.find((preset) => preset.identifier === value) ?? null)
+            }
+          />
+        </PanelSection>
+      )}
+    </Fold>
   )
 }
 

@@ -1,0 +1,16 @@
+.fold {
+  display: flex;
+  min-width: 0;
+  flex: none;
+  flex-direction: column;
+}
+
+.fold[data-way='across'] {
+  flex-direction: row;
+  align-items: center;
+}
+
+/* While the place is still small, what stands in it already has its whole size. */
+.fold > * {
+  flex: none;
+}

@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import type { PretendedEngine } from '../development/pretendedEngine'
@@ -14,9 +14,6 @@ const held = (identifier: string) =>
   extensionStore.read().extensions.find((each) => each.identifier === identifier)
 
 beforeEach(async () => {
-  HTMLDialogElement.prototype.showModal = function () {
-    this.open = true
-  }
   engine = (await pretend()).engine
   settingsStore.change({ language: 'en' })
   closeCandidate()
@@ -80,6 +77,6 @@ describe('updates', () => {
     // An effect that is in use is read again only when the film is opened again.
     await screen.findByRole('button', { name: 'Reopen now' })
     expect(held('example.film-glow')).toMatchObject({ version: 'v2.1', isEnabled: true })
-    expect(screen.queryByText('Version v0.5 is available')).toBeNull()
+    await waitFor(() => expect(screen.queryByText('Version v0.5 is available')).toBeNull())
   })
 })

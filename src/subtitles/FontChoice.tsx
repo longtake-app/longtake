@@ -1,8 +1,10 @@
-import { Check, ChevronDown, Search } from 'lucide-react'
+import { ChevronDown, Search } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 
 import { shell } from '../bridge/shell'
 import { useWords } from '../language/words'
+import { Fold } from '../movement/Fold'
+import { Tick } from '../movement/Tick'
 import styles from './FontChoice.module.css'
 
 interface Font {
@@ -31,7 +33,7 @@ export function FontChoice({ chosen, onChoose }: FontChoiceProperties) {
         <strong style={{ fontFamily: `'${chosen}'` }}>{chosen}</strong>
         <ChevronDown size={17} />
       </button>
-      {isOpen && <FontList chosen={chosen} onChoose={onChoose} />}
+      <Fold>{isOpen && <FontList chosen={chosen} onChoose={onChoose} />}</Fold>
     </div>
   )
 }
@@ -76,7 +78,7 @@ function FontList({ chosen, onChoose }: FontChoiceProperties) {
           >
             <span style={{ fontFamily: `'${name}'` }}>{name}</span>
             {!canWrite && <small>{say('style.lacksLetters')}</small>}
-            {name === chosen && <Check size={16} strokeWidth={2.6} />}
+            <Tick isShown={name === chosen} size={16} />
           </button>
         ))}
       </div>

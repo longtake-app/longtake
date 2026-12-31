@@ -26,12 +26,6 @@ beforeEach(async () => {
   vi.stubGlobal('matchMedia', () => wish)
   // As the web view does it since its version 140: these give something back.
   Element.prototype.scrollIntoView = vi.fn(() => Promise.resolve()) as never
-  HTMLDialogElement.prototype.showModal = function () {
-    this.open = true
-  }
-  HTMLDialogElement.prototype.close = function () {
-    this.open = false
-  }
   engine = (await pretend()).engine
   settingsStore.change({ language: 'en' })
   await readProgramFacts()
@@ -170,10 +164,10 @@ describe('the side panel', () => {
     play()
     fireEvent.click(button('Audio and subtitles'))
     fireEvent.click(button('Subtitle appearance'))
-    const sample = await screen.findByText(/The last train/)
+    const [sample] = await screen.findAllByText(/The last train/)
     fireEvent.click(await screen.findByRole('radio', { name: 'Yellow' }))
     expect(asked()).toContain('set_property sub-color #FFFFE45C')
-    expect(sample.closest('p')!.style.color).toBe('rgb(255, 228, 92)')
+    expect(sample!.closest('p')!.style.color).toBe('rgb(255, 228, 92)')
     await waitFor(() => expect(button('Restore mpv.conf values')).toHaveProperty('disabled', false))
     fireEvent.click(button('Restore mpv.conf values'))
     expect(asked().at(-1)).toMatch(/^set_property sub-/)

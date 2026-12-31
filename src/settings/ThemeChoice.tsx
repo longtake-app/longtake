@@ -1,7 +1,7 @@
-import { Check } from 'lucide-react'
 import type { CSSProperties } from 'react'
 
 import { useWords } from '../language/words'
+import { Tick } from '../movement/Tick'
 import { allAccents, allThemes, OWN_ACCENT, themeOf } from './appearance'
 import { changeSettings, settingsStore } from './settingsStore'
 import styles from './ThemeChoice.module.css'
@@ -58,7 +58,7 @@ export function AccentChoice() {
           style={{ background: colour }}
           onClick={() => void changeSettings({ accent: name })}
         >
-          {name === accent && <Check size={15} strokeWidth={3} />}
+          <Tick isShown={name === accent} size={15} weight={3} />
         </button>
       ))}
     </div>

@@ -2,6 +2,7 @@ import presetConfiguration from '../../config/picture-presets.json'
 import { shell } from '../bridge/shell'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
+import { createStore } from '../state/createStore'
 import { fileName } from '../text/fileNames'
 
 export interface AnimePreset {
@@ -14,17 +15,21 @@ const namesOf = (files: string[]) => files.map((file) => fileName(file).toLowerC
 const known = new Set(presetConfiguration.presets.flatMap(({ files }) => namesOf(files)))
 const isOfPreset = (file: string) => known.has(fileName(file).toLowerCase())
 
+/** Kept, so that the page stands as it was when somebody comes back to it. */
+export const animeStore = createStore<{ presets: AnimePreset[] }>({ presets: [] })
+
 /** Those whose shaders lie in the person's own mpv folder. */
-export async function findAnimePresets(): Promise<AnimePreset[]> {
+export async function findAnimePresets(): Promise<void> {
   const { folder, presets } = presetConfiguration
   const found = await shell().invoke<(string[] | null)[]>('personal_shaders', {
     folder,
     sets: presets.map(({ files }) => files),
   })
-  return presets.flatMap(({ identifier }, position) => {
+  const usable = presets.flatMap(({ identifier }, position) => {
     const files = found[position]
     return files ? [{ identifier, files }] : []
   })
+  animeStore.change({ presets: usable })
 }
 
 /** The preset whose shaders are on, whoever switched them on: this page, a key or mpv.conf. */

@@ -1,10 +1,13 @@
 import { Blocks, FolderOpen, Link, Settings } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
 import { shell } from '../bridge/shell'
 import { Button } from '../components/Button'
 import { IconButton } from '../components/IconButton'
 import { useWords } from '../language/words'
+import { Fold } from '../movement/Fold'
+import { fading } from '../movement/movement'
 import { programStore } from '../settings/programStore'
 import { OpenAddress } from '../window/OpenAddress'
 import { openFilms } from '../window/openFiles'
@@ -15,6 +18,9 @@ import { historyStore, readHistory } from './historyStore'
 import { LongLine } from './LongLine'
 import styles from './WelcomePage.module.css'
 
+/** The same as between the parts in WelcomePage.module.css. */
+const SECTION_GAP = 52
+
 export function WelcomePage() {
   const isEngineMissing = programStore.use((program) => program.isKnown && !program.engine)
   const entries = historyStore.use((history) => history.entries)
@@ -23,11 +29,19 @@ export function WelcomePage() {
   useEffect(() => void readHistory(), [])
   return (
     <main className={styles.page} data-panel={isPanelOpen}>
-      {entries[0] && <Ambience identifier={entries[0].identifier} />}
+      <AnimatePresence>
+        {entries[0] && <Ambience key={entries[0].identifier} identifier={entries[0].identifier} />}
+      </AnimatePresence>
       {isEmpty && <LongLine />}
       <div className={styles.content}>
-        {isEngineMissing ? <EngineMissing /> : <Greeting />}
-        {!isEngineMissing && entries.length > 0 && <ContinueWatching entries={entries} />}
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div key={isEngineMissing ? 'engine' : 'greeting'} {...fading}>
+            {isEngineMissing ? <EngineMissing /> : <Greeting />}
+          </motion.div>
+        </AnimatePresence>
+        <Fold gap={SECTION_GAP}>
+          {!isEngineMissing && entries.length > 0 && <ContinueWatching entries={entries} />}
+        </Fold>
       </div>
     </main>
   )
@@ -36,9 +50,9 @@ export function WelcomePage() {
 /** The colours of the last film, far out of focus. */
 function Ambience({ identifier }: { identifier: string }) {
   return (
-    <div className={styles.ambience}>
+    <motion.div className={styles.ambience} {...fading}>
       <img src={shell().pictureAddress(`history/${identifier}`)} alt="" />
-    </div>
+    </motion.div>
   )
 }
 
@@ -67,11 +81,13 @@ function Greeting() {
           onPress={() => togglePanel('settings')}
         />
       </div>
-      {asksAddress && (
-        <div className={styles.address}>
-          <OpenAddress />
-        </div>
-      )}
+      <Fold>
+        {asksAddress && (
+          <div className={styles.address}>
+            <OpenAddress />
+          </div>
+        )}
+      </Fold>
     </header>
   )
 }

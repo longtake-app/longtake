@@ -18,7 +18,7 @@ const places = [
   ...site.languages.flatMap((language) => site.pages.map((page) => buildPage(language, page))),
   ...Object.entries(site.documents).map(buildDocument),
 ]
-buildMissingPage()
+site.languages.forEach(buildMissingPage)
 function copy(places) {
   for (const [from, to] of Object.entries(places)) {
     cpSync(join(PROJECT, from), join(OUTPUT, to), { recursive: true })

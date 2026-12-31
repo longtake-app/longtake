@@ -1,4 +1,23 @@
-<main class="page">
-  <h1>{{missing.title}}</h1>
-  <a class="button" href="{{home}}">{{missing.home}}</a>
+<main class="missing">
+  <link rel="stylesheet" href="/style/missing.css" />
+  <div class="missing-take" aria-hidden="true">
+    <svg viewBox="0 0 1200 360">
+      <path
+        d="M-3000 300H218Q258 300 258 260V56L112 220H372
+          C430 220 412 300 545 300C640 300 664 246 664 178S640 56 551 56S438 110 438 178
+          S462 300 551 300H856Q896 300 896 260V56L750 220H4200"
+      />
+      <circle r="21" />
+    </svg>
+    <output>0:00 / 4:04</output>
+  </div>
+  <div class="missing-words">
+    <h1>{{missing.title}}</h1>
+    <p>{{missing.text}}</p>
+    <div class="actions">
+      <a class="button" href="{{home}}">{{missing.home}}</a>
+      <a class="button quiet" href="{{home}}#try">{{hero.try}}</a>
+    </div>
+  </div>
+  <script type="module" src="/script/missing.mjs"></script>
 </main>

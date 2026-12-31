@@ -1,5 +1,5 @@
 import { Plus, X } from 'lucide-react'
-import { useEffect, useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 
 import { Button } from '../components/Button'
 import { describe } from '../components/describe'
@@ -7,8 +7,10 @@ import { IconButton } from '../components/IconButton'
 import { Switch } from '../components/Switch'
 import { sectionsOf } from '../engine/chapters'
 import { engineStore } from '../engine/engineStore'
+import { keysOfQueue } from '../engine/queueKeys'
 import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
+import { Fold, FoldingRows } from '../movement/Fold'
 import { ending, fileName, plainTitle } from '../text/fileNames'
 import { formatTime } from '../text/formatTime'
 import { OpenAddress } from '../window/OpenAddress'
@@ -56,34 +58,37 @@ function ChapterSection() {
   const duration = engineStore.use((engine) => engine.duration)
   const position = engineStore.use((engine) => Math.floor(engine.position))
   const sections = useMemo(() => sectionsOf(chapters, duration), [chapters, duration])
-  if (sections.length < 2) return null
   return (
-    <PanelSection title={say('queue.chapters')}>
-      <div className={styles.list}>
-        {sections.map((section, number) => (
-          <button
-            key={section.start}
-            type="button"
-            className={styles.entry}
-            aria-current={section.start <= position && position < section.end}
-            onClick={() => void playback.seekTo(section.start)}
-          >
-            <span>{section.title ?? say('queue.chapter', { number: number + 1 })}</span>
-            <time>{formatTime(section.start)}</time>
-          </button>
-        ))}
-      </div>
-    </PanelSection>
+    <Fold>
+      {sections.length > 1 && (
+        <PanelSection title={say('queue.chapters')}>
+          <div className={styles.list}>
+            {sections.map((section, number) => (
+              <button
+                key={section.start}
+                type="button"
+                className={styles.entry}
+                aria-current={section.start <= position && position < section.end}
+                onClick={() => void playback.seekTo(section.start)}
+              >
+                <span>{section.title ?? say('queue.chapter', { number: number + 1 })}</span>
+                <time>{formatTime(section.start)}</time>
+              </button>
+            ))}
+          </div>
+        </PanelSection>
+      )}
+    </Fold>
   )
 }
+
+/** The same as between the rows in QueuePanel.module.css. */
+const ROW_GAP = 2
 
 function FilmSection() {
   const { say } = useWords()
   const queue = engineStore.use((engine) => engine.queue)
-  const current = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    current.current?.scrollIntoView({ block: 'center' })
-  }, [])
+  const keys = useMemo(() => keysOfQueue(queue), [queue])
 
   async function add() {
     for (const file of await chooseFilms()) await playback.addToQueue(file)
@@ -92,30 +97,31 @@ function FilmSection() {
   return (
     <PanelSection title={say('queue.title')}>
       <div className={styles.list}>
-        {queue.map((entry, position) => (
-          <div key={`${position}-${entry.filename}`} className={styles.film}>
-            <button
-              ref={entry.current ? current : undefined}
-              type="button"
-              className={styles.entry}
-              aria-current={entry.current ?? false}
-              onClick={() => void playback.playQueued(position)}
-              {...describe({ text: fileName(entry.filename), side: 'left' })}
-            >
-              <span>{plainTitle(entry.title ?? fileName(entry.filename))}</span>
-              <small>{ending(entry.filename).toUpperCase()}</small>
-            </button>
-            {!entry.current && (
-              <IconButton
-                icon={X}
-                size="small"
-                side="left"
-                label={say('queue.remove')}
-                onPress={() => void playback.removeQueued(position)}
-              />
-            )}
-          </div>
-        ))}
+        <FoldingRows rows={queue} keyOf={(_entry, position) => keys[position]!} gap={ROW_GAP}>
+          {(entry, position) => (
+            <div className={styles.film}>
+              <button
+                type="button"
+                className={styles.entry}
+                aria-current={entry.current ?? false}
+                onClick={() => void playback.playQueued(position)}
+                {...describe({ text: fileName(entry.filename), side: 'left' })}
+              >
+                <span>{plainTitle(entry.title ?? fileName(entry.filename))}</span>
+                <small>{ending(entry.filename).toUpperCase()}</small>
+              </button>
+              {!entry.current && (
+                <IconButton
+                  icon={X}
+                  size="small"
+                  side="left"
+                  label={say('queue.remove')}
+                  onPress={() => void playback.removeQueued(position)}
+                />
+              )}
+            </div>
+          )}
+        </FoldingRows>
       </div>
       <Button icon={Plus} onPress={() => void add()}>
         {say('queue.add')}

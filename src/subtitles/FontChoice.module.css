@@ -34,7 +34,6 @@
 
 .open {
   padding: 0 8px 8px;
-  animation: unfold var(--calm) var(--ease-out);
 }
 
 .search {
@@ -89,7 +88,7 @@
   color: var(--ink-faint);
 }
 
-.list span {
+.list button > span:first-child {
   overflow: hidden;
   flex: 1;
   font-size: 16px;
@@ -104,11 +103,4 @@
 
 .list svg {
   color: var(--accent-text);
-}
-
-@keyframes unfold {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
 }

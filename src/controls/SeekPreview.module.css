@@ -15,7 +15,7 @@
   border-radius: var(--radius-medium);
   background: var(--surface-solid);
   box-shadow: var(--shadow-small);
-  transform: translateX(-50%);
+  transform-origin: 50% 100%;
 }
 
 .picture {

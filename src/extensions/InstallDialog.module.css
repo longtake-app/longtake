@@ -12,10 +12,6 @@
   background: rgb(0 0 0 / 0.6);
 }
 
-.dialog[open] {
-  animation: arrive var(--calm) var(--ease-out);
-}
-
 .head {
   display: flex;
   align-items: center;
@@ -122,11 +118,4 @@
   justify-content: flex-end;
   gap: 8px;
   margin-top: 20px;
-}
-
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
 }

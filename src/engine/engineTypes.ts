@@ -23,6 +23,7 @@ export interface Chapter {
 }
 
 export interface QueueEntry {
+  id?: number
   filename: string
   title?: string
   current?: boolean
