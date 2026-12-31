@@ -36,29 +36,6 @@
   font: inherit;
 }
 
-.cards li {
-  display: grid;
-  gap: 4px 24px;
-  grid-template-columns: 1fr auto;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.cards strong {
-  font-size: 20px;
-}
-
-.cards span,
-.cards small {
-  color: var(--soft);
-  font-size: 15px;
-}
-
-.cards p,
-.cards small {
-  grid-column: 1 / -1;
-}
-
 .steps {
   padding-inline-start: 1.3em;
 }

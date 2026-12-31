@@ -16,6 +16,9 @@ const inPlace = ({ icon, pictures }: (typeof catalogue)['entries'][number]) => (
   pictures: pictures.map(here),
 })
 
+const isListed = ({ identifier }: ExtensionManifest) =>
+  catalogue.entries.some(({ manifest }) => manifest.identifier === identifier)
+
 const wait = () => new Promise((resolve) => setTimeout(resolve, WAIT_MILLISECONDS))
 
 const project: ExtensionManifest = {
@@ -65,7 +68,7 @@ export function pretendedSources() {
       isEnabled: earlier?.isEnabled ?? false,
       updatesItself: earlier?.updatesItself ?? false,
       folder: `C:\\Extensions\\${manifest.identifier}`,
-      origin: { from: 'github' },
+      origin: { from: isListed(manifest) ? 'catalogue' : 'github' },
     }
     if (!earlier) return [...extensions, installed]
     return extensions.map((each) => (each === earlier ? installed : each))
@@ -74,7 +77,7 @@ export function pretendedSources() {
   const listed = catalogue.entries.map((entry) => ({
     ...entry,
     ...inPlace(entry),
-    manifest: { ...project, permissions: [], ...entry.manifest } as unknown as ExtensionManifest,
+    manifest: { ...project, website: null, ...entry.manifest } as unknown as ExtensionManifest,
   }))
   const answers: Record<string, (values: Values) => unknown> = {
     catalogue_read: () => ({ ...catalogue, entries: listed }),

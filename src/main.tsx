@@ -8,6 +8,7 @@ import { connectShell, shell } from './bridge/shell'
 import { followEngine } from './engine/engineStore'
 import { followScreen } from './engine/trueHdr'
 import { readExtensions } from './extensions/extensionStore'
+import { followWithdrawn } from './extensions/withdrawn'
 import { readProgramFacts } from './settings/programStore'
 import { loadLanguage } from './language/words'
 import { careForUpdates } from './settings/careForUpdates'
@@ -24,6 +25,7 @@ async function begin() {
   await followCast()
   await Promise.all([readSettings(), readProgramFacts(), readExtensions()])
   await loadLanguage()
+  followWithdrawn()
   const place = document.getElementById('application')
   if (!place) throw new Error('index.html has no place for the application')
   createRoot(place).render(

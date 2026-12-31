@@ -93,7 +93,7 @@
     .home > section:not(.hero, .try) :is(h2, p, li, dl > div, .actions),
     .try-words > *,
     .films li,
-    .cards li,
+    .cards > li,
     .books li,
     .shelf li,
     .steps li,

@@ -5,19 +5,38 @@ switch, and can be removed again.
 
 ## Where they come from
 
-| Place                               | What it is                                                                            |
-| ----------------------------------- | ------------------------------------------------------------------------------------- |
-| **Discover**                        | a short list that ships with the program; each file was looked through and is checked |
-| **Discover**, from a GitHub project | any project: its newest release, or its newest state                                  |
-| **Yours**, from a file or folder    | your own, or one that somebody gave you                                               |
+| Place                                | What it is                                                                        |
+| ------------------------------------ | --------------------------------------------------------------------------------- |
+| **Browse**                           | the store: everything was read by a bot and by a person, and each file is checked |
+| **Browse**, from a GitHub project    | any project: its newest release, or its newest state                              |
+| **Installed**, from a file or folder | your own, or one that somebody gave you                                           |
 
-**Check for updates** asks only when it is pressed. Projects made for mpv alone work as well: the
+**Check for updates** asks when it is pressed, and once a day if you allow it in the settings. Projects made for mpv alone work as well: the
 program looks for `.lua`, `.js`, `.glsl` and `.hook` files in them, and for folders with a `main.lua`
 or `main.js`, and asks which one you want when there are several.
 
 To put yours on GitHub, place `extension.json` in the top folder of the project and make a release.
-To propose one for the list, add it to `config/catalogue.json` with the address of the file at one
-fixed version and its SHA-256.
+Anybody can add it by the address of the project.
+
+### In the store
+
+The store is a project of its own, `longtake-app/extensions`. It has a template for each kind and
+the same check that the bot runs:
+
+```bash
+npm run new -- yourname.film-clock panel
+npm run check -- yourname.film-clock
+```
+
+Write it, try it with **From folder**, and send it in as a pull request. You may add an `icon.png` of
+256 by 256 and up to three pictures of 1280 by 720. The bot answers within a few minutes and says what
+it found. Then a person reads the code. The review is described on a page of its own
+(`SECURITY.md` in that project).
+
+The program fetches the list when somebody opens **Browse** or looks for updates, and takes only files
+whose SHA-256 stands in it. It keeps the last list for days without a network. An extension that turns
+out to be harmful is withdrawn: it can no longer be added, and is switched off where it is installed
+as soon as the program reads the list again.
 
 ## The three kinds
 

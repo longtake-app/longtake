@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "madeAt": "2026-12-31T12:14:09.000Z",
+  "madeAt": "2026-12-31T12:28:04.000Z",
   "moreSources": [
     {
       "name": "awesome-mpv",
@@ -215,10 +215,12 @@
       "downloads": [],
       "package": {
         "address": "https://longtake.phu-space.com/store/packages/longtake.go-to-time-1.0.0.zip",
-        "checksum": "0e7f4f1f236714e9bea27038c63a40543439d19df60b95af6dfbe4c81da47a4b"
+        "checksum": "b832a657ea221a27097aac0369e97ce251fb7fa155a564b6ce783119148aae94"
       },
       "icon": "https://longtake.phu-space.com/store/pictures/longtake.go-to-time/icon-e82ea6badf19.png",
-      "pictures": []
+      "pictures": [
+        "https://longtake.phu-space.com/store/pictures/longtake.go-to-time/1-ff1f038d8766.jpg"
+      ]
     }
   ],
   "withdrawn": []

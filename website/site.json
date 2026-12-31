@@ -26,6 +26,7 @@
   },
   "documents": {
     "extensions": "docs/EXTENSIONS.md",
+    "review": "../longtake-extensions/SECURITY.md",
     "translating": "docs/TRANSLATING.md",
     "structure": "docs/STRUCTURE.md",
     "decisions": "docs/DECISIONS.md"

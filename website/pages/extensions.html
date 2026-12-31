@@ -2,11 +2,34 @@
   <h1>{{list.title}}</h1>
   <p class="lead">{{list.text}}</p>
   <input class="search" type="search" placeholder="{{list.search}}" aria-label="{{list.search}}" />
+  <div class="kinds" role="radiogroup" aria-label="{{extensions.filter}}">
+    <button type="button" role="radio" aria-checked="true" value="">{{extensions.all}}</button>
+    <button type="button" role="radio" aria-checked="false" value="panel">
+      {{extensions.panel}}
+    </button>
+    <button type="button" role="radio" aria-checked="false" value="effect">
+      {{extensions.effect}}
+    </button>
+    <button type="button" role="radio" aria-checked="false" value="script">
+      {{extensions.script}}
+    </button>
+  </div>
   <ul class="cards">
     {{extensionCards}}
   </ul>
   <p class="none" hidden>{{list.none}}</p>
+  <h2>{{review.title}}</h2>
+  <ol class="steps">
+    <li>{{review.bot}}</li>
+    <li>{{review.person}}</li>
+    <li>{{review.install}}</li>
+    <li>{{review.withdrawn}}</li>
+  </ol>
+  <a class="button quiet" href="/documentation/review/">{{review.more}}</a>
   <h2>{{list.publish}}</h2>
   <p>{{list.publishText}}</p>
-  <a class="button quiet" href="{{home}}documentation/">{{extensions.write}}</a>
+  <div class="actions">
+    {{storeLink}}
+    <a class="button quiet" href="/documentation/extensions/">{{extensions.write}}</a>
+  </div>
 </main>

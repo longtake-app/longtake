@@ -1,7 +1,8 @@
 import { marked } from 'marked'
 
 import { allLanguages, read, readData, site, write } from './files.mjs'
-import { extensionCards, filmCredits, languageBooks } from './lists.mjs'
+import { extensionCards } from './extensionCards.mjs'
+import { filmCredits, languageBooks } from './lists.mjs'
 import { escape, fill, link } from './template.mjs'
 
 const frame = read('website/parts/frame.html')
@@ -51,6 +52,9 @@ function outwardLinks(words) {
       `<span class="button" aria-disabled="true">${soon}</span>`,
     codeLink: site.repository ? link(site.repository, words['open.code'], '') : `${code} (${soon})`,
     translateLink: link(site.translate, words['nav.translate'], 'button quiet'),
+    storeLink:
+      link(site.store.address, words['list.handIn']) ||
+      `<span class="button" aria-disabled="true">${soon}</span>`,
     donateLinks: donations.join('') || `<p>${escape(words['support.soon'])}</p>`,
   }
 }

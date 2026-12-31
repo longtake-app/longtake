@@ -25,13 +25,17 @@ const poor = []
 let count = 0
 
 const places = () => {
-  const all = document.querySelectorAll('.top a, main a, main .button, main summary, .bottom a')
+  const all = document.querySelectorAll(
+    '.top a, main a, main .button, main button, main summary, .bottom a',
+  )
   return [...all].filter((each) => each.offsetWidth > 0 && each.innerText.trim()).length
 }
 
 /** The colour of the words against what lies behind them at the end of all movement. */
 const contrast = (position) => {
-  const all = document.querySelectorAll('.top a, main a, main .button, main summary, .bottom a')
+  const all = document.querySelectorAll(
+    '.top a, main a, main .button, main button, main summary, .bottom a',
+  )
   const link = [...all].filter((each) => each.offsetWidth > 0 && each.innerText.trim())[position]
   const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
   const read = (colour) => {
@@ -73,7 +77,9 @@ async function look(browser, { page, scheme }) {
   assert.ok(number > 0, `${page} did not open`)
   for (let position = 0; position < number; position += 1) {
     const [x, y] = await browser.run((at) => {
-      const all = document.querySelectorAll('.top a, main a, main .button, main summary, .bottom a')
+      const all = document.querySelectorAll(
+        '.top a, main a, main .button, main button, main summary, .bottom a',
+      )
       const link = [...all].filter((each) => each.offsetWidth > 0 && each.innerText.trim())[at]
       link.scrollIntoView({ block: 'center', behavior: 'instant' })
       const { left, top, width, height } = link.getBoundingClientRect()

@@ -4,6 +4,8 @@ import { cpSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { OUTPUT, PROJECT, site, write } from './files.mjs'
+import { readSigns } from './signs.mjs'
+import { buildStore, copyStore } from './store.mjs'
 import { buildDocument, buildMissingPage, buildPage } from './pages.mjs'
 
 function run(program, options) {
@@ -13,6 +15,8 @@ function run(program, options) {
   })
 }
 
+buildStore()
+await readSigns()
 rmSync(OUTPUT, { recursive: true, force: true })
 const places = [
   ...site.languages.flatMap((language) => site.pages.map((page) => buildPage(language, page))),
@@ -28,7 +32,8 @@ copy(site.copies)
 
 const demonstration = ['--base=/try/', '--outDir=website/output/try', '--logLevel=error']
 run('vite/bin/vite.js', ['build', ...demonstration])
-// After it, because it empties its folder.
+// After it, because it empties its folder. Ours last, so that no name can take their place.
+copyStore()
 copy(site.film)
 execFileSync(
   process.execPath,

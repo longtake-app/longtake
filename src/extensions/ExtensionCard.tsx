@@ -75,7 +75,7 @@ export function ExtensionCard({ extension }: { extension: Extension }) {
       <CommandList extension={extension} />
       <div className={styles.fold} inert={!isOpen}>
         <div className={styles.actions}>
-          {extension.origin && <UpdateChoice extension={extension} />}
+          {extension.origin && !isHarmful && <UpdateChoice extension={extension} />}
           <Fold way="across" gap={BUTTON_GAP}>
             {kind === 'panel' && isEnabled && (
               <Button

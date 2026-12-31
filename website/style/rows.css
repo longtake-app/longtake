@@ -1,35 +1,4 @@
-/* Lists: the row that is meant steps forward. */
-.cards li {
-  position: relative;
-  transition: padding 360ms var(--shift);
-}
-
-.cards li::before {
-  position: absolute;
-  top: 22px;
-  bottom: 22px;
-  /* Beside the words, never where they return to. */
-  left: -16px;
-  width: 4px;
-  border-radius: 4px;
-  background: var(--line);
-  content: '';
-  transform: scaleY(0);
-  transition: transform 360ms var(--shift);
-}
-
-@media (hover: hover) {
-  .cards li:hover {
-    padding-inline-start: 8px;
-  }
-}
-
-@media (hover: hover) {
-  .cards li:hover::before {
-    transform: none;
-  }
-}
-
+/* Rows that answer to a pointer. */
 .shelf a strong {
   transition: transform 360ms var(--shift);
 }

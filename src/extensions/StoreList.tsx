@@ -7,7 +7,6 @@ import styles from './DiscoverExtensions.module.css'
 import { renewCatalogue, sourceStore, type CatalogueEntry } from './extensionSources'
 import { KindFilter, type ShownKind } from './KindFilter'
 import { ListedCard } from './ListedCard'
-import { switchOffWithdrawn } from './withdrawn'
 
 /** The same as between the rows in ExtensionsPanel.module.css. */
 const ROW_GAP = 10
@@ -27,9 +26,7 @@ export function StoreList() {
   const isSaved = sourceStore.use((sources) => sources.isSaved)
   const [kind, setKind] = useState<ShownKind>('all')
   const [text, setText] = useState('')
-  useEffect(() => {
-    void renewCatalogue().then(() => switchOffWithdrawn(sourceStore.read().catalogue))
-  }, [])
+  useEffect(() => void renewCatalogue(), [])
   const wanted = text.trim().toLowerCase()
   const isOfKind = ({ manifest }: CatalogueEntry) => kind === 'all' || manifest.kind === kind
   const shown = entries.filter((entry) => isOfKind(entry) && isMeant(entry, wanted))

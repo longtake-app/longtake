@@ -66,7 +66,8 @@
 }
 
 .look[aria-pressed='true'] mask circle {
-  transform: translate(17px, 9px);
+  /* Turned with the sign it opens to the upper right, as a moon in the sky does. */
+  transform: translate(17.8px, 11.5px);
 }
 
 .look[aria-pressed='true'] path {
