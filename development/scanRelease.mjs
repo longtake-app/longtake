@@ -33,15 +33,22 @@ async function ask(path, options = {}) {
 async function send(name, content) {
   const form = new FormData()
   form.append('file', new Blob([content]), name)
-  await finish(await ask('/files', { method: 'POST', body: form }))
+  const isDone = await finish(await ask('/files', { method: 'POST', body: form }))
+  if (!isDone) throw new Error('the engines have not finished yet')
 }
 
 async function finish({ id }) {
   for (let look = 0; look < MOST_LOOKS; look += 1) {
     const analysis = await ask(`/analyses/${id}`)
-    if (analysis?.attributes.status === 'completed') return
+    if (analysis?.attributes.status === 'completed') return true
   }
-  throw new Error('the engines have not finished yet')
+  return false
+}
+
+/** They take their time over a file they know. Until then what they said before still counts. */
+async function lookAgain(checksum) {
+  const isDone = await finish(await ask(`/files/${checksum}/analyse`, { method: 'POST' }))
+  if (!isDone) console.log('the engines are still looking: ask again later')
 }
 
 const name = readdirSync(folder).find((file) => file.endsWith('-setup.exe'))
@@ -50,7 +57,7 @@ const content = readFileSync(join(folder, name))
 const checksum = createHash('sha256').update(content).digest('hex')
 if (!(await ask(`/files/${checksum}`))) await send(name, content)
 // What an engine guessed at first may be taken back later, and is only heard when they look again.
-else if (looksAgain) await finish(await ask(`/files/${checksum}/analyse`, { method: 'POST' }))
+else if (looksAgain) await lookAgain(checksum)
 
 const { attributes } = await ask(`/files/${checksum}`)
 const verdicts = Object.entries(attributes.last_analysis_results)

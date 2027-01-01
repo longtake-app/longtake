@@ -1,7 +1,7 @@
 {
   "name": "longtake",
   "private": true,
-  "version": "0.2.13",
+  "version": "0.2.14",
   "license": "GPL-3.0-only",
   "repository": "https://github.com/longtake-app/longtake",
   "type": "module",
@@ -17,6 +17,7 @@
     "website:publish": "npm run website && npx wrangler deploy --config website/wrangler.jsonc",
     "website:cards": "node website/build/drawCards.mjs",
     "store:take": "node development/takeCatalogue.mjs",
+    "website:clips": "node website/film/clips.mjs",
     "website:film": "node website/film/prepare.mjs"
   },
   "dependencies": {
