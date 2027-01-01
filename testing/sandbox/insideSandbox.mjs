@@ -167,7 +167,13 @@ const trials = {
   async 'without a window, as updates and winget do it'() {
     await quietly(setupOf(version))
     assert.equal(installed(), version)
-    await quietly(join(PLACE, 'uninstall.exe'))
+    // winget and others read from here how it goes without a window.
+    const wish = query(ENTRY, '/v', 'QuietUninstallString')
+      .match(/REG_SZ\s+(.+)/)?.[1]
+      .trim()
+    assert.equal(wish, `"${join(PLACE, 'uninstall.exe')}" /S`)
+    execFileSync(wish, { shell: true, timeout: 30000 })
+    await rest(2500)
     nothingLeft('the quiet way')
   },
 }
@@ -218,11 +224,8 @@ if (existsSync(WINGET)) {
   const entry = join(given, 'winget-entry')
   if (existsSync(entry)) {
     for (const name of Object.keys(trials)) delete trials[name]
-    const { identifier } = JSON.parse(readFileSync(join(given, 'winget.json'), 'utf8'))
-    Object.assign(
-      trials,
-      wingetTrials({ entry, identifier, version, installed, nothingLeft, tell }),
-    )
+    const name = 'Longtake'
+    Object.assign(trials, wingetTrials({ entry, name, version, installed, nothingLeft, tell }))
   }
 }
 if (existsSync(join(given, 'program.json'))) {

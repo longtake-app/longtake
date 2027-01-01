@@ -45,7 +45,6 @@ if ($withStore) {
 if ($withWinget) {
     $withEngine = $true
     Copy-Item "$project\testing\work\winget-entry\$version" "$given\winget-entry" -Recurse
-    Copy-Item "$project\config\winget.json" $given
 }
 if ($withEngine) {
     $network, $shared = 'Enable', (Get-SharedFolder "$project\testing\work\winget" 'C:\Winget' 'true')

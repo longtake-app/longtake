@@ -83,6 +83,11 @@
   FunctionEnd
 !macroend
 
+; Without it winget and others that take programs out by themselves would wait for our window.
+!macro NSIS_HOOK_POSTINSTALL
+  WriteRegStr SHCTX "${UNINSTKEY}" "QuietUninstallString" '"$INSTDIR\uninstall.exe" /S'
+!macroend
+
 ; What src/shell/default_player.rs writes goes with the program, but stays while it is updated.
 !macro NSIS_HOOK_POSTUNINSTALL
   ${If} $UpdateMode <> 1
