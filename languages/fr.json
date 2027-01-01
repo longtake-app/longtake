@@ -40,6 +40,7 @@
   "control.picture": "Vidéo",
   "control.queue": "File d’attente",
   "control.cast": "Caster sur un téléviseur",
+  "control.castShort": "TV",
   "control.extensions": "Extensions",
   "control.settings": "Paramètres",
   "control.fullscreen": "Plein écran",

@@ -40,6 +40,7 @@
   "control.picture": "Video",
   "control.queue": "Coda",
   "control.cast": "Trasmetti a una TV",
+  "control.castShort": "TV",
   "control.extensions": "Estensioni",
   "control.settings": "Impostazioni",
   "control.fullscreen": "Schermo intero",

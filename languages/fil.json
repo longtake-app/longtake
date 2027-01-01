@@ -40,6 +40,7 @@
   "control.picture": "Video",
   "control.queue": "Pila",
   "control.cast": "I-cast sa TV",
+  "control.castShort": "TV",
   "control.extensions": "Mga extension",
   "control.settings": "Mga setting",
   "control.fullscreen": "Full screen",

@@ -35,6 +35,8 @@ import { TracksPanel } from './TracksPanel'
 interface PanelEntry {
   icon: LucideIcon
   label: WordName
+  /** For the row of signs, where the label is too long. */
+  short?: WordName
   content: ComponentType
   needsFilm: boolean
   /** It has pages of its own, and each of them scrolls by itself. */
@@ -45,13 +47,20 @@ const entries: Record<PanelName, PanelEntry> = {
   tracks: {
     icon: MessageSquareText,
     label: 'control.tracks',
+    short: 'tracks.sound',
     content: TracksPanel,
     needsFilm: true,
     hasPages: true,
   },
   picture: { icon: MonitorPlay, label: 'control.picture', content: PicturePanel, needsFilm: true },
   queue: { icon: ListVideo, label: 'control.queue', content: QueuePanel, needsFilm: true },
-  cast: { icon: Cast, label: 'control.cast', content: CastPanel, needsFilm: true },
+  cast: {
+    icon: Cast,
+    label: 'control.cast',
+    short: 'control.castShort',
+    content: CastPanel,
+    needsFilm: true,
+  },
   extensions: {
     icon: Blocks,
     label: 'control.extensions',
@@ -97,7 +106,10 @@ function PanelContent({ panel }: { panel: OpenPanel }) {
   const hasFilm = engineStore.use((engine) => engine.isRunning)
   const own = names
     .filter((name) => hasFilm || !entries[name].needsFilm)
-    .map((name) => ({ name, icon: entries[name].icon, label: say(entries[name].label) }))
+    .map((name) => {
+      const { icon, label, short = label } = entries[name]
+      return { name, icon, label: say(label), short: say(short) }
+    })
   const entry = entries[panel as PanelName] as PanelEntry | undefined
   const title = extension ? chooseWords(extension.name, language) : entry && say(entry.label)
   return (

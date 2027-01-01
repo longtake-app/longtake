@@ -40,6 +40,7 @@
   "control.picture": "Video",
   "control.queue": "Warteschlange",
   "control.cast": "Auf Fernseher streamen",
+  "control.castShort": "TV",
   "control.extensions": "Erweiterungen",
   "control.settings": "Einstellungen",
   "control.fullscreen": "Vollbild",

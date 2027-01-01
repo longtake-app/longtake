@@ -40,6 +40,7 @@
   "control.picture": "Видео",
   "control.queue": "Очередь",
   "control.cast": "Транслировать на телевизор",
+  "control.castShort": "ТВ",
   "control.extensions": "Расширения",
   "control.settings": "Настройки",
   "control.fullscreen": "Во весь экран",

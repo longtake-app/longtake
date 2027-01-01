@@ -40,6 +40,7 @@
   "control.picture": "Video",
   "control.queue": "Jono",
   "control.cast": "Suoratoista televisioon",
+  "control.castShort": "TV",
   "control.extensions": "Laajennukset",
   "control.settings": "Asetukset",
   "control.fullscreen": "Koko näyttö",

@@ -2,7 +2,7 @@ import { Ellipsis, type LucideIcon } from 'lucide-react'
 import { createElement, useState } from 'react'
 
 import interfaceConfiguration from '../../config/interface.json'
-import { IconButton } from '../components/IconButton'
+import { describe } from '../components/describe'
 import { extensionIcon } from '../extensions/extensionIcons'
 import { extensionStore } from '../extensions/extensionStore'
 import { chooseWords, useWords } from '../language/words'
@@ -14,6 +14,8 @@ interface Tab {
   name: OpenPanel
   icon: LucideIcon
   label: string
+  /** What stands below the sign, where the whole name is too long for it. */
+  short?: string
 }
 
 interface PanelTabsProperties {
@@ -23,7 +25,7 @@ interface PanelTabsProperties {
 }
 
 /** The same as between the tabs in PanelTabs.module.css. */
-const TAB_GAP = 4
+const TAB_GAP = 0
 
 /** One row, whatever is installed. The panel that is open always has its place in it. */
 function placeTabs(added: Tab[], panel: OpenPanel, room: number): [Tab[], Tab[]] {
@@ -66,24 +68,14 @@ export function PanelTabs({ panel, own }: PanelTabsProperties) {
             tab === 'divider' ? (
               <span className={styles.divider} />
             ) : (
-              <IconButton
-                icon={tab.icon}
-                size="small"
-                side="below"
-                label={tab.label}
-                isOn={panel === tab.name}
-                onPress={() => choose(tab.name)}
-              />
+              <TabButton tab={tab} isOn={panel === tab.name} onPress={() => choose(tab.name)} />
             )
           }
         </FoldingRows>
         <Fold way="across" gap={TAB_GAP}>
           {rest.length > 0 && (
-            <IconButton
-              icon={Ellipsis}
-              size="small"
-              side="below"
-              label={say('panel.more')}
+            <TabButton
+              tab={{ icon: Ellipsis, label: say('panel.more') }}
               isOn={isOpen}
               onPress={() => setIsOpen(!isOpen)}
             />
@@ -103,5 +95,28 @@ export function PanelTabs({ panel, own }: PanelTabsProperties) {
         )}
       </Fold>
     </nav>
+  )
+}
+
+interface TabButtonProperties {
+  tab: Omit<Tab, 'name'>
+  isOn: boolean
+  onPress: () => void
+}
+
+/** A sign with its name below it, so that nobody has to guess or to point at it first. */
+function TabButton({ tab: { icon, label, short = label }, isOn, onPress }: TabButtonProperties) {
+  return (
+    <button
+      type="button"
+      className={styles.tab}
+      aria-label={label}
+      aria-pressed={isOn}
+      onClick={onPress}
+      {...describe({ text: label, side: 'below' })}
+    >
+      {createElement(icon, { size: 17, strokeWidth: 2 })}
+      <span>{short}</span>
+    </button>
   )
 }

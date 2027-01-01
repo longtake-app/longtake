@@ -40,6 +40,7 @@
   "control.picture": "视频",
   "control.queue": "播放队列",
   "control.cast": "投屏到电视",
+  "control.castShort": "电视",
   "control.extensions": "扩展",
   "control.settings": "设置",
   "control.fullscreen": "全屏",

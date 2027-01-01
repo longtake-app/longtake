@@ -8,13 +8,46 @@
 .tabs {
   display: flex;
   align-items: center;
-  gap: 4px;
+}
+
+.tab {
+  display: flex;
+  width: 44px;
+  height: 50px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--ink-soft);
+  gap: 5px;
+  transition:
+    background-color var(--quick) linear,
+    color var(--quick) linear;
+}
+
+.tab span {
+  overflow: hidden;
+  max-width: 43px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  background: var(--surface-low);
+  color: var(--ink);
+}
+
+.tab[aria-pressed='true'] {
+  background: color-mix(in oklch, var(--accent) 22%, transparent);
+  color: var(--accent-text);
 }
 
 .divider {
   width: 1px;
   height: 18px;
-  margin: 0 5px;
+  margin: 0 1px;
   background: var(--line);
 }
 

@@ -9,6 +9,8 @@ import { closePanel, openPanel } from '../src/window/viewStore'
 import { pretend } from './support/pretend'
 
 const NUMBERS = Array.from({ length: 12 }, (_nothing, number) => number + 1)
+/** Besides the two that need no film and the button for the rest. */
+const SHOWN = interfaceConfiguration.panelTabs - 3
 const tabs = () => within(screen.getByRole('navigation')).getAllByRole('button')
 const tab = (name: string) => within(screen.getByRole('navigation')).getByRole('button', { name })
 
@@ -36,7 +38,7 @@ afterEach(() => {
 it('stand in one row, and the rest waits behind one button', async () => {
   expect(tabs()).toHaveLength(interfaceConfiguration.panelTabs)
   fireEvent.click(tab('More'))
-  expect(tabs()).toHaveLength(interfaceConfiguration.panelTabs + NUMBERS.length - 6)
+  expect(tabs()).toHaveLength(interfaceConfiguration.panelTabs + NUMBERS.length - SHOWN)
   fireEvent.click(tab('Panel 12'))
   await waitFor(() => expect(tabs()).toHaveLength(interfaceConfiguration.panelTabs))
   // The one that is open has a place in the row.

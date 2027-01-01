@@ -40,6 +40,7 @@
   "control.picture": "映像",
   "control.queue": "キュー",
   "control.cast": "テレビにキャスト",
+  "control.castShort": "テレビ",
   "control.extensions": "拡張機能",
   "control.settings": "設定",
   "control.fullscreen": "全画面表示",

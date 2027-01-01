@@ -40,6 +40,7 @@
   "control.picture": "비디오",
   "control.queue": "대기열",
   "control.cast": "TV로 전송",
+  "control.castShort": "TV",
   "control.extensions": "확장 프로그램",
   "control.settings": "설정",
   "control.fullscreen": "전체 화면",
