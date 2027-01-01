@@ -65,7 +65,19 @@ async function prepare({ name, source, coverAt }) {
   console.log(`${name} is ready`)
 }
 
+/** What fills the frame of the demonstration until the visitor has scrolled to it: twice as wide as
+    high, as the frame is. */
+async function makeWaiting({ film: name, second, width, quality }) {
+  const file = join(READY, 'waiting.webp')
+  if (existsSync(file)) return
+  const { source } = film.films.find((each) => each.name === name)
+  const original = await fetchOnce(source, `${name}${extname(source)}`)
+  const size = ['-vf', `crop=ih*2:ih,scale=${width}:-2`, '-quality', String(quality)]
+  await convert(['-ss', String(second), '-i', original, ...size, '-frames:v', '1', file])
+}
+
 mkdirSync(ORIGINALS, { recursive: true })
 // One after the other: the archive refuses those who ask for much at once.
 for (const each of film.films) await prepare(each)
+await makeWaiting(film.waiting)
 console.log(`the films are in ${READY}`)

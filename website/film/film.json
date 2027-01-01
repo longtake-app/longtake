@@ -6,6 +6,7 @@
   "stillEverySeconds": 2,
   "stillWidth": 320,
   "coverWidth": 640,
+  "waiting": { "film": "spring", "second": 72, "width": 1920, "quality": 82 },
   "films": [
     {
       "name": "spring",

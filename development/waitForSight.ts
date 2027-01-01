@@ -3,7 +3,8 @@ const MIDDLE = '-20% 0px -44% 0px'
 
 /**
  * `?waits`, for the page inside of the website: nothing is drawn before it was scrolled into the
- * middle, so that the visitor sees it open. Everything is loaded by then.
+ * middle, so that the visitor sees it open. Everything is loaded by then. The frame is told, for
+ * the website shows a picture over it until then.
  */
 export function waitForSight(): Promise<void> {
   const isWanted = new URLSearchParams(window.location.search).has('waits')
@@ -17,6 +18,7 @@ export function waitForSight(): Promise<void> {
         if (!news.some((each) => each.isIntersecting)) return
         observer.disconnect()
         middle.remove()
+        window.frameElement?.setAttribute('data-open', '')
         resolve()
       },
       { rootMargin: MIDDLE },
