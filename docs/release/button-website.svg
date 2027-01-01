@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="44" viewBox="0 0 128 44" role="img"
+  aria-label="Website">
+  <rect x="1" y="1" width="126" height="42" rx="12" fill="#1b1a22" stroke="#3a3846" />
+  <g transform="translate(17 12) scale(0.84)" fill="none" stroke="#f5f2ec" stroke-width="2.2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />
+  </g>
+  <text x="47" y="27.5" fill="#f5f2ec" font-size="15.5" font-weight="600"
+    font-family="'Segoe UI', system-ui, -apple-system, Roboto, sans-serif">Website</text>
+</svg>

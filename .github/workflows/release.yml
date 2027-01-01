@@ -110,9 +110,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          node development/releaseNotes.mjs "${GITHUB_REF_NAME#v}" "$RUNNER_TEMP/notes.md"
           cd "$INSTALLERS"
           kind=$([[ "$GITHUB_REF_NAME" == *-* ]] && echo --prerelease || echo --latest)
-          gh release create "$GITHUB_REF_NAME" ./*-setup.exe update.json --generate-notes "$kind"
+          gh release create "$GITHUB_REF_NAME" ./*-setup.exe update.json \
+            --notes-file "$RUNNER_TEMP/notes.md" --generate-notes "$kind"
           # Those on the beta channel get every version, so that they are never left on an old one.
           gh release view beta-channel >/dev/null 2>&1 ||
             gh release create beta-channel --prerelease --title "Beta channel" --notes "Read by Longtake."

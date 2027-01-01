@@ -31,7 +31,7 @@ jobs:
       - name: Scan the installer
         run: |
           gh release download "$TAG" --dir "$RUNNER_TEMP/release" --pattern '*-setup.exe'
-          gh release view "$TAG" --json body --jq .body | sed '/^## Checks$/,$d' > "$RUNNER_TEMP/notes.md"
+          gh release view "$TAG" --json body --jq .body | sed '/^<!-- checks -->$/,$d; /^## Checks$/,$d' > "$RUNNER_TEMP/notes.md"
           node development/scanRelease.mjs "$RUNNER_TEMP/release" "$RUNNER_TEMP/notes.md"
           gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
           cat "$RUNNER_TEMP/notes.md" >> "$GITHUB_STEP_SUMMARY"

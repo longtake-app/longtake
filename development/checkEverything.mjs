@@ -6,6 +6,8 @@ import { spawn } from 'node:child_process'
 import { realpathSync } from 'node:fs'
 import { join } from 'node:path'
 
+import { writeSummary } from './checkSummary.mjs'
+
 // The tests find no runner where the drive is written small, as some terminals do: f: for F:.
 const PROJECT = realpathSync.native(join(import.meta.dirname, '..'))
 const PROGRAM = join(PROJECT, 'src-tauri')
@@ -40,7 +42,7 @@ function check([command, folder = PROJECT]) {
       const seconds = ((Date.now() - started) / 1000).toFixed(1)
       console.log(`${code === 0 ? 'passed' : 'FAILED'}  ${command.slice(0, 60)}  (${seconds} s)`)
       if (code !== 0) console.log(said)
-      resolve(code === 0)
+      resolve({ command, seconds, said, isPassed: code === 0 })
     })
   })
 }
@@ -52,5 +54,6 @@ async function inOrder(row) {
 }
 
 const results = (await Promise.all(rows.map(inOrder))).flat()
-if (results.includes(false)) process.exitCode = 1
+writeSummary(wanted, results)
+if (results.some(({ isPassed }) => !isPassed)) process.exitCode = 1
 else console.log('everything passed')

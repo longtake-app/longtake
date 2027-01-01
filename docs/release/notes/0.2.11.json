@@ -1,0 +1,10 @@
+{
+  "new": [
+    "On the first start, Longtake asks for your preferred audio and subtitle languages and how you want to hear about updates. You can skip it, and change everything later in the settings.",
+    "**Settings**, **Advanced** can restore the default settings. Your watch history, extensions, interface language and the location of mpv are kept."
+  ],
+  "changed": [
+    "The names in the side menu are shown in full in every language. Where one row is too short, the buttons use two."
+  ],
+  "fixed": ["Longtake now uses the folder named in `MPV_HOME`, as mpv does."]
+}

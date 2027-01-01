@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="44" viewBox="0 0 168 44" role="img"
+  aria-label="How to install">
+  <rect x="1" y="1" width="166" height="42" rx="12" fill="#1b1a22" stroke="#3a3846" />
+  <g transform="translate(17 12) scale(0.84)" fill="none" stroke="#f5f2ec" stroke-width="2.2"
+    stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+  </g>
+  <text x="47" y="27.5" fill="#f5f2ec" font-size="15.5" font-weight="600"
+    font-family="'Segoe UI', system-ui, -apple-system, Roboto, sans-serif">How to install</text>
+</svg>

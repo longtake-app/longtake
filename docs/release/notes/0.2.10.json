@@ -1,0 +1,14 @@
+{
+  "new": [
+    "The settings can be searched. Press a result to go straight to that setting.",
+    "Choose the audio and subtitle languages you prefer once, with a second choice for videos that don't have the first. Longtake then picks the matching tracks in every video.",
+    "The buttons of the side menu show their names below the icons."
+  ],
+  "changed": [
+    "Subtitle settings are previewed on the video itself, so the sample no longer covers the real subtitles.",
+    "Settings that few people need are on a page of their own, **Advanced**. Video details and secondary subtitles are folded until you open them."
+  ],
+  "fixed": [
+    "The install button in the extension store no longer changes size and wording while it works."
+  ]
+}

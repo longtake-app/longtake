@@ -8,6 +8,8 @@ import { appendFileSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { setTimeout as rest } from 'node:timers/promises'
 
+import { heading, sign } from './releaseNotes.mjs'
+
 const SERVICE = 'https://www.virustotal.com/api/v3'
 const PAGE = 'https://www.virustotal.com/gui/file'
 /** A free key may ask four times a minute. */
@@ -49,13 +51,18 @@ const { attributes } = await ask(`/files/${checksum}`)
 const verdicts = Object.entries(attributes.last_analysis_results)
 const asked = verdicts.filter(([, { category }]) => ANSWERS.includes(category))
 const alarms = verdicts.filter(([, { category }]) => ALARMS.includes(category))
-const named = alarms.map(([engine, verdict]) => `${engine} (${verdict.result})`).join(', ')
-const objections = named && `: ${named}`
+const named = alarms.map(([engine, verdict]) => `${engine} (\`${verdict.result}\`)`).join(', ')
+const quiet = `${asked.length - alarms.length} of ${asked.length} engines found nothing`
+const found = named ? `${quiet}<br>Flagged by ${named}` : quiet
 const text = `
-## Checks
+<!-- checks -->
+${heading('checks', 'Checks')}
 
-- SHA-256 of the installer: \`${checksum}\`
-- [VirusTotal](${PAGE}/${checksum}): ${alarms.length} of ${asked.length} engines object${objections}
+| | Check | Result |
+|---|---|---|
+| ${sign('passed')} | Update signature | Valid, proven before the release |
+| ${sign(named ? 'found' : 'passed')} | [VirusTotal](${PAGE}/${checksum}) | ${found} |
+| ${sign('fingerprint')} | SHA-256 of the installer | \`${checksum}\` |
 `
 appendFileSync(result, text)
 console.log(text)

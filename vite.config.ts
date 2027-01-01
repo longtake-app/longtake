@@ -57,5 +57,9 @@ export default defineConfig(({ mode }) => ({
     // GitHub compiles the Rust part beside the tests, and one of a second took more than five there.
     testTimeout: 20000,
     setupFiles: ['tests/support/browser.ts'],
+    // `development/checkSummary.mjs` writes one table of all checks instead.
+    reporters: process.env.GITHUB_ACTIONS
+      ? ['default', ['github-actions', { jobSummary: { enabled: false } }]]
+      : ['default'],
   },
 }))
