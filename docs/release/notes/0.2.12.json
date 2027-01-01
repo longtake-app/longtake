@@ -1,0 +1,6 @@
+{
+  "changed": ["The side menu shows up to eight buttons before the rest moves to **More**."],
+  "fixed": [
+    "In full screen, the video now reaches every edge. Before, Windows drew a thin line around it, and the desktop showed at the corners."
+  ]
+}
