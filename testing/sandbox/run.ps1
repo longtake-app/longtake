@@ -3,8 +3,10 @@
 # `-only mended` runs the trials with that word in their name. `-withEngine` tries mpv instead: it
 # needs the network and, in `testing/work/winget`, the newest release of microsoft/winget-cli with its
 # dependencies unpacked into `dependencies`. `-withUpdate` lets the older version renew itself from
-# the public releases, so the newest of them has to be the version of this project.
+# the public releases, so the newest of them has to be the version of this project. `-withEdges` looks
+# at the edges of the whole screen, with the program of `cargo build --features tauri/custom-protocol`.
 param([string]$before = '0.2.3', [string]$only = '', [switch]$withEngine, [switch]$withUpdate,
+    [switch]$withEdges,
     [int]$longestSeconds = 420)
 $project = Split-Path (Split-Path $PSScriptRoot)
 $version = (Get-Content "$project\package.json" -Raw | ConvertFrom-Json).version
@@ -32,6 +34,7 @@ if ($withUpdate) {
     $network = 'Enable'
     Copy-Item "$project\languages\en.json" "$given\program.json"
 }
+if ($withEdges) { Copy-Item "$project\src-tauri\target\debug\longtake.exe" $given }
 if ($withEngine) {
     $network, $shared = 'Enable', (Get-SharedFolder "$project\testing\work\winget" 'C:\Winget' 'true')
 }

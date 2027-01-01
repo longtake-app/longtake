@@ -19,6 +19,7 @@ import { join } from 'node:path'
 import { env } from 'node:process'
 import { setTimeout as rest } from 'node:timers/promises'
 
+import { edgeTrials } from './edgeTrials.mjs'
 import { bringWinget, engineTrials, switchOffAppControl } from './engineTrials.mjs'
 import { openPort, openWindow } from './ownWindow.mjs'
 import { updateTrials } from './updateTrials.mjs'
@@ -219,6 +220,10 @@ if (existsSync(join(given, 'program.json'))) {
     trials,
     updateTrials({ given, version, before, place: PLACE, installed, quietly, picture }),
   )
+}
+if (existsSync(join(given, 'longtake.exe'))) {
+  for (const name of Object.keys(trials)) delete trials[name]
+  Object.assign(trials, edgeTrials({ given, before, place: PLACE, quietly, tell }))
 }
 const wanted = Object.entries(trials).filter(([name]) => !only || name.includes(only))
 openPort()
