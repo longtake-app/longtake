@@ -1,3 +1,4 @@
+import presetConfiguration from '../config/picture-presets.json'
 import shippedSettings from '../config/settings.json'
 import { version } from '../package.json'
 import bookmarks from '../extensions/bookmarks/extension.json'
@@ -23,6 +24,7 @@ const EXTENSIONS = import.meta.env.DEV ? '/extensions' : './extensions'
 const STEADY_SECONDS = 86400
 const PROGRAM_UPDATE = { installed: version, newest: '1.0.0', isNewer: true }
 const nothing = async () => undefined
+const presetFiles = presetConfiguration.presets.flatMap(({ files }) => files)
 
 const sampleHistory: HistoryEntry[] = sampleFilm.history.map(({ film: identifier, share }) => {
   const { title, file, duration } = sampleFilms.find((film) => film.identifier === identifier)!
@@ -126,7 +128,10 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
     ...pretendedCast(engine),
     default_player_read: () => [{ ending: 'mkv', isOurs: wishes.has('default') }],
     fonts_list: () => sampleFilm.fonts,
-    personal_shaders: ({ sets }) => sets,
+    personal_shaders: ({ sets }) =>
+      (sets as string[][]).map((files) =>
+        files.every((file) => presetFiles.includes(file)) ? files : null,
+      ),
   }
 
   function pictureAddress(path: string): string {

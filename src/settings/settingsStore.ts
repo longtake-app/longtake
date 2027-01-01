@@ -1,5 +1,6 @@
 import shipped from '../../config/settings.json'
 import { shell } from '../bridge/shell'
+import type { EffectRule } from '../effects/effectRules'
 import type { SubtitleStyle } from '../subtitles/subtitleStyle'
 import { createStore } from '../state/createStore'
 
@@ -32,6 +33,10 @@ export interface Settings {
   updatesCheckedAt: number
   /** What was changed of the look of subtitles. The rest is as mpv.conf says. */
   subtitleStyle: Partial<SubtitleStyle>
+  /** The preset that comes by itself, or nothing: then mpv.conf and the person decide. */
+  animePreset: string | null
+  /** By the identifier of an effect. One without a rule works for every film. */
+  effectRules: Record<string, EffectRule>
   extensions: Record<string, { isEnabled?: boolean; updatesItself?: boolean }>
 }
 

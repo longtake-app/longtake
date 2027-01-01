@@ -179,3 +179,14 @@
   font-size: var(--text-small);
   text-align: center;
 }
+
+/* The effect is there already, in the folder of mpv. */
+.personal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 12px;
+  color: var(--warning);
+  font-size: var(--text-small);
+  gap: 8px;
+}

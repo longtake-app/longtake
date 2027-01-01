@@ -12,6 +12,7 @@ use super::sources::origin::{self, Origin};
 use crate::settings::Settings;
 
 const SETTING: &str = "extensions";
+const RULES: &str = "effectRules";
 const ENABLED: &str = "isEnabled";
 const UPDATES_ITSELF: &str = "updatesItself";
 
@@ -107,6 +108,17 @@ fn choose(settings: &Settings, identifier: &str, name: &str, is_on: bool) -> Res
     settings.change(Map::from_iter([(SETTING.to_string(), Value::Object(choices))])).map(drop)
 }
 
+/// Effects with a rule of their own wait until the film is known: the page switches them on.
+pub fn without_ruled(extensions: Vec<Extension>, settings: &Settings) -> Vec<Extension> {
+    let whole = settings.whole();
+    let rules = whole.get(RULES).and_then(Value::as_object);
+    let is_ruled = |each: &Extension| {
+        let is_effect = each.manifest.kind == Kind::Effect;
+        is_effect && rules.is_some_and(|rules| rules.contains_key(&each.manifest.identifier))
+    };
+    extensions.into_iter().filter(|each| !is_ruled(each)).collect()
+}
+
 /// The files mpv is to load for everything of this kind that is on.
 pub fn engine_files(extensions: &[Extension], kind: Kind) -> Vec<String> {
     let chosen = extensions.iter().filter(|each| each.is_enabled && each.manifest.kind == kind);
@@ -186,6 +198,9 @@ mod tests {
         let extensions = list(&places, &settings);
         assert_eq!(engine_files(&extensions, Kind::Effect).len(), 1);
         assert!(engine_files(&extensions, Kind::Script).is_empty());
+        let rule = json!({ "effectRules": { "example.clock": { "skipsHdr": true } } });
+        settings.change(rule.as_object().unwrap().clone()).unwrap();
+        assert!(engine_files(&without_ruled(extensions, &settings), Kind::Effect).is_empty());
     }
 
     #[test]

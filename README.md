@@ -37,6 +37,8 @@ Windows blocks it.
 - Media keys and the Windows media controls
 - Web addresses. Video sites need yt-dlp
 - [Extensions](docs/EXTENSIONS.md) from the store, from GitHub or from a folder
+- Effects for some videos only: by folder, by resolution, and not for HDR
+- Tilt the mouse wheel, or swipe sideways on a touchpad, to move through the video
 - Optional automatic updates, stable or beta
 - 12 themes, and a solid, transparent or frosted side menu
 - 38 languages. 36 of them are machine translated and

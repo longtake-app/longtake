@@ -105,7 +105,8 @@ fn setup(app: &AppHandle) -> Result<Setup, String> {
     let (places, settings) = (app.state::<ProgramPlaces>(), app.state::<Settings>());
     let program = places.engine(&settings).ok_or("mpv was not found")?;
     let personal = places.personal_configuration(&settings);
-    let extensions = registry::list(&places.extensions(&settings), &settings);
+    let listed = registry::list(&places.extensions(&settings), &settings);
+    let extensions = registry::without_ruled(listed, &settings);
     let mut options = options(&settings);
     if !settings.is_on("usesPersonalConfiguration") {
         options.push(format!("--config-dir={}", places.own_engine_configuration().display()));

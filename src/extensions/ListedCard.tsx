@@ -12,6 +12,7 @@ import { extensionStore } from './extensionStore'
 import { ExtensionTile } from './ExtensionTile'
 import { PictureStrip } from './PictureStrip'
 import { PermissionList } from './PermissionList'
+import { PersonalNote } from './PersonalNote'
 
 /** One of the list: who made it, what it does and may do, and whether it is there already. */
 export function ListedCard({ entry: { manifest, licence, pictures } }: { entry: CatalogueEntry }) {
@@ -43,6 +44,7 @@ export function ListedCard({ entry: { manifest, licence, pictures } }: { entry: 
       </div>
       <PictureStrip pictures={pictures} />
       <p>{chooseWords(manifest.description, language)}</p>
+      <PersonalNote manifest={manifest} />
       <div className={styles.foot}>
         <PermissionList manifest={manifest} />
         <AnimatePresence mode="popLayout" initial={false}>

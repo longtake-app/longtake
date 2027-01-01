@@ -3,6 +3,7 @@ import { createElement, useState } from 'react'
 
 import { Button } from '../components/Button'
 import { Switch } from '../components/Switch'
+import { RuleFields } from '../effects/RuleFields'
 import { engineStore } from '../engine/engineStore'
 import { tell } from '../feedback/feedbackStore'
 import { shownKeys } from '../keyboard/keyNames'
@@ -75,6 +76,7 @@ export function ExtensionCard({ extension }: { extension: Extension }) {
       <CommandList extension={extension} />
       <div className={styles.fold} inert={!isOpen}>
         <div className={styles.actions}>
+          {kind === 'effect' && !isHarmful && <RuleFields name={identifier} />}
           {extension.origin && !isHarmful && <UpdateChoice extension={extension} />}
           <Fold way="across" gap={BUTTON_GAP}>
             {kind === 'panel' && isEnabled && (

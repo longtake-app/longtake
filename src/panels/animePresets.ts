@@ -11,6 +11,9 @@ export interface AnimePreset {
   files: string[]
 }
 
+/** The name of its rule in the settings, beside those of the effects that are extensions. */
+export const ANIME = 'anime'
+
 const namesOf = (files: string[]) => files.map((file) => fileName(file).toLowerCase())
 const known = new Set(presetConfiguration.presets.flatMap(({ files }) => namesOf(files)))
 const isOfPreset = (file: string) => known.has(fileName(file).toLowerCase())

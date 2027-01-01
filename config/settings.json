@@ -24,5 +24,7 @@
   "updateChannel": "stable",
   "updatesCheckedAt": 0,
   "subtitleStyle": {},
+  "animePreset": null,
+  "effectRules": {},
   "extensions": {}
 }

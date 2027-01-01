@@ -49,6 +49,7 @@
   "noticeMilliseconds": 5200,
   "nextEpisodeSeconds": 25,
   "dragDistance": 6,
+  "effectRules": { "highestLines": [1080, 1440], "settleMilliseconds": 300 },
   "previewPauseMilliseconds": 60,
   "volumeSaveMilliseconds": 600,
   "aspects": ["-1", "16:9", "4:3", "2.35:1", "1:1"],

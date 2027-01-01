@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 
 import { CastScene } from '../cast/CastScene'
 import { ControlDock } from '../controls/ControlDock'
+import { useEffectRules } from '../effects/useEffectRules'
 import { engineStore } from '../engine/engineStore'
 import { learnPersonalKeys } from '../keyboard/personalKeys'
 import { changeSettings, settingsStore } from '../settings/settingsStore'
@@ -30,6 +31,7 @@ export function Player() {
   useEffect(() => void beginStyle(), [])
   useMediaControls()
   usePanelRoom()
+  useEffectRules()
   useSubtitleLift(lower, areShown)
   useSecondPlace(areShown)
 

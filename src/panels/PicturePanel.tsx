@@ -6,11 +6,21 @@ import { Button } from '../components/Button'
 import { Choice } from '../components/Choice'
 import { Slider } from '../components/Slider'
 import { Switch } from '../components/Switch'
+import { changeRule } from '../effects/effectRules'
+import { RuleFields } from '../effects/RuleFields'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
 import { useWords, type WordName } from '../language/words'
 import { Fold } from '../movement/Fold'
-import { animeStore, chooseAnimePreset, currentPreset, findAnimePresets } from './animePresets'
+import { changeSettings, settingsStore } from '../settings/settingsStore'
+import {
+  ANIME,
+  animeStore,
+  chooseAnimePreset,
+  currentPreset,
+  findAnimePresets,
+  type AnimePreset,
+} from './animePresets'
 import { PanelRow, PanelSection } from './PanelSection'
 import { PictureFacts, SoundFacts } from './PictureFacts'
 
@@ -33,7 +43,15 @@ function AnimeSection() {
   const { say } = useWords()
   const presets = animeStore.use((store) => store.presets)
   const shaders = engineStore.use((engine) => engine.shaders)
+  const animePreset = settingsStore.use((settings) => settings.animePreset)
+  const current = currentPreset(presets, shaders)
+  const usual = current ?? presets[0]?.identifier ?? null
   useEffect(() => void findAnimePresets(), [])
+  function choose(value: string) {
+    void chooseAnimePreset(presets.find(({ identifier }) => identifier === value) ?? null)
+    // What comes by itself is the one that was chosen last. Off is meant for this film only.
+    if (animePreset !== null && value !== OFF) void changeSettings({ animePreset: value })
+  }
   const options = [OFF, ...presets.map((preset) => preset.identifier)].map((value) => ({
     value,
     text: say(`picture.anime.${value}` as WordName),
@@ -45,15 +63,29 @@ function AnimeSection() {
           <Choice
             label={say('picture.anime')}
             options={options}
-            chosen={currentPreset(presets, shaders) ?? OFF}
-            onChoose={(value) =>
-              void chooseAnimePreset(presets.find((preset) => preset.identifier === value) ?? null)
-            }
+            chosen={current ?? OFF}
+            onChoose={choose}
           />
+          <PanelRow label={say('rules.automatic')} hint={say('rules.automaticHint')}>
+            <Switch
+              label={say('rules.automatic')}
+              isOn={animePreset !== null}
+              onChange={(isOn) => void setAutomatic(isOn ? usual : null)}
+            />
+          </PanelRow>
+          <Fold>{animePreset !== null && <RuleFields name={ANIME} />}</Fold>
         </PanelSection>
       )}
     </Fold>
   )
+}
+
+/** A film that is large already or HDR has nothing to gain: those limits stand from the start. */
+async function setAutomatic(animePreset: AnimePreset['identifier'] | null): Promise<void> {
+  const isFirst = settingsStore.read().effectRules[ANIME] === undefined
+  const highestLines = interfaceConfiguration.effectRules.highestLines.at(-1)!
+  if (animePreset && isFirst) await changeRule(ANIME, { highestLines, skipsHdr: true })
+  await changeSettings({ animePreset })
 }
 
 function ShapeSection() {
