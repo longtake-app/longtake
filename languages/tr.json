@@ -337,6 +337,7 @@
   "settings.change": "Değiştir",
   "settings.version": "Longtake {version}",
   "settings.licences": "Açık kaynak lisansları",
+  "settings.report": "Sorun bildir",
   "settings.support": "Longtake'i destekle",
   "default.title": "Varsayılan oynatıcı",
   "default.hint": "Varsayılan uygulamalar Windows Ayarları'ndan belirlenir. Longtake sayfasını açın, ardından .mkv ve .mp4 gibi her dosya türünü seçin.",

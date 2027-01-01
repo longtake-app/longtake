@@ -337,6 +337,7 @@
   "settings.change": "Skift",
   "settings.version": "Longtake {version}",
   "settings.licences": "Open source-licenser",
+  "settings.report": "Rapportér et problem",
   "settings.support": "Støt Longtake",
   "default.title": "Standardafspiller",
   "default.hint": "Standardapps angives i Windows-indstillingerne. Åbn siden for Longtake, og vælg derefter hver filtype, f.eks. .mkv og .mp4.",

@@ -337,6 +337,7 @@
   "settings.change": "Промяна",
   "settings.version": "Longtake {version}",
   "settings.licences": "Лицензи за отворен код",
+  "settings.report": "Съобщаване за проблем",
   "settings.support": "Подкрепете Longtake",
   "default.title": "Плейър по подразбиране",
   "default.hint": "Приложенията по подразбиране се задават в настройките на Windows. Отворете страницата за Longtake и изберете всеки тип файл, например .mkv и .mp4.",

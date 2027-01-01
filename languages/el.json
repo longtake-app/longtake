@@ -337,6 +337,7 @@
   "settings.change": "Αλλαγή",
   "settings.version": "Longtake {version}",
   "settings.licences": "Άδειες ανοικτού κώδικα",
+  "settings.report": "Αναφορά προβλήματος",
   "settings.support": "Υποστηρίξτε το Longtake",
   "default.title": "Προεπιλεγμένη εφαρμογή αναπαραγωγής",
   "default.hint": "Οι προεπιλεγμένες εφαρμογές ορίζονται στις Ρυθμίσεις των Windows. Ανοίξτε τη σελίδα του Longtake και επιλέξτε κάθε τύπο αρχείου, όπως .mkv και .mp4.",

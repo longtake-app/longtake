@@ -8,6 +8,7 @@ import { DefaultPlayer } from './DefaultPlayer'
 import { LanguageChoice } from './LanguageChoice'
 import { Licences } from './Licences'
 import { programStore } from './programStore'
+import { ReportButton } from './ReportButton'
 import { SupportButton } from './SupportButton'
 import { UpdateSection } from './UpdateSection'
 
@@ -26,6 +27,7 @@ export function SystemSection() {
         <Button icon={Keyboard} onPress={() => viewStore.change({ showsShortcuts: true })}>
           {say('shortcuts.title')}
         </Button>
+        <ReportButton />
         <SupportButton />
         <Licences />
       </PanelSection>

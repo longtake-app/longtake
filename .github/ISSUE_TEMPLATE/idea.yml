@@ -1,0 +1,16 @@
+name: Suggest an idea
+description: Something that Longtake could do, or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: wish
+    attributes:
+      label: What would you like to do?
+      description: Describe what you want to achieve. English and Thai are both fine.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now?
+      description: For example with a script, a setting in mpv.conf, or not at all.

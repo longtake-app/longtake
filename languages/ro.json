@@ -337,6 +337,7 @@
   "settings.change": "Modificare",
   "settings.version": "Longtake {version}",
   "settings.licences": "Licențe open source",
+  "settings.report": "Raportați o problemă",
   "settings.support": "Susțineți Longtake",
   "default.title": "Player implicit",
   "default.hint": "Aplicațiile implicite se stabilesc în Setările Windows. Deschideți pagina pentru Longtake, apoi selectați fiecare tip de fișier, cum ar fi .mkv și .mp4.",

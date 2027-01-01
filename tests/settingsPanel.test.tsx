@@ -13,6 +13,7 @@ import { SidePanel } from '../src/panels/SidePanel'
 import { readProgramFacts } from '../src/settings/programStore'
 import { changeSettings, settingsStore } from '../src/settings/settingsStore'
 import { closePanel, openPanel, viewStore } from '../src/window/viewStore'
+import { versionsOf } from '../website/script/parts/report.mjs'
 import { pretend } from './support/pretend'
 
 let engine: PretendedEngine
@@ -92,6 +93,24 @@ describe('the languages somebody wants', () => {
     await waitFor(() => expect(sound()?.lang).toBe('tha'))
     await screen.findByRole('button', { name: 'Fallback: No preference' })
   })
+})
+
+it('begins a report with the versions, in an address that the program opens', async () => {
+  const asked = vi.spyOn(shell(), 'invoke')
+  const browser = vi.spyOn(window, 'open').mockReturnValue(null)
+  page('System')
+  fireEvent.click(await screen.findByRole('button', { name: 'Report a problem' }))
+  const opened = () => asked.mock.calls.find(([command]) => command === 'website_open')
+  await waitFor(() => expect(opened()).toBeDefined())
+  const { address } = opened()![1] as { address: string }
+  // `is_known` in src-tauri/src/extensions/sources/web.rs lets nothing else through.
+  expect(address).toMatch(/^https:[-\w.~/:+%#]+$/)
+  const [start, versions = ''] = address.split('#')
+  expect(start).toBe(interfaceConfiguration.reportPages.en)
+  expect(versionsOf(`#${versions}`)).toMatch(/^Longtake [\d.]+, mpv [\d.]+, Windows [\d.]+$/)
+  expect(versionsOf('#<b>/1/2')).toBeNull()
+  asked.mockRestore()
+  browser.mockRestore()
 })
 
 it('leads to the page where somebody can support the project', async () => {

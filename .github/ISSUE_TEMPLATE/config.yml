@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report by email
+    url: https://longtakeplayer.com/report/
+    about: No account needed. Only the developer reads it.
+  - name: Problems of mpv itself
+    url: https://mpv.io/bug-reports/
+    about: If the video is just as wrong in mpv without Longtake.

@@ -337,6 +337,7 @@
   "settings.change": "Wijzigen",
   "settings.version": "Longtake {version}",
   "settings.licences": "Opensourcelicenties",
+  "settings.report": "Een probleem melden",
   "settings.support": "Longtake steunen",
   "default.title": "Standaardspeler",
   "default.hint": "Standaard-apps stelt u in via Windows Instellingen. Open de pagina voor Longtake en selecteer vervolgens elk bestandstype, zoals .mkv en .mp4.",

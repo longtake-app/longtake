@@ -337,6 +337,7 @@
   "settings.change": "שינוי",
   "settings.version": "Longtake {version}",
   "settings.licences": "רישיונות קוד פתוח",
+  "settings.report": "דיווח על בעיה",
   "settings.support": "תמיכה ב-Longtake",
   "default.title": "נגן ברירת המחדל",
   "default.hint": "אפליקציות ברירת מחדל נקבעות בהגדרות Windows. יש לפתוח את הדף של Longtake ולבחור כל סוג קובץ, כגון ‎.mkv ו-‎.mp4.",

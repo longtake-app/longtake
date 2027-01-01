@@ -1,0 +1,29 @@
+<main class="page">
+  <h1>{{report.title}}</h1>
+  <p class="lead">{{report.lead}}</p>
+  <h2>{{report.what}}</h2>
+  <ul class="plain">
+    <li>{{report.what1}}</li>
+    <li>{{report.what2}}</li>
+    <li>{{report.what3}}</li>
+  </ul>
+  <h2>{{report.versions}}</h2>
+  <p data-report="unknown">{{report.versionsUnknown}}</p>
+  <div data-report="known" hidden>
+    <p><strong data-report="versions"></strong></p>
+    <p>{{report.versionsKnown}}</p>
+  </div>
+  <h2>{{report.send}}</h2>
+  <ul class="plain">
+    <li>
+      <a class="button" data-report="github" href="{{reportAddress}}">{{report.github}}</a>
+      <p>{{report.githubText}}</p>
+    </li>
+    <li>
+      <a class="button quiet" data-report="mail" href="mailto:{{contact}}">{{report.mail}}</a>
+      <p>{{report.mailText}}</p>
+    </li>
+  </ul>
+  <h2>{{report.engine}}</h2>
+  <p>{{report.engineText}} <a href="https://mpv.io/bug-reports/">mpv.io/bug-reports</a></p>
+</main>

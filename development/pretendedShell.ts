@@ -112,6 +112,7 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
       isNewer: engineVersion !== NEWEST_ENGINE,
       canInstall: true,
     }),
+    report_versions: () => ({ program: version, engine: engineVersion, windows: '26100.1' }),
     engine_add: () => soon(() => void (hasEngine = true)),
     engine_update_install: () => soon(() => void (engineVersion = NEWEST_ENGINE)),
     program_update_look: () => soon(() => PROGRAM_UPDATE),

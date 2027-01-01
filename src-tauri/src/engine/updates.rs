@@ -45,6 +45,11 @@ async fn version_of(engine: &Path) -> Result<Version, String> {
     Version::read(&text).ok_or_else(|| "mpv does not say which version it is".to_string())
 }
 
+/// Nothing when mpv does not answer.
+pub async fn installed(engine: &Path) -> Option<String> {
+    version_of(engine).await.ok().map(|version| version.to_string())
+}
+
 /// The version that is there and the one that is needed, when it is too old for this window.
 pub async fn too_old(engine: &Path) -> Option<(String, String)> {
     let needed = Version::read(&shipped().updates.needed_version)?;

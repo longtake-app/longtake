@@ -4,6 +4,10 @@
     "step": 0.02
   },
   "farewellMilliseconds": 300,
+  "reportPages": {
+    "en": "https://longtakeplayer.com/report/",
+    "th": "https://longtakeplayer.com/th/report/"
+  },
   "supportPages": {
     "en": "https://longtakeplayer.com/support/",
     "th": "https://longtakeplayer.com/th/support/"

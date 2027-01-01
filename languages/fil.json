@@ -337,6 +337,7 @@
   "settings.change": "Baguhin",
   "settings.version": "Longtake {version}",
   "settings.licences": "Mga lisensyang open source",
+  "settings.report": "Mag-ulat ng problema",
   "settings.support": "Suportahan ang Longtake",
   "default.title": "Default na player",
   "default.hint": "Itinatakda ang mga default na app sa Mga Setting ng Windows. Buksan ang page para sa Longtake, pagkatapos ay piliin ang bawat uri ng file, tulad ng .mkv at .mp4.",

@@ -1,0 +1,47 @@
+name: Report a problem
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. English and Thai are both fine. Issues are public, so please
+        leave out anything private, such as your name in the path of a file.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: And what did you expect instead? A screenshot or a short recording helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be repeated?
+      description: The steps that lead to it, and whether it happens every time.
+      placeholder: |
+        1. Open a video
+        2. Press ...
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: In Longtake, "Settings", "System", "Report a problem" fills them in for you.
+      placeholder: Longtake 0.2.13, mpv 0.42.0, Windows 26100
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: Which kind of video?
+      description: Only if it happens with some videos and not with others.
+      placeholder: MKV, 4K HDR, HEVC
+  - type: checkboxes
+    id: looked
+    attributes:
+      label: Before you send it
+      options:
+        - label: I have the newest version of Longtake.
+        - label: The same video plays correctly in mpv itself, or this is not about a video.

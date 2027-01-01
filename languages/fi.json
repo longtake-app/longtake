@@ -337,6 +337,7 @@
   "settings.change": "Vaihda",
   "settings.version": "Longtake {version}",
   "settings.licences": "Avoimen lähdekoodin lisenssit",
+  "settings.report": "Ilmoita ongelmasta",
   "settings.support": "Tue Longtakea",
   "default.title": "Oletussoitin",
   "default.hint": "Oletussovellukset määritetään Windowsin asetuksissa. Avaa Longtake-sovelluksen sivu ja valitse sitten kukin tiedostotyyppi, kuten .mkv ja .mp4.",

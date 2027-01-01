@@ -337,6 +337,7 @@
   "settings.change": "変更",
   "settings.version": "Longtake {version}",
   "settings.licences": "オープンソース ライセンス",
+  "settings.report": "問題を報告",
   "settings.support": "Longtake を支援",
   "default.title": "既定のプレーヤー",
   "default.hint": "既定のアプリは Windows の設定で指定します。Longtake のページを開き、.mkv や .mp4 などのファイルの種類をそれぞれ選択してください。",

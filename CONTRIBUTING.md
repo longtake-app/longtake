@@ -1,7 +1,8 @@
 # Contributing
 
-- **A problem or an idea:** open an issue. For a problem, add your version of Longtake and mpv and the
-  kind of file.
+- **A problem or an idea:** open an issue, which asks for what is needed. In Longtake, **Settings**,
+  **System**, **Report a problem** fills in your versions, and
+  [the same page](https://longtakeplayer.com/report/) also leads to an email.
 - **A translation:** 36 of the 38 languages are machine translated. [docs/TRANSLATING.md](docs/TRANSLATING.md)
   shows how to correct one.
 - **An extension:** [docs/EXTENSIONS.md](docs/EXTENSIONS.md) shows how to write one and get it listed.

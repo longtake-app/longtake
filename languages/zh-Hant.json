@@ -337,6 +337,7 @@
   "settings.change": "變更",
   "settings.version": "Longtake {version}",
   "settings.licences": "開放原始碼授權",
+  "settings.report": "回報問題",
   "settings.support": "支持 Longtake",
   "default.title": "預設播放器",
   "default.hint": "預設應用程式需在 Windows 設定中指定。開啟 Longtake 的頁面，然後逐一選擇檔案類型，例如 .mkv 和 .mp4。",

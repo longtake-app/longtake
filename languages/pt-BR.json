@@ -337,6 +337,7 @@
   "settings.change": "Alterar",
   "settings.version": "Longtake {version}",
   "settings.licences": "Licenças de código aberto",
+  "settings.report": "Relatar um problema",
   "settings.support": "Apoiar o Longtake",
   "default.title": "Player padrão",
   "default.hint": "Os aplicativos padrão são definidos nas Configurações do Windows. Abra a página do Longtake e selecione cada tipo de arquivo, como .mkv e .mp4.",

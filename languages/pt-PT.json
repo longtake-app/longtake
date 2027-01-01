@@ -337,6 +337,7 @@
   "settings.change": "Alterar",
   "settings.version": "Longtake {version}",
   "settings.licences": "Licenças de código aberto",
+  "settings.report": "Comunicar um problema",
   "settings.support": "Apoiar o Longtake",
   "default.title": "Leitor predefinido",
   "default.hint": "As aplicações predefinidas são escolhidas nas Definições do Windows. Abra a página do Longtake e selecione cada tipo de ficheiro, como .mkv e .mp4.",

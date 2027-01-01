@@ -337,6 +337,7 @@
   "settings.change": "تغيير",
   "settings.version": "Longtake {version}",
   "settings.licences": "تراخيص المصادر المفتوحة",
+  "settings.report": "الإبلاغ عن مشكلة",
   "settings.support": "دعم Longtake",
   "default.title": "المشغل الافتراضي",
   "default.hint": "تُعيَّن التطبيقات الافتراضية في إعدادات Windows. افتح صفحة Longtake، ثم حدد كل نوع ملف، مثل ‎.mkv و‎.mp4.",
