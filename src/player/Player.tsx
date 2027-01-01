@@ -14,6 +14,7 @@ import { Offers } from './Offers'
 import { PictureSurface } from './PictureSurface'
 import styles from './Player.module.css'
 import { SoundCover } from './SoundCover'
+import { useSecondPlace } from './secondPlace'
 import { useSubtitleLift } from './subtitleLift'
 import { useMediaControls } from './useMediaControls'
 import { usePanelRoom } from './usePanelRoom'
@@ -30,6 +31,7 @@ export function Player() {
   useMediaControls()
   usePanelRoom()
   useSubtitleLift(lower, areShown)
+  useSecondPlace(areShown)
 
   return (
     <div

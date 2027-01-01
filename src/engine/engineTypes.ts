@@ -52,6 +52,7 @@ export interface ScreenSize {
   h?: number
   mr?: number
   ml?: number
+  mt?: number
   mb?: number
 }
 
@@ -82,6 +83,8 @@ export interface EngineState {
   queue: QueueEntry[]
   subtitleDelay: number
   subtitlePosition: number
+  /** Of the second subtitles, as they stand on the film now. */
+  secondLines: number
   showsSubtitles: boolean
   audioDelay: number
   repeatsFile: boolean

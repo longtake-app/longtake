@@ -40,6 +40,10 @@
   "speedLimits": [0.25, 4],
   "delayStepSeconds": 0.1,
   "subtitlePositionStep": 5,
+  "secondSubtitles": {
+    "lineHeight": 1.06,
+    "spareShare": 0.02
+  },
   "feedbackMilliseconds": 1100,
   "noticeMilliseconds": 5200,
   "nextEpisodeSeconds": 25,

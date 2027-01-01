@@ -10,6 +10,9 @@ const listOf = <Entry>(value: unknown) => (Array.isArray(value) ? (value as Entr
 const objectOf = <Shape>(value: unknown) =>
   typeof value === 'object' && value !== null ? (value as Shape) : null
 
+const linesOf = (value: unknown) =>
+  typeof value === 'string' && value !== '' ? value.trim().split('\n').length : 0
+
 /** What each property of mpv means for the page. */
 const readers: Record<string, Reader> = {
   pause: (value) => ({ isPaused: isOn(value) }),
@@ -30,6 +33,7 @@ const readers: Record<string, Reader> = {
   playlist: (value) => ({ queue: listOf(value) }),
   'sub-delay': (value) => ({ subtitleDelay: numberOr(0)(value) }),
   'sub-pos': (value) => ({ subtitlePosition: numberOr(100)(value) }),
+  'secondary-sub-text': (value) => ({ secondLines: linesOf(value) }),
   'sub-visibility': (value) => ({ showsSubtitles: isOn(value) }),
   'audio-delay': (value) => ({ audioDelay: numberOr(0)(value) }),
   'loop-file': (value) => ({ repeatsFile: value === 'inf' || value === true }),

@@ -24,7 +24,8 @@
     "--terminal=no",
     "--media-controls=no",
     "--input-media-keys=no",
-    "--watch-later-options-remove=sub-pos"
+    "--watch-later-options-remove=sub-pos",
+    "--watch-later-options-remove=secondary-sub-pos"
   ],
   "connectAttempts": 200,
   "connectPauseMilliseconds": 25,
@@ -57,6 +58,7 @@
     "sub-pos",
     "sub-visibility",
     "secondary-sid",
+    "secondary-sub-text",
     "audio-delay",
     "ab-loop-a",
     "ab-loop-b",
