@@ -1,4 +1,7 @@
-/** Every check at once: `npm run check`. Says what failed, and nothing else of what passed. */
+/**
+ * Every check at once: `npm run check`. Says what failed, and nothing else of what passed. GitHub
+ * runs `npm run check page` and `npm run check program` on two machines.
+ */
 import { spawn } from 'node:child_process'
 import { join } from 'node:path'
 
@@ -7,17 +10,23 @@ const PROGRAM = join(PROJECT, 'src-tauri')
 const FORMATTED =
   '*.json *.ts *.js *.md config development docs extension-host extensions ' +
   'languages src src-tauri/*.json testing tests website'
+const BUILD = ['npx vite build']
 /** Those in one row wait for each other, because they share a folder; the rows do not. */
-const rows = [
-  [['npm run lint'], ['npx tsc --noEmit'], ['npx vite build']],
+const page = [
+  [['npm run lint'], ['npx tsc --noEmit'], BUILD],
   [['npx vitest run']],
   [['node development/checkLanguages.mjs'], [`npx prettier --check ${FORMATTED}`], ['npm audit']],
-  [
-    ['cargo clippy --all-targets -- -D warnings', PROGRAM],
-    ['cargo test --lib', PROGRAM],
-    ['cargo audit', PROGRAM],
-  ],
 ]
+const program = [
+  ['cargo clippy --all-targets -- -D warnings', PROGRAM],
+  ['cargo test --lib', PROGRAM],
+  ['cargo audit', PROGRAM],
+]
+// The program holds the built page, which a machine of its own has to build first.
+const parts = { page, program: [[BUILD, ...program]], all: [...page, program] }
+const [, , wanted = 'all'] = process.argv
+const rows = parts[wanted]
+if (!rows) throw new Error(`there is no part "${wanted}": ${Object.keys(parts).join(', ')}`)
 
 function check([command, folder = PROJECT]) {
   return new Promise((resolve) => {
