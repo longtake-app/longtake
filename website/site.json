@@ -1,7 +1,7 @@
 {
   "address": "https://longtakeplayer.com",
   "repository": "https://github.com/longtake-app/longtake",
-  "release": "0.2.12",
+  "release": "0.2.14",
   "download": "/releases/download/v{release}/Longtake_{release}_x64-setup.exe",
   "releaseNotes": "/releases/tag/v{release}",
   "downloadSize": "3 MB",
