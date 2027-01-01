@@ -7,6 +7,7 @@ import { chosenAudio, chosenVideo } from '../engine/tracks'
 import { useWords } from '../language/words'
 import { Fold } from '../movement/Fold'
 import { rounded } from '../text/numbers'
+import { FoldedSection } from './FoldedSection'
 import { PanelSection } from './PanelSection'
 import styles from './PictureFacts.module.css'
 
@@ -16,8 +17,24 @@ const joined = (parts: unknown[]) => parts.filter(Boolean).join(' · ') || NOTHI
 const size = (parameters: { w?: number; h?: number } | null) =>
   parameters?.w && parameters.h ? `${parameters.w} × ${parameters.h}` : '–'
 
+/** Most come for what can be changed below: of the facts they see what matters in one row. */
+export function FoldedFacts() {
+  const { say } = useWords()
+  const video = engineStore.use((engine) => engine.video)
+  const track = engineStore.use((engine) => chosenVideo(engine.tracks))
+  const sound = engineStore.use((engine) => chosenAudio(engine.tracks))
+  const light = say(isHdr(video) ? 'picture.hdr' : 'picture.standard')
+  const names = [size(video), track && codecName(track), light, sound && codecName(sound)]
+  return (
+    <FoldedSection name="facts" title={say('picture.now')} state={joined(names)}>
+      <PictureFacts />
+      <SoundFacts />
+    </FoldedSection>
+  )
+}
+
 /** How the film gets from the file to the screen. */
-export function PictureFacts() {
+function PictureFacts() {
   const { say } = useWords()
   const video = engineStore.use((engine) => engine.video)
   const shown = engineStore.use((engine) => engine.screenSize)
@@ -45,11 +62,11 @@ export function PictureFacts() {
       decoder ? say('picture.graphics', { name: decoder }) : say('picture.processor'),
     ],
   ]
-  return <Facts title={say('picture.now')} facts={facts} />
+  return <FactList facts={facts} />
 }
 
 /** The sound that is chosen, as it lies in the file. */
-export function SoundFacts() {
+function SoundFacts() {
   const track = engineStore.use((engine) => chosenAudio(engine.tracks))
   return <Fold>{track && <FactsOfTrack track={track} />}</Fold>
 }
@@ -72,14 +89,20 @@ function FactsOfTrack({ track }: { track: Track }) {
 function Facts({ title, facts }: { title: string; facts: string[][] }) {
   return (
     <PanelSection title={title}>
-      <dl className={styles.facts}>
-        {facts.map(([name, value]) => (
-          <div key={name}>
-            <dt>{name}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <FactList facts={facts} />
     </PanelSection>
+  )
+}
+
+function FactList({ facts }: { facts: string[][] }) {
+  return (
+    <dl className={styles.facts}>
+      {facts.map(([name, value]) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

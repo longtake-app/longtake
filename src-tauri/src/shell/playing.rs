@@ -131,6 +131,10 @@ fn options(settings: &Settings) -> Vec<String> {
         "--directory-filter-types=video".to_string(),
         format!("--resume-playback={resumes}"),
     ];
+    for (name, option) in [("audioLanguages", "alang"), ("subtitleLanguages", "slang")] {
+        let wanted = settings.texts(name);
+        options.extend((!wanted.is_empty()).then(|| format!("--{option}={}", wanted.join(","))));
+    }
     options.extend(settings.number("volume").map(|volume| format!("--volume={volume}")));
     options
 }

@@ -63,13 +63,9 @@ const scenes = {
     await rest(500)
     await pointer.press(words['control.tracks'])
     await rest(500)
-    await run((title) => {
-      const titles = [...document.querySelectorAll('aside h3')]
-      const second = titles.find((each) => each.textContent === title)
-      second.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, words['tracks.second'])
+    await pointer.press(words['tracks.second'], { within: 'aside' })
     await rest(650)
-    await pointer.press(nameOf('ja'), { within: 'aside', position: 1 })
+    await pointer.press(nameOf('ja'), { within: 'aside section:has([aria-expanded=true])' })
     await rest(900)
     await pointer.press(words['control.tracks'])
     await rest(200)

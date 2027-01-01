@@ -1,0 +1,62 @@
+{
+  "places": [
+    { "label": "settings.languages", "panel": "settings", "view": "watching", "also": "languages" },
+    { "label": "settings.resumes", "panel": "settings", "view": "watching" },
+    { "label": "settings.fillsQueue", "panel": "settings", "view": "watching" },
+    { "label": "settings.nextEpisode", "panel": "settings", "view": "watching" },
+    { "label": "settings.introduction", "panel": "settings", "view": "watching" },
+    { "label": "settings.skipSeconds", "panel": "settings", "view": "watching" },
+    { "label": "settings.preview", "panel": "settings", "view": "watching" },
+    { "label": "settings.pictureFacts", "panel": "settings", "view": "watching" },
+    { "label": "settings.theme", "panel": "settings", "view": "look", "also": "theme" },
+    { "label": "settings.accent", "panel": "settings", "view": "look" },
+    { "label": "settings.panelBackground", "panel": "settings", "view": "look", "also": "glass" },
+    { "label": "settings.motion", "panel": "settings", "view": "look" },
+    { "label": "settings.language", "panel": "settings", "view": "system" },
+    { "label": "default.title", "panel": "settings", "view": "system" },
+    { "label": "updates.title", "panel": "settings", "view": "system" },
+    { "label": "shortcuts.title", "panel": "settings", "view": "system", "also": "keys" },
+    { "label": "settings.enginePath", "panel": "settings", "view": "advanced", "also": "engine" },
+    { "label": "settings.personalConfiguration", "panel": "settings", "view": "advanced" },
+    { "label": "settings.personalKeys", "panel": "settings", "view": "advanced", "also": "keys" },
+    { "label": "settings.matchesHdr", "panel": "settings", "view": "advanced" },
+    { "label": "updates.channel", "panel": "settings", "view": "advanced" },
+    { "label": "style.title", "panel": "tracks", "view": "tracks", "also": "subtitles" },
+    { "label": "tracks.addSubtitles", "panel": "tracks", "view": "tracks", "also": "subtitles" },
+    { "label": "tracks.second", "panel": "tracks", "view": "tracks", "also": "subtitles" },
+    { "label": "tracks.addSound", "panel": "tracks", "view": "tracks" },
+    { "label": "tracks.delay", "panel": "tracks", "view": "tracks", "also": "subtitles" },
+    { "label": "picture.anime", "panel": "picture", "also": "sharpness" },
+    { "label": "picture.shape", "panel": "picture" },
+    { "label": "picture.fill", "panel": "picture" },
+    { "label": "picture.adjust", "panel": "picture", "also": "colours" },
+    { "label": "picture.now", "panel": "picture", "also": "quality" },
+    { "label": "control.extensions", "panel": "extensions" }
+  ],
+  "also": {
+    "languages": {
+      "en": "audio subtitle dub sub track alang slang",
+      "th": "ภาษา เสียง ซับ พากย์ แทร็ก"
+    },
+    "theme": { "en": "dark light colour color", "th": "มืด สว่าง สี โหมดมืด" },
+    "glass": { "en": "glass blur transparent frosted", "th": "กระจก เบลอ โปร่งใส ฝ้า" },
+    "keys": { "en": "keyboard hotkey keybinding", "th": "คีย์ลัด ปุ่มลัด คีย์บอร์ด" },
+    "engine": { "en": "mpv path", "th": "mpv ที่อยู่ พาธ" },
+    "subtitles": {
+      "en": "subs subtitle font size colour sync",
+      "th": "ซับ ฟอนต์ ขนาด สี ซิงค์ ไม่ตรง"
+    },
+    "sharpness": {
+      "en": "anime4k sharp shader upscale",
+      "th": "anime4k เมะ คม ชัด เชดเดอร์ อัปสเกล"
+    },
+    "colours": {
+      "en": "brightness contrast saturation",
+      "th": "ความสว่าง คอนทราสต์ ความอิ่มสี มืด สว่าง"
+    },
+    "quality": {
+      "en": "resolution codec bitrate hdr fps",
+      "th": "ความละเอียด โคเดก บิตเรต hdr fps"
+    }
+  }
+}

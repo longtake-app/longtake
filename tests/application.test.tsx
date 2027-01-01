@@ -213,7 +213,9 @@ describe('the side panel', () => {
   it('chooses subtitles and a second line of them', () => {
     play()
     fireEvent.click(button('Audio and subtitles'))
-    const second = screen.getByRole('heading', { name: 'Secondary subtitles' }).closest('section')!
+    const opener = button(/^Secondary subtitles/)
+    fireEvent.click(opener)
+    const second = opener.closest('section')!
     fireEvent.click(within(second).getAllByRole('radio', { name: /English/ })[0]!)
     expect(asked()).toContain('set_property secondary-sid 2')
   })

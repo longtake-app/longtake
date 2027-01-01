@@ -4,7 +4,13 @@ import interfaceConfiguration from '../../config/interface.json'
 import { Button } from '../components/Button'
 import { engineStore } from '../engine/engineStore'
 import { playback } from '../engine/playback'
-import { audioTracks, chosenAudio, chosenSubtitles, subtitleTracks } from '../engine/tracks'
+import {
+  audioTracks,
+  chosenAudio,
+  chosenSubtitles,
+  describeTrack,
+  subtitleTracks,
+} from '../engine/tracks'
 import { useWords } from '../language/words'
 import { SubtitleSearch } from '../extensions/SubtitleSearch'
 import { Fold } from '../movement/Fold'
@@ -12,6 +18,7 @@ import { liftStore, placeSubtitles } from '../player/subtitleLift'
 import { SubtitleStylePage } from '../subtitles/SubtitleStylePage'
 import { withSign } from '../text/numbers'
 import { addSoundFiles, addSubtitleFiles } from '../window/openFiles'
+import { FoldedSection } from './FoldedSection'
 import { useKept } from './panelMemory'
 import { PanelViews } from './PanelPage'
 import { PanelSection } from './PanelSection'
@@ -91,21 +98,25 @@ function SubtitleSection({ onStyle }: { onStyle: () => void }) {
 
 /** For learning a language: another one above the film while the first stays below. */
 function SecondSubtitleSection() {
-  const { say } = useWords()
+  const { say, language } = useWords()
   const tracks = engineStore.use((engine) => engine.tracks)
   const first = chosenSubtitles(tracks)
+  const second = chosenSubtitles(tracks, 1)
+  const state = second
+    ? describeTrack(second, language, say('tracks.track')).main
+    : say('tracks.off')
   const others = subtitleTracks(tracks).filter((track) => track.id !== first?.id)
   return (
     <Fold>
       {first && others.length > 0 && (
-        <PanelSection title={say('tracks.second')}>
+        <FoldedSection name="second" title={say('tracks.second')} state={state}>
           <TrackList
             tracks={others}
-            chosen={chosenSubtitles(tracks, 1)?.id ?? null}
+            chosen={second?.id ?? null}
             onChoose={(track) => void playback.chooseSecondSubtitles(track)}
             canBeOff
           />
-        </PanelSection>
+        </FoldedSection>
       )}
     </Fold>
   )

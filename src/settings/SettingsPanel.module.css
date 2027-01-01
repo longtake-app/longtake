@@ -23,3 +23,21 @@
 .problem {
   color: var(--danger);
 }
+
+.second {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Below a bar of options, of which it tells more. */
+.top + p,
+p.hint {
+  margin: 8px 0 6px;
+}

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 
+import { SearchField } from '../components/SearchField'
 import { useWords } from '../language/words'
 import { Fold, FoldingRows } from '../movement/Fold'
 import styles from './DiscoverExtensions.module.css'
-import { ExtensionSearch } from './ExtensionSearch'
 import { renewCatalogue, sourceStore, type CatalogueEntry } from './extensionSources'
 import { KindFilter, type ShownKind } from './KindFilter'
 import { ListedCard } from './ListedCard'
@@ -25,7 +25,7 @@ export function StoreList() {
   const shown = entries.filter((entry) => isOfKind(entry) && isMeant(entry.manifest, text))
   return (
     <>
-      <ExtensionSearch text={text} onChange={setText} />
+      <SearchField label={say('discover.search')} text={text} onChange={setText} />
       <KindFilter chosen={kind} onChoose={setKind} />
       <p className={styles.hint}>{say(isSaved ? 'discover.saved' : 'discover.hint')}</p>
       <FoldingRows rows={shown} keyOf={({ manifest }) => manifest.identifier} gap={ROW_GAP}>

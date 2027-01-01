@@ -1,0 +1,104 @@
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import configuration from '../config/settings-places.json'
+import english from '../languages/en.json'
+import type { PretendedEngine } from '../development/pretendedEngine'
+import { trackFor } from '../src/engine/preferredLanguages'
+import { engineStore, markStopped } from '../src/engine/engineStore'
+import { SidePanel } from '../src/panels/SidePanel'
+import { readProgramFacts } from '../src/settings/programStore'
+import { changeSettings, settingsStore } from '../src/settings/settingsStore'
+import { closePanel, openPanel, viewStore } from '../src/window/viewStore'
+import { pretend } from './support/pretend'
+
+let engine: PretendedEngine
+const look = (words: string) =>
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: words } })
+const page = (name: string) => fireEvent.click(screen.getByRole('radio', { name }))
+
+beforeEach(async () => {
+  Element.prototype.scrollIntoView = vi.fn()
+  engine = (await pretend()).engine
+  await changeSettings({ language: 'en', audioLanguages: [], subtitleLanguages: [] })
+  await readProgramFacts()
+  act(() => openPanel('settings'))
+  render(<SidePanel />)
+})
+
+afterEach(() => {
+  act(() => {
+    engine.stop()
+    markStopped()
+    closePanel()
+  })
+  cleanup()
+})
+
+describe('the search of the settings', () => {
+  it('leads to a page of the settings', async () => {
+    look('theme')
+    fireEvent.click(await screen.findByRole('button', { name: /^Theme/ }))
+    await screen.findByRole('radiogroup', { name: 'Theme' })
+  })
+
+  it('knows other words, and says what needs a video', async () => {
+    look('anime4k')
+    const found = await screen.findByRole<HTMLButtonElement>('button', { name: /anime/i })
+    expect(found.disabled).toBe(true)
+    expect(found.textContent).toContain('Open a video first')
+    act(() => engine.start())
+    await waitFor(() => expect(found.disabled).toBe(false))
+    fireEvent.click(found)
+    expect(viewStore.read().panel).toBe('picture')
+  })
+
+  it('says so when there is nothing', async () => {
+    look('teapot')
+    await screen.findByText('No matching settings.')
+  })
+
+  it('names only what there is', () => {
+    const names = Object.keys(english)
+    const places = configuration.places as { label: string; also?: string }[]
+    for (const { label, also } of places) {
+      expect(names).toContain(label)
+      if (also) expect(Object.keys(configuration.also)).toContain(also)
+    }
+  })
+})
+
+describe('the languages somebody wants', () => {
+  const track = (id: number, lang: string) => ({ id, type: 'audio' as const, lang })
+
+  it('are found whatever a film calls them', () => {
+    const tracks = [track(1, 'eng'), track(2, 'jpn')]
+    expect(trackFor(['ja', 'en'], tracks)?.id).toBe(2)
+    expect(trackFor(['th', 'en'], tracks)?.id).toBe(1)
+    expect(trackFor(['th'], tracks)).toBeUndefined()
+  })
+
+  it('are kept, and the film that plays changes at once', async () => {
+    act(() => engine.start())
+    fireEvent.click(await screen.findByRole('button', { name: 'Audio: No preference' }))
+    const list = await screen.findByRole('radiogroup', { name: 'Audio' })
+    fireEvent.click(within(list).getByRole('radio', { name: /Thai/ }))
+    await waitFor(() => expect(settingsStore.read().audioLanguages).toEqual(['th']))
+    const sound = () =>
+      engineStore.read().tracks.find(({ type, selected }) => type === 'audio' && selected)
+    await waitFor(() => expect(sound()?.lang).toBe('tha'))
+    await screen.findByRole('button', { name: 'Fallback: No preference' })
+  })
+})
+
+it('asks one thing about updates', async () => {
+  page('System')
+  fireEvent.click(await screen.findByRole('radio', { name: 'Notify' }))
+  await waitFor(() => expect(settingsStore.read().checksUpdates).toBe(true))
+  expect(settingsStore.read().updatesProgramItself).toBe(false)
+  fireEvent.click(screen.getAllByRole('radio', { name: 'Automatic' })[0]!)
+  await waitFor(() => expect(settingsStore.read().updatesProgramItself).toBe(true))
+  fireEvent.click(screen.getByRole('radio', { name: 'Off' }))
+  await waitFor(() => expect(settingsStore.read().checksUpdates).toBe(false))
+  expect(settingsStore.read().updatesProgramItself).toBe(false)
+})

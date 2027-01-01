@@ -54,6 +54,13 @@ impl Settings {
         self.whole().get(name).and_then(Value::as_str).map(str::to_string)
     }
 
+    pub fn texts(&self, name: &str) -> Vec<String> {
+        let whole = self.whole();
+        let listed = whole.get(name).and_then(Value::as_array);
+        let texts = listed.into_iter().flatten().filter_map(Value::as_str);
+        texts.map(str::to_string).collect()
+    }
+
     pub fn number(&self, name: &str) -> Option<f64> {
         self.whole().get(name).and_then(Value::as_f64)
     }
@@ -79,6 +86,7 @@ mod tests {
         Settings::open(&folder.0).change(changes(json!({ "skipSeconds": 5 }))).unwrap();
         let again = Settings::open(&folder.0);
         assert_eq!(again.number("skipSeconds"), Some(5.0));
+        assert!(again.texts("audioLanguages").is_empty());
         assert!(again.is_on("showsPreview"), "the rest is as shipped");
     }
 

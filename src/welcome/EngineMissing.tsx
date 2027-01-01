@@ -5,7 +5,7 @@ import { Button } from '../components/Button'
 import { useWords } from '../language/words'
 import { Fold } from '../movement/Fold'
 import { addEngine, engineUpdateStore } from '../settings/engineUpdate'
-import { chooseEngine } from '../settings/SettingsPanel'
+import { chooseEngine } from '../settings/EngineSection'
 import { PanelButtons } from './PanelButtons'
 import styles from './WelcomePage.module.css'
 

@@ -19,6 +19,9 @@ export interface Settings {
   skipSeconds: number
   showsPreview: boolean
   introduction: 'button' | 'automatic' | 'off'
+  /** The one wanted most first. With none, mpv.conf and mpv decide. */
+  audioLanguages: string[]
+  subtitleLanguages: string[]
   showsNextEpisode: boolean
   showsPictureFacts: boolean
   staysOnTop: boolean

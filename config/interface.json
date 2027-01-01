@@ -33,6 +33,12 @@
     }
   },
   "volumeStep": 5,
+  "pointing": {
+    "settleMilliseconds": 380,
+    "tries": 20,
+    "pauseMilliseconds": 60,
+    "glowMilliseconds": 2200
+  },
   "arrowSeconds": 5,
   "fineSeconds": 1,
   "sidewaysWheel": { "distance": 60, "pauseMilliseconds": 300 },

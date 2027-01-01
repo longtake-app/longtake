@@ -4,10 +4,10 @@ import { useState } from 'react'
 import interfaceConfiguration from '../../config/interface.json'
 import { shell } from '../bridge/shell'
 import { Button } from '../components/Button'
+import { SearchField } from '../components/SearchField'
 import { useWords } from '../language/words'
 import { Fold, FoldingRows } from '../movement/Fold'
 import { ExtensionCard } from './ExtensionCard'
-import { ExtensionSearch } from './ExtensionSearch'
 import { checkUpdates, offerFile, sourceStore } from './extensionSources'
 import styles from './ExtensionsPanel.module.css'
 import { extensionStore, restartForScripts } from './extensionStore'
@@ -31,7 +31,9 @@ export function YourExtensions() {
   const shown = extensions.filter((each) => isOfKind(each) && (!isLong || isMeant(each, text)))
   return (
     <>
-      <Fold gap={ROW_GAP}>{isLong && <ExtensionSearch text={text} onChange={setText} />}</Fold>
+      <Fold gap={ROW_GAP}>
+        {isLong && <SearchField label={say('discover.search')} text={text} onChange={setText} />}
+      </Fold>
       <KindFilter chosen={filter} onChoose={setFilter} />
       <Fold gap={ROW_GAP}>
         {needsRestart && (

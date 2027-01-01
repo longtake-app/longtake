@@ -1,0 +1,53 @@
+.section {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+}
+
+.section > button {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: start;
+}
+
+.section > button span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.section strong {
+  font-size: 15px;
+  font-weight: 640;
+}
+
+.section > button small {
+  overflow: hidden;
+  color: var(--ink-faint);
+  font-size: var(--text-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.section > button svg {
+  flex: none;
+  color: var(--ink-faint);
+  transition: transform var(--calm) var(--ease-out);
+}
+
+.section > button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.section > button:hover svg {
+  color: var(--ink);
+}
+
+.content {
+  padding-block: 8px 6px;
+}

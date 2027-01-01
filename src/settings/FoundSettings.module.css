@@ -1,0 +1,49 @@
+.found p {
+  padding: 14px 0;
+  color: var(--ink-faint);
+}
+
+.found button {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: var(--radius-medium);
+  text-align: start;
+  transition: background-color var(--quick) linear;
+}
+
+.found button:hover:not(:disabled) {
+  background: var(--surface-low);
+}
+
+.found button:disabled {
+  opacity: 0.55;
+}
+
+.found button span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.found strong {
+  font-weight: 560;
+}
+
+.found small {
+  color: var(--ink-faint);
+  font-size: var(--text-small);
+}
+
+.found svg {
+  flex: none;
+  color: var(--ink-faint);
+}
+
+[dir='rtl'] .found svg {
+  transform: scaleX(-1);
+}

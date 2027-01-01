@@ -12,6 +12,8 @@
   "skipSeconds": 10,
   "showsPreview": true,
   "introduction": "button",
+  "audioLanguages": [],
+  "subtitleLanguages": [],
   "showsNextEpisode": true,
   "showsPictureFacts": true,
   "staysOnTop": false,

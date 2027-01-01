@@ -1,15 +1,14 @@
 import { Search } from 'lucide-react'
 
-import { useWords } from '../language/words'
-import styles from './ExtensionSearch.module.css'
+import styles from './SearchField.module.css'
 
-interface ExtensionSearchProperties {
+interface SearchFieldProperties {
+  label: string
   text: string
   onChange: (text: string) => void
 }
 
-export function ExtensionSearch({ text, onChange }: ExtensionSearchProperties) {
-  const { say } = useWords()
+export function SearchField({ label, text, onChange }: SearchFieldProperties) {
   return (
     <label className={styles.search}>
       <Search size={16} />
@@ -17,8 +16,8 @@ export function ExtensionSearch({ text, onChange }: ExtensionSearchProperties) {
         type="search"
         spellCheck={false}
         value={text}
-        aria-label={say('discover.search')}
-        placeholder={say('discover.search')}
+        aria-label={label}
+        placeholder={label}
         onChange={(event) => onChange(event.target.value)}
       />
     </label>

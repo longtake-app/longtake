@@ -1,67 +1,38 @@
-import { Download, RefreshCw } from 'lucide-react'
-
-import { Button } from '../components/Button'
+import { Choice } from '../components/Choice'
 import { useWords } from '../language/words'
-import { Fold } from '../movement/Fold'
-import { PanelRow, PanelSection } from '../panels/PanelSection'
-import { engineUpdateStore, installEngine, lookForEngine } from './engineUpdate'
-import { ProgramUpdateRows } from './ProgramUpdateRows'
-import { SettingSwitch } from './SettingSwitch'
+import { PanelSection } from '../panels/PanelSection'
+import { programStore } from './programStore'
+import { ProgramRow } from './ProgramRow'
+import { changeSettings, settingsStore } from './settingsStore'
 import styles from './SettingsPanel.module.css'
 
+const modes = {
+  off: { checksUpdates: false, updatesProgramItself: false },
+  notify: { checksUpdates: true, updatesProgramItself: false },
+  automatic: { checksUpdates: true, updatesProgramItself: true },
+} as const
+type Mode = keyof typeof modes
+
+/** One question instead of several switches: how much of it somebody wants to hear. */
 export function UpdateSection() {
   const { say } = useWords()
-  const found = engineUpdateStore.use((store) => store.found)
+  const renewsItself = programStore.use((program) => program.renewsItself)
+  const checks = settingsStore.use((settings) => settings.checksUpdates)
+  const isAutomatic = settingsStore.use((settings) => settings.updatesProgramItself)
+  const offered = (Object.keys(modes) as Mode[]).filter(
+    (mode) => renewsItself || mode !== 'automatic',
+  )
+  const mode: Mode = isAutomatic && renewsItself ? 'automatic' : checks ? 'notify' : 'off'
   return (
     <PanelSection title={say('updates.title')}>
-      <SettingSwitch name="checksUpdates" label="updates.daily" hint="updates.dailyHint" />
-      <ProgramUpdateRows />
-      <EngineRow />
-      <Fold>
-        {found?.canInstall !== false && (
-          <SettingSwitch
-            name="updatesEngineItself"
-            label="updates.engineItself"
-            hint="updates.engineItselfHint"
-          />
-        )}
-      </Fold>
+      <Choice
+        label={say('updates.title')}
+        options={offered.map((value) => ({ value, text: say(`updates.mode.${value}`) }))}
+        chosen={mode}
+        onChoose={(value) => void changeSettings(modes[value])}
+      />
+      <p className={styles.hint}>{say(`updates.modeHint.${mode}`)}</p>
+      {renewsItself && <ProgramRow />}
     </PanelSection>
-  )
-}
-
-function EngineRow() {
-  const { say } = useWords()
-  const { found, isWorking, problem } = engineUpdateStore.use((store) => store)
-  const canUpdate = found?.isNewer && found.canInstall
-  const news = found?.isNewer
-    ? say('updates.engineNew', { version: found.newest })
-    : found && say('updates.engineNewest')
-  const byHand = found?.isNewer && !found.canInstall ? say('updates.engineByHand') : null
-  const working = say(canUpdate ? 'updates.engineInstalling' : 'updates.checking')
-  const usual = say(canUpdate ? 'updates.engineInstall' : 'updates.check')
-  return (
-    <>
-      <PanelRow
-        label={say('updates.engine', { version: found?.installed ?? '' })}
-        hint={[news, byHand].filter(Boolean).join('. ') || undefined}
-      >
-        <Button
-          icon={canUpdate ? Download : RefreshCw}
-          isWorking={isWorking}
-          hasFailed={problem !== null}
-          onPress={() => void (canUpdate ? installEngine() : lookForEngine())}
-        >
-          {isWorking ? working : usual}
-        </Button>
-      </PanelRow>
-      <Fold>
-        {problem && (
-          <p className={styles.problem} role="alert">
-            {problem}
-          </p>
-        )}
-      </Fold>
-    </>
   )
 }
