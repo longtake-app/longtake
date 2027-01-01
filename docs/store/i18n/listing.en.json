@@ -1,0 +1,50 @@
+{
+  "productName": "Longtake",
+  "shortDescription": "Needs the free player mpv, which Longtake helps you install. Plays the movies and shows on your PC, resumes where you stopped, and shows subtitles in two languages at once.",
+  "description": [
+    "Longtake needs mpv, a free and open-source video player, to play videos. If mpv isn't on your PC yet, Longtake offers to install it the first time you open it, or you can choose one you already have.",
+    "Open a video and it resumes where you stopped. The other videos in the folder join the queue, and the next episode is suggested near the end. If a video has chapters for its intro, one button skips it.",
+    "Show subtitles in two languages at once, and change their font, size, color and position while you watch. Choose the audio and subtitle languages you prefer once, and Longtake picks the matching tracks in every video.",
+    "mpv decodes and draws the picture, so your own mpv.conf, shaders, HDR and graphics card settings keep working. Anime4K can turn itself on for the folders you choose.",
+    "Longtake has a gallery of extensions: tools, picture effects and mpv scripts. Every one is reviewed before it is listed, you see what it can do before you install it, and you can report a problem from the same page. Extensions are downloaded only when you install them.",
+    "Videos can also be sent to a TV that supports Google Cast on your own network.",
+    "Your watch history and settings stay on your PC. There are no ads, no account and no data collection. Longtake goes online only for what you ask: playing a video from the web, opening the extension gallery, or checking for updates of mpv and extensions.",
+    "Longtake is free software under the GPL-3.0. The source code is at github.com/longtake-app/longtake.",
+    "The pictures show Spring by Andy Goralczyk and Caminandes by Pablo Vazquez, Beorn Leonard and Francesco Siddi, © Blender Foundation, licensed under CC BY and CC BY-SA."
+  ],
+  "features": [
+    "Resumes every video where you stopped",
+    "Adds the other videos in the folder and suggests the next episode",
+    "Skips intros and credits when the video has chapters for them",
+    "Shows subtitles in two languages at once",
+    "Changes the font, size, color and position of subtitles while you watch",
+    "Picks your preferred audio and subtitle languages in every video",
+    "Sharpens anime with Anime4K, only in the folders you choose",
+    "Uses your own mpv.conf, shaders and HDR settings",
+    "Sends videos to a TV with Google Cast",
+    "Gallery of reviewed extensions",
+    "Thumbnails on the seek bar",
+    "Keyboard shortcuts for everything, including your own from mpv",
+    "Dark and light themes with your choice of accent color",
+    "Interface in 38 languages"
+  ],
+  "screenshotCaptions": {
+    "01-player.png": "The controls stay out of the way while you watch",
+    "02-home.png": "Continue where you stopped",
+    "03-subtitles.png": "Choose audio and subtitles, in two languages at once",
+    "04-style.png": "Change the font, size and color of subtitles",
+    "05-extensions.png": "Extensions are reviewed before they are listed",
+    "06-themes.png": "Choose a theme and an accent color"
+  },
+  "searchTerms": [
+    "video player",
+    "media player",
+    "subtitles",
+    "anime",
+    "mkv",
+    "hdr video",
+    "movie player"
+  ],
+  "copyright": "© 2026 The Longtake authors",
+  "whatsNew": ""
+}

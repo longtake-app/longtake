@@ -13,6 +13,7 @@ use crate::extensions::manifest::{Manifest, FILE_NAME};
 use crate::extensions::registry;
 use crate::settings::Settings;
 use crate::shell::places::ProgramPlaces;
+use crate::shell::store_package;
 use crate::storage;
 
 /// What was fetched and waits for the person's answer.
@@ -53,6 +54,9 @@ pub async fn github_fetch(
     address: String,
     file: Option<String>,
 ) -> Result<Candidate, String> {
+    if store_package::application().is_some() {
+        return Err("the edition of the Microsoft Store takes reviewed extensions only".to_string());
+    }
     aside(move || {
         let waiting = waiting::next(&app.state::<ProgramPlaces>().data)?;
         let (folder, choices) = github::fetch(&address, file, &waiting)?;

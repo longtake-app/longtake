@@ -5,6 +5,9 @@ src-tauri/target/
 src-tauri/gen/schemas/
 *.log
 website/output/
+# Made anew by testing/storePictures.mjs and website/build/drawCards.mjs.
+docs/store/screenshots/
+docs/store/art/
 website/clip/*.mp4
 website/clip/*.webm
 website/clip/*.webp

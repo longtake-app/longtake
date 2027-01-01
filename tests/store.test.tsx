@@ -6,6 +6,7 @@ import { ExtensionsPanel } from '../src/extensions/ExtensionsPanel'
 import { sourceStore, type Catalogue } from '../src/extensions/extensionSources'
 import { extensionStore, readExtensions } from '../src/extensions/extensionStore'
 import { followWithdrawn } from '../src/extensions/withdrawn'
+import { programStore } from '../src/settings/programStore'
 import { settingsStore } from '../src/settings/settingsStore'
 import { pretend } from './support/pretend'
 
@@ -44,6 +45,16 @@ async function install() {
   fireEvent.click(within(dialog).getByRole('button', { name: 'Install' }))
   await waitFor(() => expect(held()?.isEnabled).toBe(true))
 }
+
+it('is all there is in the edition of the Microsoft Store, with a way to report', async () => {
+  await browse()
+  expect(screen.queryByRole('heading', { name: 'Install from GitHub' })).not.toBeNull()
+  act(() => programStore.change({ isFromStore: true }))
+  await screen.findByText('Go to time')
+  expect(screen.queryByRole('heading', { name: 'Install from GitHub' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Report a problem' })).not.toBeNull()
+  act(() => programStore.change({ isFromStore: false }))
+})
 
 describe('the store', () => {
   it('is searched by words and by kind', async () => {

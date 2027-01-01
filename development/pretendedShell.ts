@@ -42,7 +42,7 @@ const sampleHistory: HistoryEntry[] = sampleFilm.history.map(({ film: identifier
 /**
  * Stands in for the program when the page is opened in a browser. `?playing` begins with a film,
  * `?missing` without mpv, `?empty&first` as on the first day, `?language=th` in Thai,
- * `?steady` with controls that stay.
+ * `?store` as the edition of the Microsoft Store, `?steady` with controls that stay.
  */
 export function createPretendedShell(engine = new PretendedEngine(new SampleFootage())): Shell {
   const wishes = new URLSearchParams(window.location.search)
@@ -85,7 +85,8 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
     settings_change: ({ changes }) => (settings = { ...settings, ...(changes as Values) }),
     program_facts: () => ({
       version,
-      renewsItself: true,
+      renewsItself: !wishes.has('store'),
+      isFromStore: wishes.has('store'),
       engine: hasEngine ? ENGINE : null,
       readsWebsites: true,
       panelShader: null,

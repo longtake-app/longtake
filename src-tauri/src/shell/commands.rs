@@ -7,7 +7,7 @@ use serde_json::Value;
 use tauri::{AppHandle, State};
 
 use super::places::{holds_all, ProgramPlaces};
-use super::playing;
+use super::{playing, store_package};
 use crate::configuration::{shipped, FileKinds};
 use crate::engine::controller::Controller;
 use crate::engine::{configuration as engine_configuration, locate};
@@ -19,6 +19,7 @@ use crate::settings::Settings;
 pub struct ProgramFacts {
     version: String,
     renews_itself: bool,
+    is_from_store: bool,
     engine: Option<PathBuf>,
     personal_configuration: Option<PathBuf>,
     panel_shader: PathBuf,
@@ -37,6 +38,7 @@ pub fn program_facts(
         reads_websites: locate::reads_websites(engine.as_deref(), engine_configuration::shipped()),
         version: app.package_info().version.to_string(),
         renews_itself: renewal::is_possible(),
+        is_from_store: store_package::application().is_some(),
         engine,
         personal_configuration: places.personal_configuration(&settings),
         panel_shader: places.panel_shader(),

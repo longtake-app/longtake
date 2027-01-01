@@ -88,6 +88,12 @@ export function storeTrials({ given, identity, tell, picture }) {
       assert.equal(facts.renewsItself, false, 'the Store renews it, not the program itself')
       assert.ok(facts.engine, 'it finds mpv')
     },
+    async 'it takes extensions from the reviewed store only'() {
+      assert.equal((await invoke('program_facts')).isFromStore, true)
+      const wish = { address: 'https://github.com/longtake-app/extensions', file: null }
+      const answer = await invoke('github_fetch', wish).catch(String)
+      assert.match(String(answer), /reviewed extensions only/)
+    },
     async 'an mpv from outside plays in it'() {
       await invoke('play_files', { files: [join(given, 'film.mkv')] })
       await until('the film moves', async () => (await engine('get_property', 'time-pos')) > 1)

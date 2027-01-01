@@ -24,6 +24,8 @@ const cards = [
   { language: 'en', page: 'release', size: '1600,440', picture: 'docs/release/banner.png' },
   // Put in by hand on GitHub, under the settings of the project: nothing else can do that.
   { language: 'en', page: 'preview', size: '1280,640', picture: 'docs/pictures/preview.png' },
+  // The Microsoft Store wants this one without any words.
+  { language: 'en', page: 'hero', size: '3840,2160', picture: 'docs/store/art/super-hero.png' },
 ]
 const kinds = { '.png': 'image/png', '.woff2': 'font/woff2' }
 
