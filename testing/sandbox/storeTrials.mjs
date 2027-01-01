@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
-import { cpSync, mkdirSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { env } from 'node:process'
 import { setTimeout as rest } from 'node:timers/promises'
@@ -58,7 +58,7 @@ async function until(what, isTrue) {
   throw new Error(`never happened: ${what}. ${last?.message ?? ''}`)
 }
 
-export function storeTrials({ given, identity, tell, picture }) {
+export function storeTrials({ given, identity, tell, picture, hasWinget }) {
   const folder = 'C:\\StoreContent'
   let page
   let family
@@ -142,5 +142,20 @@ export function storeTrials({ given, identity, tell, picture }) {
       tell(`programs for .mkv: ${known}`)
       assert.match(known, /AppX/)
     },
+    /** Only with `-withEngine`, which brings winget and the network. */
+    ...(hasWinget && {
+      async 'its button puts mpv in with winget'() {
+        await invoke('stop_playing')
+        await rest(1500)
+        rmSync(ENGINE, { recursive: true, force: true })
+        assert.equal((await invoke('program_facts')).engine, null, 'there is no mpv any more')
+        await invoke('engine_add')
+        const { engine: found } = await invoke('program_facts')
+        tell(`winget put mpv in: ${found}`)
+        assert.ok(found)
+        await invoke('play_files', { files: [join(given, 'film.mkv')] })
+        await until('the film moves', async () => (await engine('get_property', 'time-pos')) > 0)
+      },
+    }),
   }
 }

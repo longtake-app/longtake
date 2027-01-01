@@ -13,8 +13,13 @@ export function wakeControls(): void {
   timer = setTimeout(() => presenceStore.change({ isAwake: false }), milliseconds)
 }
 
-/** The pointer left the window, so nobody is about to press anything. */
-export function restControls(): void {
+/**
+ * Once the pointer has left the window nobody is about to press anything. From the film to the bar
+ * above it is no way out: to hide the bar then would bring the pointer back to the film, and so on.
+ */
+export function restControls({ relatedTarget }: { relatedTarget: EventTarget | null }): void {
+  // Outside of the window React names the window itself, which is no part of the page.
+  if (relatedTarget instanceof Node) return
   clearTimeout(timer)
   presenceStore.change({ isAwake: false })
 }

@@ -243,7 +243,10 @@ if (existsSync(join(given, 'store'))) {
   tell(`app control: ${switchOffAppControl()}`)
   for (const name of Object.keys(trials)) delete trials[name]
   const { identity } = JSON.parse(readFileSync(join(given, 'store.json'), 'utf8'))
-  Object.assign(trials, storeTrials({ given, identity, tell, picture }))
+  Object.assign(
+    trials,
+    storeTrials({ given, identity, tell, picture, hasWinget: existsSync(WINGET) }),
+  )
 }
 const wanted = Object.entries(trials).filter(([name]) => !only || name.includes(only))
 openPort()

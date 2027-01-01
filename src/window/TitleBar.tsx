@@ -11,6 +11,7 @@ import { fading } from '../movement/movement'
 import { fileName, plainTitle } from '../text/fileNames'
 import { leaveFilm } from '../welcome/leaveFilm'
 import styles from './TitleBar.module.css'
+import { restControls, wakeControls } from './presence'
 import { closePanel, setStaysOnTop, viewStore } from './viewStore'
 import { WindowButtons } from './WindowButtons'
 
@@ -25,6 +26,8 @@ export function TitleBar({ isShown }: { isShown: boolean }) {
       data-on-film={isRunning}
       data-beside-panel={isPanelOpen}
       data-tauri-drag-region
+      onPointerMove={wakeControls}
+      onPointerLeave={restControls}
     >
       <div className={styles.left} data-tauri-drag-region>
         <AnimatePresence mode="popLayout" initial={false}>
