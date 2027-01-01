@@ -69,7 +69,7 @@
     animation-delay: 390ms;
   }
 
-  .hero-words > :nth-child(3) {
+  .hero-words > :nth-child(n + 3) {
     animation-delay: 480ms;
   }
 

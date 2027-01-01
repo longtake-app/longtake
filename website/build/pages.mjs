@@ -39,20 +39,17 @@ function donation({ name, address, icon, colour }) {
   </a>`
 }
 
-/** Links that are empty until the owner has said where they lead. */
+/** A place in the repository, of the release that the website hands out. */
+const inRepository = (place) => site.repository + place.replaceAll('{release}', site.release)
+
 function outwardLinks(words) {
-  const soon = escape(words['hero.soon'])
-  const code = escape(words['open.code'])
   const donations = site.donate.map(donation)
   return {
-    downloadButton:
-      link(site.download, words['hero.download']) ||
-      `<span class="button" aria-disabled="true">${soon}</span>`,
-    codeLink: site.repository ? link(site.repository, words['open.code'], '') : `${code} (${soon})`,
-    translateLink: link(site.translate, words['nav.translate'], 'button quiet'),
-    storeLink:
-      link(site.store.address, words['list.handIn']) ||
-      `<span class="button" aria-disabled="true">${soon}</span>`,
+    downloadButton: link(inRepository(site.download), words['hero.download']),
+    releaseLink: link(inRepository(site.releaseNotes), words['hero.release'], ''),
+    codeLink: link(site.repository, words['open.code'], ''),
+    translateLink: link(inRepository(site.translate), words['nav.translate'], 'button quiet'),
+    storeLink: link(site.store.address, words['list.handIn']),
     donateLinks: donations.join('') || `<p>${escape(words['support.soon'])}</p>`,
   }
 }
@@ -73,6 +70,7 @@ export function valuesOf(language, path, words) {
     address: site.address,
     contact: site.contact,
     size: site.downloadSize,
+    release: site.release,
     alternates: places
       .map(({ code, place }) => {
         return `<link rel="alternate" hreflang="${code}" href="${site.address}${place}" />`

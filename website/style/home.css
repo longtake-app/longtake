@@ -57,6 +57,10 @@
   color: var(--soft);
 }
 
+.hero small + small {
+  margin-top: 6px;
+}
+
 .engine {
   display: grid;
   gap: 48px clamp(32px, 7vw, 110px);

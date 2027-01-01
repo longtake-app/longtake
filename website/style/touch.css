@@ -70,12 +70,6 @@
   transform: scale(0.96);
 }
 
-.button[aria-disabled='true'] {
-  background: light-dark(#c9cde0, #2b2a38);
-  color: light-dark(#30364d, #bdbac8);
-  transform: none;
-}
-
 /* The menu of languages. */
 .languages summary {
   display: flex;

@@ -6,8 +6,8 @@
 
 **A video player for Windows built around [mpv](https://mpv.io).**
 
-[Features](#features) · [Requirements](#requirements) · [Extensions](docs/EXTENSIONS.md) ·
-[Translating](docs/TRANSLATING.md) · [Development](#development)
+[Download](#download) · [Features](#features) · [Requirements](#requirements) ·
+[Extensions](docs/EXTENSIONS.md) · [Translating](docs/TRANSLATING.md) · [Development](#development)
 
 </div>
 
@@ -15,6 +15,16 @@
 
 Your own copy of mpv decodes and draws the video, so your `mpv.conf`, shaders, HDR and graphics card
 filters work as they do in mpv. Longtake provides the interface around it.
+
+## Download
+
+Get the installer from [longtakeplayer.com](https://longtakeplayer.com) or from the
+[latest release](https://github.com/longtake-app/longtake/releases/latest), where the notes list its
+SHA-256 and the virus scan. You can also
+[try the interface in your browser](https://longtakeplayer.com/#try) first.
+
+The installer isn't signed yet, so Windows may warn you before it runs. If Smart App Control is on,
+Windows blocks it.
 
 ## Features
 

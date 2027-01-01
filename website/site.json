@@ -1,9 +1,11 @@
 {
   "address": "https://longtakeplayer.com",
-  "repository": null,
-  "download": null,
+  "repository": "https://github.com/longtake-app/longtake",
+  "release": "0.2.6",
+  "download": "/releases/download/v{release}/Longtake_{release}_x64-setup.exe",
+  "releaseNotes": "/releases/tag/v{release}",
   "downloadSize": "3 MB",
-  "translate": null,
+  "translate": "/tree/main/languages",
   "donate": [
     {
       "name": "Ko-fi",
@@ -50,7 +52,7 @@
   },
   "store": {
     "project": "../longtake-extensions",
-    "address": null
+    "address": "https://github.com/longtake-app/extensions"
   },
   "contact": "contact@longtakeplayer.com"
 }
