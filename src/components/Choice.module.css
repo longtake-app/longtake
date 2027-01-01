@@ -11,7 +11,7 @@
   min-width: 0;
   min-height: 34px;
   flex: 1 1 0;
-  padding: 0 12px;
+  padding: 0 9px;
   border-radius: 11px;
   color: var(--ink-soft);
   font-weight: 500;
@@ -21,6 +21,11 @@
 
 .row[data-shape='own'] .option {
   flex: 1 0 auto;
+}
+
+.row[data-shape='square'] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
 .row[data-shape='stacked'] {

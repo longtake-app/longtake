@@ -1,11 +1,12 @@
 import { useLayoutEffect, useState, type RefObject } from 'react'
 
-export type RowShape = 'equal' | 'own' | 'stacked'
+export type RowShape = 'equal' | 'own' | 'square' | 'stacked'
 
 /**
  * Words are longer in some languages than in others. Options stand side by side and are equally
  * wide; where the longest does not fit in that, each is as wide as it needs; and where even that is
- * too much they stand below each other. Nothing is cut off or pushed against an edge.
+ * too much they stand two by two, or below each other. Nothing is cut off or pushed against an
+ * edge.
  */
 export function useFittingRow(row: RefObject<HTMLElement | null>, texts: string): RowShape {
   const [shape, setShape] = useState<RowShape>('equal')
@@ -24,7 +25,11 @@ export function useFittingRow(row: RefObject<HTMLElement | null>, texts: string)
       const room = element.clientWidth - between - around
       const needed = options.reduce((sum, width) => sum + width, 0)
       if (Math.max(...options) * options.length <= room) setShape('equal')
-      else setShape(needed <= room ? 'own' : 'stacked')
+      else if (needed <= room) setShape('own')
+      else {
+        const isSquare = options.length === 4 && Math.max(...options) * 2 <= room
+        setShape(isSquare ? 'square' : 'stacked')
+      }
     }
     fit()
     const observer = new ResizeObserver(fit)

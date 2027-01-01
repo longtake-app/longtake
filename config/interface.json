@@ -5,6 +5,7 @@
   },
   "farewellMilliseconds": 300,
   "panelTabs": 7,
+  "panelTabWidth": 44,
   "searchedExtensions": 9,
   "accents": {
     "amber": {

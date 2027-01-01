@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { afterEach, beforeEach, expect, it } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import interfaceConfiguration from '../config/interface.json'
 import { extensionStore, readExtensions } from '../src/extensions/extensionStore'
@@ -33,6 +33,7 @@ beforeEach(async () => {
 afterEach(() => {
   act(closePanel)
   cleanup()
+  vi.restoreAllMocks()
 })
 
 it('stand in one row, and the rest waits behind one button', async () => {
@@ -43,4 +44,17 @@ it('stand in one row, and the rest waits behind one button', async () => {
   await waitFor(() => expect(tabs()).toHaveLength(interfaceConfiguration.panelTabs))
   // The one that is open has a place in the row.
   expect(tab('Panel 12').getAttribute('aria-pressed')).toBe('true')
+})
+
+it.each([
+  ['one', 30],
+  ['two', 80],
+])('stand in %s where a name takes %i pixels', async (rows, width) => {
+  vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(width)
+  vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(361)
+  act(closePanel)
+  await waitFor(() => expect(screen.queryByRole('navigation')).toBeNull())
+  act(() => openPanel('settings'))
+  const row = screen.getByRole('navigation').firstElementChild as HTMLElement
+  await waitFor(() => expect(row.dataset.rows).toBe(rows))
 })

@@ -1,5 +1,5 @@
 import { Ellipsis, type LucideIcon } from 'lucide-react'
-import { createElement, useState } from 'react'
+import { createElement, useRef, useState } from 'react'
 
 import interfaceConfiguration from '../../config/interface.json'
 import { describe } from '../components/describe'
@@ -9,6 +9,7 @@ import { chooseWords, useWords } from '../language/words'
 import { Fold, FoldingRows } from '../movement/Fold'
 import { openPanel, panelOf, type OpenPanel } from '../window/viewStore'
 import styles from './PanelTabs.module.css'
+import { useTabRows } from './useTabRows'
 
 interface Tab {
   name: OpenPanel
@@ -27,7 +28,10 @@ interface PanelTabsProperties {
 /** The same as between the tabs in PanelTabs.module.css. */
 const TAB_GAP = 0
 
-/** One row, whatever is installed. The panel that is open always has its place in it. */
+/**
+ * As many as there is room for, whatever is installed. The panel that is open always has its place
+ * among them.
+ */
 function placeTabs(added: Tab[], panel: OpenPanel, room: number): [Tab[], Tab[]] {
   if (added.length <= room) return [added, []]
   // One place goes to the button for the rest.
@@ -50,6 +54,10 @@ export function PanelTabs({ panel, own }: PanelTabsProperties) {
     }))
   const [shown, rest] = placeTabs(added, panel, interfaceConfiguration.panelTabs - own.length)
 
+  const row = useRef<HTMLDivElement>(null)
+  const names = [...own, ...shown].map(({ label, short = label }) => short)
+  const rows = useTabRows(row, names.join('\n'))
+
   function choose(name: OpenPanel) {
     setIsOpen(false)
     openPanel(name)
@@ -57,7 +65,7 @@ export function PanelTabs({ panel, own }: PanelTabsProperties) {
 
   return (
     <nav className={styles.place}>
-      <div className={styles.tabs}>
+      <div ref={row} className={styles.tabs} data-rows={rows}>
         <FoldingRows
           rows={[...own, ...(added.length > 0 ? ['divider' as const] : []), ...shown]}
           keyOf={(tab) => (tab === 'divider' ? tab : tab.name)}
