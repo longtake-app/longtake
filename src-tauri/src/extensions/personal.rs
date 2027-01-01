@@ -12,6 +12,7 @@ use super::manifest::{Kind, Manifest, Words};
 const KNOWN: &str = include_str!("../../../config/personal-scripts.json");
 const SCRIPT_FOLDER: &str = "scripts";
 const PORTABLE_FOLDER: &str = "portable_config";
+const NAMED_FOLDER: &str = "MPV_HOME";
 const PREFIX: &str = "personal.";
 const ENTRY_FILES: [&str; 2] = ["main.lua", "main.js"];
 const SCRIPT_KINDS: [&str; 2] = ["lua", "js"];
@@ -37,10 +38,24 @@ fn known() -> &'static BTreeMap<String, KnownScript> {
     SCRIPTS.get_or_init(|| serde_json::from_str(KNOWN).expect("personal-scripts.json is valid"))
 }
 
-/// mpv reads the folder beside itself where there is one, else the person's own.
+/// The same folder that mpv reads.
 pub fn configuration_folder(engine: Option<&Path>) -> Option<PathBuf> {
-    let portable = engine.and_then(Path::parent).map(|folder| folder.join(PORTABLE_FOLDER));
+    let named = std::env::var_os(NAMED_FOLDER).map(PathBuf::from);
     let usual = std::env::var_os("APPDATA").map(|folder| PathBuf::from(folder).join("mpv"));
+    first_folder(named, engine, usual)
+}
+
+/// One that is named in the environment is the only one. Then comes the one beside mpv, and last
+/// the person's own.
+fn first_folder(
+    named: Option<PathBuf>,
+    engine: Option<&Path>,
+    usual: Option<PathBuf>,
+) -> Option<PathBuf> {
+    if named.is_some() {
+        return named.filter(|folder| folder.is_dir());
+    }
+    let portable = engine.and_then(Path::parent).map(|folder| folder.join(PORTABLE_FOLDER));
     portable.into_iter().chain(usual).find(|folder| folder.is_dir())
 }
 
@@ -86,6 +101,24 @@ fn script(path: PathBuf) -> Option<PersonalScript> {
 mod tests {
     use super::*;
     use crate::storage::test_folder::TestFolder;
+
+    #[test]
+    fn the_folder_is_the_one_that_mpv_reads() {
+        let folder = TestFolder::new("personal-folder");
+        let [named, usual] = ["named", "usual"].map(|name| folder.0.join(name));
+        let portable = folder.0.join(PORTABLE_FOLDER);
+        for each in [&named, &usual, &portable] {
+            std::fs::create_dir_all(each).unwrap();
+        }
+        let engine = folder.0.join("mpv.exe");
+        let find = |named: Option<&PathBuf>, engine: Option<&Path>| {
+            first_folder(named.cloned(), engine, Some(usual.clone()))
+        };
+        assert_eq!(find(Some(&named), Some(&engine)), Some(named.clone()));
+        assert_eq!(find(None, Some(&engine)), Some(portable));
+        assert_eq!(find(None, None), Some(usual.clone()));
+        assert_eq!(find(Some(&folder.0.join("gone")), Some(&engine)), None);
+    }
 
     #[test]
     fn scripts_and_script_folders_are_found_and_doubles_are_off() {
