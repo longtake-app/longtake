@@ -22,7 +22,17 @@
   ],
   "languages": ["en", "th"],
   "maintained": ["en", "th"],
-  "pages": ["index", "install", "extensions", "documentation", "translate", "support", "privacy"],
+  "pages": [
+    "index",
+    "install",
+    "extensions",
+    "documentation",
+    "translate",
+    "support",
+    "privacy",
+    "signing"
+  ],
+  "maintainer": { "name": "PHUICMT", "address": "https://github.com/PHUICMT" },
   "titles": {
     "extensions": "list"
   },
