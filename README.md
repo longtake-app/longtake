@@ -12,7 +12,7 @@
 </div>
 
 <p align="center">
-  <a href="https://longtakeplayer.com"><img src="docs/pictures/clip.webp" width="960" alt="Longtake installs an Anime4K effect, compares the picture with and without it, shows subtitles in two languages and changes its theme" /></a>
+  <a href="https://longtakeplayer.com"><img src="https://longtakeplayer.com/clip/readme.webp" width="960" alt="Longtake installs an Anime4K effect, compares the picture with and without it, shows subtitles in two languages and changes its theme" /></a>
 </p>
 
 <p align="center">

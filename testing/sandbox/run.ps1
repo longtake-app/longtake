@@ -36,7 +36,10 @@ if ($withUpdate) {
     $network = 'Enable'
     Copy-Item "$project\languages\en.json" "$given\program.json"
 }
-if ($withEdges) { Copy-Item "$project\src-tauri\target\debug\longtake.exe" $given }
+if ($withEdges) {
+    Copy-Item "$project\src-tauri\target\debug\longtake.exe" $given
+    Copy-Item "$project\languages\en.json" "$given\program.words.json"
+}
 if ($withStore) {
     Copy-Item "$project\src-tauri\target\store\content" "$given\store" -Recurse
     Copy-Item "$project\config\store.json", "$env:ProgramFiles\MPV Player\mpv.exe" $given

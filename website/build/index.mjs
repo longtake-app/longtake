@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 
+import { fetchClips } from '../film/clips.mjs'
 import { OUTPUT, PROJECT, site, write } from './files.mjs'
 import { readSigns } from './signs.mjs'
 import { buildStore, copyStore } from './store.mjs'
@@ -18,6 +19,7 @@ function run(program, options) {
   })
 }
 
+await fetchClips()
 buildStore()
 await readSigns()
 rmSync(OUTPUT, { recursive: true, force: true })

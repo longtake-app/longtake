@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { setTimeout as rest } from 'node:timers/promises'
 
@@ -72,6 +72,29 @@ export function edgeTrials({ given, before, place, quietly, tell }) {
       copyFileSync(join(given, PROGRAM), program)
       const edges = await look('the edges of the new one')
       assert.deepEqual([...new Set(edges)], ['ffff00ff'])
+    },
+    async 'a report of a problem begins in the browser, with the versions'() {
+      const words = JSON.parse(readFileSync(join(given, 'program.words.json'), 'utf8'))
+      const child = spawn(program, { stdio: 'ignore' })
+      const page = await connect(PAGE)
+      await rest(2500)
+      for (const name of ['control.settings', 'settings.view.system', 'settings.report']) {
+        await page.run((wanted) => {
+          const all = [...document.querySelectorAll('button')]
+          all.find((each) => (each.ariaLabel || each.textContent).trim() === wanted).click()
+        }, words[name])
+        await rest(1200)
+      }
+      await rest(5000)
+      const list = "Get-CimInstance Win32_Process | Where-Object CommandLine -match '/report/'"
+      const command = `${list} | ForEach-Object { $_.CommandLine }`
+      const opened = execFileSync('powershell', ['-NoProfile', '-Command', command], {
+        encoding: 'utf8',
+      })
+      const address = /https:\S+\/report\/#[\d.]+\/(none|[\d.]+)\/[\d.]+/.exec(opened)?.[0]
+      tell(`opened: ${address ?? opened.slice(0, 600)}`)
+      child.kill()
+      assert.ok(address, 'the browser got the whole address')
     },
   }
 }

@@ -5,6 +5,9 @@ src-tauri/target/
 src-tauri/gen/schemas/
 *.log
 website/output/
+website/clip/*.mp4
+website/clip/*.webm
+website/clip/*.webp
 website/film/originals/
 website/film/ready/
 website/.wrangler/
