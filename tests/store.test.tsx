@@ -66,6 +66,27 @@ describe('the store', () => {
     expect(card.querySelector('img')?.getAttribute('src')).toContain(`/store/pictures/${NAME}/`)
   })
 
+  it('keeps its words while it fetches, asks and puts in', async () => {
+    await browse()
+    const card = (await screen.findByText('Go to time')).closest('article')!
+    const button = within(card).getByRole('button', { name: 'Install' })
+    const [words, titles] = [new Set<string>(), new Set<string>()]
+    const watcher = new MutationObserver(() => {
+      if (button.isConnected) words.add(button.textContent)
+      const title = document.querySelector('dialog h2')?.textContent
+      if (title) titles.add(title)
+    })
+    watcher.observe(document.body, { subtree: true, childList: true, characterData: true })
+    fireEvent.click(button)
+    const dialog = await screen.findByRole('dialog')
+    expect(button.dataset.phase).not.toBe('done')
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Install' }))
+    await waitFor(() => expect(held()?.isEnabled).toBe(true))
+    watcher.disconnect()
+    expect([...titles]).toEqual(['Install "Go to time"?'])
+    expect([...words].every((each) => /^(Install)+$/.test(each))).toBe(true)
+  })
+
   it('says so when it does not answer, and shows what is known', async () => {
     store = () => Promise.reject(new Error('no network'))
     await browse()

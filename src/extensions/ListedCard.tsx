@@ -58,9 +58,10 @@ export function ListedCard({ entry: { manifest, licence, pictures } }: { entry: 
               <Button
                 icon={Download}
                 isWorking={isFetching}
+                leadsOn
                 onPress={() => void offerListed(identifier)}
               >
-                {say(isFetching ? 'discover.fetching' : addOrUpdate)}
+                {say(addOrUpdate)}
               </Button>
             )}
           </motion.span>

@@ -253,7 +253,6 @@
   "discover.hint": "Sambungan yang telah disemak, pada versi yang disahkan.",
   "discover.held": "Dipasang",
   "discover.fetch": "Dapatkan",
-  "discover.fetching": "Memuat turun…",
   "discover.project": "Pasang daripada GitHub",
   "discover.projectHint": "Sambungan daripada GitHub tidak disemak. Butirannya ditunjukkan sebelum pemasangan.",
   "discover.example": "github.com/owner/project",

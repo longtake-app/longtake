@@ -10,13 +10,15 @@ interface AddressFieldProperties {
   icon: LucideIcon
   buttonText: string
   isWorking?: boolean
+  leadsOn?: boolean
   hasFocus?: boolean
   onGive: (address: string) => void
 }
 
 /** A line to paste an address into, and the button that does something with it. */
 export function AddressField(properties: AddressFieldProperties) {
-  const { label, placeholder, icon, buttonText, isWorking, hasFocus, onGive } = properties
+  const { label, placeholder, icon, buttonText, isWorking, leadsOn, hasFocus } = properties
+  const { onGive } = properties
   const [text, setText] = useState('')
   const address = text.trim()
   function give(event?: FormEvent) {
@@ -36,7 +38,13 @@ export function AddressField(properties: AddressFieldProperties) {
         placeholder={placeholder}
         onChange={(event) => setText(event.target.value)}
       />
-      <Button icon={icon} isWorking={isWorking} isDisabled={!address} onPress={() => give()}>
+      <Button
+        icon={icon}
+        isWorking={isWorking}
+        leadsOn={leadsOn}
+        isDisabled={!address}
+        onPress={() => give()}
+      >
         {buttonText}
       </Button>
     </form>

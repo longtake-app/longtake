@@ -253,7 +253,6 @@
   "discover.hint": "Tarkastetut laajennukset varmennettuina versioina.",
   "discover.held": "Asennettu",
   "discover.fetch": "Hae",
-  "discover.fetching": "Ladataan…",
   "discover.project": "Asenna GitHubista",
   "discover.projectHint": "GitHubista haettuja laajennuksia ei ole tarkastettu. Tiedot näytetään ennen asennusta.",
   "discover.example": "github.com/owner/project",

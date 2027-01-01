@@ -253,7 +253,6 @@
   "discover.hint": "Extensii verificate, în versiuni confirmate.",
   "discover.held": "Instalată",
   "discover.fetch": "Obținere",
-  "discover.fetching": "Se descarcă…",
   "discover.project": "Instalare din GitHub",
   "discover.projectHint": "Extensiile din GitHub nu sunt verificate. Detaliile sunt afișate înainte de instalare.",
   "discover.example": "github.com/owner/project",

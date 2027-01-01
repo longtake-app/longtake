@@ -253,7 +253,6 @@
   "discover.hint": "ສ່ວນຂະຫຍາຍທີ່ຜ່ານການກວດສອບ ໃນເວີຊັນທີ່ຢືນຢັນແລ້ວ.",
   "discover.held": "ຕິດຕັ້ງແລ້ວ",
   "discover.fetch": "ຮັບ",
-  "discover.fetching": "ກຳລັງດາວໂຫຼດ…",
   "discover.project": "ຕິດຕັ້ງຈາກ GitHub",
   "discover.projectHint": "ສ່ວນຂະຫຍາຍຈາກ GitHub ບໍ່ໄດ້ຜ່ານການກວດສອບ. ຈະສະແດງລາຍລະອຽດກ່ອນຕິດຕັ້ງ.",
   "discover.example": "github.com/owner/project",

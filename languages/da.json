@@ -253,7 +253,6 @@
   "discover.hint": "Gennemgåede udvidelser i verificerede versioner.",
   "discover.held": "Installeret",
   "discover.fetch": "Hent",
-  "discover.fetching": "Downloader…",
   "discover.project": "Installer fra GitHub",
   "discover.projectHint": "Udvidelser fra GitHub er ikke gennemgået. Detaljerne vises før installationen.",
   "discover.example": "github.com/owner/project",

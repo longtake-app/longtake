@@ -253,7 +253,6 @@
   "discover.hint": "Extensions examinées, dans des versions vérifiées.",
   "discover.held": "Installée",
   "discover.fetch": "Obtenir",
-  "discover.fetching": "Téléchargement…",
   "discover.project": "Installer depuis GitHub",
   "discover.projectHint": "Les extensions provenant de GitHub ne sont pas examinées. Leurs détails s’affichent avant l’installation.",
   "discover.example": "github.com/owner/project",

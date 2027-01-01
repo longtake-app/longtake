@@ -253,7 +253,6 @@
   "discover.hint": "إضافات تمت مراجعتها بإصدارات موثقة.",
   "discover.held": "مثبتة",
   "discover.fetch": "الحصول",
-  "discover.fetching": "جارٍ التنزيل…",
   "discover.project": "التثبيت من GitHub",
   "discover.projectHint": "لا تخضع الإضافات من GitHub للمراجعة. تُعرض التفاصيل قبل التثبيت.",
   "discover.example": "github.com/owner/project",

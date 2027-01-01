@@ -253,7 +253,6 @@
   "discover.hint": "经过审核并锁定验证版本的扩展。",
   "discover.held": "已安装",
   "discover.fetch": "获取",
-  "discover.fetching": "正在下载…",
   "discover.project": "从 GitHub 安装",
   "discover.projectHint": "来自 GitHub 的扩展未经审核。安装前会显示详细信息。",
   "discover.example": "github.com/owner/project",

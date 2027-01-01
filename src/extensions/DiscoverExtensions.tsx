@@ -40,8 +40,9 @@ function ProjectField() {
         label={say('discover.project')}
         placeholder={say('discover.example')}
         icon={Download}
-        buttonText={say(isFetching ? 'discover.fetching' : 'discover.fetch')}
+        buttonText={say('discover.fetch')}
         isWorking={isFetching}
+        leadsOn
         onGive={(address) => void offerProject(address)}
       />
     </section>

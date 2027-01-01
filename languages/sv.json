@@ -253,7 +253,6 @@
   "discover.hint": "Granskade tillägg i verifierade versioner.",
   "discover.held": "Installerat",
   "discover.fetch": "Hämta",
-  "discover.fetching": "Laddar ned…",
   "discover.project": "Installera från GitHub",
   "discover.projectHint": "Tillägg från GitHub är inte granskade. Information visas före installationen.",
   "discover.example": "github.com/owner/project",

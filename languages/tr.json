@@ -253,7 +253,6 @@
   "discover.hint": "İncelenmiş eklentiler, doğrulanmış sürümleriyle.",
   "discover.held": "Yüklü",
   "discover.fetch": "Al",
-  "discover.fetching": "İndiriliyor…",
   "discover.project": "GitHub'dan yükle",
   "discover.projectHint": "GitHub'daki eklentiler incelenmez. Ayrıntılar yüklemeden önce gösterilir.",
   "discover.example": "github.com/owner/project",

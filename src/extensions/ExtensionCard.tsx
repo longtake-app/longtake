@@ -159,9 +159,10 @@ function UpdateOffer({ identifier }: { identifier: string }) {
             <Button
               icon={Download}
               isWorking={isFetching}
+              leadsOn
               onPress={() => void offerUpdate(identifier)}
             >
-              {say(isFetching ? 'discover.fetching' : 'extensions.update')}
+              {say('extensions.update')}
             </Button>
           </div>
         )}

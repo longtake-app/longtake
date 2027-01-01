@@ -253,7 +253,6 @@
   "discover.hint": "Extensões analisadas, em versões verificadas.",
   "discover.held": "Instalada",
   "discover.fetch": "Obter",
-  "discover.fetching": "A transferir…",
   "discover.project": "Instalar a partir do GitHub",
   "discover.projectHint": "As extensões do GitHub não são analisadas. Os detalhes são apresentados antes da instalação.",
   "discover.example": "github.com/owner/project",

@@ -253,7 +253,6 @@
   "discover.hint": "Ekstensi yang sudah ditinjau, pada versi yang terverifikasi.",
   "discover.held": "Terinstal",
   "discover.fetch": "Dapatkan",
-  "discover.fetching": "Mengunduh…",
   "discover.project": "Instal dari GitHub",
   "discover.projectHint": "Ekstensi dari GitHub tidak ditinjau. Detailnya ditampilkan sebelum penginstalan.",
   "discover.example": "github.com/owner/project",

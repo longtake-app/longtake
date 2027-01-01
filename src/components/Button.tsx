@@ -20,12 +20,14 @@ interface ButtonProperties {
   /** How far it is, between 0 and 1, where that is known. */
   share?: number | null
   hasFailed?: boolean
+  /** The work only leads to a question: nothing is finished yet that a tick could stand for. */
+  leadsOn?: boolean
 }
 
 export function Button(properties: ButtonProperties) {
   const { children, onPress, icon: Icon, look = 'usual', isDisabled, share = null } = properties
-  const { isWorking = false, hasFailed = false } = properties
-  const phase = useWorkPhase(isWorking, hasFailed)
+  const { isWorking = false, hasFailed = false, leadsOn = false } = properties
+  const phase = useWorkPhase(isWorking, hasFailed || leadsOn)
   const isResting = phase === 'resting'
   const button = useGlidingWidth(isResting)
   const content = (

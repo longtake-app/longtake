@@ -253,7 +253,6 @@
   "discover.hint": "समीक्षा किए गए एक्सटेंशन, सत्यापित संस्करणों में।",
   "discover.held": "इंस्टॉल है",
   "discover.fetch": "पाएँ",
-  "discover.fetching": "डाउनलोड हो रहा है…",
   "discover.project": "GitHub से इंस्टॉल करें",
   "discover.projectHint": "GitHub के एक्सटेंशन की समीक्षा नहीं की जाती। इंस्टॉल करने से पहले विवरण दिखाया जाता है।",
   "discover.example": "github.com/owner/project",

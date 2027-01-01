@@ -253,7 +253,6 @@
   "discover.hint": "ផ្នែកបន្ថែមដែលបានពិនិត្យ ក្នុងកំណែដែលបានផ្ទៀងផ្ទាត់។",
   "discover.held": "បានដំឡើង",
   "discover.fetch": "ទាញយក",
-  "discover.fetching": "កំពុងទាញយក…",
   "discover.project": "ដំឡើងពី GitHub",
   "discover.projectHint": "ផ្នែកបន្ថែមពី GitHub មិនត្រូវបានពិនិត្យទេ។ ព័ត៌មានលម្អិតនឹងបង្ហាញមុនពេលដំឡើង។",
   "discover.example": "github.com/owner/project",

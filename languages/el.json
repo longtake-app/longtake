@@ -253,7 +253,6 @@
   "discover.hint": "Ελεγμένες επεκτάσεις σε επαληθευμένες εκδόσεις.",
   "discover.held": "Εγκατεστημένη",
   "discover.fetch": "Λήψη",
-  "discover.fetching": "Γίνεται λήψη…",
   "discover.project": "Εγκατάσταση από το GitHub",
   "discover.projectHint": "Οι επεκτάσεις από το GitHub δεν ελέγχονται. Οι λεπτομέρειες εμφανίζονται πριν από την εγκατάσταση.",
   "discover.example": "github.com/owner/project",

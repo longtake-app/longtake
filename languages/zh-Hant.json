@@ -253,7 +253,6 @@
   "discover.hint": "經過審查並鎖定驗證版本的擴充功能。",
   "discover.held": "已安裝",
   "discover.fetch": "取得",
-  "discover.fetching": "正在下載…",
   "discover.project": "從 GitHub 安裝",
   "discover.projectHint": "來自 GitHub 的擴充功能未經審查。安裝前會顯示詳細資訊。",
   "discover.example": "github.com/owner/project",

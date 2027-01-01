@@ -253,7 +253,6 @@
   "discover.hint": "افزونه‌های بازبینی‌شده با نسخه‌های تأییدشده.",
   "discover.held": "نصب‌شده",
   "discover.fetch": "دریافت",
-  "discover.fetching": "در حال دانلود…",
   "discover.project": "نصب از GitHub",
   "discover.projectHint": "افزونه‌های GitHub بازبینی نشده‌اند. جزئیات پیش از نصب نمایش داده می‌شود.",
   "discover.example": "github.com/owner/project",

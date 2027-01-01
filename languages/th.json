@@ -253,7 +253,6 @@
   "discover.hint": "ส่วนเสริมที่ผ่านการตรวจสอบและล็อกเวอร์ชันแล้ว",
   "discover.held": "ติดตั้งแล้ว",
   "discover.fetch": "รับ",
-  "discover.fetching": "กำลังดาวน์โหลด…",
   "discover.project": "ติดตั้งจาก GitHub",
   "discover.projectHint": "ส่วนเสริมจาก GitHub ไม่ผ่านการตรวจสอบ รายละเอียดจะแสดงก่อนติดตั้ง",
   "discover.example": "github.com/owner/project",

@@ -253,7 +253,6 @@
   "discover.hint": "পর্যালোচিত এক্সটেনশন, যাচাই করা সংস্করণে।",
   "discover.held": "ইনস্টল আছে",
   "discover.fetch": "নিন",
-  "discover.fetching": "ডাউনলোড হচ্ছে…",
   "discover.project": "GitHub থেকে ইনস্টল করুন",
   "discover.projectHint": "GitHub-এর এক্সটেনশন পর্যালোচনা করা হয় না। ইনস্টলের আগে বিস্তারিত দেখানো হয়।",
   "discover.example": "github.com/owner/project",

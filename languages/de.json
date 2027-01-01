@@ -253,7 +253,6 @@
   "discover.hint": "Geprüfte Erweiterungen in verifizierten Versionen.",
   "discover.held": "Installiert",
   "discover.fetch": "Abrufen",
-  "discover.fetching": "Wird heruntergeladen…",
   "discover.project": "Von GitHub installieren",
   "discover.projectHint": "Erweiterungen von GitHub sind nicht geprüft. Vor der Installation werden Details angezeigt.",
   "discover.example": "github.com/owner/project",

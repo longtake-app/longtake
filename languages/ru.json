@@ -253,7 +253,6 @@
   "discover.hint": "Проверенные расширения в проверенных версиях.",
   "discover.held": "Установлено",
   "discover.fetch": "Получить",
-  "discover.fetching": "Скачивание…",
   "discover.project": "Установить из GitHub",
   "discover.projectHint": "Расширения из GitHub не проходят проверку. Сведения отображаются перед установкой.",
   "discover.example": "github.com/owner/project",

@@ -253,7 +253,6 @@
   "discover.hint": "審査済みの拡張機能を、検証済みのバージョンで提供しています。",
   "discover.held": "インストール済み",
   "discover.fetch": "入手",
-  "discover.fetching": "ダウンロード中…",
   "discover.project": "GitHub からインストール",
   "discover.projectHint": "GitHub の拡張機能は審査されていません。インストール前に詳細が表示されます。",
   "discover.example": "github.com/owner/project",

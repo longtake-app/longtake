@@ -253,7 +253,6 @@
   "discover.hint": "הרחבות שנבדקו, בגרסאות מאומתות.",
   "discover.held": "מותקנת",
   "discover.fetch": "קבלה",
-  "discover.fetching": "בהורדה…",
   "discover.project": "התקנה מ-GitHub",
   "discover.projectHint": "הרחבות מ-GitHub אינן עוברות בדיקה. הפרטים מוצגים לפני ההתקנה.",
   "discover.example": "github.com/owner/project",

@@ -253,7 +253,6 @@
   "discover.hint": "Beoordeelde extensies in geverifieerde versies.",
   "discover.held": "Geïnstalleerd",
   "discover.fetch": "Ophalen",
-  "discover.fetching": "Downloaden…",
   "discover.project": "Installeren vanaf GitHub",
   "discover.projectHint": "Extensies van GitHub zijn niet beoordeeld. Vóór de installatie worden details weergegeven.",
   "discover.example": "github.com/owner/project",

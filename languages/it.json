@@ -253,7 +253,6 @@
   "discover.hint": "Estensioni esaminate, in versioni verificate.",
   "discover.held": "Installata",
   "discover.fetch": "Ottieni",
-  "discover.fetching": "Download in corso…",
   "discover.project": "Installa da GitHub",
   "discover.projectHint": "Le estensioni di GitHub non sono esaminate. I dettagli vengono mostrati prima dell'installazione.",
   "discover.example": "github.com/owner/project",

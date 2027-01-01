@@ -253,7 +253,6 @@
   "discover.hint": "Mga nasuring extension sa mga beripikadong bersyon.",
   "discover.held": "Naka-install",
   "discover.fetch": "Kunin",
-  "discover.fetching": "Dina-download…",
   "discover.project": "Mag-install mula sa GitHub",
   "discover.projectHint": "Hindi sinusuri ang mga extension mula sa GitHub. Ipinapakita ang mga detalye bago i-install.",
   "discover.example": "github.com/owner/project",

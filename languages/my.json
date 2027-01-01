@@ -253,7 +253,6 @@
   "discover.hint": "စစ်ဆေးပြီးသား တိုးချဲ့ချက်များ၊ အတည်ပြုထားသော ဗားရှင်းများ။",
   "discover.held": "ထည့်သွင်းပြီး",
   "discover.fetch": "ရယူရန်",
-  "discover.fetching": "ဒေါင်းလုဒ်လုပ်နေသည်…",
   "discover.project": "GitHub မှ ထည့်သွင်းရန်",
   "discover.projectHint": "GitHub မှ တိုးချဲ့ချက်များကို စစ်ဆေးထားခြင်း မရှိပါ။ မထည့်သွင်းမီ အသေးစိတ်ကို ပြသပါသည်။",
   "discover.example": "github.com/owner/project",

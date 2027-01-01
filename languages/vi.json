@@ -253,7 +253,6 @@
   "discover.hint": "Các tiện ích đã được xét duyệt, ở phiên bản đã xác minh.",
   "discover.held": "Đã cài đặt",
   "discover.fetch": "Tải về",
-  "discover.fetching": "Đang tải xuống…",
   "discover.project": "Cài đặt từ GitHub",
   "discover.projectHint": "Tiện ích từ GitHub chưa được xét duyệt. Thông tin chi tiết sẽ hiển thị trước khi cài đặt.",
   "discover.example": "github.com/owner/project",

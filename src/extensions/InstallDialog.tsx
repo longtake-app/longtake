@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Button } from '../components/Button'
 import { chooseWords, useWords } from '../language/words'
@@ -20,9 +20,7 @@ export function InstallDialog({ candidate }: { candidate: Candidate }) {
   const name = chooseWords(manifest.name, language)
   const isScript = manifest.kind === 'script'
   const asksForNothing = manifest.kind === 'panel' && manifest.permissions.length === 0
-  const earlier = extensionStore.use((store) =>
-    store.extensions.find((each) => each.identifier === manifest.identifier),
-  )
+  const earlier = useHeldBefore(manifest.identifier)
   useEffect(() => {
     dialog.current?.showModal()
   }, [])
@@ -81,6 +79,14 @@ export function InstallDialog({ candidate }: { candidate: Candidate }) {
         </Button>
       </div>
     </dialog>
+  )
+}
+
+/** As it was when the question came up: what is put in now must not change the question itself. */
+function useHeldBefore(identifier: string) {
+  return useMemo(
+    () => extensionStore.read().extensions.find((each) => each.identifier === identifier),
+    [identifier],
   )
 }
 

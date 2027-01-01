@@ -253,7 +253,6 @@
   "discover.hint": "Zkontrolovaná rozšíření v ověřených verzích.",
   "discover.held": "Nainstalováno",
   "discover.fetch": "Získat",
-  "discover.fetching": "Stahování…",
   "discover.project": "Instalovat z GitHub",
   "discover.projectHint": "Rozšíření z GitHub nejsou kontrolována. Před instalací se zobrazí podrobnosti.",
   "discover.example": "github.com/owner/project",

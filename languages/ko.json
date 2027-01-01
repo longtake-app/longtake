@@ -253,7 +253,6 @@
   "discover.hint": "검토를 거친 확장 프로그램을 확인된 버전으로 제공합니다.",
   "discover.held": "설치됨",
   "discover.fetch": "받기",
-  "discover.fetching": "다운로드 중…",
   "discover.project": "GitHub에서 설치",
   "discover.projectHint": "GitHub의 확장 프로그램은 검토되지 않았습니다. 설치 전에 세부 정보가 표시됩니다.",
   "discover.example": "github.com/owner/project",

@@ -253,7 +253,6 @@
   "discover.hint": "Átvizsgált bővítmények ellenőrzött verziókban.",
   "discover.held": "Telepítve",
   "discover.fetch": "Letöltés",
-  "discover.fetching": "Letöltés folyamatban…",
   "discover.project": "Telepítés a GitHubról",
   "discover.projectHint": "A GitHubról származó bővítmények nincsenek átvizsgálva. A részletek a telepítés előtt megjelennek.",
   "discover.example": "github.com/owner/project",
