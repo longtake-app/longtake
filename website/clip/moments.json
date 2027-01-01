@@ -3,15 +3,15 @@
     "scenes": ["install", "sharp", "subtitles", "themes"],
     "width": 1544,
     "height": 902,
-    "th": { "starts": [0, 5.74, 8.89, 16.51], "duration": 23.58 },
-    "en": { "starts": [0, 5.75, 8.9, 16.51], "duration": 23.62 }
+    "th": { "starts": [0, 6.17, 9.32, 18.87], "duration": 25.95 },
+    "en": { "starts": [0, 5.69, 8.84, 18.32], "duration": 25.38 }
   },
   "series": {
     "scenes": ["resume", "skip"],
     "width": 1544,
     "height": 902,
-    "th": { "starts": [0, 5.66], "duration": 11.05 },
-    "en": { "starts": [0, 5.84], "duration": 11.26 }
+    "th": { "starts": [0, 5.68], "duration": 11.07 },
+    "en": { "starts": [0, 5.64], "duration": 11.02 }
   },
   "install": {
     "scenes": ["options", "work", "default", "ready"],
