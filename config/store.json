@@ -1,0 +1,17 @@
+{
+  "identity": "Longtake.Trial",
+  "publisher": "CN=Longtake trial",
+  "publisherName": "Longtake",
+  "lowestWindows": "10.0.22000.0",
+  "testedWindows": "10.0.26100.0",
+  "signs": {
+    "Square44x44Logo.png": 44,
+    "Square44x44Logo.targetsize-256_altform-unplated.png": 256,
+    "Square44x44Logo.targetsize-48_altform-unplated.png": 48,
+    "Square44x44Logo.targetsize-24_altform-unplated.png": 24,
+    "Square150x150Logo.png": 150,
+    "Square150x150Logo.scale-200.png": 300,
+    "StoreLogo.png": 50,
+    "StoreLogo.scale-200.png": 100
+  }
+}

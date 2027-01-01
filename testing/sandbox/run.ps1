@@ -5,8 +5,10 @@
 # dependencies unpacked into `dependencies`. `-withUpdate` lets the older version renew itself from
 # the public releases, so the newest of them has to be the version of this project. `-withEdges` looks
 # at the edges of the whole screen, with the program of `cargo build --features tauri/custom-protocol`.
+# `-withWinget` lets winget put in what `development/writeWinget.mjs` wrote to `testing/work/winget-entry`.
+# `-withStore` tries the package of `development/packStore.mjs` with the mpv of this PC.
 param([string]$before = '0.2.3', [string]$only = '', [switch]$withEngine, [switch]$withUpdate,
-    [switch]$withEdges,
+    [switch]$withEdges, [switch]$withStore, [switch]$withWinget,
     [int]$longestSeconds = 420)
 $project = Split-Path (Split-Path $PSScriptRoot)
 $version = (Get-Content "$project\package.json" -Raw | ConvertFrom-Json).version
@@ -35,6 +37,16 @@ if ($withUpdate) {
     Copy-Item "$project\languages\en.json" "$given\program.json"
 }
 if ($withEdges) { Copy-Item "$project\src-tauri\target\debug\longtake.exe" $given }
+if ($withStore) {
+    Copy-Item "$project\src-tauri\target\store\content" "$given\store" -Recurse
+    Copy-Item "$project\config\store.json", "$env:ProgramFiles\MPV Player\mpv.exe" $given
+    Copy-Item "$project\testing\work\films\Show - 01.mkv" "$given\film.mkv"
+}
+if ($withWinget) {
+    $withEngine = $true
+    Copy-Item "$project\testing\work\winget-entry\$version" "$given\winget-entry" -Recurse
+    Copy-Item "$project\config\winget.json" $given
+}
 if ($withEngine) {
     $network, $shared = 'Enable', (Get-SharedFolder "$project\testing\work\winget" 'C:\Winget' 'true')
 }

@@ -8,12 +8,13 @@ use std::path::Path;
 use serde::Serialize;
 use windows::core::{HSTRING, PWSTR};
 use windows::Win32::UI::Shell::{
-    AssocQueryStringW, SHChangeNotify, ASSOCF_NONE, ASSOCSTR_PROGID, SHCNE_ASSOCCHANGED,
-    SHCNF_IDLIST,
+    AssocQueryStringW, SHChangeNotify, ASSOCF_NONE, ASSOCSTR, ASSOCSTR_APPID, ASSOCSTR_PROGID,
+    SHCNE_ASSOCCHANGED, SHCNF_IDLIST,
 };
 use windows_registry::CURRENT_USER;
 
 use crate::configuration::shipped;
+use crate::shell::store_package;
 
 /// What `src-tauri/installer/hooks.nsh` takes away again when the program is removed.
 const NAME: &str = "Longtake";
@@ -22,6 +23,8 @@ const CAPABILITIES: &str = r"Software\Longtake\Capabilities";
 const REGISTERED: &str = r"Software\RegisteredApplications";
 const CLASSES: &str = r"Software\Classes";
 const CHOICE_PAGE: &str = "ms-settings:defaultapps?registeredAppUser=Longtake";
+/// The same page for the copy from the Microsoft Store, whose package names the kinds of film.
+const PACKAGE_CHOICE_PAGE: &str = "ms-settings:defaultapps?registeredAUMID=";
 const LONGEST_NAME: usize = 260;
 
 #[derive(Serialize)]
@@ -34,15 +37,22 @@ pub struct FileKindOwner {
 /// For the kinds of film, whether a press on one opens this program now.
 #[tauri::command]
 pub fn default_player_read() -> Vec<FileKindOwner> {
+    let (kind, ours) = match store_package::application() {
+        Some(application) => (ASSOCSTR_APPID, application),
+        None => (ASSOCSTR_PROGID, FILM.to_string()),
+    };
     let of = |ending: &String| FileKindOwner {
         ending: ending.clone(),
-        is_ours: opener(ending).is_some_and(|opener| opener == FILM),
+        is_ours: opener(ending, kind).is_some_and(|opener| opener == ours),
     };
     shipped().files.video.iter().map(of).collect()
 }
 
 #[tauri::command]
 pub fn default_player_offer() -> Result<(), String> {
+    if let Some(application) = store_package::application() {
+        return show_page(&format!("{PACKAGE_CHOICE_PAGE}{application}"));
+    }
     let program = std::env::current_exe().map_err(|problem| problem.to_string())?;
     offer(&program)
 }
@@ -56,7 +66,11 @@ pub fn offer(program: &Path) -> Result<(), String> {
     }
     // SAFETY: with these flags nothing is read through the two pointers.
     unsafe { SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, None, None) };
-    let explorer = std::process::Command::new("explorer.exe").arg(CHOICE_PAGE).spawn();
+    show_page(CHOICE_PAGE)
+}
+
+fn show_page(page: &str) -> Result<(), String> {
+    let explorer = std::process::Command::new("explorer.exe").arg(page).spawn();
     explorer.map(drop).map_err(|problem| problem.to_string())
 }
 
@@ -85,15 +99,13 @@ fn entries<'a>(program: &Path, endings: impl Iterator<Item = &'a String>) -> Vec
     entries
 }
 
-fn opener(ending: &str) -> Option<String> {
+fn opener(ending: &str, kind: ASSOCSTR) -> Option<String> {
     let mut name = [0u16; LONGEST_NAME];
     let mut length = LONGEST_NAME as u32;
     let ending = HSTRING::from(format!(".{ending}"));
     let place = Some(PWSTR(name.as_mut_ptr()));
     // SAFETY: the place holds as many characters as its length says.
-    let answer = unsafe {
-        AssocQueryStringW(ASSOCF_NONE, ASSOCSTR_PROGID, &ending, None, place, &mut length)
-    };
+    let answer = unsafe { AssocQueryStringW(ASSOCF_NONE, kind, &ending, None, place, &mut length) };
     let end = (length as usize).saturating_sub(1).min(LONGEST_NAME);
     answer.is_ok().then(|| String::from_utf16_lossy(&name[..end]))
 }
@@ -124,6 +136,7 @@ mod tests {
 
     #[test]
     fn windows_answers_for_a_kind_of_file() {
+        let opener = |ending| opener(ending, ASSOCSTR_PROGID);
         assert!(opener("txt").is_some());
         assert!(opener("kind-that-nobody-has").is_none_or(|name| name != FILM));
     }

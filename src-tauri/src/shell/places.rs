@@ -7,6 +7,7 @@ use tauri::{AppHandle, Manager};
 use crate::engine::{configuration, locate};
 use crate::extensions::{personal, registry};
 use crate::settings::Settings;
+use crate::shell::store_package;
 
 /// A test gives a folder of its own here, so that it never meets the person's choices.
 const DATA_FOLDER_VARIABLE: &str = "LONGTAKE_DATA_FOLDER";
@@ -26,7 +27,10 @@ impl ProgramPlaces {
     pub fn find(app: &AppHandle) -> tauri::Result<Self> {
         let data = match std::env::var_os(DATA_FOLDER_VARIABLE) {
             Some(folder) => PathBuf::from(folder),
-            None => app.path().app_data_dir()?,
+            None => match store_package::data_folder() {
+                Some(folder) => folder,
+                None => app.path().app_data_dir()?,
+            },
         };
         Ok(Self { data, resources: app.path().resource_dir()? })
     }

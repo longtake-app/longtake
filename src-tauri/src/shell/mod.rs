@@ -8,4 +8,5 @@ pub mod media_controls;
 pub mod places;
 pub mod playing;
 pub mod screen;
+pub mod store_package;
 pub mod window;

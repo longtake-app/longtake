@@ -20,9 +20,11 @@ import { env } from 'node:process'
 import { setTimeout as rest } from 'node:timers/promises'
 
 import { edgeTrials } from './edgeTrials.mjs'
+import { storeTrials } from './storeTrials.mjs'
 import { bringWinget, engineTrials, switchOffAppControl } from './engineTrials.mjs'
 import { openPort, openWindow } from './ownWindow.mjs'
 import { updateTrials } from './updateTrials.mjs'
+import { wingetTrials } from './wingetTrials.mjs'
 
 const [, , given, results, version, before, only] = process.argv
 const ENTRY = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Longtake'
@@ -213,6 +215,15 @@ if (existsSync(WINGET)) {
   const help = { setup: setupOf(version), words, picture, tell, nothingLeft, takeOut }
   for (const name of Object.keys(trials)) delete trials[name]
   Object.assign(trials, engineTrials(help))
+  const entry = join(given, 'winget-entry')
+  if (existsSync(entry)) {
+    for (const name of Object.keys(trials)) delete trials[name]
+    const { identifier } = JSON.parse(readFileSync(join(given, 'winget.json'), 'utf8'))
+    Object.assign(
+      trials,
+      wingetTrials({ entry, identifier, version, installed, nothingLeft, tell }),
+    )
+  }
 }
 if (existsSync(join(given, 'program.json'))) {
   for (const name of Object.keys(trials)) delete trials[name]
@@ -224,6 +235,12 @@ if (existsSync(join(given, 'program.json'))) {
 if (existsSync(join(given, 'longtake.exe'))) {
   for (const name of Object.keys(trials)) delete trials[name]
   Object.assign(trials, edgeTrials({ given, before, place: PLACE, quietly, tell }))
+}
+if (existsSync(join(given, 'store'))) {
+  tell(`app control: ${switchOffAppControl()}`)
+  for (const name of Object.keys(trials)) delete trials[name]
+  const { identity } = JSON.parse(readFileSync(join(given, 'store.json'), 'utf8'))
+  Object.assign(trials, storeTrials({ given, identity, tell, picture }))
 }
 const wanted = Object.entries(trials).filter(([name]) => !only || name.includes(only))
 openPort()
