@@ -1,0 +1,5 @@
+{
+  "fixed": [
+    "The bar at the top no longer flickers when the pointer moves over it while a video plays."
+  ]
+}
