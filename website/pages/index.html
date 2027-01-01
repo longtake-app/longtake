@@ -2,17 +2,38 @@
   <svg class="take" aria-hidden="true" preserveAspectRatio="none"><path pathLength="1" /></svg>
 
   <section class="hero">
-    <h1 class="rows">{{heroRows}}</h1>
-    <div class="hero-words">
-      <p>{{hero.text}}</p>
-      <div class="actions">
-        {{downloadButton}}
-        <a class="button quiet" href="#try">{{hero.try}}</a>
+    <div class="hero-side">
+      <h1 class="rows">{{heroRows}}</h1>
+      <div class="hero-words">
+        <p>{{hero.text}}</p>
+        <div class="actions">
+          {{downloadButton}}
+          <a class="button quiet" href="#try">{{hero.try}}</a>
+        </div>
+        <div class="hero-notes">
+          <small>{{hero.needs}}</small>
+          <small>{{hero.version}} {{release}}, {{size}}. {{releaseLink}}</small>
+          <small>{{hero.unsigned}}</small>
+        </div>
       </div>
-      <small>{{hero.needs}}</small>
-      <small>{{hero.version}} {{release}}, {{size}}. {{releaseLink}}</small>
-      <small>{{hero.unsigned}}</small>
     </div>
+    <figure class="clip" aria-label="{{clip.label}}">
+      <div class="clip-frame">
+        <video poster="/clip/{{language}}.webp" width="1544" height="902" muted loop playsinline>
+          <source src="/clip/{{language}}.webm" type="video/webm; codecs=av01.0.08M.10" />
+          <source src="/clip/{{language}}.mp4" type="video/mp4" />
+        </video>
+        <button type="button" data-play="{{clip.play}}" data-pause="{{clip.pause}}" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="is-pause" d="M8 5v14M16 5v14" />
+            <path class="is-play" d="M8 5.5v13l10.5-6.5z" />
+          </svg>
+        </button>
+      </div>
+      <ol>
+        {{clipSteps}}
+      </ol>
+    </figure>
   </section>
 
   <section class="try" id="try">
@@ -45,27 +66,6 @@
     </aside>
   </section>
 
-  <section class="engine">
-    <div>
-      <h2>{{engine.title}}</h2>
-      <p>{{engine.text}}</p>
-    </div>
-    <dl>
-      <div>
-        <dt>180 fps</dt>
-        <dd>{{engine.frames}}</dd>
-      </div>
-      <div>
-        <dt>25 ms</dt>
-        <dd>{{engine.thumbnail}}</dd>
-      </div>
-      <div>
-        <dt>{{size}}</dt>
-        <dd>{{engine.size}}</dd>
-      </div>
-    </dl>
-  </section>
-
   <section class="watching">
     <h2>{{watching.title}}</h2>
     <img src="/pictures/welcome.png" width="1280" height="760" alt="" loading="lazy" />
@@ -82,6 +82,14 @@
     <div>
       <h2>{{subtitles.title}}</h2>
       <p>{{subtitles.text}}</p>
+    </div>
+  </section>
+
+  <section class="engine">
+    <h2>{{engine.title}}</h2>
+    <div>
+      <p>{{engine.text}}</p>
+      <p>{{engine.known}}</p>
     </div>
   </section>
 

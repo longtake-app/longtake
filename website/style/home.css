@@ -33,22 +33,26 @@
 
 .home > .hero {
   display: grid;
-  align-items: end;
-  gap: 36px clamp(24px, 6vw, 90px);
-  grid-template-columns: 1.5fr 1fr;
-  margin-top: clamp(56px, 9vw, 120px);
+  align-items: center;
+  gap: 36px clamp(28px, 4vw, 60px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr);
+  margin-top: clamp(36px, 5vw, 72px);
 }
 
 .hero h1 {
-  font-size: clamp(44px, 7.4vw, 104px);
+  font-size: clamp(40px, 4.3vw, 62px);
   font-stretch: 80%;
   font-weight: 660;
   letter-spacing: -0.03em;
 }
 
 :lang(th) .hero h1 {
-  font-size: clamp(40px, 5.8vw, 82px);
+  font-size: clamp(38px, 3.9vw, 56px);
   letter-spacing: 0;
+}
+
+.hero-words {
+  margin-top: 22px;
 }
 
 .hero small {
@@ -64,7 +68,7 @@
 .engine {
   display: grid;
   gap: 48px clamp(32px, 7vw, 110px);
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1fr 1.15fr;
 }
 
 .engine p,
@@ -74,29 +78,8 @@
   font-size: 19px;
 }
 
-.engine dl {
-  align-self: end;
-  background: var(--paper);
-}
-
-.engine dl div {
-  display: grid;
-  align-items: baseline;
-  gap: 20px;
-  grid-template-columns: 150px 1fr;
-  padding: 16px 0;
-  border-top: 1px solid var(--rule);
-}
-
-.engine dt {
-  font-size: 34px;
-  font-stretch: 78%;
-  font-variant-numeric: tabular-nums;
-  font-weight: 640;
-}
-
-.engine dd {
-  color: var(--soft);
+.engine p + p {
+  margin-top: 14px;
 }
 
 .watching {

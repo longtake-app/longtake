@@ -37,3 +37,15 @@ export function filmCredits() {
   })
   return credits.join('\n')
 }
+
+/** What the film on the first page shows, and the seconds at which each part begins and ends. */
+export function clipSteps(language, words) {
+  const { scenes, [language]: film } = readData('website/clip/moments.json')
+  const steps = scenes.map((scene, place) => {
+    const [from, until] = [film.starts[place], film.starts[place + 1] ?? film.duration]
+    const name = escape(words[`clip.${scene}`])
+    const times = `data-from="${from}" data-until="${until}"`
+    return `<li><button type="button" ${times}>${name}</button></li>`
+  })
+  return steps.join('\n        ')
+}

@@ -36,6 +36,7 @@
   "copies": {
     "website/style": "style",
     "website/script": "script",
+    "website/clip": "clip",
     "docs/pictures": "pictures",
     "design/icon.svg": "icon.svg",
     "node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2": "type/archivo.woff2",

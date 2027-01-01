@@ -1,4 +1,4 @@
-import { countUp } from './parts/counting.mjs'
+import { playClip } from './parts/clip.mjs'
 import { offerLook } from './parts/look.mjs'
 import { closeMenus, markPage } from './parts/menus.mjs'
 import { movePages } from './parts/pages.mjs'
@@ -9,8 +9,9 @@ movePages()
 offerLook(document.querySelector('.look'))
 closeMenus()
 markPage()
-countUp(document.querySelectorAll('.engine dt'))
 
+const clip = document.querySelector('.clip')
+if (clip) playClip(clip)
 const take = document.querySelector('.take')
 if (take) drawTake(take)
 const field = document.querySelector('.search')

@@ -1,0 +1,151 @@
+/* The film at the very front: what the program does, shown by the program itself. */
+.clip {
+  min-width: 0;
+  margin: 0;
+}
+
+.clip-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0c0b0f;
+  box-shadow:
+    0 0 0 1px var(--rule),
+    0 30px 80px var(--shade);
+}
+
+.clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.clip-frame button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(12 11 15 / 0.72);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  place-items: center;
+  transition:
+    opacity 180ms linear,
+    transform 200ms var(--glide);
+}
+
+.clip-frame button[hidden] {
+  display: none;
+}
+
+.clip-frame:hover button,
+.clip-frame button:focus-visible,
+.clip[data-paused] .clip-frame button {
+  opacity: 1;
+}
+
+.clip-frame button:active {
+  transform: scale(0.92);
+}
+
+.clip-frame svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+
+.clip[data-paused] .is-pause,
+.clip:not([data-paused]) .is-play {
+  display: none;
+}
+
+/* What is shown now, with a line that says how long it still takes. A press leads there. */
+.clip ol {
+  display: grid;
+  align-items: start;
+  gap: 14px;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+  margin: 18px 0 0;
+  list-style: none;
+}
+
+.clip li {
+  display: grid;
+}
+
+.clip li button {
+  position: relative;
+  padding: 12px 0 8px;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: start;
+  transition: color 200ms linear;
+}
+
+.clip li button:hover,
+.clip li button[aria-current] {
+  color: var(--ink);
+}
+
+.clip li button[aria-current] {
+  font-weight: 600;
+}
+
+.clip li button::before,
+.clip li button::after {
+  position: absolute;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--rule);
+  content: '';
+  inset: 0 0 auto;
+}
+
+.clip li button::after {
+  background: var(--fill);
+  transform: scaleX(var(--share, 0));
+  transform-origin: 0 50%;
+}
+
+@media (hover: none) {
+  .clip-frame button {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  /* The film comes before the small print. */
+  .hero-side,
+  .hero-words {
+    display: contents;
+  }
+
+  .home > .hero {
+    gap: 20px;
+  }
+
+  .hero-notes {
+    order: 1;
+  }
+
+  .clip ol {
+    gap: 6px 16px;
+    grid-template-columns: 1fr 1fr;
+  }
+}
