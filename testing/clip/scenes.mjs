@@ -42,6 +42,22 @@ const switchTo = async (name) => {
   await rest(900)
 }
 
+/** What is pressed next comes into sight first, as it does for somebody who looks for it. */
+const reveal = async (name, within = 'aside') => {
+  await run(
+    (wanted, scope) => {
+      const buttons = [...document.querySelectorAll(`${scope} button`)]
+      const called = (each) => (each.ariaLabel || each.textContent).trim()
+      const exact = buttons.find((each) => called(each) === wanted)
+      const found = exact ?? buttons.find((each) => called(each).startsWith(wanted))
+      found.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    },
+    name,
+    within,
+  )
+  await rest(600)
+}
+
 const scenes = {
   async resume() {
     await rest(500)
@@ -63,9 +79,16 @@ const scenes = {
     await rest(500)
     await pointer.press(words['control.tracks'])
     await rest(500)
+    await run(() => {
+      const fold = document.querySelector('aside section button[aria-expanded]')
+      fold.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    })
+    await rest(600)
     await pointer.press(words['tracks.second'], { within: 'aside' })
-    await rest(650)
-    await pointer.press(nameOf('ja'), { within: 'aside section:has([aria-expanded=true])' })
+    await rest(450)
+    const second = 'aside section:has([aria-expanded=true])'
+    await reveal(nameOf('ja'), second)
+    await pointer.press(nameOf('ja'), { within: second })
     await rest(900)
     await pointer.press(words['control.tracks'])
     await rest(200)
@@ -91,12 +114,7 @@ const scenes = {
       await rest(450)
     }
     const frosted = words['settings.panelBackground.frosted']
-    await run((name) => {
-      const buttons = [...document.querySelectorAll('aside button')]
-      const wanted = buttons.find((each) => each.textContent.trim() === name)
-      wanted.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }, frosted)
-    await rest(600)
+    await reveal(frosted)
     await pointer.press(frosted, { within: 'aside' })
     await rest(2000)
   },

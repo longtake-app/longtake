@@ -20,6 +20,20 @@ const press = (label) =>
     if (!button) throw new Error(`no button ${name}`)
     button.click()
   }, label)
+/** What finds no place in the row of tabs waits behind "More". */
+const openTab = async (name) => {
+  const find = (wanted) =>
+    run((label) => {
+      const tabs = [...document.querySelectorAll('aside nav button')]
+      const tab = tabs.find((each) => each.textContent.trim() === label)
+      tab?.click()
+      return Boolean(tab)
+    }, wanted)
+  if (await find(name)) return
+  await press(words['panel.more'])
+  await rest(500)
+  assert.ok(await find(name), `no tab ${name}`)
+}
 const read = (file) => JSON.parse(readFileSync(join(import.meta.dirname, '..', file), 'utf8'))
 const language = await run(() => document.documentElement.lang)
 const words = read(`languages/${language}.json`)
@@ -113,13 +127,13 @@ if (isSecondStart) {
   await until('the panel of extensions is read again', () =>
     run(() => /Hostile/.test(document.querySelector('aside').textContent)),
   )
-  await press('Hostile')
+  await openTab('Hostile')
   await until('the hostile panel is done', () => run(() => Boolean(window.hostile)), 30)
   const { succeeded, tried } = await run(() => window.hostile)
   assert.deepEqual(succeeded, [], 'a panel got through')
   assert.equal(await property('pause'), false)
   passed(`a hostile panel tried ${tried} ways out and found none`)
-  await press(bookmarks[language] ?? bookmarks.en)
+  await openTab(bookmarks[language] ?? bookmarks.en)
   const clock = 'longtake.on-screen-clock'
   await invoke('extension_set_enabled', { identifier: clock, isEnabled: true })
   await press(words['control.settings'])
