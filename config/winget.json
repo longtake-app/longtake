@@ -1,0 +1,19 @@
+{
+  "identifier": "Longtake.Longtake",
+  "schema": "1.28.0",
+  "lowestWindows": "10.0.22000.0",
+  "moniker": "longtake",
+  "tags": ["video-player", "media-player", "mpv", "subtitles", "anime", "hdr", "video", "player"],
+  "texts": {
+    "en-US": {
+      "short": "A free, open-source video player for Windows, built around mpv",
+      "long": "Longtake plays the movies and shows on your PC with the mpv installed there. It resumes where you stopped, suggests the next episode, shows subtitles in two languages at once, sends videos to a TV with Google Cast, and can be extended with tools, effects and scripts. The interface is in 38 languages. No ads, no account and no data collection.",
+      "notes": "Longtake needs mpv. Open Longtake to install it, or run: winget install shinchiro.mpv"
+    },
+    "th-TH": {
+      "short": "โปรแกรมเล่นวิดีโอโอเพนซอร์สสำหรับ Windows ที่ทำงานร่วมกับ mpv ใช้ฟรี",
+      "long": "Longtake เล่นภาพยนตร์และซีรีส์ในคอมพิวเตอร์ด้วย mpv ที่ติดตั้งไว้ เล่นต่อจากตำแหน่งล่าสุด แนะนำตอนถัดไป แสดงคำบรรยายสองภาษาพร้อมกัน ส่งวิดีโอไปยังทีวีด้วย Google Cast และเพิ่มความสามารถด้วยเครื่องมือ เอฟเฟกต์ และสคริปต์ รองรับ 38 ภาษา ไม่มีโฆษณา ไม่ต้องสมัครสมาชิก และไม่เก็บข้อมูลผู้ใช้",
+      "notes": "Longtake ต้องใช้ mpv ติดตั้งได้จากหน้าแรกของ Longtake หรือใช้คำสั่ง: winget install shinchiro.mpv"
+    }
+  }
+}
