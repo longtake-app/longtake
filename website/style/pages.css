@@ -187,3 +187,16 @@ code {
   position: sticky;
   top: 32px;
 }
+
+/* Ways to send a report: each button with what is to know about it. */
+.ways li {
+  margin-top: 28px;
+}
+
+.ways p {
+  margin-top: 14px;
+}
+
+[data-report='known'] p + p {
+  margin-top: 10px;
+}
