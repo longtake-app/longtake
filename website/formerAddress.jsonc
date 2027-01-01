@@ -1,0 +1,11 @@
+{
+  // `npx wrangler deploy --config website/formerAddress.jsonc`: needed once, and after a change only.
+  "name": "longtake-former-address",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "main": "server/formerAddress.mjs",
+  "routes": [
+    { "pattern": "longtake.phu-space.com", "custom_domain": true },
+    { "pattern": "www.longtakeplayer.com", "custom_domain": true },
+  ],
+}

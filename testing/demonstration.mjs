@@ -1,6 +1,6 @@
 /**
  * Presses everything in the demonstration of the website and says what is not there or breaks:
- * `node testing/demonstration.mjs https://longtake.phu-space.com`, or the address of `wrangler dev`.
+ * `node testing/demonstration.mjs https://longtakeplayer.com`, or the address of `wrangler dev`.
  */
 import assert from 'node:assert/strict'
 import { mkdirSync } from 'node:fs'

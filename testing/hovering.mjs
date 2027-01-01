@@ -1,6 +1,6 @@
 /**
  * Every link and button of the website is still readable while a pointer is on it, light and dark:
- * `node testing/hovering.mjs https://longtake.phu-space.com`.
+ * `node testing/hovering.mjs https://longtakeplayer.com`.
  */
 import assert from 'node:assert/strict'
 

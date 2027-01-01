@@ -9,7 +9,7 @@ const PROJECT_FILES = ['scripts/seek-back.lua', 'scripts/night-sound.lua', 'shad
 const WAIT_MILLISECONDS = 500
 
 /** The store lies on the same website as the demonstration, and is asked where that stands. */
-const STORE = 'https://longtake.phu-space.com'
+const STORE = 'https://longtakeplayer.com'
 const here = (address: string) => address.replace(STORE, '')
 const inPlace = ({ icon, pictures }: (typeof catalogue)['entries'][number]) => ({
   icon: icon && here(icon),

@@ -1,6 +1,6 @@
 /**
  * The film on the website makes no sound that nobody asked for:
- * `node testing/silence.mjs https://longtake.phu-space.com`.
+ * `node testing/silence.mjs https://longtakeplayer.com`.
  */
 import assert from 'node:assert/strict'
 

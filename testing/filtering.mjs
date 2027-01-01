@@ -1,6 +1,6 @@
 /**
  * Choosing a kind in the store moves the rows and nothing else:
- * `node testing/filtering.mjs https://longtake.phu-space.com`.
+ * `node testing/filtering.mjs https://longtakeplayer.com`.
  */
 import assert from 'node:assert/strict'
 

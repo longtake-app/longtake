@@ -1,5 +1,5 @@
 {
-  "address": "https://longtake.phu-space.com",
+  "address": "https://longtakeplayer.com",
   "repository": null,
   "download": null,
   "downloadSize": "3 MB",
@@ -52,5 +52,5 @@
     "project": "../longtake-extensions",
     "address": null
   },
-  "contact": "longtake@phu-space.com"
+  "contact": "contact@longtakeplayer.com"
 }

@@ -13,14 +13,14 @@
   "app": {
     "windows": [],
     "security": {
-      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://picture.localhost https://longtake.phu-space.com/store/; font-src 'self' data:; frame-src http://extension.localhost; connect-src 'self' ipc: http://ipc.localhost"
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://picture.localhost https://longtakeplayer.com/store/; font-src 'self' data:; frame-src http://extension.localhost; connect-src 'self' ipc: http://ipc.localhost"
     }
   },
   "bundle": {
     "active": true,
     "targets": ["nsis"],
     "publisher": "Longtake",
-    "homepage": "https://longtake.phu-space.com",
+    "homepage": "https://longtakeplayer.com",
     "copyright": "Copyright (C) 2026 The Longtake authors",
     "license": "GPL-3.0-only",
     "category": "Video",

@@ -1,6 +1,6 @@
 /**
  * The demonstration on the first page opens when the visitor has scrolled to it, and not before:
- * `node testing/opening.mjs https://longtake.phu-space.com`.
+ * `node testing/opening.mjs https://longtakeplayer.com`.
  */
 import assert from 'node:assert/strict'
 

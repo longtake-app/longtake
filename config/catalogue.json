@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "madeAt": "2026-12-31T13:12:19.000Z",
+  "madeAt": "2026-12-31T14:27:00.000Z",
   "moreSources": [
     {
       "name": "awesome-mpv",
@@ -214,12 +214,12 @@
       "reaches": [],
       "downloads": [],
       "package": {
-        "address": "https://longtake.phu-space.com/store/packages/longtake.go-to-time-1.0.0.zip",
+        "address": "https://longtakeplayer.com/store/packages/longtake.go-to-time-1.0.0.zip",
         "checksum": "b832a657ea221a27097aac0369e97ce251fb7fa155a564b6ce783119148aae94"
       },
-      "icon": "https://longtake.phu-space.com/store/pictures/longtake.go-to-time/icon-e82ea6badf19.png",
+      "icon": "https://longtakeplayer.com/store/pictures/longtake.go-to-time/icon-e82ea6badf19.png",
       "pictures": [
-        "https://longtake.phu-space.com/store/pictures/longtake.go-to-time/1-ff1f038d8766.jpg"
+        "https://longtakeplayer.com/store/pictures/longtake.go-to-time/1-ff1f038d8766.jpg"
       ]
     }
   ],

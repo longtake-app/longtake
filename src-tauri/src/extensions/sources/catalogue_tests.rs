@@ -3,7 +3,7 @@ use crate::extensions::manifest::tests::sample;
 use crate::storage::test_folder::TestFolder;
 use serde_json::json;
 
-const STORE: &str = "https://longtake.phu-space.com/store/";
+const STORE: &str = "https://longtakeplayer.com/store/";
 
 fn list_with(entries: Value, made_at: &str) -> Vec<u8> {
     let list = json!({ "format": 1, "madeAt": made_at, "moreSources": [], "entries": entries });

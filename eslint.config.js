@@ -20,6 +20,7 @@ export default typescript.config(
         fetch: 'readonly',
         FormData: 'readonly',
         Blob: 'readonly',
+        Response: 'readonly',
         process: 'readonly',
         URL: 'readonly',
         globalThis: 'readonly',

@@ -2,13 +2,13 @@
 
 ## Reporting a problem
 
-Write to longtake@phu-space.com, or use **Report a vulnerability** on GitHub. Please don't open a
+Write to contact@longtakeplayer.com, or use **Report a vulnerability** on GitHub. Please don't open a
 public issue for it before it is fixed. Say which version you have, what happens and how to repeat it.
 
 Fixes go into the newest version. Older versions don't get their own.
 
 For a harmful extension, see
-[how extensions are reviewed](https://longtake.phu-space.com/documentation/review/).
+[how extensions are reviewed](https://longtakeplayer.com/documentation/review/).
 
 ## Checking a download
 

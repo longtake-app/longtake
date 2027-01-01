@@ -74,11 +74,11 @@
       "api.github.com",
       "codeload.github.com",
       "raw.githubusercontent.com",
-      "longtake.phu-space.com"
+      "longtakeplayer.com"
     ]
   },
   "store": {
-    "address": "https://longtake.phu-space.com/store/",
+    "address": "https://longtakeplayer.com/store/",
     "list": "catalogue.json",
     "restMinutes": 30
   },

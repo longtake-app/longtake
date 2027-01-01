@@ -11,5 +11,5 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
   },
-  "routes": [{ "pattern": "longtake.phu-space.com", "custom_domain": true }],
+  "routes": [{ "pattern": "longtakeplayer.com", "custom_domain": true }],
 }
