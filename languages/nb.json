@@ -337,6 +337,7 @@
   "settings.change": "Endre",
   "settings.version": "Longtake {version}",
   "settings.licences": "Lisenser for åpen kildekode",
+  "settings.support": "Støtt Longtake",
   "default.title": "Standardspiller",
   "default.hint": "Standardapper angis i Windows-innstillingene. Åpne siden for Longtake, og velg deretter hver filtype, for eksempel .mkv og .mp4.",
   "default.now": "Standard for: {endings}",

@@ -337,6 +337,7 @@
   "settings.change": "Změnit",
   "settings.version": "Longtake {version}",
   "settings.licences": "Licence open source",
+  "settings.support": "Podpořit Longtake",
   "default.title": "Výchozí přehrávač",
   "default.hint": "Výchozí aplikace se nastavují v Nastavení Windows. Otevřete stránku aplikace Longtake a vyberte jednotlivé typy souborů, například .mkv a .mp4.",
   "default.now": "Výchozí pro: {endings}",

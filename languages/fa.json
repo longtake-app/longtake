@@ -337,6 +337,7 @@
   "settings.change": "تغییر",
   "settings.version": "Longtake {version}",
   "settings.licences": "مجوزهای متن‌باز",
+  "settings.support": "حمایت از Longtake",
   "default.title": "پخش‌کننده پیش‌فرض",
   "default.hint": "برنامه‌های پیش‌فرض در تنظیمات Windows تعیین می‌شوند. صفحه Longtake را باز کنید، سپس هر نوع فایل مانند ‎.mkv و ‎.mp4 را انتخاب کنید.",
   "default.now": "پیش‌فرض برای: {endings}",

@@ -337,6 +337,7 @@
   "settings.change": "Zmień",
   "settings.version": "Longtake {version}",
   "settings.licences": "Licencje open source",
+  "settings.support": "Wesprzyj Longtake",
   "default.title": "Domyślny odtwarzacz",
   "default.hint": "Aplikacje domyślne ustawia się w Ustawieniach systemu Windows. Otwórz stronę aplikacji Longtake, a następnie wybierz każdy typ pliku, na przykład .mkv i .mp4.",
   "default.now": "Domyślny dla: {endings}",

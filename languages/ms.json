@@ -337,6 +337,7 @@
   "settings.change": "Tukar",
   "settings.version": "Longtake {version}",
   "settings.licences": "Lesen sumber terbuka",
+  "settings.support": "Sokong Longtake",
   "default.title": "Pemain lalai",
   "default.hint": "Apl lalai ditetapkan dalam Tetapan Windows. Buka halaman untuk Longtake, kemudian pilih setiap jenis fail, seperti .mkv dan .mp4.",
   "default.now": "Lalai untuk: {endings}",

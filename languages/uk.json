@@ -337,6 +337,7 @@
   "settings.change": "Змінити",
   "settings.version": "Longtake {version}",
   "settings.licences": "Ліцензії відкритого ПЗ",
+  "settings.support": "Підтримати Longtake",
   "default.title": "Програвач за замовчуванням",
   "default.hint": "Програми за замовчуванням задаються в параметрах Windows. Відкрийте сторінку Longtake і виберіть кожен тип файлів, наприклад .mkv та .mp4.",
   "default.now": "За замовчуванням для: {endings}",

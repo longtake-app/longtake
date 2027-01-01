@@ -4,6 +4,10 @@
     "step": 0.02
   },
   "farewellMilliseconds": 300,
+  "supportPages": {
+    "en": "https://longtakeplayer.com/support/",
+    "th": "https://longtakeplayer.com/th/support/"
+  },
   "panelTabs": 8,
   "panelTabWidth": 44,
   "searchedExtensions": 9,

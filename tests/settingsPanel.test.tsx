@@ -1,9 +1,12 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import applicationConfiguration from '../config/application.json'
+import interfaceConfiguration from '../config/interface.json'
 import configuration from '../config/settings-places.json'
 import english from '../languages/en.json'
 import type { PretendedEngine } from '../development/pretendedEngine'
+import { shell } from '../src/bridge/shell'
 import { trackFor } from '../src/engine/preferredLanguages'
 import { engineStore, markStopped } from '../src/engine/engineStore'
 import { SidePanel } from '../src/panels/SidePanel'
@@ -89,6 +92,20 @@ describe('the languages somebody wants', () => {
     await waitFor(() => expect(sound()?.lang).toBe('tha'))
     await screen.findByRole('button', { name: 'Fallback: No preference' })
   })
+})
+
+it('leads to the page where somebody can support the project', async () => {
+  const asked = vi.spyOn(shell(), 'invoke')
+  const browser = vi.spyOn(window, 'open').mockReturnValue(null)
+  page('System')
+  fireEvent.click(await screen.findByRole('button', { name: 'Support Longtake' }))
+  const { supportPages } = interfaceConfiguration
+  expect(asked).toHaveBeenCalledWith('website_open', { address: supportPages.en })
+  for (const address of Object.values(supportPages)) {
+    expect(applicationConfiguration.web.hosts).toContain(new URL(address).host)
+  }
+  asked.mockRestore()
+  browser.mockRestore()
 })
 
 it('asks one thing about updates', async () => {

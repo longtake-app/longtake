@@ -337,6 +337,7 @@
   "settings.change": "Thay đổi",
   "settings.version": "Longtake {version}",
   "settings.licences": "Giấy phép nguồn mở",
+  "settings.support": "Ủng hộ Longtake",
   "default.title": "Trình phát mặc định",
   "default.hint": "Ứng dụng mặc định được đặt trong Cài đặt Windows. Mở trang của Longtake, sau đó chọn từng loại tệp, chẳng hạn .mkv và .mp4.",
   "default.now": "Mặc định cho: {endings}",

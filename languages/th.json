@@ -337,6 +337,7 @@
   "settings.change": "เปลี่ยน",
   "settings.version": "Longtake {version}",
   "settings.licences": "สัญญาอนุญาตโอเพนซอร์ส",
+  "settings.support": "สนับสนุน Longtake",
   "default.title": "โปรแกรมเล่นวิดีโอเริ่มต้น",
   "default.hint": "กำหนดแอปเริ่มต้นได้ในการตั้งค่า Windows เปิดหน้าของ Longtake แล้วเลือกชนิดไฟล์ทีละรายการ เช่น .mkv และ .mp4",
   "default.now": "ใช้เป็นค่าเริ่มต้นสำหรับ {endings}",

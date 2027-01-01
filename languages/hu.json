@@ -337,6 +337,7 @@
   "settings.change": "Módosítás",
   "settings.version": "Longtake {version}",
   "settings.licences": "Nyílt forráskódú licencek",
+  "settings.support": "A Longtake támogatása",
   "default.title": "Alapértelmezett lejátszó",
   "default.hint": "Az alapértelmezett alkalmazások a Windows Gépházban állíthatók be. Nyissa meg a Longtake oldalát, majd válassza ki az egyes fájltípusokat, például az .mkv és az .mp4 típust.",
   "default.now": "Alapértelmezett a következőkhöz: {endings}",

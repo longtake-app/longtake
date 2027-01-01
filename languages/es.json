@@ -337,6 +337,7 @@
   "settings.change": "Cambiar",
   "settings.version": "Longtake {version}",
   "settings.licences": "Licencias de código abierto",
+  "settings.support": "Apoyar a Longtake",
   "default.title": "Reproductor predeterminado",
   "default.hint": "Las aplicaciones predeterminadas se establecen en la Configuración de Windows. Abre la página de Longtake y selecciona cada tipo de archivo, como .mkv y .mp4.",
   "default.now": "Predeterminado para: {endings}",

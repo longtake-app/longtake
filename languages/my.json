@@ -337,6 +337,7 @@
   "settings.change": "ပြောင်းရန်",
   "settings.version": "Longtake {version}",
   "settings.licences": "Open source လိုင်စင်များ",
+  "settings.support": "Longtake ကို ပံ့ပိုးရန်",
   "default.title": "မူလ ဗီဒီယိုဖွင့်စက်",
   "default.hint": "မူလ အက်ပ်များကို Windows ဆက်တင်တွင် သတ်မှတ်ပါသည်။ Longtake ၏ စာမျက်နှာကို ဖွင့်ပြီး .mkv နှင့် .mp4 ကဲ့သို့သော ဖိုင်အမျိုးအစား တစ်ခုချင်းကို ရွေးပါ။",
   "default.now": "မူလအဖြစ် သတ်မှတ်ထားသည်- {endings}",

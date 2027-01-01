@@ -337,6 +337,7 @@
   "settings.change": "পরিবর্তন করুন",
   "settings.version": "Longtake {version}",
   "settings.licences": "ওপেন সোর্স লাইসেন্স",
+  "settings.support": "Longtake-কে সহায়তা করুন",
   "default.title": "ডিফল্ট প্লেয়ার",
   "default.hint": "ডিফল্ট অ্যাপ Windows সেটিংসে নির্ধারণ করা হয়। Longtake-এর পেজ খুলে প্রতিটি ফাইলের ধরন বেছে নিন, যেমন .mkv ও .mp4।",
   "default.now": "যেগুলোর জন্য ডিফল্ট: {endings}",

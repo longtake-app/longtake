@@ -337,6 +337,7 @@
   "settings.change": "Modifier",
   "settings.version": "Longtake {version}",
   "settings.licences": "Licences open source",
+  "settings.support": "Soutenir Longtake",
   "default.title": "Lecteur par défaut",
   "default.hint": "Les applications par défaut se définissent dans les Paramètres de Windows. Ouvrez la page de Longtake, puis sélectionnez chaque type de fichier, comme .mkv et .mp4.",
   "default.now": "Lecteur par défaut pour : {endings}",

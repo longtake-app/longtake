@@ -337,6 +337,7 @@
   "settings.change": "ປ່ຽນ",
   "settings.version": "Longtake {version}",
   "settings.licences": "ໃບອະນຸຍາດໂອເພນຊອດ",
+  "settings.support": "ສະໜັບສະໜູນ Longtake",
   "default.title": "ໂປຣແກຣມຫຼິ້ນເລີ່ມຕົ້ນ",
   "default.hint": "ແອັບເລີ່ມຕົ້ນຖືກກຳນົດໃນການຕັ້ງຄ່າ Windows. ເປີດໜ້າຂອງ Longtake ແລ້ວເລືອກປະເພດໄຟລ໌ແຕ່ລະອັນ ເຊັ່ນ .mkv ແລະ .mp4.",
   "default.now": "ເປັນຄ່າເລີ່ມຕົ້ນສຳລັບ: {endings}",

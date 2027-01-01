@@ -337,6 +337,7 @@
   "settings.change": "Change",
   "settings.version": "Longtake {version}",
   "settings.licences": "Open-source licenses",
+  "settings.support": "Support Longtake",
   "default.title": "Default player",
   "default.hint": "Default apps are set in Windows Settings. Open the page for Longtake, then select each file type, such as .mkv and .mp4.",
   "default.now": "Default for: {endings}",

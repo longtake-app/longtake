@@ -1,0 +1,6 @@
+{
+  "new": ["**Settings**, **System** has a button that leads to the ways to support the project."],
+  "fixed": [
+    "Programs that uninstall Longtake without showing a window, such as winget, no longer wait for a button to be pressed."
+  ]
+}

@@ -337,6 +337,7 @@
   "settings.change": "बदलें",
   "settings.version": "Longtake {version}",
   "settings.licences": "ओपन सोर्स लाइसेंस",
+  "settings.support": "Longtake को सहयोग दें",
   "default.title": "डिफ़ॉल्ट प्लेयर",
   "default.hint": "डिफ़ॉल्ट ऐप Windows सेटिंग में तय किए जाते हैं। Longtake का पेज खोलें, फिर हर फ़ाइल प्रकार चुनें, जैसे .mkv और .mp4।",
   "default.now": "इनके लिए डिफ़ॉल्ट: {endings}",

@@ -337,6 +337,7 @@
   "settings.change": "ប្ដូរ",
   "settings.version": "Longtake {version}",
   "settings.licences": "អាជ្ញាបណ្ណប្រភពកូដចំហ",
+  "settings.support": "គាំទ្រ Longtake",
   "default.title": "កម្មវិធីចាក់លំនាំដើម",
   "default.hint": "កម្មវិធីលំនាំដើមត្រូវបានកំណត់ក្នុងការកំណត់ Windows។ បើកទំព័ររបស់ Longtake រួចជ្រើសរើសប្រភេទឯកសារនីមួយៗ ដូចជា .mkv និង .mp4។",
   "default.now": "លំនាំដើមសម្រាប់៖ {endings}",

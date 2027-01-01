@@ -337,6 +337,7 @@
   "settings.change": "Ubah",
   "settings.version": "Longtake {version}",
   "settings.licences": "Lisensi sumber terbuka",
+  "settings.support": "Dukung Longtake",
   "default.title": "Pemutar default",
   "default.hint": "Aplikasi default diatur di Setelan Windows. Buka halaman Longtake, lalu pilih setiap jenis file, seperti .mkv dan .mp4.",
   "default.now": "Default untuk: {endings}",

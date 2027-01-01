@@ -8,6 +8,7 @@ import { DefaultPlayer } from './DefaultPlayer'
 import { LanguageChoice } from './LanguageChoice'
 import { Licences } from './Licences'
 import { programStore } from './programStore'
+import { SupportButton } from './SupportButton'
 import { UpdateSection } from './UpdateSection'
 
 /** The program itself: its language, its place in Windows and its versions. */
@@ -25,6 +26,7 @@ export function SystemSection() {
         <Button icon={Keyboard} onPress={() => viewStore.change({ showsShortcuts: true })}>
           {say('shortcuts.title')}
         </Button>
+        <SupportButton />
         <Licences />
       </PanelSection>
     </>
