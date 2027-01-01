@@ -21,6 +21,7 @@
     { "label": "settings.personalKeys", "panel": "settings", "view": "advanced", "also": "keys" },
     { "label": "settings.matchesHdr", "panel": "settings", "view": "advanced" },
     { "label": "updates.channel", "panel": "settings", "view": "advanced" },
+    { "label": "settings.reset", "panel": "settings", "view": "advanced", "also": "defaults" },
     { "label": "style.title", "panel": "tracks", "view": "tracks", "also": "subtitles" },
     { "label": "tracks.addSubtitles", "panel": "tracks", "view": "tracks", "also": "subtitles" },
     { "label": "tracks.second", "panel": "tracks", "view": "tracks", "also": "subtitles" },
@@ -40,6 +41,7 @@
     },
     "theme": { "en": "dark light colour color", "th": "มืด สว่าง สี โหมดมืด" },
     "glass": { "en": "glass blur transparent frosted", "th": "กระจก เบลอ โปร่งใส ฝ้า" },
+    "defaults": { "en": "reset default factory", "th": "รีเซ็ต ค่าเริ่มต้น ล้างค่า" },
     "keys": { "en": "keyboard hotkey keybinding", "th": "คีย์ลัด ปุ่มลัด คีย์บอร์ด" },
     "engine": { "en": "mpv path", "th": "mpv ที่อยู่ พาธ" },
     "subtitles": {

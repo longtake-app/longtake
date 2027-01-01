@@ -1,0 +1,23 @@
+.choices {
+  display: grid;
+  max-width: 860px;
+  align-items: start;
+  margin-top: 28px;
+  gap: 20px 48px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.choices h2 {
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 640;
+}
+
+.choices section > small {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.choices section > [role='radiogroup'] {
+  margin-top: 12px;
+}

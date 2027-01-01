@@ -22,11 +22,13 @@ export function PreferredLanguages() {
   const { say } = useWords()
   return (
     <PanelSection title={say('settings.languages')} hint={say('settings.languagesHint')}>
-      {kinds.map((kind) => (
-        <LanguageOrder key={kind.setting} {...kind} />
-      ))}
+      <LanguageOrders />
     </PanelSection>
   )
+}
+
+export function LanguageOrders() {
+  return kinds.map((kind) => <LanguageOrder key={kind.setting} {...kind} />)
 }
 
 function LanguageOrder({ setting, label }: (typeof kinds)[number]) {

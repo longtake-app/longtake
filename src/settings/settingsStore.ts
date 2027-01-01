@@ -5,6 +5,8 @@ import type { SubtitleStyle } from '../subtitles/subtitleStyle'
 import { createStore } from '../state/createStore'
 
 export interface Settings {
+  /** The first questions were answered, or a film was opened without them. */
+  isSetUp: boolean
   language: string
   theme: string
   accent: string

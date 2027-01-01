@@ -13,8 +13,19 @@ const modes = {
 } as const
 type Mode = keyof typeof modes
 
-/** One question instead of several switches: how much of it somebody wants to hear. */
 export function UpdateSection() {
+  const { say } = useWords()
+  const renewsItself = programStore.use((program) => program.renewsItself)
+  return (
+    <PanelSection title={say('updates.title')}>
+      <UpdateMode />
+      {renewsItself && <ProgramRow />}
+    </PanelSection>
+  )
+}
+
+/** One question instead of several switches: how much of it somebody wants to hear. */
+export function UpdateMode() {
   const { say } = useWords()
   const renewsItself = programStore.use((program) => program.renewsItself)
   const checks = settingsStore.use((settings) => settings.checksUpdates)
@@ -24,7 +35,7 @@ export function UpdateSection() {
   )
   const mode: Mode = isAutomatic && renewsItself ? 'automatic' : checks ? 'notify' : 'off'
   return (
-    <PanelSection title={say('updates.title')}>
+    <>
       <Choice
         label={say('updates.title')}
         options={offered.map((value) => ({ value, text: say(`updates.mode.${value}`) }))}
@@ -32,7 +43,6 @@ export function UpdateSection() {
         onChoose={(value) => void changeSettings(modes[value])}
       />
       <p className={styles.hint}>{say(`updates.modeHint.${mode}`)}</p>
-      {renewsItself && <ProgramRow />}
-    </PanelSection>
+    </>
   )
 }

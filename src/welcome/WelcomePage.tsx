@@ -8,11 +8,13 @@ import { useWords } from '../language/words'
 import { Fold } from '../movement/Fold'
 import { fading } from '../movement/movement'
 import { programStore } from '../settings/programStore'
+import { changeSettings, settingsStore } from '../settings/settingsStore'
 import { OpenAddress } from '../window/OpenAddress'
 import { openFilms } from '../window/openFiles'
 import { viewStore } from '../window/viewStore'
 import { ContinueWatching } from './ContinueWatching'
 import { EngineMissing } from './EngineMissing'
+import { FirstChoices } from './FirstChoices'
 import { historyStore, readHistory } from './historyStore'
 import { LongLine } from './LongLine'
 import { PanelButtons } from './PanelButtons'
@@ -26,7 +28,15 @@ export function WelcomePage() {
   const entries = historyStore.use((history) => history.entries)
   const isEmpty = historyStore.use((history) => history.isKnown && history.entries.length === 0)
   const isPanelOpen = viewStore.use((view) => view.panel !== null)
+  const isSetUp = settingsStore.use((settings) => settings.isSetUp)
+  const isHistoryKnown = historyStore.use((history) => history.isKnown)
+  const greeting = isSetUp || entries.length > 0 ? 'greeting' : isHistoryKnown ? 'first' : 'waiting'
+  const head = isEngineMissing ? 'engine' : greeting
   useEffect(() => void readHistory(), [])
+  // Whoever has watched something already is not asked what they want to begin with.
+  useEffect(() => {
+    if (!isSetUp && entries.length > 0) void changeSettings({ isSetUp: true })
+  }, [isSetUp, entries.length])
   return (
     <main className={styles.page} data-panel={isPanelOpen}>
       <AnimatePresence>
@@ -35,8 +45,10 @@ export function WelcomePage() {
       {isEmpty && <LongLine />}
       <div className={styles.content}>
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div key={isEngineMissing ? 'engine' : 'greeting'} {...fading}>
-            {isEngineMissing ? <EngineMissing /> : <Greeting />}
+          <motion.div key={head} {...fading}>
+            {head === 'engine' && <EngineMissing />}
+            {head === 'first' && <FirstChoices />}
+            {head === 'greeting' && <Greeting />}
           </motion.div>
         </AnimatePresence>
         <Fold gap={SECTION_GAP}>
