@@ -19,6 +19,7 @@ import { join } from 'node:path'
 import { env } from 'node:process'
 import { setTimeout as rest } from 'node:timers/promises'
 
+import { bringWinget, engineTrials, switchOffAppControl } from './engineTrials.mjs'
 import { openPort, openWindow } from './ownWindow.mjs'
 
 const [, , given, results, version, before, only] = process.argv
@@ -179,6 +180,11 @@ function lookAround(name) {
     "Get-CimInstance Win32_Process | Where-Object Name -match 'longtake|webview' |",
     '  ForEach-Object { $_.CommandLine.Substring(0, [Math]::Min(420, $_.CommandLine.Length)) }',
     'Get-NetTCPConnection -State Listen | ForEach-Object LocalPort | Sort-Object -Unique',
+    `try { & '${setupOf(version)}' /S } catch { "starting it by hand: $_" }`,
+    "$policy = 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CI\\Policy'",
+    '"Smart App Control: $((Get-ItemProperty $policy).VerifiedAndReputablePolicyState)"',
+    "Get-WinEvent 'Microsoft-Windows-CodeIntegrity/Operational' -MaxEvents 4 |",
+    "  ForEach-Object { '{0} {1}' -f $_.Id, $_.Message }",
   ]
   tell(
     execFileSync('powershell', ['-NoProfile', '-Command', words.join('\n')], { encoding: 'utf8' }),
@@ -198,6 +204,14 @@ async function endInstallers() {
   await rest(1500)
 }
 
+const WINGET = 'C:/Winget'
+if (existsSync(WINGET)) {
+  tell(`winget: ${bringWinget(WINGET)}`)
+  tell(`app control: ${switchOffAppControl()}`)
+  const help = { setup: setupOf(version), words, picture, tell, nothingLeft, takeOut }
+  for (const name of Object.keys(trials)) delete trials[name]
+  Object.assign(trials, engineTrials(help))
+}
 const wanted = Object.entries(trials).filter(([name]) => !only || name.includes(only))
 openPort()
 tell(`begin, with ${traces().length} traces`)

@@ -79,5 +79,5 @@ export async function openWindow(program, ...words) {
     if (end !== 'ended') throw new Error('the installer did not end with its window')
     await rest(800)
   }
-  return { press, untilTitle, take, close }
+  return { press, untilTitle, take, close, run }
 }

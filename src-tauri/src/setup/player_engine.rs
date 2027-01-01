@@ -129,6 +129,18 @@ fn forget_download() {
 mod tests {
     use super::*;
 
+    /// Without it winget asks the store as well, and gives up when only that one does not answer.
+    #[test]
+    fn winget_looks_only_where_mpv_is() {
+        let removing = shipped().engine.remove_arguments.clone();
+        for arguments in [updates::adding_arguments(), removing] {
+            assert!(
+                arguments.windows(2).any(|pair| pair == ["--source", "winget"]),
+                "{arguments:?}"
+            );
+        }
+    }
+
     #[test]
     fn the_address_is_found_in_every_language() {
         let address = "https://github.com/one/two/releases/download/v1/mpv.exe";

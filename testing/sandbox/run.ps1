@@ -1,7 +1,9 @@
 # Tries the installer in Windows Sandbox, which forgets everything when it is closed:
 # `powershell -NoProfile -File testing/sandbox/run.ps1 -before 0.2.3`. This PC is not touched.
-# `-only mended` runs the trials with that word in their name.
-param([string]$before = '0.2.3', [string]$only = '', [int]$longestSeconds = 420)
+# `-only mended` runs the trials with that word in their name. `-withEngine` tries mpv instead: it
+# needs the network and, in `testing/work/winget`, the newest release of microsoft/winget-cli with its
+# dependencies unpacked into `dependencies`.
+param([string]$before = '0.2.3', [string]$only = '', [switch]$withEngine, [int]$longestSeconds = 420)
 $project = Split-Path (Split-Path $PSScriptRoot)
 $version = (Get-Content "$project\package.json" -Raw | ConvertFrom-Json).version
 # A folder of its own for each run: a sandbox that hangs would keep the files of the last one.
@@ -14,7 +16,7 @@ New-Item -ItemType Directory -Force $given, $results | Out-Null
 $old = "release-$($before -replace '\.', '')"
 Copy-Item "$project\src-tauri\target\release\bundle\nsis\Longtake_${version}_x64-setup.exe" $given
 Copy-Item "$project\testing\work\$old\Longtake_${before}_x64-setup.exe" $given
-Copy-Item "$PSScriptRoot\*.mjs", "$project\languages\setup\en.json" $given
+Copy-Item "$PSScriptRoot\*.mjs", "$project\languages\setup\en.json", "$project\config\engine.json" $given
 $node = Split-Path (Get-Command node).Source
 $words = "C:\Given C:\Results $version $before $only"
 $trial = "C:\Node\node.exe C:\Given\insideSandbox.mjs $words > C:\Results\output.txt 2>&1"
@@ -23,15 +25,20 @@ function Get-SharedFolder([string]$from, [string]$to, [string]$isReadOnly) {
     "<MappedFolder><HostFolder>$from</HostFolder><SandboxFolder>$to</SandboxFolder>" +
     "<ReadOnly>$isReadOnly</ReadOnly></MappedFolder>"
 }
+$network, $shared = 'Disable', ''
+if ($withEngine) {
+    $network, $shared = 'Enable', (Get-SharedFolder "$project\testing\work\winget" 'C:\Winget' 'true')
+}
 $configuration = @"
 <Configuration>
   <VGpu>Disable</VGpu>
-  <Networking>Disable</Networking>
+  <Networking>$network</Networking>
   <AudioInput>Disable</AudioInput>
   <MappedFolders>
     $(Get-SharedFolder $given 'C:\Given' 'true')
     $(Get-SharedFolder $node 'C:\Node' 'true')
     $(Get-SharedFolder $results 'C:\Results' 'false')
+    $shared
   </MappedFolders>
   <LogonCommand><Command>$([Security.SecurityElement]::Escape($command))</Command></LogonCommand>
 </Configuration>

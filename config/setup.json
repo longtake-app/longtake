@@ -28,6 +28,8 @@
       "--id",
       "{package}",
       "--exact",
+      "--source",
+      "winget",
       "--silent",
       "--accept-source-agreements",
       "--disable-interactivity"
