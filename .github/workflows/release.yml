@@ -1,6 +1,8 @@
 # A tag such as v0.2.0 or v0.2.0-beta.1 becomes a release that installed copies find by themselves.
 # The checks and the installer are made side by side; only when both are well is anything signed.
 # Needs the secrets TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
+# With the variable SIGNPATH_ORGANIZATION and the secret SIGNPATH_API_TOKEN, SignPath signs the
+# program and then the installer. Somebody has to approve both there, and the run waits for it.
 name: Release
 on:
   push:
@@ -10,6 +12,7 @@ permissions:
 env:
   NODE_VERSION: 24
   INSTALLERS: src-tauri/target/release/bundle/nsis
+  APPROVAL_SECONDS: 7200
 defaults:
   run:
     shell: bash
@@ -31,6 +34,49 @@ jobs:
       - run: rustup toolchain install stable --profile minimal
       - run: npm ci
       - run: npx tauri build
+      - name: Hand the program over to be signed
+        id: program
+        if: vars.SIGNPATH_ORGANIZATION != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: unsigned-program
+          path: src-tauri/target/release/longtake.exe
+          if-no-files-found: error
+      - name: Wait for the signed program
+        if: vars.SIGNPATH_ORGANIZATION != ''
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION }}
+          project-slug: longtake
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: program
+          github-artifact-id: ${{ steps.program.outputs.artifact-id }}
+          wait-for-completion-timeout-in-seconds: ${{ env.APPROVAL_SECONDS }}
+          output-artifact-directory: signed
+      - name: Pack the signed program
+        if: vars.SIGNPATH_ORGANIZATION != ''
+        run: node development/packAgain.mjs signed
+      - name: Hand the installer over to be signed
+        id: unsigned
+        if: vars.SIGNPATH_ORGANIZATION != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: unsigned-installer
+          path: ${{ env.INSTALLERS }}/*-setup.exe
+          if-no-files-found: error
+      - name: Wait for the signed installer
+        if: vars.SIGNPATH_ORGANIZATION != ''
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION }}
+          project-slug: longtake
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: installer
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion-timeout-in-seconds: ${{ env.APPROVAL_SECONDS }}
+          output-artifact-directory: ${{ env.INSTALLERS }}
       - uses: actions/upload-artifact@v7
         with:
           name: installer
