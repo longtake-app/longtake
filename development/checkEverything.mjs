@@ -3,9 +3,11 @@
  * runs `npm run check page` and `npm run check program` on two machines.
  */
 import { spawn } from 'node:child_process'
+import { realpathSync } from 'node:fs'
 import { join } from 'node:path'
 
-const PROJECT = join(import.meta.dirname, '..')
+// The tests find no runner where the drive is written small, as some terminals do: f: for F:.
+const PROJECT = realpathSync.native(join(import.meta.dirname, '..'))
 const PROGRAM = join(PROJECT, 'src-tauri')
 const FORMATTED =
   '*.json *.ts *.js *.md config development docs extension-host extensions ' +
