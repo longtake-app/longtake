@@ -146,6 +146,12 @@ img {
   text-decoration: none;
 }
 
+/* A layer above the page, because the list of languages opens over it. */
+.top {
+  position: relative;
+  z-index: 1;
+}
+
 .brand {
   display: flex;
   align-items: center;
