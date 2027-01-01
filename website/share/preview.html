@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: Archivo;
+        src: url('/type/archivo.woff2');
+        font-stretch: 62% 125%;
+        font-weight: 100 900;
+      }
+
+      body {
+        position: relative;
+        width: 1280px;
+        height: 640px;
+        margin: 0;
+        overflow: hidden;
+        background: radial-gradient(circle at 80% 22%, #2a3576 0%, #12111a 60%);
+        color: #f5f2ec;
+        font-family: Archivo, sans-serif;
+      }
+
+      .line {
+        position: absolute;
+        inset: 0;
+      }
+
+      .brand {
+        position: absolute;
+        top: 72px;
+        left: 92px;
+        display: flex;
+        align-items: center;
+        color: #7f95ff;
+        gap: 18px;
+      }
+
+      .brand svg {
+        width: 76px;
+        height: 76px;
+      }
+
+      .brand span {
+        color: #f5f2ec;
+        font-size: 54px;
+        font-weight: 640;
+        letter-spacing: -0.03em;
+      }
+
+      h1 {
+        position: absolute;
+        top: 190px;
+        left: 92px;
+        width: 440px;
+        margin: 0;
+        font-size: 66px;
+        font-stretch: 80%;
+        font-weight: 660;
+        letter-spacing: -0.025em;
+        line-height: 1.05;
+        white-space: pre-line;
+      }
+
+      p {
+        position: absolute;
+        top: 362px;
+        left: 92px;
+        width: 420px;
+        margin: 0;
+        color: #b9b5c6;
+        font-size: 27px;
+        line-height: 1.4;
+      }
+
+      img {
+        position: absolute;
+        top: 104px;
+        left: 590px;
+        width: 800px;
+        border-radius: 16px;
+        box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="line" viewBox="0 0 1280 640" fill="none" stroke="#4d6bfe" stroke-width="14">
+      <path d="M44 -20V530q0 50 50 50H1300" />
+    </svg>
+    <div class="brand">{{mark}}<span>longtake</span></div>
+    <h1>{{hero.line}}</h1>
+    <p>{{share.text}}</p>
+    <img src="/pictures/player.png" alt="" />
+  </body>
+</html>

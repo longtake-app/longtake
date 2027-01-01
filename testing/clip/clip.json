@@ -92,6 +92,7 @@
     "series": 4.6,
     "install": 1
   },
+  "readme": { "width": 960, "pictures": 15, "quality": 50 },
   "smallWidth": 1280,
   "quality": {
     "raw": 14,

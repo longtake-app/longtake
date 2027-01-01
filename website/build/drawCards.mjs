@@ -22,6 +22,8 @@ const cards = [
     picture: `website/share/${language}.png`,
   })),
   { language: 'en', page: 'release', size: '1600,440', picture: 'docs/release/banner.png' },
+  // Put in by hand on GitHub, under the settings of the project: nothing else can do that.
+  { language: 'en', page: 'preview', size: '1280,640', picture: 'docs/pictures/preview.png' },
 ]
 const kinds = { '.png': 'image/png', '.woff2': 'font/woff2' }
 

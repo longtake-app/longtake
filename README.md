@@ -11,7 +11,15 @@
 
 </div>
 
-![A video with the controls](docs/pictures/player.png)
+<p align="center">
+  <a href="https://longtakeplayer.com"><img src="docs/pictures/clip.webp" width="960" alt="Longtake installs an Anime4K effect, compares the picture with and without it, shows subtitles in two languages and changes its theme" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/longtake-app/longtake/releases/latest"><img src="docs/release/button-download.svg" height="44" alt="Download for Windows" /></a>
+  <a href="https://longtakeplayer.com/install/"><img src="docs/release/button-install.svg" height="44" alt="How to install" /></a>
+  <a href="https://longtakeplayer.com"><img src="docs/release/button-website.svg" height="44" alt="Website" /></a>
+</p>
 
 Your own copy of mpv decodes and draws the video, so your `mpv.conf`, shaders, HDR and graphics card
 filters work as they do in mpv. Longtake provides the interface around it.
@@ -101,5 +109,6 @@ What an extension is built on, `extension-host/` and the examples in `extensions
 mpv is a separate program with its own licence. The licences of the libraries are listed in
 **Settings**, **System**.
 
-The pictures show [Spring](https://studio.blender.org/films/spring/) by Andy Goralczyk, © Blender
-Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The pictures show [Spring](https://studio.blender.org/films/spring/) by Andy Goralczyk and
+[HERO](https://studio.blender.org/projects/hero/) by Daniel Martínez Lara, © Blender Foundation,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
