@@ -25,6 +25,7 @@ const AT_REST: EngineState = {
   queue: [],
   subtitleDelay: 0,
   subtitlePosition: 100,
+  firstLines: 0,
   secondLines: 0,
   showsSubtitles: true,
   audioDelay: 0,

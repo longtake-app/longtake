@@ -1,7 +1,9 @@
 import { ArrowLeft, RotateCcw } from 'lucide-react'
+import { useState } from 'react'
 
 import configuration from '../../config/subtitle-style.json'
 import { Button } from '../components/Button'
+import { engineStore } from '../engine/engineStore'
 import { ColourChoice } from '../components/ColourChoice'
 import { Switch } from '../components/Switch'
 import { useWords, type WordName } from '../language/words'
@@ -10,7 +12,6 @@ import { PanelRow, PanelSection } from '../panels/PanelSection'
 import { Stepper } from '../panels/Stepper'
 import { settingsStore } from '../settings/settingsStore'
 import { FontChoice } from './FontChoice'
-import { usePreviewBeside } from './PreviewBeside'
 import { SubtitlePreview } from './SubtitlePreview'
 import previewStyles from './SubtitlePreview.module.css'
 import type { SubtitleStyle } from './subtitleStyle'
@@ -23,10 +24,11 @@ type Measure = keyof typeof limits
 const asPixels = (value: number) => String(value)
 const asShare = (value: number) => `${Math.round(value * 100)}%`
 
-/** Everything here is seen at once: in the preview and on the film itself. */
+/** Everything here is seen at once on the film itself. Where nobody speaks, a sample stands in. */
 export function SubtitleStylePage({ onBack }: { onBack: () => void }) {
   const { say } = useWords()
-  usePreviewBeside()
+  // Asked once: a sample that came and went with the lines would move the page below it.
+  const [isSilent] = useState(() => engineStore.read().firstLines === 0)
   const first = styleStore.use((store) => store.first)
   const chosen = settingsStore.use((settings) => settings.subtitleStyle)
   if (!first) return null
@@ -47,7 +49,7 @@ export function SubtitleStylePage({ onBack }: { onBack: () => void }) {
         <ArrowLeft size={17} />
         {say('tracks.subtitles')}
       </button>
-      <div className={previewStyles.within}>
+      <div className={previewStyles.within} data-silent={isSilent}>
         <SubtitlePreview style={style} />
       </div>
       <Presets style={style} />

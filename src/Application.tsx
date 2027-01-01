@@ -7,7 +7,6 @@ import { ShortcutSheet } from './keyboard/ShortcutSheet'
 import { useKeyboard } from './keyboard/useKeyboard'
 import { leaving } from './movement/movement'
 import { SidePanel } from './panels/SidePanel'
-import { PreviewBeside } from './subtitles/PreviewBeside'
 import { Player } from './player/Player'
 import { settingsStore } from './settings/settingsStore'
 import { useAppearance } from './settings/useAppearance'
@@ -46,7 +45,6 @@ export function Application() {
       <OpeningScene />
       <EngineNotice />
       <TitleBar isShown={!isPlaying || isAwake || isPaused || isPanelOpen} />
-      <PreviewBeside />
       <SidePanel />
       <FeedbackBubble />
       <ShortcutSheet />

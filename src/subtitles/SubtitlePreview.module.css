@@ -1,18 +1,4 @@
-.beside {
-  position: fixed;
-  /* Below the panel, from behind which it comes. */
-  z-index: 3;
-  top: calc(var(--title-bar-height) + 18px);
-  right: calc(var(--panel-width) + 18px);
-  display: none;
-  width: min(460px, calc(100vw - var(--panel-width) - 72px));
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  pointer-events: none;
-  transform-origin: 100% 50%;
-}
-
-/* Where the panel covers the film there is no room beside it: it stays above the settings. */
+/* It stays in sight above the settings. */
 .within {
   position: sticky;
   z-index: 1;
@@ -20,12 +6,9 @@
   margin-bottom: 14px;
 }
 
+/* Beside the panel the film is seen, and with it the subtitles that are changed. */
 @media (min-width: 952px) {
-  .beside {
-    display: block;
-  }
-
-  .within {
+  .within[data-silent='false'] {
     display: none;
   }
 }

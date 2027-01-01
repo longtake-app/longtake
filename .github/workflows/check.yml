@@ -19,6 +19,8 @@ defaults:
     shell: bash
 jobs:
   page:
+    # A release checks the same commit by itself.
+    if: github.ref_type == 'tag' || !startsWith(github.event.head_commit.message, 'Version ')
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -31,6 +33,8 @@ jobs:
       - run: npm run check page
 
   program:
+    # A release checks the same commit by itself.
+    if: github.ref_type == 'tag' || !startsWith(github.event.head_commit.message, 'Version ')
     runs-on: windows-latest
     timeout-minutes: 45
     env:

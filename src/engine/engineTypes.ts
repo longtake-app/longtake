@@ -83,7 +83,8 @@ export interface EngineState {
   queue: QueueEntry[]
   subtitleDelay: number
   subtitlePosition: number
-  /** Of the second subtitles, as they stand on the film now. */
+  /** Of the subtitles and of the second ones, as they stand on the film now. */
+  firstLines: number
   secondLines: number
   showsSubtitles: boolean
   audioDelay: number

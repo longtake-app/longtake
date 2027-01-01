@@ -33,6 +33,7 @@ const readers: Record<string, Reader> = {
   playlist: (value) => ({ queue: listOf(value) }),
   'sub-delay': (value) => ({ subtitleDelay: numberOr(0)(value) }),
   'sub-pos': (value) => ({ subtitlePosition: numberOr(100)(value) }),
+  'sub-text': (value) => ({ firstLines: linesOf(value) }),
   'secondary-sub-text': (value) => ({ secondLines: linesOf(value) }),
   'sub-visibility': (value) => ({ showsSubtitles: isOn(value) }),
   'audio-delay': (value) => ({ audioDelay: numberOr(0)(value) }),
