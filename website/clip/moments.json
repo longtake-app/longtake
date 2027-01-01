@@ -1,11 +1,5 @@
 {
   "scenes": ["resume", "skip", "subtitles", "style"],
-  "th": {
-    "starts": [0, 5.67, 10.91, 18.46],
-    "duration": 25.02
-  },
-  "en": {
-    "starts": [0, 5.64, 10.84, 18.36],
-    "duration": 24.9
-  }
+  "th": { "starts": [0, 5.66, 10.88, 18.57], "duration": 25.1 },
+  "en": { "starts": [0, 5.65, 10.84, 18.38], "duration": 24.94 }
 }
