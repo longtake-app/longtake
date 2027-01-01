@@ -1,5 +1,5 @@
 {
-  // The built website as it is: `npm run website:publish`. Code stands before the film only.
+  // The built website as it is: `npm run website:publish`. Code stands before the films only.
   "name": "longtake-site",
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
@@ -7,7 +7,7 @@
   "assets": {
     "directory": "output",
     "binding": "ASSETS",
-    "run_worker_first": ["/try/film/*.webm"],
+    "run_worker_first": ["/try/film/*.webm", "/clip/*.webm", "/clip/*.mp4"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
   },

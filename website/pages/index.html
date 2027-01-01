@@ -19,9 +19,21 @@
     </div>
     <figure class="clip" aria-label="{{clip.label}}">
       <div class="clip-frame">
-        <video poster="/clip/{{language}}.webp" width="1544" height="902" muted loop playsinline>
-          <source src="/clip/{{language}}.webm" type="video/webm; codecs=av01.0.08M.10" />
-          <source src="/clip/{{language}}.mp4" type="video/mp4" />
+        <video
+          poster="/clip/{{language}}.webp?{{clipMark}}"
+          width="1544"
+          height="902"
+          muted
+          loop
+          playsinline
+          disablepictureinpicture
+          disableremoteplayback
+        >
+          <source
+            src="/clip/{{language}}.webm?{{clipMark}}"
+            type="video/webm; codecs=av01.0.08M.10"
+          />
+          <source src="/clip/{{language}}.mp4?{{clipMark}}" type="video/mp4" />
         </video>
         <button type="button" data-play="{{clip.play}}" data-pause="{{clip.pause}}" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true">

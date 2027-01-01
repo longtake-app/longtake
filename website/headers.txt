@@ -12,3 +12,5 @@
   Cache-Control: public, max-age=31536000, immutable
 /try/film/*
   Cache-Control: public, max-age=604800
+/clip/*
+  Cache-Control: public, max-age=604800

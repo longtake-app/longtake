@@ -7,6 +7,7 @@ import assert from 'node:assert/strict'
 import { openBrowser } from './ownBrowser.mjs'
 
 const [, , base] = process.argv
+const LONGEST_WAITS = 20
 
 const state = (browser) =>
   browser.run(() => {
@@ -19,6 +20,7 @@ const state = (browser) =>
       isMuted: film.muted,
       step: steps.findIndex((each) => each.hasAttribute('aria-current')),
       count: steps.length,
+      isMet: document.elementsFromPoint(innerWidth * 0.66, innerHeight * 0.4).includes(film),
       isInFirstView: bottom <= innerHeight,
     }
   })
@@ -28,10 +30,16 @@ const press = (browser, place) =>
 async function look(path, port) {
   const browser = await openBrowser(port)
   await browser.size(1440, 900)
-  await browser.open(`${base}${path}`, 2500)
-  const first = await state(browser)
+  await browser.open(`${base}${path}`, 500)
+  let first = await state(browser)
+  // The first visitor after a new version waits until the film has come from far away.
+  for (let wait = 0; wait < LONGEST_WAITS && first.time === 0; wait += 1) {
+    await browser.rest(500)
+    first = await state(browser)
+  }
   assert.ok(first.time > 0 && !first.isPaused, 'it plays by itself')
   assert.ok(first.isMuted, 'without a sound')
+  assert.ok(!first.isMet, 'the pointer does not meet it, so browsers add no buttons')
   assert.ok(first.isInFirstView, 'it is seen whole before anybody scrolls')
   for (let place = 1; place <= first.count; place += 1) {
     await press(browser, `.clip li:nth-child(${place}) button`)

@@ -1,5 +1,9 @@
 /** The lists on the pages, made from the data of the program itself. */
-import { allLanguages, read, readData, site, write } from './files.mjs'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+import { allLanguages, PROJECT, read, readData, site, write } from './files.mjs'
 import { escape } from './template.mjs'
 
 const FLAGS = 'node_modules/country-flag-icons/3x2'
@@ -48,4 +52,12 @@ export function clipSteps(language, words) {
     return `<li><button type="button" ${times}>${name}</button></li>`
   })
   return steps.join('\n        ')
+}
+
+const MARK_LENGTH = 10
+
+/** Another one for another clip: browsers keep the clip for days, and must not keep an old one. */
+export function clipMark(language) {
+  const clip = readFileSync(join(PROJECT, `website/clip/${language}.webm`))
+  return createHash('sha256').update(clip).digest('hex').slice(0, MARK_LENGTH)
 }

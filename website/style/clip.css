@@ -14,8 +14,10 @@
     0 30px 80px var(--shade);
 }
 
+/* Browsers lay buttons of their own over a film that the pointer meets. */
 .clip video {
   display: block;
+  pointer-events: none;
   width: 100%;
   height: auto;
 }

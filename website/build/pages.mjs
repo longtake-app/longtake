@@ -1,6 +1,6 @@
 import { allLanguages, read, readData, site, write } from './files.mjs'
 import { extensionCards } from './extensionCards.mjs'
-import { clipSteps, filmCredits, languageBooks } from './lists.mjs'
+import { clipMark, clipSteps, filmCredits, languageBooks } from './lists.mjs'
 import { escape, fill, link } from './template.mjs'
 
 export const frame = read('website/parts/frame.html')
@@ -86,6 +86,7 @@ export function valuesOf(language, path, words) {
     extensionCards: extensionCards(language, words),
     languageBooks: languageBooks(words),
     filmCredits: filmCredits(),
+    clipMark: clipMark(language),
     clipSteps: clipSteps(language, words),
   }
 }
