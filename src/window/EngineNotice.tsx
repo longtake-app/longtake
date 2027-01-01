@@ -4,9 +4,9 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Button } from '../components/Button'
 import type { EngineState } from '../engine/engineTypes'
 import { engineStore } from '../engine/engineStore'
-import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
 import { fading } from '../movement/movement'
+import { leaveFilm } from '../welcome/leaveFilm'
 import { openFilms } from './openFiles'
 import styles from './Overlays.module.css'
 
@@ -25,7 +25,7 @@ function Notice({ problem }: { problem: NonNullable<EngineState['problem']> }) {
       <h2>{say(needed ? 'engine.tooOld' : 'engine.failed')}</h2>
       <p>{needed ? say('engine.tooOldHint', { needed, installed }) : say('engine.failedHint')}</p>
       <div>
-        <Button onPress={() => void playback.stop()}>{say('window.back')}</Button>
+        <Button onPress={() => void leaveFilm()}>{say('window.back')}</Button>
         <Button icon={FolderOpen} look="main" onPress={() => void openFilms()}>
           {say('welcome.open')}
         </Button>

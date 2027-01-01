@@ -6,10 +6,10 @@ import { describe } from '../components/describe'
 import { IconButton } from '../components/IconButton'
 import { LongtakeMark } from '../components/LongtakeMark'
 import { engineStore } from '../engine/engineStore'
-import { playback } from '../engine/playback'
 import { useWords } from '../language/words'
 import { fading } from '../movement/movement'
 import { fileName, plainTitle } from '../text/fileNames'
+import { leaveFilm } from '../welcome/leaveFilm'
 import styles from './TitleBar.module.css'
 import { closePanel, setStaysOnTop, viewStore } from './viewStore'
 import { WindowButtons } from './WindowButtons'
@@ -67,7 +67,7 @@ function FilmTitle() {
 
   function goToStart() {
     closePanel()
-    void playback.stop()
+    void leaveFilm()
   }
 
   return (

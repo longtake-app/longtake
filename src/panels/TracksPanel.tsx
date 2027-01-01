@@ -8,7 +8,7 @@ import { audioTracks, chosenAudio, chosenSubtitles, subtitleTracks } from '../en
 import { useWords } from '../language/words'
 import { SubtitleSearch } from '../extensions/SubtitleSearch'
 import { Fold } from '../movement/Fold'
-import { liftStore, ownPosition, placeSubtitles } from '../player/subtitleLift'
+import { liftStore, placeSubtitles } from '../player/subtitleLift'
 import { SubtitleStylePage } from '../subtitles/SubtitleStylePage'
 import { withSign } from '../text/numbers'
 import { addSoundFiles, addSubtitleFiles } from '../window/openFiles'
@@ -43,8 +43,7 @@ function SubtitleSection({ onStyle }: { onStyle: () => void }) {
   const { say } = useWords()
   const tracks = engineStore.use((engine) => engine.tracks)
   const delay = engineStore.use((engine) => engine.subtitleDelay)
-  const position = engineStore.use((engine) => engine.subtitlePosition)
-  const lift = liftStore.use((store) => store.lift)
+  const place = liftStore.use((store) => store.own)
   const chosen = chosenSubtitles(tracks)
   const seconds = (value: number) => say('settings.seconds', { seconds: withSign(value) })
   return (
@@ -68,7 +67,7 @@ function SubtitleSection({ onStyle }: { onStyle: () => void }) {
             />
             <Stepper
               label={say('tracks.height')}
-              value={100 - ownPosition(position, lift)}
+              value={100 - place}
               step={subtitlePositionStep}
               usual={0}
               lowest={0}

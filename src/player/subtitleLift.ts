@@ -5,17 +5,36 @@ import type { ScreenSize } from '../engine/engineTypes'
 import { playback } from '../engine/playback'
 import { createStore } from '../state/createStore'
 
-/** How far the subtitles stand above their own place now, in hundredths of the window. */
-export const liftStore = createStore({ lift: 0 })
+/** How long mpv may take to repeat a place that was given to it. */
+const ECHO_MILLISECONDS = 1000
 
-/** Where the person put them, whatever the dock does. */
-export function ownPosition(position: number, lift: number): number {
-  return position + lift
+/**
+ * `own` is where the person put them, whatever the dock does, and `lift` how far they stand above
+ * it now, both in hundredths of the window.
+ */
+export const liftStore = createStore({ own: 100, lift: 0 })
+
+const given = new Map<number, number>()
+
+function give(): void {
+  const { own, lift } = liftStore.read()
+  given.set(own - lift, Date.now())
+  void playback.setSubtitlePosition(own - lift)
 }
 
 /** Sets the place the person wants, and keeps them above the dock while it is there. */
 export function placeSubtitles(own: number): void {
-  void playback.setSubtitlePosition(own - liftStore.read().lift)
+  liftStore.change({ own })
+  give()
+}
+
+/**
+ * What mpv says is late while the subtitles glide, and by then they stand elsewhere. Only a place
+ * that was not given from here comes from the person: from mpv.conf, or from a key of mpv.
+ */
+export function hearPlace(position: number): void {
+  const isEcho = Date.now() - (given.get(position) ?? 0) < ECHO_MILLISECONDS
+  if (!isEcho) liftStore.change({ own: position + liftStore.read().lift })
 }
 
 /** Beside a panel the film is smaller, and ends above the bottom of the window by this share. */
@@ -25,14 +44,9 @@ export function roomBelow(screen: ScreenSize | null): number {
 }
 
 function liftTo(lift: number) {
-  const { subtitlePosition, isRunning } = engineStore.read()
   if (lift === liftStore.read().lift) return
-  if (!isRunning) return liftStore.change({ lift })
-  const own = ownPosition(subtitlePosition, liftStore.read().lift)
-  // Both change together, so that nobody sees the one without the other.
   liftStore.change({ lift })
-  engineStore.change({ subtitlePosition: own - lift })
-  void playback.setSubtitlePosition(own - lift)
+  if (engineStore.read().isRunning) give()
 }
 
 /**
@@ -42,6 +56,8 @@ function liftTo(lift: number) {
 export function useSubtitleLift(dock: RefObject<HTMLElement | null>, isDockShown: boolean): void {
   const isRunning = engineStore.use((engine) => engine.isRunning)
   const room = engineStore.use((engine) => roomBelow(engine.screenSize))
+  const position = engineStore.use((engine) => engine.subtitlePosition)
+  useEffect(() => hearPlace(position), [position])
   useEffect(() => {
     const covered = (dock.current?.offsetHeight ?? 0) / window.innerHeight - room
     const lift = isDockShown && isRunning ? Math.max(0, Math.round(covered * 100)) : 0

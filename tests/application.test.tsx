@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import sampleFilm from '../development/sampleFilm.json'
 import type { PretendedEngine } from '../development/pretendedEngine'
 import { Application } from '../src/Application'
+import { shell } from '../src/bridge/shell'
 import { engineStore, markStopped } from '../src/engine/engineStore'
 import { readExtensions } from '../src/extensions/extensionStore'
 import { readProgramFacts } from '../src/settings/programStore'
@@ -47,6 +48,21 @@ afterEach(() => {
 describe('the window', () => {
   it('begins with what was watched, and a press goes on with it', async () => {
     fireEvent.click(await screen.findByRole('button', { name: /Gran Dillama/ }))
+    expect(button(/^Pause/)).toBeTruthy()
+  })
+
+  it('goes back to the first page with one press, though mpv still talks', async () => {
+    play()
+    const asksShell = vi.spyOn(shell(), 'invoke')
+    fireEvent.click(button('Back to home'))
+    const last = { properties: { 'time-pos': 12 }, events: [{ event: 'end-file' }] }
+    act(() => engine.listeners.get('engine-news')?.(last))
+    expect(engineStore.read().isRunning).toBe(false)
+    expect(button('Open files')).toBeTruthy()
+    await waitFor(() => expect(asksShell.mock.calls.at(-1)?.[0]).toBe('history_list'))
+    const order = asksShell.mock.calls.map(([name]) => name)
+    expect(order.lastIndexOf('history_list')).toBeGreaterThan(order.indexOf('stop_playing'))
+    play()
     expect(button(/^Pause/)).toBeTruthy()
   })
 

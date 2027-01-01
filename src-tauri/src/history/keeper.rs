@@ -131,15 +131,20 @@ impl History {
 
     fn learn(&self, news: &News) {
         let mut current = self.current.lock().unwrap();
+        // Before all the rest, which is of this film, in whatever order mpv tells it.
+        match news.properties.get("path") {
+            Some(Value::String(film)) if *film != current.film => {
+                *current = Current { film: film.clone(), ..Current::default() };
+            }
+            Some(Value::Null) => *current = Current::default(),
+            _ => (),
+        }
         for (name, value) in &news.properties {
             match (name.as_str(), value) {
-                ("path", Value::String(film)) if *film != current.film => {
-                    *current = Current { film: film.clone(), ..Current::default() };
-                }
-                ("path", Value::Null) => *current = Current::default(),
                 ("media-title", Value::String(title)) => current.title.clone_from(title),
                 ("time-pos", _) => current.position = value.as_f64().unwrap_or(current.position),
-                ("duration", _) => current.duration = value.as_f64().unwrap_or_default(),
+                // mpv has none any more while it ends, and that is when the film is written down.
+                ("duration", _) => current.duration = value.as_f64().unwrap_or(current.duration),
                 ("pause", _) => current.is_paused = value.as_bool().unwrap_or_default(),
                 _ => (),
             }
@@ -187,6 +192,28 @@ mod tests {
             "time-pos": position,
             "pause": false
         }))
+    }
+
+    #[test]
+    fn the_length_is_known_also_when_mpv_tells_it_before_the_film() {
+        let folder = TestFolder::new("history-order");
+        let history = History::open(&folder.0);
+        let told = [("duration", json!(1000.0)), ("time-pos", json!(600.0))];
+        let film = [("path", json!("D:\\film.mkv"))];
+        let properties = told.into_iter().chain(film).map(|(name, value)| (name.into(), value));
+        history.hear(&News { properties: properties.collect(), events: Vec::new() });
+        assert_eq!(history.list()[0].duration, 1000.0);
+    }
+
+    #[test]
+    fn the_length_is_still_known_when_mpv_ends() {
+        let folder = TestFolder::new("history-ending");
+        let history = History::open(&folder.0);
+        history.hear(&film_at(600.0));
+        history.hear(&news(json!({ "duration": null, "time-pos": null })));
+        history.save();
+        assert_eq!(history.list()[0].duration, 1000.0);
+        assert_eq!(history.list()[0].position, 600.0);
     }
 
     #[test]

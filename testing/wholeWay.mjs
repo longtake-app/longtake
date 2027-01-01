@@ -140,4 +140,11 @@ await rest(600)
 const history = await invoke('history_list')
 assert.equal(history[0].film.endsWith('Show - 01.mkv'), true)
 passed(`the film is in the history at ${history[0].position.toFixed(0)} s`)
+await press(words['window.back'])
+await until('one press leads back to the first page', () =>
+  run(() => Boolean(document.querySelector('main article'))),
+)
+await rest(1200)
+assert.ok(await run(() => Boolean(document.querySelector('main article'))), 'and it stays there')
+passed('one press leads back to the first page')
 close()

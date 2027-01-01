@@ -50,7 +50,11 @@ const AT_REST: EngineState = {
 
 export const engineStore = createStore<EngineState>(AT_REST)
 
+/** mpv goes on talking while it ends: what it says after it was let go must not bring it back. */
+let isLetGo = false
+
 function hear({ properties, events }: EngineNews) {
+  if (isLetGo) return
   const failure = events.find((event) => event.event === 'end-file' && event.reason === 'error')
   const isOpened = events.some((event) => event.event === 'file-loaded')
   engineStore.change({
@@ -69,6 +73,7 @@ export async function followEngine(): Promise<void> {
 }
 
 function markStarting(): void {
+  isLetGo = false
   const { isRunning } = engineStore.read()
   engineStore.change({ ...(!isRunning && AT_REST), isStarting: true, problem: null })
 }
@@ -79,6 +84,7 @@ function markFailed(problem: EngineProblem): void {
 
 /** What was known of the film stays until the controls that show it have faded away. */
 export function markStopped(): void {
+  isLetGo = true
   engineStore.change({ isRunning: false, isStarting: false })
   setTimeout(() => {
     const { isRunning, isStarting } = engineStore.read()

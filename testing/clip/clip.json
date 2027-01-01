@@ -1,0 +1,69 @@
+{
+  "film": {
+    "name": "spring",
+    "title": "Spring (2019)",
+    "duration": 464.14,
+    "chapters": { "0": "Prologue", "9": "Opening", "24": "Above the clouds", "416": "Credits" },
+    "subtitleTimes": [45, 52, 59.5, 65.5, 71, 76.5],
+    "subtitles": {
+      "tha": [
+        "ไปคาบอะไรมาน่ะ",
+        "เก่งมาก ไม้อันนี้แหละที่หาอยู่",
+        "ข้างล่างมีแต่หมอกเต็มไปหมด",
+        "ต้องลงไปให้ถึงก่อนมืด",
+        "ไปกันเถอะ"
+      ],
+      "jpn": [
+        "何をくわえてきたの？",
+        "えらいね、探してたのはこれだよ",
+        "下は霧でいっぱいだ",
+        "暗くなる前に下りなきゃ",
+        "さあ、行こう"
+      ],
+      "eng": [
+        "What have you got there?",
+        "Good girl. That's the one I was looking for.",
+        "It's nothing but fog down there.",
+        "We have to get down before dark.",
+        "Come on, let's go."
+      ]
+    }
+  },
+  "watched": [
+    { "name": "spring", "title": "Spring (2019)", "position": 346, "duration": 464.1 },
+    {
+      "name": "gran-dillama",
+      "title": "Caminandes 2 - Gran Dillama (2013)",
+      "position": 52,
+      "duration": 146.1
+    },
+    {
+      "name": "llamigos",
+      "title": "Caminandes 3 - Llamigos (2016)",
+      "position": 100,
+      "duration": 150.1
+    },
+    {
+      "name": "llama-drama",
+      "title": "Caminandes 1 - Llama Drama (2013)",
+      "position": 89,
+      "duration": 89.9
+    }
+  ],
+  "languages": { "th": "tha", "en": "eng" },
+  "engine": [
+    "ao=null",
+    "hwdec=auto",
+    "sub-font=Leelawadee UI",
+    "sub-bold=yes",
+    "sub-font-size=50",
+    "slang=th"
+  ],
+  "window": { "width": 1560, "height": 912, "sharpness": 1.5 },
+  "scenes": ["resume", "skip", "subtitles", "style"],
+  "begins": { "left": 347.4, "resume": 0, "skip": 9.6, "subtitles": 52.3, "style": 60 },
+  "fadeSeconds": 0.3,
+  "posterSecond": 4.6,
+  "smallWidth": 1280,
+  "quality": { "raw": 14, "whole": 10, "webm": 36, "mp4": 25, "poster": 82 }
+}
