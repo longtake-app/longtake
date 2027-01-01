@@ -1,4 +1,4 @@
-/** Opens the installer or the uninstaller inside the sandbox and works in its real window. */
+/** Opens the installer, the uninstaller or the program in the sandbox and works in its window. */
 import { execFileSync, spawn } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { setTimeout as rest } from 'node:timers/promises'
@@ -8,26 +8,27 @@ const LONGEST_TRIES = 160
 /** Everything in a sandbox runs as administrator, and there the web view listens to policies only. */
 const POLICY = 'HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments'
 
-export function openPort() {
+export function openPort(program = 'longtake-setup.exe') {
   const words = `--remote-debugging-port=${PORT}`
-  const wish = ['add', POLICY, '/v', 'longtake-setup.exe', '/t', 'REG_SZ', '/d', words, '/f']
+  const wish = ['add', POLICY, '/v', program, '/t', 'REG_SZ', '/d', words, '/f']
   execFileSync('reg', wish, { stdio: 'ignore' })
 }
 
-async function findPage() {
+async function findPage(part) {
   for (let number = 0; number < LONGEST_TRIES; number += 1) {
     const pages = await fetch(`http://127.0.0.1:${PORT}/json`)
       .then((answer) => answer.json())
       .catch(() => [])
-    const page = pages.find(({ type, url }) => type === 'page' && url.includes('setup.html'))
+    const page = pages.find(({ type, url }) => type === 'page' && url.includes(part))
     if (page) return page.webSocketDebuggerUrl
     await rest(250)
   }
-  throw new Error('the window of the installer did not come')
+  throw new Error(`the window of ${part} did not come`)
 }
 
-async function connect() {
-  const socket = new WebSocket(await findPage())
+/** Gives back what runs a function in the page whose address has this part. */
+export async function connect(part) {
+  const socket = new WebSocket(await findPage(part))
   await new Promise((resolve) => (socket.onopen = resolve))
   const waiting = new Map()
   let number = 0
@@ -35,17 +36,11 @@ async function connect() {
     const answer = JSON.parse(data)
     waiting.get(answer.id)?.(answer.result)
   }
-  return (method, params = {}) =>
+  const ask = (method, params = {}) =>
     new Promise((resolve) => {
       waiting.set((number += 1), resolve)
       socket.send(JSON.stringify({ id: number, method, params }))
     })
-}
-
-export async function openWindow(program, ...words) {
-  const child = spawn(program, words, { stdio: 'ignore' })
-  const ended = new Promise((resolve) => child.on('exit', () => resolve('ended')))
-  const ask = await connect()
   const run = async (work, ...values) => {
     const expression = `(${work})(...${JSON.stringify(values)})`
     const wish = { expression, awaitPromise: true, returnByValue: true }
@@ -54,6 +49,17 @@ export async function openWindow(program, ...words) {
     if (problem) throw new Error(problem)
     return answer?.result?.value
   }
+  const take = async (file) => {
+    const { data } = await ask('Page.captureScreenshot')
+    writeFileSync(file, Buffer.from(data, 'base64'))
+  }
+  return { run, take }
+}
+
+export async function openWindow(program, ...words) {
+  const child = spawn(program, words, { stdio: 'ignore' })
+  const ended = new Promise((resolve) => child.on('exit', () => resolve('ended')))
+  const { run, take } = await connect('setup.html')
   const press = (wanted) =>
     run((name) => {
       const all = [...document.querySelectorAll('button:not(:disabled)')]
@@ -68,10 +74,6 @@ export async function openWindow(program, ...words) {
       await rest(125)
     }
     throw new Error(`"${wanted}" did not come: ${await run(() => document.body.innerText)}`)
-  }
-  const take = async (file) => {
-    const { data } = await ask('Page.captureScreenshot')
-    writeFileSync(file, Buffer.from(data, 'base64'))
   }
   const close = async () => {
     void run(() => document.querySelector('header [class*=close]').click())

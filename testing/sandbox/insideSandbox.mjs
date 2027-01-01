@@ -21,6 +21,7 @@ import { setTimeout as rest } from 'node:timers/promises'
 
 import { bringWinget, engineTrials, switchOffAppControl } from './engineTrials.mjs'
 import { openPort, openWindow } from './ownWindow.mjs'
+import { updateTrials } from './updateTrials.mjs'
 
 const [, , given, results, version, before, only] = process.argv
 const ENTRY = 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Longtake'
@@ -211,6 +212,14 @@ if (existsSync(WINGET)) {
   const help = { setup: setupOf(version), words, picture, tell, nothingLeft, takeOut }
   for (const name of Object.keys(trials)) delete trials[name]
   Object.assign(trials, engineTrials(help))
+}
+if (existsSync(join(given, 'program.json'))) {
+  tell(`app control: ${switchOffAppControl()}`)
+  for (const name of Object.keys(trials)) delete trials[name]
+  Object.assign(
+    trials,
+    updateTrials({ given, version, before, place: PLACE, installed, quietly, picture }),
+  )
 }
 const wanted = Object.entries(trials).filter(([name]) => !only || name.includes(only))
 openPort()

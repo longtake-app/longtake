@@ -6,6 +6,7 @@ import { useWords } from '../language/words'
 import { Fold } from '../movement/Fold'
 import { addEngine, engineUpdateStore } from '../settings/engineUpdate'
 import { chooseEngine } from '../settings/SettingsPanel'
+import { PanelButtons } from './PanelButtons'
 import styles from './WelcomePage.module.css'
 
 const INSTALL_COMMAND = `winget install ${engineConfiguration.updates.package}`
@@ -35,6 +36,7 @@ export function EngineMissing() {
         >
           {say('welcome.chooseEngine')}
         </Button>
+        <PanelButtons />
       </div>
       <Fold>
         {problem && (

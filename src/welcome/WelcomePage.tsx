@@ -1,21 +1,21 @@
-import { Blocks, FolderOpen, Link, Settings } from 'lucide-react'
+import { FolderOpen, Link } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
 import { shell } from '../bridge/shell'
 import { Button } from '../components/Button'
-import { IconButton } from '../components/IconButton'
 import { useWords } from '../language/words'
 import { Fold } from '../movement/Fold'
 import { fading } from '../movement/movement'
 import { programStore } from '../settings/programStore'
 import { OpenAddress } from '../window/OpenAddress'
 import { openFilms } from '../window/openFiles'
-import { togglePanel, viewStore } from '../window/viewStore'
+import { viewStore } from '../window/viewStore'
 import { ContinueWatching } from './ContinueWatching'
 import { EngineMissing } from './EngineMissing'
 import { historyStore, readHistory } from './historyStore'
 import { LongLine } from './LongLine'
+import { PanelButtons } from './PanelButtons'
 import styles from './WelcomePage.module.css'
 
 /** The same as between the parts in WelcomePage.module.css. */
@@ -70,16 +70,7 @@ function Greeting() {
         <Button icon={Link} onPress={() => setAsksAddress(!asksAddress)}>
           {say('address.open')}
         </Button>
-        <IconButton
-          icon={Blocks}
-          label={say('control.extensions')}
-          onPress={() => togglePanel('extensions')}
-        />
-        <IconButton
-          icon={Settings}
-          label={say('control.settings')}
-          onPress={() => togglePanel('settings')}
-        />
+        <PanelButtons />
       </div>
       <Fold>
         {asksAddress && (

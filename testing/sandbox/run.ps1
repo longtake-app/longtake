@@ -2,8 +2,10 @@
 # `powershell -NoProfile -File testing/sandbox/run.ps1 -before 0.2.3`. This PC is not touched.
 # `-only mended` runs the trials with that word in their name. `-withEngine` tries mpv instead: it
 # needs the network and, in `testing/work/winget`, the newest release of microsoft/winget-cli with its
-# dependencies unpacked into `dependencies`.
-param([string]$before = '0.2.3', [string]$only = '', [switch]$withEngine, [int]$longestSeconds = 420)
+# dependencies unpacked into `dependencies`. `-withUpdate` lets the older version renew itself from
+# the public releases, so the newest of them has to be the version of this project.
+param([string]$before = '0.2.3', [string]$only = '', [switch]$withEngine, [switch]$withUpdate,
+    [int]$longestSeconds = 420)
 $project = Split-Path (Split-Path $PSScriptRoot)
 $version = (Get-Content "$project\package.json" -Raw | ConvertFrom-Json).version
 # A folder of its own for each run: a sandbox that hangs would keep the files of the last one.
@@ -26,6 +28,10 @@ function Get-SharedFolder([string]$from, [string]$to, [string]$isReadOnly) {
     "<ReadOnly>$isReadOnly</ReadOnly></MappedFolder>"
 }
 $network, $shared = 'Disable', ''
+if ($withUpdate) {
+    $network = 'Enable'
+    Copy-Item "$project\languages\en.json" "$given\program.json"
+}
 if ($withEngine) {
     $network, $shared = 'Enable', (Get-SharedFolder "$project\testing\work\winget" 'C:\Winget' 'true')
 }

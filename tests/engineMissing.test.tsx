@@ -6,6 +6,7 @@ import { engineUpdateStore } from '../src/settings/engineUpdate'
 import { programStore, readProgramFacts } from '../src/settings/programStore'
 import { settingsStore } from '../src/settings/settingsStore'
 import { EngineMissing } from '../src/welcome/EngineMissing'
+import { viewStore } from '../src/window/viewStore'
 import { pretend } from './support/pretend'
 
 const COMMAND = /winget install/
@@ -39,5 +40,10 @@ describe('a PC without mpv', () => {
     expect((await screen.findByRole('alert')).textContent).toContain('winget: program not found')
     expect(screen.getByText(COMMAND)).toBeTruthy()
     expect(programStore.read().engine).toBeNull()
+  })
+
+  it('can choose a language and get a new version before there is an mpv', () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    expect(viewStore.read().panel).toBe('settings')
   })
 })
