@@ -41,12 +41,14 @@ const sampleHistory: HistoryEntry[] = sampleFilm.history.map(({ film: identifier
 
 /**
  * Stands in for the program when the page is opened in a browser. `?playing` begins with a film,
- * `?missing` without mpv, `?language=th` in Thai, `?steady` with controls that stay.
+ * `?missing` without mpv, `?empty&first` as on the first day, `?language=th` in Thai,
+ * `?steady` with controls that stay.
  */
 export function createPretendedShell(engine = new PretendedEngine(new SampleFootage())): Shell {
   const wishes = new URLSearchParams(window.location.search)
   let settings: Values = {
     ...shippedSettings,
+    isSetUp: !wishes.has('first'),
     language: wishes.get('language') ?? 'automatic',
     ...(wishes.has('steady') && { hideControlsSeconds: STEADY_SECONDS }),
   }
