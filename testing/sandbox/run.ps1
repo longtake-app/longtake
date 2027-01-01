@@ -42,7 +42,7 @@ if ($withEdges) {
 }
 if ($withStore) {
     Copy-Item "$project\src-tauri\target\store\content" "$given\store" -Recurse
-    Copy-Item "$project\config\store.json", "$env:ProgramFiles\MPV Player\mpv.exe" $given
+    Copy-Item "$project\src-tauri\target\store\store.json", "$env:ProgramFiles\MPV Player\mpv.exe" $given
     Copy-Item "$project\testing\work\films\Show - 01.mkv" "$given\film.mkv"
 }
 if ($withWinget) {

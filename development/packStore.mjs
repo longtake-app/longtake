@@ -4,7 +4,15 @@
  * Windows SDK and ffmpeg.
  */
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { join } from 'node:path'
 
 const PROJECT = join(import.meta.dirname, '..')
@@ -18,7 +26,10 @@ const ENGLISH = 'en'
 
 const readText = (file) => readFileSync(join(PROJECT, file), 'utf8')
 const read = (file) => JSON.parse(readText(file))
-const store = read('config/store.json')
+/** Who it is for the Store is known to the owner only. Without that it is a package for trials. */
+const OWN_IDENTITY = 'publishing/store-identity.json'
+const isForStore = existsSync(join(PROJECT, OWN_IDENTITY))
+const store = { ...read('config/store.json'), ...(isForStore && read(OWN_IDENTITY)) }
 const program = read('src-tauri/tauri.conf.json')
 const { files } = read('config/application.json')
 const languages = Object.keys(read('config/languages.json'))
@@ -68,6 +79,8 @@ const manifest = readText('src-tauri/store/AppxManifest.xml').replace(
   },
 )
 writeFileSync(join(CONTENT, 'AppxManifest.xml'), manifest)
+// Read by the trials in the sandbox.
+writeFileSync(join(TARGET, 'store.json'), JSON.stringify(store))
 
 const kit = newestKit()
 const index = join(TARGET, 'priconfig.xml')
@@ -83,4 +96,4 @@ execFileSync(
 )
 const pack = join(TARGET, `Longtake_${program.version}_x64.msix`)
 execFileSync(join(kit, 'makeappx.exe'), ['pack', '/d', CONTENT, '/p', pack, '/o'], quiet)
-console.log(pack)
+console.log(`${pack}, for ${isForStore ? 'the Store' : 'trials only'}`)
