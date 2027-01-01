@@ -3,6 +3,8 @@
 param([string[]]$films = @(), [string]$steps = '', [string]$folder = 'data', [string]$build = 'debug', [string]$installed = '',
     [int]$width = 1280, [int]$height = 760, [double]$sharpness = 1)
 . (Join-Path $PSScriptRoot "windowCapture.ps1")
+# A second start is handed to the one that runs, and that one is the person's own.
+if (Get-Process longtake -ErrorAction SilentlyContinue) { throw 'Longtake is open already: somebody uses it.' }
 $project = Split-Path $PSScriptRoot
 $work = Join-Path $PSScriptRoot 'work'
 $env:LONGTAKE_DATA_FOLDER = Join-Path $work $folder

@@ -123,6 +123,26 @@ describe('the controls', () => {
     height.mockRestore()
   })
 
+  it('let a wheel go sideways through the film, and up and down through the sound', () => {
+    play(200)
+    const turn = (deltaX: number, deltaY: number, on: Element) =>
+      fireEvent.wheel(on, { deltaX, deltaY })
+    const film = document.querySelector('[class*=surface]')!
+    const bar = screen.getByRole('slider', { name: 'Seek bar' })
+    const { volume } = engineStore.read()
+    turn(100, 0, film)
+    expect(engineStore.read().position).toBe(205)
+    turn(-100, 3, film)
+    expect(engineStore.read().position).toBe(200)
+    turn(100, 0, bar)
+    expect(engineStore.read().position).toBe(205)
+    expect(engineStore.read().volume).toBe(volume)
+    for (let count = 0; count < 5; count += 1) turn(15, 0, film)
+    expect(engineStore.read().position).toBe(210)
+    turn(0, 100, film)
+    expect(engineStore.read().volume).toBe(volume - 5)
+  })
+
   it('answer to keys', () => {
     play(500)
     fireEvent.keyDown(window, { code: 'Space', key: ' ' })

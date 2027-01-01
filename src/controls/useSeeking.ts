@@ -5,6 +5,7 @@ import { engineStore } from '../engine/engineStore'
 import { onlyLatest } from '../engine/onlyLatest'
 import { playback } from '../engine/playback'
 import { limit } from '../text/numbers'
+import { gatherSideways, isSideways } from './sidewaysWheel'
 
 const { arrowSeconds, fineSeconds } = interfaceConfiguration
 const seekNear = onlyLatest(playback.seekNear)
@@ -73,9 +74,13 @@ function useWheel(bar: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const element = bar.current
     if (!element) return
+    const turnSideways = gatherSideways(
+      (direction) => void playback.seekBy(direction * arrowSeconds),
+    )
     function turn(event: WheelEvent) {
       event.preventDefault()
       event.stopPropagation()
+      if (isSideways(event)) return turnSideways(event)
       // With Shift held, Windows sends the wheel sideways.
       const direction = Math.sign(event.deltaY || event.deltaX)
       void playback.seekBy(-direction * (event.shiftKey ? fineSeconds : arrowSeconds))

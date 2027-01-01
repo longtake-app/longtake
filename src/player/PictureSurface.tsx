@@ -1,11 +1,21 @@
-import { useRef, type PointerEvent } from 'react'
+import { useRef, type PointerEvent, type WheelEvent } from 'react'
 
 import interfaceConfiguration from '../../config/interface.json'
 import { shell } from '../bridge/shell'
 import { playback } from '../engine/playback'
-import { changeVolume } from '../keyboard/keyboardActions'
+import { gatherSideways, isSideways } from '../controls/sidewaysWheel'
+import { changeVolume, keyboardActions } from '../keyboard/keyboardActions'
 import { setFullscreen, togglePanel, viewStore } from '../window/viewStore'
 import styles from './Player.module.css'
+
+const { volumeStep } = interfaceConfiguration
+const { stepForward, stepBack } = keyboardActions
+const turnSideways = gatherSideways((direction) => (direction > 0 ? stepForward : stepBack)?.())
+
+function turnWheel(event: WheelEvent) {
+  if (isSideways(event)) return turnSideways(event)
+  if (event.deltaY !== 0) changeVolume(-Math.sign(event.deltaY) * volumeStep)
+}
 
 /** The film itself is below the page; this is what hears the pointer above it. */
 export function PictureSurface() {
@@ -37,7 +47,7 @@ export function PictureSurface() {
         event.preventDefault()
         togglePanel()
       }}
-      onWheel={({ deltaY }) => changeVolume(-Math.sign(deltaY) * interfaceConfiguration.volumeStep)}
+      onWheel={turnWheel}
     />
   )
 }
