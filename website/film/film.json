@@ -6,7 +6,12 @@
   "stillEverySeconds": 2,
   "stillWidth": 320,
   "coverWidth": 640,
-  "waiting": { "film": "spring", "second": 72, "width": 1920, "quality": 82 },
+  "waiting": {
+    "film": "spring",
+    "second": 72,
+    "width": 1920,
+    "quality": 82
+  },
   "films": [
     {
       "name": "spring",
@@ -47,6 +52,17 @@
       "page": "https://studio.blender.org/projects/caminandes-3/",
       "source": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
       "coverAt": 128
+    },
+    {
+      "name": "hero",
+      "title": "HERO (2018)",
+      "makers": "Daniel Martínez Lara, Blender Foundation",
+      "licence": "CC BY 4.0",
+      "licenceAddress": "https://creativecommons.org/licenses/by/4.0/",
+      "page": "https://studio.blender.org/projects/hero/",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/a/a9/HERO_-_Blender_Open_Movie-full_movie.webm",
+      "coverAt": 39.5,
+      "isForClipOnly": true
     }
   ]
 }

@@ -92,9 +92,7 @@
   grid-column: 1 / -1;
 }
 
-.watching img {
-  border-radius: 12px;
-  box-shadow: 0 20px 60px var(--shade);
+.watching .clip {
   grid-column: 2;
   grid-row: 2;
 }
@@ -105,7 +103,7 @@
   grid-row: 2;
 }
 
-.watching li {
+.watching ul li {
   padding: 15px 0;
   border-top: 1px solid var(--rule);
 }

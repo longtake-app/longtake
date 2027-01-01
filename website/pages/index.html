@@ -13,39 +13,11 @@
         <div class="hero-notes">
           <small>{{hero.needs}}</small>
           <small>{{hero.version}} {{release}}, {{size}}. {{releaseLink}}</small>
-          <small>{{hero.unsigned}}</small>
+          <small>{{hero.unsigned}} <a href="{{home}}install/">{{install.title}}</a></small>
         </div>
       </div>
     </div>
-    <figure class="clip" aria-label="{{clip.label}}">
-      <div class="clip-frame">
-        <video
-          poster="/clip/{{language}}.webp?{{clipMark}}"
-          width="1544"
-          height="902"
-          muted
-          loop
-          playsinline
-          disablepictureinpicture
-          disableremoteplayback
-        >
-          <source
-            src="/clip/{{language}}.webm?{{clipMark}}"
-            type="video/webm; codecs=av01.0.08M.10"
-          />
-          <source src="/clip/{{language}}.mp4?{{clipMark}}" type="video/mp4" />
-        </video>
-        <button type="button" data-play="{{clip.play}}" data-pause="{{clip.pause}}" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path class="is-pause" d="M8 5v14M16 5v14" />
-            <path class="is-play" d="M8 5.5v13l10.5-6.5z" />
-          </svg>
-        </button>
-      </div>
-      <ol>
-        {{clipSteps}}
-      </ol>
-    </figure>
+    {{heroClip}}
   </section>
 
   <section class="try" id="try">
@@ -80,7 +52,7 @@
 
   <section class="watching">
     <h2>{{watching.title}}</h2>
-    <img src="/pictures/welcome.png" width="1280" height="760" alt="" loading="lazy" />
+    {{seriesClip}}
     <ul>
       <li>{{watching.resume}}</li>
       <li>{{watching.skip}}</li>

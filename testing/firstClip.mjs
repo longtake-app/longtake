@@ -1,5 +1,5 @@
 /**
- * The clip at the front plays by itself, stops when asked, leads to each of its parts, and stands
+ * The first clip of a page plays by itself, stops when asked, leads to each of its parts, and stands
  * still for those who want little motion: `node testing/firstClip.mjs https://longtakeplayer.com`.
  */
 import assert from 'node:assert/strict'
@@ -11,8 +11,9 @@ const LONGEST_WAITS = 20
 
 const state = (browser) =>
   browser.run(() => {
-    const film = document.querySelector('.clip video')
-    const steps = [...document.querySelectorAll('.clip li button')]
+    const clip = document.querySelector('.clip')
+    const film = clip.querySelector('video')
+    const steps = [...clip.querySelectorAll('li button')]
     const { bottom } = film.getBoundingClientRect()
     return {
       time: film.currentTime,
@@ -20,7 +21,7 @@ const state = (browser) =>
       isMuted: film.muted,
       step: steps.findIndex((each) => each.hasAttribute('aria-current')),
       count: steps.length,
-      isMet: document.elementsFromPoint(innerWidth * 0.66, innerHeight * 0.4).includes(film),
+      isMet: document.elementsFromPoint(innerWidth * 0.66, innerHeight * 0.5).includes(film),
       isInFirstView: bottom <= innerHeight,
     }
   })
@@ -57,5 +58,6 @@ async function look(path, port) {
   await browser.close()
 }
 
-await Promise.all([look('/', 18491), look('/th/', 18492)])
-console.log('passed: the clip at the front plays, stops and leads to each of its parts')
+const pages = ['/', '/th/', '/install/', '/th/install/']
+await Promise.all(pages.map((path, place) => look(path, 18491 + place)))
+console.log('passed: the first clip of each page plays, stops and leads to each of its parts')

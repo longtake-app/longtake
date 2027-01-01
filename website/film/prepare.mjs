@@ -54,11 +54,13 @@ const makeCover = (original, folder, second) => {
   return convert(['-ss', String(second), '-i', original, ...size, join(folder, 'cover.jpg')])
 }
 
-async function prepare({ name, source, coverAt }) {
+async function prepare({ name, source, coverAt, isForClipOnly }) {
   const folder = join(READY, name)
+  if (isForClipOnly && existsSync(join(folder, 'cover.jpg'))) return
   if (existsSync(join(folder, 'film.webm'))) return
   mkdirSync(join(folder, 'stills'), { recursive: true })
   const original = await fetchOnce(source, `${name}${extname(source)}`)
+  if (isForClipOnly) return makeCover(original, folder, coverAt)
   await Promise.all([makeStills(original, folder), makeCover(original, folder, coverAt)])
   // Last, because it says that all of this film is there.
   await makeFilm(original, folder)

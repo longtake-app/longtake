@@ -1,9 +1,5 @@
 /** The lists on the pages, made from the data of the program itself. */
-import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-
-import { allLanguages, PROJECT, read, readData, site, write } from './files.mjs'
+import { allLanguages, read, readData, site, write } from './files.mjs'
 import { escape } from './template.mjs'
 
 const FLAGS = 'node_modules/country-flag-icons/3x2'
@@ -40,24 +36,4 @@ export function filmCredits() {
     </li>`
   })
   return credits.join('\n')
-}
-
-/** What the film on the first page shows, and the seconds at which each part begins and ends. */
-export function clipSteps(language, words) {
-  const { scenes, [language]: film } = readData('website/clip/moments.json')
-  const steps = scenes.map((scene, place) => {
-    const [from, until] = [film.starts[place], film.starts[place + 1] ?? film.duration]
-    const name = escape(words[`clip.${scene}`])
-    const times = `data-from="${from}" data-until="${until}"`
-    return `<li><button type="button" ${times}>${name}</button></li>`
-  })
-  return steps.join('\n        ')
-}
-
-const MARK_LENGTH = 10
-
-/** Another one for another clip: browsers keep the clip for days, and must not keep an old one. */
-export function clipMark(language) {
-  const clip = readFileSync(join(PROJECT, `website/clip/${language}.webm`))
-  return createHash('sha256').update(clip).digest('hex').slice(0, MARK_LENGTH)
 }

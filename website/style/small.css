@@ -3,6 +3,7 @@
   .try-words,
   .films ul,
   .watching,
+  .install-ways,
   .shelf a {
     grid-template-columns: 1fr !important;
   }
@@ -12,7 +13,7 @@
     padding-inline-end: 18px;
   }
 
-  .watching img {
+  .watching .clip {
     grid-column: 1;
     grid-row: auto;
   }

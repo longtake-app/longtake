@@ -1,0 +1,29 @@
+<figure class="clip" aria-label="{{label}}">
+  <div class="clip-frame">
+    <video
+      poster="/clip/{{clip}}-{{language}}.webp?{{mark}}"
+      width="{{width}}"
+      height="{{height}}"
+      muted
+      loop
+      playsinline
+      disablepictureinpicture
+      disableremoteplayback
+    >
+      <source
+        src="/clip/{{clip}}-{{language}}.webm?{{mark}}"
+        type="video/webm; codecs=av01.0.08M.10"
+      />
+      <source src="/clip/{{clip}}-{{language}}.mp4?{{mark}}" type="video/mp4" />
+    </video>
+    <button type="button" data-play="{{play}}" data-pause="{{pause}}" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="is-pause" d="M8 5v14M16 5v14" />
+        <path class="is-play" d="M8 5.5v13l10.5-6.5z" />
+      </svg>
+    </button>
+  </div>
+  <ol>
+    {{steps}}
+  </ol>
+</figure>

@@ -13,6 +13,7 @@ export function pointerOf({ ask, run, rest }) {
         pointer.id = 'pointer'
         pointer.innerHTML = arrow
         pointer.style = `position: fixed; inset: 0 auto auto 0; z-index: 2147483647;
+          margin: 0; padding: 0; border: 0; background: none; overflow: visible;
           pointer-events: none; filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.5));
           transform: translate(${left}px, ${top}px)`
         pointer.querySelector('i').style = `position: absolute; inset: -19px auto auto -19px;
@@ -23,7 +24,9 @@ export function pointerOf({ ask, run, rest }) {
         pointer
           .querySelector('svg')
           .animate([{ opacity: 1 }, { opacity: 0.99 }], { duration: 300, iterations: Infinity })
+        pointer.popover = 'manual'
         document.body.append(pointer)
+        pointer.showPopover()
       },
       x,
       y,
@@ -33,6 +36,9 @@ export function pointerOf({ ask, run, rest }) {
   async function glide(x, y, milliseconds = 650) {
     await run(
       (left, top, duration) => {
+        // Above a question too, which opened after it.
+        document.querySelector('#pointer').hidePopover()
+        document.querySelector('#pointer').showPopover()
         const way = [window.pointerPlace, [left, top]]
         window.pointerPlace = [left, top]
         document.querySelector('#pointer').animate(
@@ -59,8 +65,10 @@ export function pointerOf({ ask, run, rest }) {
         const buttons = [...document.querySelectorAll(`${scope} button`)]
         const called = (each) => (each.ariaLabel || each.textContent).trim()
         const isSeen = (each) => each.getBoundingClientRect().width > 0
-        const fitting = buttons.filter((each) => isSeen(each) && called(each).startsWith(wanted))
-        const found = fitting[number]
+        const seen = buttons.filter(isSeen)
+        const exact = seen.filter((each) => called(each) === wanted)
+        const similar = seen.filter((each) => called(each).startsWith(wanted))
+        const found = exact[number] ?? similar[number]
         if (!found) throw new Error(`no "${wanted}" among ${buttons.map(called)}`)
         window.pointerTarget = found
         const { x, y, width, height } = found.getBoundingClientRect()

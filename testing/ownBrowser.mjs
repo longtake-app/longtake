@@ -63,10 +63,13 @@ export async function openBrowser(port = 18233) {
   const waiting = new Map()
   /** What went wrong in the page: an error of its code, or a file that is not there. */
   const problems = []
+  /** Who wants to know of something that Chrome tells by itself. */
+  const hearing = new Map()
   let number = 0
   socket.onmessage = ({ data }) => {
     const { id, result, method, params } = JSON.parse(data)
     waiting.get(id)?.(result)
+    hearing.get(method)?.(params)
     if (method === 'Runtime.exceptionThrown') {
       const { text, exception } = params.exceptionDetails
       problems.push(exception?.description ?? text)
@@ -94,6 +97,7 @@ export async function openBrowser(port = 18233) {
     run,
     rest,
     problems,
+    hear: (method, listener) => hearing.set(method, listener),
     runInFrame: (...wishes) => runInFrame(port, ...wishes),
     size: (width, height) =>
       ask('Emulation.setDeviceMetricsOverride', {

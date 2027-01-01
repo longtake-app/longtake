@@ -22,7 +22,7 @@
   ],
   "languages": ["en", "th"],
   "maintained": ["en", "th"],
-  "pages": ["index", "extensions", "documentation", "translate", "support", "privacy"],
+  "pages": ["index", "install", "extensions", "documentation", "translate", "support", "privacy"],
   "titles": {
     "extensions": "list"
   },

@@ -1,5 +1,23 @@
 {
-  "scenes": ["resume", "skip", "subtitles", "style"],
-  "th": { "starts": [0, 5.66, 10.88, 18.57], "duration": 25.1 },
-  "en": { "starts": [0, 5.65, 10.84, 18.38], "duration": 24.94 }
+  "hero": {
+    "scenes": ["install", "sharp", "subtitles", "themes"],
+    "width": 1544,
+    "height": 902,
+    "th": { "starts": [0, 5.74, 8.89, 16.51], "duration": 23.58 },
+    "en": { "starts": [0, 5.75, 8.9, 16.51], "duration": 23.62 }
+  },
+  "series": {
+    "scenes": ["resume", "skip"],
+    "width": 1544,
+    "height": 902,
+    "th": { "starts": [0, 5.66], "duration": 11.05 },
+    "en": { "starts": [0, 5.84], "duration": 11.26 }
+  },
+  "install": {
+    "scenes": ["options", "work", "default", "ready"],
+    "width": 1480,
+    "height": 936,
+    "th": { "starts": [0, 4.41, 12.59, 17.6], "duration": 19.9 },
+    "en": { "starts": [0, 4.43, 12.65, 17.61], "duration": 19.91 }
+  }
 }

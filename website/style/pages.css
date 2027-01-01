@@ -157,3 +157,33 @@ code {
   text-align: start;
   vertical-align: top;
 }
+
+/* How the program is put in: the steps, and beside them the window of the installer. */
+.install {
+  max-width: calc(var(--wide) + 2 * var(--edge));
+}
+
+.install-ways {
+  display: grid;
+  align-items: start;
+  gap: 40px 64px;
+  grid-template-columns: 1fr 1.25fr;
+  margin-top: 44px;
+}
+
+.install .steps {
+  margin: 0;
+}
+
+.install .steps > li {
+  padding: 0 0 26px 8px;
+}
+
+.install .steps .actions {
+  margin-top: 14px;
+}
+
+.install .clip {
+  position: sticky;
+  top: 32px;
+}

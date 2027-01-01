@@ -1,6 +1,7 @@
 import { allLanguages, read, readData, site, write } from './files.mjs'
 import { extensionCards } from './extensionCards.mjs'
-import { clipMark, clipSteps, filmCredits, languageBooks } from './lists.mjs'
+import { clipOf } from './clips.mjs'
+import { filmCredits, languageBooks } from './lists.mjs'
 import { escape, fill, link } from './template.mjs'
 
 export const frame = read('website/parts/frame.html')
@@ -47,6 +48,7 @@ function outwardLinks(words) {
   return {
     downloadButton: link(inRepository(site.download), words['hero.download']),
     releaseLink: link(inRepository(site.releaseNotes), words['hero.release'], ''),
+    releaseButton: link(inRepository(site.releaseNotes), words['hero.release'], 'button quiet'),
     codeLink: link(site.repository, words['open.code'], ''),
     translateLink: link(inRepository(site.translate), words['nav.translate'], 'button quiet'),
     storeLink: link(site.store.address, words['list.handIn']),
@@ -86,8 +88,9 @@ export function valuesOf(language, path, words) {
     extensionCards: extensionCards(language, words),
     languageBooks: languageBooks(words),
     filmCredits: filmCredits(),
-    clipMark: clipMark(language),
-    clipSteps: clipSteps(language, words),
+    heroClip: clipOf('hero', language, words),
+    seriesClip: clipOf('series', language, words),
+    installClip: clipOf('install', language, words),
   }
 }
 

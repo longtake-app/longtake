@@ -1,19 +1,20 @@
 /** One film out of the scenes, small enough for the website, and when each of them begins. */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { format } from 'prettier'
 
 import { convert, PROJECT, settings, WORK } from './places.mjs'
+import { wipe } from './wipe.mjs'
 
 const TARGET = join(PROJECT, 'website/clip')
 const FRAMES_PER_SECOND = 60
 /** The camera is a little late with its first pictures. */
 const SPARE_SECONDS = 0.15
-const { scenes, fadeSeconds, posterSecond, smallWidth, quality } = settings
+const { clips, pictureSize, fadeSeconds, posterSecond, smallWidth, quality } = settings
 const round = (seconds) => Number(seconds.toFixed(2))
 
-function planOf(times) {
+function planOf(scenes, times) {
   const lengths = scenes.map((scene) => times[scene].until - times[scene].from - SPARE_SECONDS)
   const cuts = scenes.map((scene, place) => {
     const { from, until } = times[scene]
@@ -34,28 +35,49 @@ function planOf(times) {
   return { filter: cuts.join(';'), last, film: { starts, duration: round(end) } }
 }
 
-function joinLanguage(language) {
-  const times = JSON.parse(readFileSync(join(WORK, `${language}-times.json`), 'utf8'))
-  const { filter, last, film } = planOf(times)
-  const files = scenes.flatMap((scene) => ['-i', join(WORK, `${language}-${scene}.mp4`)])
-  const whole = join(WORK, `${language}-whole.mkv`)
-  const target = (kind) => join(TARGET, `${language}.${kind}`)
+/** Small enough for the website, for browsers of today and of former years, and one picture. */
+export function publish(clip, language, whole) {
+  const target = (kind) => join(TARGET, `${clip}-${language}.${kind}`)
   const often = ['-g', String(FRAMES_PER_SECOND * 2)]
-  const picture = ['-c:v', 'h264_nvenc', '-cq', String(quality.whole)]
-  convert([...files, '-filter_complex', filter, '-map', `[${last}]`, ...picture, whole])
   const modern = ['-c:v', 'libsvtav1', '-preset', '5', '-crf', String(quality.webm), ...often]
   convert(['-i', whole, ...modern, '-pix_fmt', 'yuv420p10le', target('webm')])
   const usual = ['-c:v', 'libx264', '-preset', 'slow', '-crf', String(quality.mp4), ...often]
   const small = ['-vf', `scale=${smallWidth}:-2`, ...usual, '-pix_fmt', 'yuv420p']
   convert(['-i', whole, ...small, '-movflags', '+faststart', target('mp4')])
   const still = ['-frames:v', '1', '-quality', String(quality.poster)]
-  convert(['-ss', String(posterSecond), '-i', whole, ...still, target('webp')])
+  convert(['-ss', String(posterSecond[clip]), '-i', whole, ...still, target('webp')])
+}
+
+/** What is known of the other clips stays. */
+export async function writeMoments(moments) {
+  const file = join(TARGET, 'moments.json')
+  const held = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
+  const text = await format(JSON.stringify({ ...held, ...moments }), { parser: 'json' })
+  writeFileSync(file, text)
+}
+
+function joinClip(clip, language, times) {
+  const scenes = clips[clip]
+  const { filter, last, film } = planOf(scenes, times)
+  const files = scenes.flatMap((scene) => ['-i', join(WORK, `${language}-${scene}.mp4`)])
+  const whole = join(WORK, `${clip}-${language}-whole.mkv`)
+  const picture = ['-c:v', 'h264_nvenc', '-cq', String(quality.whole)]
+  convert([...files, '-filter_complex', filter, '-map', `[${last}]`, ...picture, whole])
+  publish(clip, language, whole)
   return film
 }
 
 export async function joinScenes(languages) {
   mkdirSync(TARGET, { recursive: true })
-  const films = Object.fromEntries(languages.map((each) => [each, joinLanguage(each)]))
-  const moments = await format(JSON.stringify({ scenes, ...films }), { parser: 'json' })
-  writeFileSync(join(TARGET, 'moments.json'), moments)
+  const moments = Object.fromEntries(
+    Object.entries(clips).map(([clip, scenes]) => [clip, { scenes, ...pictureSize }]),
+  )
+  for (const language of languages) {
+    const filmed = JSON.parse(readFileSync(join(WORK, `${language}-times.json`), 'utf8'))
+    const times = { ...filmed, sharp: wipe(language) }
+    for (const clip of Object.keys(clips)) {
+      moments[clip][language] = joinClip(clip, language, times)
+    }
+  }
+  await writeMoments(moments)
 }

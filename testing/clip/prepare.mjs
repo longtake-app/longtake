@@ -7,7 +7,7 @@ import { convert, ENGINE, FILMS, PROJECT, settings, WORK } from './places.mjs'
 const ORIGINALS = join(PROJECT, 'website/film/originals')
 const FIRST_OPENED = 1798780000
 const WATCHED = 0.95
-const { film, watched, engine } = settings
+const { film, drawn, watched, engine } = settings
 
 const originalOf = (name) =>
   join(
@@ -58,8 +58,18 @@ function makeFilm(target) {
   ])
 }
 
+/** Small, as a film of former years is, so that it is seen what an effect does for the picture. */
+function makeDrawnFilm() {
+  const target = join(FILMS, `${drawn.title}.mkv`)
+  if (existsSync(target)) return
+  const size = `crop=ih*16/9:ih,scale=-2:${drawn.height}:flags=area,format=yuv420p`
+  const picture = ['-c:v', 'libx264', '-crf', '14', '-c:a', 'aac']
+  convert(['-i', originalOf(drawn.name), '-vf', size, ...picture, target])
+}
+
 export function prepareFilms() {
   mkdirSync(FILMS, { recursive: true })
+  makeDrawnFilm()
   for (const { name, title } of watched) {
     const target = join(FILMS, `${title}.mkv`)
     if (existsSync(target)) continue

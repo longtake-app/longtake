@@ -24,8 +24,8 @@
 
 .clip-frame button {
   position: absolute;
+  top: 12px;
   right: 12px;
-  bottom: 12px;
   display: grid;
   width: 44px;
   height: 44px;
@@ -84,6 +84,10 @@
 
 .clip li {
   display: grid;
+}
+
+.watching .clip ol {
+  grid-template-columns: 1fr 1fr;
 }
 
 .clip li button {
