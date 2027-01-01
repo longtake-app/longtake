@@ -205,16 +205,15 @@ async function endInstallers() {
   await rest(1500)
 }
 
+tell(`app control: ${switchOffAppControl()}`)
 const WINGET = 'C:/Winget'
 if (existsSync(WINGET)) {
   tell(`winget: ${bringWinget(WINGET)}`)
-  tell(`app control: ${switchOffAppControl()}`)
   const help = { setup: setupOf(version), words, picture, tell, nothingLeft, takeOut }
   for (const name of Object.keys(trials)) delete trials[name]
   Object.assign(trials, engineTrials(help))
 }
 if (existsSync(join(given, 'program.json'))) {
-  tell(`app control: ${switchOffAppControl()}`)
   for (const name of Object.keys(trials)) delete trials[name]
   Object.assign(
     trials,
