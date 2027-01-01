@@ -54,6 +54,8 @@ export default defineConfig(({ mode }) => ({
   test: {
     include: ['tests/**/*.test.{ts,tsx}'],
     environment: 'jsdom',
+    // GitHub compiles the Rust part beside the tests, and one of a second took more than five there.
+    testTimeout: 20000,
     setupFiles: ['tests/support/browser.ts'],
   },
 }))
