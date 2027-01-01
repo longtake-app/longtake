@@ -19,7 +19,7 @@ const ALARMS = ['malicious', 'suspicious']
 const ANSWERS = [...ALARMS, 'undetected', 'harmless']
 
 const [, , folder, result] = process.argv
-const { VT_API_KEY: secret } = process.env
+const { VT_API_KEY: secret, LOOKS_AGAIN: looksAgain } = process.env
 if (!secret) throw new Error('there is no VT_API_KEY')
 
 async function ask(path, options = {}) {
@@ -33,7 +33,10 @@ async function ask(path, options = {}) {
 async function send(name, content) {
   const form = new FormData()
   form.append('file', new Blob([content]), name)
-  const { id } = await ask('/files', { method: 'POST', body: form })
+  await finish(await ask('/files', { method: 'POST', body: form }))
+}
+
+async function finish({ id }) {
   for (let look = 0; look < MOST_LOOKS; look += 1) {
     const analysis = await ask(`/analyses/${id}`)
     if (analysis?.attributes.status === 'completed') return
@@ -46,6 +49,8 @@ if (!name) throw new Error(`there is no installer in ${folder}`)
 const content = readFileSync(join(folder, name))
 const checksum = createHash('sha256').update(content).digest('hex')
 if (!(await ask(`/files/${checksum}`))) await send(name, content)
+// What an engine guessed at first may be taken back later, and is only heard when they look again.
+else if (looksAgain) await finish(await ask(`/files/${checksum}/analyse`, { method: 'POST' }))
 
 const { attributes } = await ask(`/files/${checksum}`)
 const verdicts = Object.entries(attributes.last_analysis_results)
