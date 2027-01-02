@@ -31,6 +31,28 @@ coding assistant, [MAC-PROMPT.md](MAC-PROMPT.md) is a text to start it with.
 `mac`. It compiles, tests, opens the app with a film ([open.sh](../testing/mac/open.sh)) and keeps
 pictures of the screen and the app under "Artifacts".
 
+## What is left
+
+The port waits for somebody with a Mac. In this order:
+
+1. **Use it by hand** and write down what you see: [the list](#what-to-try-by-hand-first) below. Nothing
+   after this is worth much before a film is known to look right and to run smoothly on a real Mac.
+2. **Repair what that shows**, each with a pull request to `mac`.
+3. **HDR**, which mpv brings down to usual colours for now (`engine/mac/inside/painter.rs`).
+4. **Small things that are known:** the menu bar speaks English only (`shell/mac/menu.rs`), options such
+   as `--playlist=` don't reach mpv, and the window has to follow when it moves to a screen with
+   another scale.
+5. **Homebrew.** The recipe is written ([longtake.rb](../development/homebrew/longtake.rb)) and tried by
+   [homebrew.yml](../.github/workflows/homebrew.yml). The project `longtake-app/homebrew-tap`, from which
+   people would install it, is not there yet: a maintainer makes it once 1 and 2 are done.
+6. **Into `main`.** The branch passes every check on Windows, also with the real mpv. When it goes in,
+   [MAC-PROMPT.md](MAC-PROMPT.md) is taken out, and both systems are worked on together, as
+   [CONTRIBUTING.md](../CONTRIBUTING.md#windows-and-macos) says.
+7. **Giving it to people:** a download on the website with what to do at the first start, and updates of
+   Longtake itself. Signing with an Apple Developer account is a decision of the maintainer.
+
+`main` goes on meanwhile. Before you begin, and now and then, take it in: `git merge origin/main`.
+
 ## What works, and how we know
 
 "Seen" means on a Mac of GitHub, in a picture or by asking mpv. "Written" means that it compiles and its
@@ -53,6 +75,7 @@ tests pass on a Mac, and nobody has seen it work.
 | Installing and updating mpv                       | `engine/updates.rs`                 | written, through Homebrew         |
 | History, two subtitles, extensions, store, themes | shared with Windows                 | written                           |
 | The person's `mpv.conf`, `input.conf` and scripts | reads `~/.config/mpv`               | written                           |
+| Progress on the icon in the Dock                  | `shell/taskbar.rs`                  | written                           |
 | RTX Video HDR                                     | `src/engine/trueHdr.ts`             | Windows only                      |
 | Updates of Longtake itself, an installer          | `renewal`                           | missing                           |
 
