@@ -16,7 +16,7 @@ const { version } = JSON.parse(readFileSync(join(PROJECT, 'package.json'), 'utf8
 const checksum = createHash('sha256').update(readFileSync(archive)).digest('hex')
 const values = { version, address, checksum }
 
-const pattern = readFileSync(join(PROJECT, 'publishing/homebrew', RECIPE), 'utf8')
+const pattern = readFileSync(join(PROJECT, 'development/homebrew', RECIPE), 'utf8')
 const recipe = pattern.replace(/"\{(\w+)\}"/g, (whole, name) => {
   if (!values[name]) throw new Error(`nothing is known of ${name}`)
   return JSON.stringify(values[name])

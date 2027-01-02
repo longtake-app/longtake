@@ -6,7 +6,7 @@ on:
   push:
     branches: [main, mac]
     paths:
-      ['publishing/homebrew/**', 'development/writeHomebrew.mjs', '.github/workflows/homebrew.yml']
+      ['development/homebrew/**', 'development/writeHomebrew.mjs', '.github/workflows/homebrew.yml']
 permissions:
   contents: read
 concurrency:
