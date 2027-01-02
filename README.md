@@ -46,7 +46,7 @@ Windows blocks it.
 - Resolution, HDR, codecs, bit depth and audio channels shown in the player
 - Your phone as a remote: scan a code, and it opens in the phone's browser. No app to install
 - Google Cast to a TV. mpv converts formats the TV can't play
-- Media keys and the Windows media controls
+- Media keys, the Windows media controls, and progress on the taskbar icon
 - Web addresses. Video sites need yt-dlp
 - [Extensions](docs/EXTENSIONS.md) from the store, from GitHub or from a folder
 - Effects for some videos only: by folder, by resolution, and not for HDR
