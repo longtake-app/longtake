@@ -326,6 +326,7 @@
   "settings.nextEpisode": "اقتراح الفيديو التالي قرب النهاية",
   "settings.preview": "الصور المصغرة في شريط التقدم",
   "settings.pictureFacts": "إظهار شارات الجودة",
+  "settings.taskbarProgress": "إظهار التقدم على أيقونة شريط المهام",
   "settings.personalConfiguration": "استخدام ملف mpv.conf الشخصي",
   "settings.personalConfigurationHint": "يطبق إعداداتك وبرامج التظليل والبرامج النصية الحالية.",
   "settings.personalKeys": "إعطاء الأولوية لاختصارات لوحة مفاتيح mpv",

@@ -326,6 +326,7 @@
   "settings.nextEpisode": "Foreslå den næste video nær slutningen",
   "settings.preview": "Miniaturer på søgelinjen",
   "settings.pictureFacts": "Vis kvalitetsmærker",
+  "settings.taskbarProgress": "Vis forløb på ikonet på proceslinjen",
   "settings.personalConfiguration": "Brug personlig mpv.conf",
   "settings.personalConfigurationHint": "Anvender dine eksisterende indstillinger, shadere og scripts.",
   "settings.personalKeys": "Prioriter tastaturgenveje fra mpv",

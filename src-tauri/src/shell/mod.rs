@@ -10,4 +10,5 @@ pub mod playing;
 pub mod report;
 pub mod screen;
 pub mod store_package;
+pub mod taskbar;
 pub mod window;

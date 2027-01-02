@@ -326,6 +326,7 @@
   "settings.nextEpisode": "終了間際に次の動画を提案する",
   "settings.preview": "シークバーのサムネイル",
   "settings.pictureFacts": "画質バッジを表示する",
+  "settings.taskbarProgress": "タスクバーのアイコンに進行状況を表示する",
   "settings.personalConfiguration": "個人の mpv.conf を使用する",
   "settings.personalConfigurationHint": "既存の設定、シェーダー、スクリプトを適用します。",
   "settings.personalKeys": "mpv のキーボードショートカットを優先する",

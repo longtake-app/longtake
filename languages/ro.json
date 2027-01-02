@@ -326,6 +326,7 @@
   "settings.nextEpisode": "Sugerare a videoclipului următor spre final",
   "settings.preview": "Miniaturi pe bara de progres",
   "settings.pictureFacts": "Afișare insigne de calitate",
+  "settings.taskbarProgress": "Afișează progresul pe pictograma din bara de activități",
   "settings.personalConfiguration": "Utilizare mpv.conf personal",
   "settings.personalConfigurationHint": "Aplică setările, shaderele și scripturile existente.",
   "settings.personalKeys": "Prioritate pentru comenzile rapide mpv",

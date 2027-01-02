@@ -326,6 +326,7 @@
   "settings.nextEpisode": "ណែនាំវីដេអូបន្ទាប់នៅពេលជិតចប់",
   "settings.preview": "រូបតូចលើរបាររំកិល",
   "settings.pictureFacts": "បង្ហាញស្លាកគុណភាព",
+  "settings.taskbarProgress": "បង្ហាញវឌ្ឍនភាពលើរូបតំណាងរបារភារកិច្ច",
   "settings.personalConfiguration": "ប្រើ mpv.conf ផ្ទាល់ខ្លួន",
   "settings.personalConfigurationHint": "អនុវត្តការកំណត់ shader និងស្គ្រីបដែលអ្នកមានស្រាប់។",
   "settings.personalKeys": "ផ្ដល់អាទិភាពដល់ផ្លូវកាត់ក្ដារចុចរបស់ mpv",

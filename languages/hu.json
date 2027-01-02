@@ -326,6 +326,7 @@
   "settings.nextEpisode": "A következő videó felajánlása a vége felé",
   "settings.preview": "Indexképek a keresősávon",
   "settings.pictureFacts": "Minőségjelvények megjelenítése",
+  "settings.taskbarProgress": "Előrehaladás megjelenítése a tálca ikonján",
   "settings.personalConfiguration": "Saját mpv.conf használata",
   "settings.personalConfigurationHint": "Alkalmazza a meglévő beállításait, shadereit és szkriptjeit.",
   "settings.personalKeys": "Az mpv billentyűparancsai elsőbbséget élveznek",

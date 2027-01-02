@@ -326,6 +326,7 @@
   "settings.nextEpisode": "শেষের দিকে পরের ভিডিওর পরামর্শ দিন",
   "settings.preview": "সিক বার থাম্বনেইল",
   "settings.pictureFacts": "কোয়ালিটি ব্যাজ দেখান",
+  "settings.taskbarProgress": "টাস্কবারের আইকনে অগ্রগতি দেখান",
   "settings.personalConfiguration": "ব্যক্তিগত mpv.conf ব্যবহার করুন",
   "settings.personalConfigurationHint": "আপনার বিদ্যমান সেটিংস, শেডার ও স্ক্রিপ্ট প্রয়োগ করে।",
   "settings.personalKeys": "mpv-এর কীবোর্ড শর্টকাটকে অগ্রাধিকার দিন",

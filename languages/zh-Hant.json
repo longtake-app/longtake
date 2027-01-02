@@ -326,6 +326,7 @@
   "settings.nextEpisode": "接近結尾時推薦下一部影片",
   "settings.preview": "進度列縮圖",
   "settings.pictureFacts": "顯示畫質標章",
+  "settings.taskbarProgress": "在工作列圖示上顯示進度",
   "settings.personalConfiguration": "使用個人 mpv.conf",
   "settings.personalConfigurationHint": "套用您現有的設定、著色器和指令碼。",
   "settings.personalKeys": "優先使用 mpv 鍵盤快速鍵",

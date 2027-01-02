@@ -133,6 +133,7 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
     website_open: ({ address }) => void window.open(String(address), '_blank', 'noopener'),
     program_update_restart: () => window.location.reload(),
     media_controls_show: () => undefined,
+    taskbar_progress_show: () => undefined,
     cast_find: () => sampleFilm.televisions,
     ...pretendedCast(engine),
     ...pretendedPhones(engine),

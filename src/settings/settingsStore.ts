@@ -28,6 +28,7 @@ export interface Settings {
   subtitleLanguages: string[]
   showsNextEpisode: boolean
   showsPictureFacts: boolean
+  showsTaskbarProgress: boolean
   staysOnTop: boolean
   volume: number | null
   personalKeysFirst: boolean

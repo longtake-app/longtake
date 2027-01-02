@@ -326,6 +326,7 @@
   "settings.nextEpisode": "Предлагать следующее видео ближе к концу",
   "settings.preview": "Миниатюры на полосе перемотки",
   "settings.pictureFacts": "Показывать значки качества",
+  "settings.taskbarProgress": "Показывать ход воспроизведения на значке панели задач",
   "settings.personalConfiguration": "Использовать личный mpv.conf",
   "settings.personalConfigurationHint": "Применяет ваши настройки, шейдеры и скрипты.",
   "settings.personalKeys": "Приоритет сочетаний клавиш mpv",

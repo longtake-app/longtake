@@ -326,6 +326,7 @@
   "settings.nextEpisode": "הצעת הסרטון הבא לקראת הסוף",
   "settings.preview": "תמונות ממוזערות בסרגל ההתקדמות",
   "settings.pictureFacts": "הצגת תגי איכות",
+  "settings.taskbarProgress": "הצגת ההתקדמות על הסמל בשורת המשימות",
   "settings.personalConfiguration": "שימוש ב-mpv.conf אישי",
   "settings.personalConfigurationHint": "מחיל את ההגדרות, ה-shaders והסקריפטים הקיימים שלך.",
   "settings.personalKeys": "עדיפות לקיצורי המקשים של mpv",

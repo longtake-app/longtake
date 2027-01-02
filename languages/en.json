@@ -326,6 +326,7 @@
   "settings.nextEpisode": "Suggest the next video near the end",
   "settings.preview": "Seek bar thumbnails",
   "settings.pictureFacts": "Show quality badges",
+  "settings.taskbarProgress": "Show progress on the taskbar icon",
   "settings.personalConfiguration": "Use personal mpv.conf",
   "settings.personalConfigurationHint": "Applies your existing settings, shaders and scripts.",
   "settings.personalKeys": "Prioritize mpv keyboard shortcuts",

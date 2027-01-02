@@ -326,6 +326,7 @@
   "settings.nextEpisode": "Πρόταση του επόμενου βίντεο κοντά στο τέλος",
   "settings.preview": "Μικρογραφίες στη γραμμή αναζήτησης",
   "settings.pictureFacts": "Εμφάνιση σημάτων ποιότητας",
+  "settings.taskbarProgress": "Εμφάνιση προόδου στο εικονίδιο της γραμμής εργασιών",
   "settings.personalConfiguration": "Χρήση προσωπικού mpv.conf",
   "settings.personalConfigurationHint": "Εφαρμόζει τις υπάρχουσες ρυθμίσεις, τους shader και τα σενάριά σας.",
   "settings.personalKeys": "Προτεραιότητα στις συντομεύσεις πληκτρολογίου του mpv",

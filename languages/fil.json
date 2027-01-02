@@ -326,6 +326,7 @@
   "settings.nextEpisode": "Imungkahi ang susunod na video kapag malapit nang matapos",
   "settings.preview": "Mga thumbnail sa seek bar",
   "settings.pictureFacts": "Ipakita ang mga badge ng kalidad",
+  "settings.taskbarProgress": "Ipakita ang progreso sa icon sa taskbar",
   "settings.personalConfiguration": "Gamitin ang sariling mpv.conf",
   "settings.personalConfigurationHint": "Inilalapat ang iyong mga kasalukuyang setting, shader, at script.",
   "settings.personalKeys": "Unahin ang mga keyboard shortcut ng mpv",

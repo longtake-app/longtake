@@ -326,6 +326,7 @@
   "settings.nextEpisode": "Cadangkan video seterusnya apabila hampir tamat",
   "settings.preview": "Imej kecil pada bar carian",
   "settings.pictureFacts": "Tunjukkan lencana kualiti",
+  "settings.taskbarProgress": "Tunjukkan kemajuan pada ikon bar tugas",
   "settings.personalConfiguration": "Gunakan mpv.conf peribadi",
   "settings.personalConfigurationHint": "Menggunakan tetapan, shader dan skrip sedia ada anda.",
   "settings.personalKeys": "Utamakan pintasan papan kekunci mpv",

@@ -326,6 +326,7 @@
   "settings.nextEpisode": "अंत के करीब अगला वीडियो सुझाएँ",
   "settings.preview": "सीक बार थंबनेल",
   "settings.pictureFacts": "क्वालिटी बैज दिखाएँ",
+  "settings.taskbarProgress": "टास्कबार आइकन पर प्रगति दिखाएँ",
   "settings.personalConfiguration": "निजी mpv.conf का उपयोग करें",
   "settings.personalConfigurationHint": "आपकी मौजूदा सेटिंग, शेडर और स्क्रिप्ट लागू करता है।",
   "settings.personalKeys": "mpv के कीबोर्ड शॉर्टकट को प्राथमिकता दें",

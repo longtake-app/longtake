@@ -44,6 +44,7 @@ export function WatchingSection() {
       </Block>
       <SettingSwitch name="showsPreview" label="settings.preview" />
       <SettingSwitch name="showsPictureFacts" label="settings.pictureFacts" />
+      <SettingSwitch name="showsTaskbarProgress" label="settings.taskbarProgress" />
     </PanelSection>
   )
 }

@@ -326,6 +326,7 @@
   "settings.nextEpisode": "Gegen Ende das nächste Video vorschlagen",
   "settings.preview": "Miniaturansichten auf der Suchleiste",
   "settings.pictureFacts": "Qualitätsabzeichen anzeigen",
+  "settings.taskbarProgress": "Fortschritt auf dem Taskleistensymbol anzeigen",
   "settings.personalConfiguration": "Persönliche mpv.conf verwenden",
   "settings.personalConfigurationHint": "Übernimmt Ihre vorhandenen Einstellungen, Shader und Skripts.",
   "settings.personalKeys": "Tastenkombinationen von mpv bevorzugen",
