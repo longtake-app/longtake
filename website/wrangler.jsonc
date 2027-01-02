@@ -16,7 +16,7 @@
     {
       "binding": "ANSWERS",
       "database_name": "longtake-translations",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "175f3c21-441d-4f8e-b0ff-cf4bbf7d5385",
       "migrations_dir": "server/migrations",
     },
   ],
