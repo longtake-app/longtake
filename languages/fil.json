@@ -320,6 +320,8 @@
   "settings.introduction.off": "Huwag laktawan",
   "settings.introductionHint": "Natutukoy mula sa mga pangalan ng kabanata.",
   "settings.resumes": "Ituloy mula sa huling posisyon",
+  "settings.unrecorded": "Mga folder na hindi kasama sa history",
+  "settings.unrecordedHint": "Hindi idinaragdag sa history ang mga video sa mga folder na ito, at hindi sine-save ang posisyon ng pag-play. Inaalis ang mga kasalukuyang entry.",
   "settings.fillsQueue": "Idagdag sa pila ang iba pang video sa folder",
   "settings.nextEpisode": "Imungkahi ang susunod na video kapag malapit nang matapos",
   "settings.preview": "Mga thumbnail sa seek bar",

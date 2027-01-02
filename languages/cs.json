@@ -320,6 +320,8 @@
   "settings.introduction.off": "Nepřeskakovat",
   "settings.introductionHint": "Rozpoznávají se podle názvů kapitol.",
   "settings.resumes": "Pokračovat od poslední pozice",
+  "settings.unrecorded": "Složky vyloučené z historie",
+  "settings.unrecordedHint": "Videa v těchto složkách se nepřidávají do historie a jejich pozice přehrávání se neukládá. Stávající položky se odeberou.",
   "settings.fillsQueue": "Přidávat do fronty ostatní videa ze složky",
   "settings.nextEpisode": "Ke konci nabídnout další video",
   "settings.preview": "Miniatury na posuvníku",

@@ -320,6 +320,8 @@
   "settings.introduction.off": "এড়িয়ে যাবেন না",
   "settings.introductionHint": "অধ্যায়ের নাম থেকে শনাক্ত করা হয়।",
   "settings.resumes": "শেষ অবস্থান থেকে আবার শুরু করুন",
+  "settings.unrecorded": "ইতিহাস থেকে বাদ দেওয়া ফোল্ডার",
+  "settings.unrecordedHint": "এই ফোল্ডারগুলির ভিডিও ইতিহাসে যোগ হয় না এবং প্লেব্যাকের অবস্থান সংরক্ষণ করা হয় না। বিদ্যমান এন্ট্রি সরিয়ে ফেলা হয়।",
   "settings.fillsQueue": "ফোল্ডারের অন্য ভিডিওগুলো সারিতে যোগ করুন",
   "settings.nextEpisode": "শেষের দিকে পরের ভিডিওর পরামর্শ দিন",
   "settings.preview": "সিক বার থাম্বনেইল",

@@ -6,6 +6,8 @@ import clock from '../extensions/on-screen-clock/extension.json'
 import sleepTimer from '../extensions/sleep-timer/extension.json'
 import type { Shell } from '../src/bridge/shellTypes'
 import type { Extension } from '../src/extensions/extensionTypes'
+import { folderOf } from '../src/text/fileNames'
+import { liesIn } from '../src/text/folders'
 import type { HistoryEntry } from '../src/welcome/historyStore'
 import { PretendedEngine } from './pretendedEngine'
 import sampleFilm from './sampleFilm.json'
@@ -53,6 +55,8 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
     language: wishes.get('language') ?? 'automatic',
     ...(wishes.has('steady') && { hideControlsSeconds: STEADY_SECONDS }),
   }
+  const isUnrecorded = (film: string) =>
+    (settings.unrecordedFolders as string[]).some((folder) => liesIn(film, folder))
   let history = wishes.has('empty') ? [] : sampleHistory
   let extensions = sampleFilm.extensions.map((extension) => ({
     origin: null,
@@ -94,7 +98,7 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
       personalConfiguration: 'C:\\Users\\Somebody\\AppData\\Roaming\\mpv',
       fileKinds: { video: ['mkv', 'mp4'], audio: ['flac'], subtitles: ['ass', 'srt'] },
     }),
-    history_list: () => history,
+    history_list: () => history.filter(({ film }) => !isUnrecorded(film)),
     history_forget: ({ identifier }) =>
       (history = history.filter((each) => identifier && each.identifier !== identifier)),
     extensions_list: () => extensions,
@@ -155,7 +159,7 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
     },
     pictureAddress,
     panelAddress: (path) => `${EXTENSIONS}/${path.replace('longtake.', '')}`,
-    chooseFiles: async () => [sampleFilm.file],
+    chooseFiles: async ({ folder }) => [folder ? folderOf(sampleFilm.file) : sampleFilm.file],
     window: {
       minimize: nothing,
       toggleMaximize: nothing,

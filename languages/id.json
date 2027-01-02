@@ -320,6 +320,8 @@
   "settings.introduction.off": "Jangan lewati",
   "settings.introductionHint": "Dideteksi dari nama bab.",
   "settings.resumes": "Lanjutkan dari posisi terakhir",
+  "settings.unrecorded": "Folder yang dikecualikan dari riwayat",
+  "settings.unrecordedHint": "Video dalam folder ini tidak ditambahkan ke riwayat dan posisi pemutarannya tidak disimpan. Entri yang sudah ada dihapus.",
   "settings.fillsQueue": "Tambahkan video lain di folder ke antrean",
   "settings.nextEpisode": "Sarankan video berikutnya menjelang akhir",
   "settings.preview": "Gambar mini di bilah progres",

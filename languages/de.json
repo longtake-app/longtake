@@ -320,6 +320,8 @@
   "settings.introduction.off": "Nicht überspringen",
   "settings.introductionHint": "Wird anhand der Kapitelnamen erkannt.",
   "settings.resumes": "An der letzten Position fortsetzen",
+  "settings.unrecorded": "Vom Verlauf ausgeschlossene Ordner",
+  "settings.unrecordedHint": "Videos in diesen Ordnern werden nicht in den Verlauf aufgenommen, und ihre Wiedergabeposition wird nicht gespeichert. Vorhandene Einträge werden entfernt.",
   "settings.fillsQueue": "Andere Videos aus dem Ordner zur Warteschlange hinzufügen",
   "settings.nextEpisode": "Gegen Ende das nächste Video vorschlagen",
   "settings.preview": "Miniaturansichten auf der Suchleiste",

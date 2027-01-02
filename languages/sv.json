@@ -320,6 +320,8 @@
   "settings.introduction.off": "Hoppa inte över",
   "settings.introductionHint": "Identifieras utifrån kapitelnamnen.",
   "settings.resumes": "Fortsätt från senaste positionen",
+  "settings.unrecorded": "Mappar som utesluts från historiken",
+  "settings.unrecordedHint": "Videor i dessa mappar läggs inte till i historiken och deras uppspelningsposition sparas inte. Befintliga poster tas bort.",
   "settings.fillsQueue": "Lägg till andra videor i mappen i kön",
   "settings.nextEpisode": "Föreslå nästa video mot slutet",
   "settings.preview": "Miniatyrer på sökreglaget",

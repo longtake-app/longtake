@@ -15,38 +15,3 @@
 .block > span {
   font-weight: 500;
 }
-
-.folders {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.folders small {
-  display: block;
-  color: var(--ink-faint);
-  font-size: var(--text-small);
-}
-
-.folders > [data-way] {
-  width: 100%;
-}
-
-.folder {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-/* A long way is cut at its beginning: the end tells the folders apart. */
-.folder bdi {
-  overflow: hidden;
-  color: var(--ink-soft);
-  direction: rtl;
-  font-size: var(--text-small);
-  text-align: start;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}

@@ -320,6 +320,8 @@
   "settings.introduction.off": "Nie pomijaj",
   "settings.introductionHint": "Wykrywane na podstawie nazw rozdziałów.",
   "settings.resumes": "Wznawiaj od ostatniego miejsca",
+  "settings.unrecorded": "Foldery wykluczone z historii",
+  "settings.unrecordedHint": "Filmy z tych folderów nie są dodawane do historii, a ich pozycja odtwarzania nie jest zapisywana. Istniejące wpisy są usuwane.",
   "settings.fillsQueue": "Dodawaj do kolejki pozostałe filmy z folderu",
   "settings.nextEpisode": "Proponuj następne wideo pod koniec",
   "settings.preview": "Miniatury na pasku przewijania",

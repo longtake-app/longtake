@@ -320,6 +320,8 @@
   "settings.introduction.off": "Ikke hopp over",
   "settings.introductionHint": "Registreres ut fra kapittelnavnene.",
   "settings.resumes": "Fortsett fra forrige posisjon",
+  "settings.unrecorded": "Mapper utelatt fra loggen",
+  "settings.unrecordedHint": "Videoer i disse mappene legges ikke til i loggen, og avspillingsposisjonen lagres ikke. Eksisterende oppføringer fjernes.",
   "settings.fillsQueue": "Legg til andre videoer i mappen i køen",
   "settings.nextEpisode": "Foreslå neste video mot slutten",
   "settings.preview": "Miniatyrbilder på søkelinjen",

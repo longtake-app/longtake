@@ -320,6 +320,8 @@
   "settings.introduction.off": "スキップしない",
   "settings.introductionHint": "チャプター名から検出します。",
   "settings.resumes": "前回の位置から再生を再開する",
+  "settings.unrecorded": "履歴に残さないフォルダー",
+  "settings.unrecordedHint": "これらのフォルダー内の動画は履歴に追加されず、再生位置も保存されません。既存の項目は削除されます。",
   "settings.fillsQueue": "同じフォルダーの他の動画をキューに追加する",
   "settings.nextEpisode": "終了間際に次の動画を提案する",
   "settings.preview": "シークバーのサムネイル",

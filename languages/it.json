@@ -320,6 +320,8 @@
   "settings.introduction.off": "Non saltare",
   "settings.introductionHint": "Rilevati dai nomi dei capitoli.",
   "settings.resumes": "Riprendi dall'ultima posizione",
+  "settings.unrecorded": "Cartelle escluse dalla cronologia",
+  "settings.unrecordedHint": "I video in queste cartelle non vengono aggiunti alla cronologia e la loro posizione di riproduzione non viene salvata. Le voci esistenti vengono rimosse.",
   "settings.fillsQueue": "Aggiungi alla coda gli altri video della cartella",
   "settings.nextEpisode": "Suggerisci il video successivo verso la fine",
   "settings.preview": "Miniature sulla barra di avanzamento",

@@ -320,6 +320,8 @@
   "settings.introduction.off": "Jangan langkau",
   "settings.introductionHint": "Dikesan daripada nama bab.",
   "settings.resumes": "Sambung dari kedudukan terakhir",
+  "settings.unrecorded": "Folder yang dikecualikan daripada sejarah",
+  "settings.unrecordedHint": "Video dalam folder ini tidak ditambahkan pada sejarah dan kedudukan mainnya tidak disimpan. Entri sedia ada dialih keluar.",
   "settings.fillsQueue": "Tambah video lain dalam folder ke baris gilir",
   "settings.nextEpisode": "Cadangkan video seterusnya apabila hampir tamat",
   "settings.preview": "Imej kecil pada bar carian",

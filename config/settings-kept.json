@@ -1,1 +1,9 @@
-["isSetUp", "language", "enginePath", "volume", "updatesCheckedAt", "extensions"]
+[
+  "isSetUp",
+  "language",
+  "enginePath",
+  "unrecordedFolders",
+  "volume",
+  "updatesCheckedAt",
+  "extensions"
+]

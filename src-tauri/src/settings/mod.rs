@@ -12,6 +12,8 @@ use crate::storage;
 
 const SHIPPED: &str = include_str!("../../../config/settings.json");
 const FILE_NAME: &str = "settings.json";
+/// The folders that the history leaves out.
+pub const UNRECORDED: &str = "unrecordedFolders";
 
 pub struct Settings {
     file: PathBuf,

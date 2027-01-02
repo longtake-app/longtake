@@ -320,6 +320,8 @@
   "settings.introduction.off": "Ne pas passer",
   "settings.introductionHint": "Détectés d’après le nom des chapitres.",
   "settings.resumes": "Reprendre à la dernière position",
+  "settings.unrecorded": "Dossiers exclus de l'historique",
+  "settings.unrecordedHint": "Les vidéos de ces dossiers ne sont pas ajoutées à l'historique et leur position de lecture n'est pas enregistrée. Les entrées existantes sont supprimées.",
   "settings.fillsQueue": "Ajouter à la file d’attente les autres vidéos du dossier",
   "settings.nextEpisode": "Proposer la vidéo suivante vers la fin",
   "settings.preview": "Miniatures sur la barre de progression",

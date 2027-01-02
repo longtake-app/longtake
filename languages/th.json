@@ -320,6 +320,8 @@
   "settings.introduction.off": "ไม่ข้าม",
   "settings.introductionHint": "ตรวจจากชื่อบทในไฟล์",
   "settings.resumes": "เล่นต่อจากตำแหน่งล่าสุด",
+  "settings.unrecorded": "โฟลเดอร์ที่ไม่บันทึกประวัติ",
+  "settings.unrecordedHint": "วิดีโอในโฟลเดอร์เหล่านี้จะไม่ถูกบันทึกลงในประวัติและไม่จดจำตำแหน่งที่เล่นค้างไว้ รายการที่มีอยู่แล้วจะถูกนำออก",
   "settings.fillsQueue": "เพิ่มวิดีโออื่นในโฟลเดอร์ลงในคิว",
   "settings.nextEpisode": "แนะนำวิดีโอถัดไปเมื่อใกล้จบ",
   "settings.preview": "ภาพตัวอย่างบนแถบเวลา",

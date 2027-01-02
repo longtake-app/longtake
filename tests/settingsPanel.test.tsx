@@ -12,6 +12,7 @@ import { engineStore, markStopped } from '../src/engine/engineStore'
 import { SidePanel } from '../src/panels/SidePanel'
 import { readProgramFacts } from '../src/settings/programStore'
 import { changeSettings, settingsStore } from '../src/settings/settingsStore'
+import { historyStore, readHistory } from '../src/welcome/historyStore'
 import { closePanel, openPanel, viewStore } from '../src/window/viewStore'
 import { versionsOf } from '../website/script/parts/report.mjs'
 import { pretend } from './support/pretend'
@@ -93,6 +94,21 @@ describe('the languages somebody wants', () => {
     await waitFor(() => expect(sound()?.lang).toBe('tha'))
     await screen.findByRole('button', { name: 'Fallback: No preference' })
   })
+})
+
+it('leaves the folders out of the history that somebody names', async () => {
+  const films = () => historyStore.read().entries.map(({ film }) => film)
+  await readHistory()
+  const [first] = films()
+  const folder = first!.slice(0, first!.lastIndexOf('\\'))
+  const choosing = vi.spyOn(shell(), 'chooseFiles').mockResolvedValue([folder])
+  const before = films()
+  fireEvent.click(await screen.findByRole('button', { name: 'Add folder' }))
+  await waitFor(() => expect(films()).not.toContain(first))
+  expect(settingsStore.read().unrecordedFolders).toEqual([folder])
+  fireEvent.click(await screen.findByRole('button', { name: 'Remove folder' }))
+  await waitFor(() => expect(films()).toEqual(before))
+  choosing.mockRestore()
 })
 
 it('begins a report with the versions, in an address that the program opens', async () => {

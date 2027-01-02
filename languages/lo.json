@@ -320,6 +320,8 @@
   "settings.introduction.off": "ບໍ່ຂ້າມ",
   "settings.introductionHint": "ກວດພົບຈາກຊື່ບົດ.",
   "settings.resumes": "ຫຼິ້ນຕໍ່ຈາກຕຳແໜ່ງຫຼ້າສຸດ",
+  "settings.unrecorded": "ໂຟນເດີທີ່ບໍ່ບັນທຶກປະຫວັດ",
+  "settings.unrecordedHint": "ວິດີໂອໃນໂຟນເດີເຫຼົ່ານີ້ຈະບໍ່ຖືກເພີ່ມໃສ່ປະຫວັດ ແລະ ຈະບໍ່ບັນທຶກຕຳແໜ່ງການຫຼິ້ນ. ລາຍການທີ່ມີຢູ່ແລ້ວຈະຖືກລຶບອອກ.",
   "settings.fillsQueue": "ເພີ່ມວິດີໂອອື່ນໃນໂຟນເດີໃສ່ຄິວ",
   "settings.nextEpisode": "ແນະນຳວິດີໂອຕໍ່ໄປເມື່ອໃກ້ຈົບ",
   "settings.preview": "ຮູບຕົວຢ່າງເທິງແຖບເວລາ",

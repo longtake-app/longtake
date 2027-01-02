@@ -320,6 +320,8 @@
   "settings.introduction.off": "Do not skip",
   "settings.introductionHint": "Detected from chapter names.",
   "settings.resumes": "Resume from last position",
+  "settings.unrecorded": "Folders excluded from history",
+  "settings.unrecordedHint": "Videos in these folders are not added to the history, and their playback position is not saved. Existing entries are removed.",
   "settings.fillsQueue": "Add other videos in the folder to the queue",
   "settings.nextEpisode": "Suggest the next video near the end",
   "settings.preview": "Seek bar thumbnails",

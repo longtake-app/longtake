@@ -4,6 +4,7 @@ import { PanelSection } from '../panels/PanelSection'
 import { Block } from './Block'
 import { SettingSwitch } from './SettingSwitch'
 import { changeSettings, settingsStore } from './settingsStore'
+import { UnrecordedFolders } from './UnrecordedFolders'
 
 const SKIP_CHOICES = [5, 10, 15, 30]
 const introductions = ['button', 'automatic', 'off'] as const
@@ -16,6 +17,7 @@ export function WatchingSection() {
   return (
     <PanelSection title={say('settings.watching')}>
       <SettingSwitch name="resumes" label="settings.resumes" />
+      <UnrecordedFolders />
       <SettingSwitch name="fillsQueueFromFolder" label="settings.fillsQueue" />
       <SettingSwitch name="showsNextEpisode" label="settings.nextEpisode" />
       <Block label={say('settings.introduction')} hint={say('settings.introductionHint')}>

@@ -15,6 +15,7 @@ use super::opening::Opening;
 use super::{listening, surface};
 use crate::history::keeper::History;
 
+const NO_MEMORY: [&str; 3] = ["set", "save-position-on-quit", "no"];
 /// After these another film plays, so what is to be remembered of this one is written first.
 const LEAVING: [&str; 5] =
     ["loadfile", "playlist-next", "playlist-play-index", "playlist-prev", "stop"];
@@ -125,9 +126,10 @@ impl Controller {
     }
 }
 
-/// A film seen to its end begins anew the next time.
+/// A film seen to its end begins anew the next time, and so does one that leaves no trace.
 fn remembering(app: &AppHandle) -> &'static str {
-    match app.state::<History>().is_watched() {
+    let history = app.state::<History>();
+    match history.is_watched() || history.is_unrecorded() {
         true => "delete-watch-later-config",
         false => "write-watch-later-config",
     }
@@ -136,7 +138,12 @@ fn remembering(app: &AppHandle) -> &'static str {
 /// mpv is asked to go; only one that does not is ended.
 async fn end(app: &AppHandle, mut running: Running, configuration: &EngineConfiguration) {
     app.state::<History>().save();
-    if running.remembers {
+    let is_unrecorded = app.state::<History>().is_unrecorded();
+    if is_unrecorded {
+        // Somebody may have told mpv itself to remember.
+        let _ = running.connection.ask(&NO_MEMORY.map(|word| json!(word))).await;
+    }
+    if running.remembers || is_unrecorded {
         let _ = running.connection.ask(&[json!(remembering(app))]).await;
     }
     let connection = running.connection.clone();

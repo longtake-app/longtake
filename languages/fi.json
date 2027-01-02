@@ -320,6 +320,8 @@
   "settings.introduction.off": "Älä ohita",
   "settings.introductionHint": "Tunnistetaan lukujen nimistä.",
   "settings.resumes": "Jatka viimeisimmästä kohdasta",
+  "settings.unrecorded": "Historiasta pois jätetyt kansiot",
+  "settings.unrecordedHint": "Näiden kansioiden videoita ei lisätä historiaan, eikä niiden toistokohtaa tallenneta. Olemassa olevat merkinnät poistetaan.",
   "settings.fillsQueue": "Lisää kansion muut videot jonoon",
   "settings.nextEpisode": "Ehdota seuraavaa videota lähellä loppua",
   "settings.preview": "Hakupalkin pikkukuvat",

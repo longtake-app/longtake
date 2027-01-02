@@ -320,6 +320,8 @@
   "settings.introduction.off": "न छोड़ें",
   "settings.introductionHint": "चैप्टर के नामों से पहचाना जाता है।",
   "settings.resumes": "पिछली जगह से फिर शुरू करें",
+  "settings.unrecorded": "इतिहास से बाहर रखे गए फ़ोल्डर",
+  "settings.unrecordedHint": "इन फ़ोल्डरों के वीडियो इतिहास में नहीं जोड़े जाते और उनकी प्लेबैक स्थिति सहेजी नहीं जाती। मौजूदा प्रविष्टियाँ हटा दी जाती हैं।",
   "settings.fillsQueue": "फ़ोल्डर के अन्य वीडियो कतार में जोड़ें",
   "settings.nextEpisode": "अंत के करीब अगला वीडियो सुझाएँ",
   "settings.preview": "सीक बार थंबनेल",

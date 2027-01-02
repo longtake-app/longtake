@@ -320,6 +320,8 @@
   "settings.introduction.off": "Fără omitere",
   "settings.introductionHint": "Detectate după numele capitolelor.",
   "settings.resumes": "Reluare de la ultima poziție",
+  "settings.unrecorded": "Foldere excluse din istoric",
+  "settings.unrecordedHint": "Videoclipurile din aceste foldere nu sunt adăugate în istoric, iar poziția lor de redare nu este salvată. Intrările existente sunt eliminate.",
   "settings.fillsQueue": "Adăugare în coadă a celorlalte videoclipuri din folder",
   "settings.nextEpisode": "Sugerare a videoclipului următor spre final",
   "settings.preview": "Miniaturi pe bara de progres",

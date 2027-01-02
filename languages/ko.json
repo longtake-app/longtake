@@ -320,6 +320,8 @@
   "settings.introduction.off": "건너뛰지 않음",
   "settings.introductionHint": "챕터 이름으로 감지합니다.",
   "settings.resumes": "마지막 위치에서 이어서 재생",
+  "settings.unrecorded": "기록에서 제외할 폴더",
+  "settings.unrecordedHint": "이 폴더의 동영상은 기록에 추가되지 않으며 재생 위치도 저장되지 않습니다. 기존 항목은 제거됩니다.",
   "settings.fillsQueue": "폴더의 다른 동영상을 대기열에 추가",
   "settings.nextEpisode": "끝날 무렵 다음 동영상 추천",
   "settings.preview": "탐색 바 미리보기 이미지",

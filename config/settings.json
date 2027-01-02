@@ -9,6 +9,7 @@
   "usesPersonalConfiguration": true,
   "fillsQueueFromFolder": true,
   "resumes": true,
+  "unrecordedFolders": [],
   "hideControlsSeconds": 2.5,
   "skipSeconds": 10,
   "showsPreview": true,

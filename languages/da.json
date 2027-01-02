@@ -320,6 +320,8 @@
   "settings.introduction.off": "Spring ikke over",
   "settings.introductionHint": "Registreres ud fra kapitelnavne.",
   "settings.resumes": "Fortsæt fra seneste position",
+  "settings.unrecorded": "Mapper udeladt fra historikken",
+  "settings.unrecordedHint": "Videoer i disse mapper føjes ikke til historikken, og deres afspilningsposition gemmes ikke. Eksisterende poster fjernes.",
   "settings.fillsQueue": "Føj andre videoer i mappen til køen",
   "settings.nextEpisode": "Foreslå den næste video nær slutningen",
   "settings.preview": "Miniaturer på søgelinjen",

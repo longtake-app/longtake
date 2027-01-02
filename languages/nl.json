@@ -320,6 +320,8 @@
   "settings.introduction.off": "Niet overslaan",
   "settings.introductionHint": "Herkend aan de namen van hoofdstukken.",
   "settings.resumes": "Hervatten vanaf de laatste positie",
+  "settings.unrecorded": "Mappen uitgesloten van geschiedenis",
+  "settings.unrecordedHint": "Video's in deze mappen worden niet aan de geschiedenis toegevoegd en hun afspeelpositie wordt niet opgeslagen. Bestaande items worden verwijderd.",
   "settings.fillsQueue": "Andere video's in de map aan de wachtrij toevoegen",
   "settings.nextEpisode": "Tegen het einde de volgende video voorstellen",
   "settings.preview": "Miniaturen op de zoekbalk",

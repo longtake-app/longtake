@@ -320,6 +320,8 @@
   "settings.introduction.off": "عدم التخطي",
   "settings.introductionHint": "تُكتشف من أسماء الفصول.",
   "settings.resumes": "الاستئناف من آخر موضع",
+  "settings.unrecorded": "المجلدات المستثناة من السجل",
+  "settings.unrecordedHint": "لا تُضاف مقاطع الفيديو في هذه المجلدات إلى السجل، ولا يُحفظ موضع تشغيلها. وتُزال الإدخالات الموجودة.",
   "settings.fillsQueue": "إضافة مقاطع الفيديو الأخرى في المجلد إلى قائمة الانتظار",
   "settings.nextEpisode": "اقتراح الفيديو التالي قرب النهاية",
   "settings.preview": "الصور المصغرة في شريط التقدم",

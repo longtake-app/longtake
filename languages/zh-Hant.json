@@ -320,6 +320,8 @@
   "settings.introduction.off": "不略過",
   "settings.introductionHint": "依章節名稱偵測。",
   "settings.resumes": "從上次的播放位置繼續",
+  "settings.unrecorded": "不加入記錄的資料夾",
+  "settings.unrecordedHint": "這些資料夾中的影片不會加入記錄，也不會儲存播放位置。現有項目將被移除。",
   "settings.fillsQueue": "將資料夾中的其他影片加入佇列",
   "settings.nextEpisode": "接近結尾時推薦下一部影片",
   "settings.preview": "進度列縮圖",

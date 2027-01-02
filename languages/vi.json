@@ -320,6 +320,8 @@
   "settings.introduction.off": "Không bỏ qua",
   "settings.introductionHint": "Nhận biết qua tên chương.",
   "settings.resumes": "Phát tiếp từ vị trí lần trước",
+  "settings.unrecorded": "Thư mục không lưu lịch sử",
+  "settings.unrecordedHint": "Video trong các thư mục này không được thêm vào lịch sử và vị trí phát không được lưu. Các mục hiện có sẽ bị xóa.",
   "settings.fillsQueue": "Thêm các video khác trong thư mục vào hàng đợi",
   "settings.nextEpisode": "Gợi ý video tiếp theo khi gần hết",
   "settings.preview": "Hình thu nhỏ trên thanh tiến trình",

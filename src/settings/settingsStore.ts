@@ -17,6 +17,8 @@ export interface Settings {
   usesPersonalConfiguration: boolean
   fillsQueueFromFolder: boolean
   resumes: boolean
+  /** The history leaves out what lies in them. */
+  unrecordedFolders: string[]
   hideControlsSeconds: number
   skipSeconds: number
   showsPreview: boolean

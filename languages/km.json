@@ -320,6 +320,8 @@
   "settings.introduction.off": "កុំរំលង",
   "settings.introductionHint": "រកឃើញតាមឈ្មោះជំពូក។",
   "settings.resumes": "បន្តពីទីតាំងចុងក្រោយ",
+  "settings.unrecorded": "ថតដែលមិនកត់ត្រាក្នុងប្រវត្តិ",
+  "settings.unrecordedHint": "វីដេអូក្នុងថតទាំងនេះមិនត្រូវបានបន្ថែមទៅប្រវត្តិទេ ហើយទីតាំងចាក់ក៏មិនត្រូវបានរក្សាទុកដែរ។ ធាតុដែលមានស្រាប់ត្រូវបានលុបចេញ។",
   "settings.fillsQueue": "បន្ថែមវីដេអូផ្សេងទៀតក្នុងថតទៅជួរ",
   "settings.nextEpisode": "ណែនាំវីដេអូបន្ទាប់នៅពេលជិតចប់",
   "settings.preview": "រូបតូចលើរបាររំកិល",

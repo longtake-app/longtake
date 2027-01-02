@@ -320,6 +320,8 @@
   "settings.introduction.off": "Atlama",
   "settings.introductionHint": "Bölüm adlarından algılanır.",
   "settings.resumes": "Kalınan yerden devam et",
+  "settings.unrecorded": "Geçmişe eklenmeyen klasörler",
+  "settings.unrecordedHint": "Bu klasörlerdeki videolar geçmişe eklenmez ve oynatma konumları kaydedilmez. Mevcut kayıtlar kaldırılır.",
   "settings.fillsQueue": "Klasördeki diğer videoları sıraya ekle",
   "settings.nextEpisode": "Sona doğru sonraki videoyu öner",
   "settings.preview": "İlerleme çubuğunda küçük resimler",

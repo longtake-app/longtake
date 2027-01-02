@@ -1,17 +1,12 @@
-import { FolderHeart, FolderPlus, X } from 'lucide-react'
-
 import interfaceConfiguration from '../../config/interface.json'
-import { shell } from '../bridge/shell'
-import { Button } from '../components/Button'
 import { Choice } from '../components/Choice'
-import { IconButton } from '../components/IconButton'
+import { FolderList } from '../components/FolderList'
 import { Switch } from '../components/Switch'
-import { engineStore } from '../engine/engineStore'
 import { useWords } from '../language/words'
-import { Fold, FoldingRows } from '../movement/Fold'
+import { Fold } from '../movement/Fold'
 import { PanelRow } from '../panels/PanelSection'
 import { settingsStore } from '../settings/settingsStore'
-import { addFolder, changeRule, folderOfFilm, WITHOUT_LIMITS } from './effectRules'
+import { changeRule, WITHOUT_LIMITS } from './effectRules'
 import styles from './RuleFields.module.css'
 
 const ANY_SIZE = 0
@@ -32,7 +27,15 @@ export function RuleFields({ name }: { name: string }) {
           chosen={rule.isForFolders ? 'folders' : 'all'}
           onChoose={(value) => void changeRule(name, { isForFolders: value === 'folders' })}
         />
-        <Fold>{rule.isForFolders && <Folders name={name} folders={rule.folders} />}</Fold>
+        <Fold>
+          {rule.isForFolders && (
+            <FolderList
+              folders={rule.folders}
+              empty={say('rules.noFolder')}
+              onChange={(folders) => void changeRule(name, { folders })}
+            />
+          )}
+        </Fold>
       </div>
       <div className={styles.block}>
         <span>{say('rules.highest')}</span>
@@ -53,50 +56,6 @@ export function RuleFields({ name }: { name: string }) {
           onChange={(skipsHdr) => void changeRule(name, { skipsHdr })}
         />
       </PanelRow>
-    </div>
-  )
-}
-
-function Folders({ name, folders }: { name: string; folders: string[] }) {
-  const { say } = useWords()
-  const here = folderOfFilm(engineStore.use((engine) => engine.file))
-  const isHereNew = here !== null && !folders.includes(here)
-
-  async function choose() {
-    const title = say('rules.addFolder')
-    const [chosen] = await shell().chooseFiles({ title, name: '', endings: [], folder: true })
-    if (chosen) await addFolder(name, chosen)
-  }
-
-  return (
-    <div className={styles.folders}>
-      <FoldingRows rows={folders} keyOf={(folder) => folder}>
-        {(folder) => (
-          <div className={styles.folder}>
-            <bdi>{folder}</bdi>
-            <IconButton
-              icon={X}
-              size="small"
-              side="left"
-              label={say('rules.removeFolder')}
-              onPress={() =>
-                void changeRule(name, { folders: folders.filter((each) => each !== folder) })
-              }
-            />
-          </div>
-        )}
-      </FoldingRows>
-      <Fold>{folders.length === 0 && <small>{say('rules.noFolder')}</small>}</Fold>
-      <Fold>
-        {isHereNew && (
-          <Button icon={FolderHeart} onPress={() => void addFolder(name, here)}>
-            {say('rules.thisFolder')}
-          </Button>
-        )}
-      </Fold>
-      <Button icon={FolderPlus} look="quiet" onPress={() => void choose()}>
-        {say('rules.addFolder')}
-      </Button>
     </div>
   )
 }

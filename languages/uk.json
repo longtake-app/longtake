@@ -320,6 +320,8 @@
   "settings.introduction.off": "Не пропускати",
   "settings.introductionHint": "Визначаються за назвами розділів.",
   "settings.resumes": "Продовжувати з місця зупинки",
+  "settings.unrecorded": "Папки, виключені з історії",
+  "settings.unrecordedHint": "Відео з цих папок не додаються до історії, а позиція відтворення не зберігається. Наявні записи видаляються.",
   "settings.fillsQueue": "Додавати до черги інші відео з папки",
   "settings.nextEpisode": "Пропонувати наступне відео ближче до кінця",
   "settings.preview": "Мініатюри на смузі перемотування",

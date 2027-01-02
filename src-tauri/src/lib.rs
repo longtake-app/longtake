@@ -24,7 +24,7 @@ use history::keeper::History;
 use phone::commands::Entrance;
 use preview::maker::Previews;
 use renewal::Renewal;
-use settings::Settings;
+use settings::{Settings, UNRECORDED};
 use setup::Job;
 use shell::media_controls::{self, MediaControls};
 use shell::places::ProgramPlaces;
@@ -127,8 +127,9 @@ fn play(context: tauri::Context) {
 
 fn set_up(app: &mut App) -> tauri::Result<()> {
     let places = ProgramPlaces::find(app.handle())?;
-    app.manage(Settings::open(&places.data));
-    app.manage(History::open(&places.data));
+    let settings = Settings::open(&places.data);
+    app.manage(History::open(&places.data, settings.texts(UNRECORDED)));
+    app.manage(settings);
     app.manage(Previews::new(places.data.clone()));
     app.manage(places);
     let folder = std::env::current_dir().unwrap_or_default();

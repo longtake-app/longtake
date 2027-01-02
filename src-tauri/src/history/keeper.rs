@@ -7,6 +7,7 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use serde_json::Value;
 
 use super::entries::{identifier_of, put_first, Entry};
+use super::unrecorded::{is_reached_in, lies_in};
 use crate::configuration::shipped;
 use crate::engine::news::News;
 use crate::storage;
@@ -44,16 +45,50 @@ pub struct History {
     folder: PathBuf,
     entries: Mutex<Vec<Entry>>,
     current: Mutex<Current>,
+    unrecorded: Mutex<Vec<String>>,
 }
 
 impl History {
-    pub fn open(folder: &Path) -> Self {
+    /// What lies in a folder that is not recorded any more goes for good here, and not before, so
+    /// that a folder chosen by mistake can be taken back until the program ends.
+    pub fn open(folder: &Path, unrecorded: Vec<String>) -> Self {
         let entries = storage::read(&folder.join(FILE_NAME)).unwrap_or_default();
-        Self { folder: folder.into(), entries: Mutex::new(entries), current: Mutex::default() }
+        let history = Self {
+            folder: folder.into(),
+            entries: Mutex::new(entries),
+            current: Mutex::default(),
+            unrecorded: Mutex::new(unrecorded),
+        };
+        let held = history.entries.lock().unwrap().len();
+        if history.list().len() < held {
+            history.forget_if(|entry| history.is_hidden(entry));
+        }
+        history
+    }
+
+    pub fn leave_out(&self, folders: Vec<String>) {
+        *self.unrecorded.lock().unwrap() = folders;
     }
 
     pub fn list(&self) -> Vec<Entry> {
-        self.entries.lock().unwrap().clone()
+        let entries = self.entries.lock().unwrap();
+        entries.iter().filter(|entry| !self.is_hidden(entry)).cloned().collect()
+    }
+
+    fn is_hidden(&self, entry: &Entry) -> bool {
+        let folders = self.unrecorded.lock().unwrap();
+        folders.iter().any(|folder| lies_in(&entry.film, folder))
+    }
+
+    /// The film that plays now leaves no trace.
+    pub fn is_unrecorded(&self) -> bool {
+        let film = self.current.lock().unwrap().film.clone();
+        self.leaves_out(&film)
+    }
+
+    fn leaves_out(&self, film: &str) -> bool {
+        let folders = self.unrecorded.lock().unwrap().clone();
+        folders.iter().any(|folder| is_reached_in(film, folder))
     }
 
     pub fn picture(&self, identifier: &str) -> Option<Vec<u8>> {
@@ -76,9 +111,12 @@ impl History {
     }
 
     pub fn forget(&self, identifier: Option<&str>) {
+        self.forget_if(|entry| identifier.is_none_or(|name| name == entry.identifier));
+    }
+
+    fn forget_if(&self, is_meant: impl Fn(&Entry) -> bool) {
         let mut entries = self.entries.lock().unwrap();
-        let is_meant = |entry: &Entry| identifier.is_none_or(|name| name == entry.identifier);
-        let (gone, kept) = entries.drain(..).partition(is_meant);
+        let (gone, kept) = entries.drain(..).partition(|entry| is_meant(entry));
         *entries = kept;
         self.write(&entries, gone);
     }
@@ -114,6 +152,9 @@ impl History {
             return None;
         }
         current.saved_at = Some(Instant::now());
+        if self.leaves_out(&current.film) {
+            return None;
+        }
         let entry = Entry {
             identifier: identifier_of(&current.film),
             film: current.film.clone(),
@@ -174,88 +215,5 @@ fn seconds_now() -> u64 {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::storage::test_folder::TestFolder;
-    use serde_json::json;
-
-    fn news(properties: Value) -> News {
-        let properties = properties.as_object().unwrap().clone();
-        News { properties, events: Vec::new() }
-    }
-
-    fn film_at(position: f64) -> News {
-        news(json!({
-            "path": "D:\\film.mkv",
-            "media-title": "Film",
-            "duration": 1000.0,
-            "time-pos": position,
-            "pause": false
-        }))
-    }
-
-    #[test]
-    fn the_length_is_known_also_when_mpv_tells_it_before_the_film() {
-        let folder = TestFolder::new("history-order");
-        let history = History::open(&folder.0);
-        let told = [("duration", json!(1000.0)), ("time-pos", json!(600.0))];
-        let film = [("path", json!("D:\\film.mkv"))];
-        let properties = told.into_iter().chain(film).map(|(name, value)| (name.into(), value));
-        history.hear(&News { properties: properties.collect(), events: Vec::new() });
-        assert_eq!(history.list()[0].duration, 1000.0);
-    }
-
-    #[test]
-    fn the_length_is_still_known_when_mpv_ends() {
-        let folder = TestFolder::new("history-ending");
-        let history = History::open(&folder.0);
-        history.hear(&film_at(600.0));
-        history.hear(&news(json!({ "duration": null, "time-pos": null })));
-        history.save();
-        assert_eq!(history.list()[0].duration, 1000.0);
-        assert_eq!(history.list()[0].position, 600.0);
-    }
-
-    #[test]
-    fn a_film_is_kept_once_it_was_watched_for_a_while() {
-        let folder = TestFolder::new("history");
-        let history = History::open(&folder.0);
-        assert_eq!(history.hear(&film_at(5.0)), None);
-        assert!(history.list().is_empty());
-        assert_eq!(history.hear(&film_at(40.0)), Some(("D:\\film.mkv".to_string(), 40.0)));
-        assert_eq!(history.hear(&film_at(41.0)), None, "not with every second");
-        assert_eq!(History::open(&folder.0).list()[0].title, "Film");
-    }
-
-    #[test]
-    fn a_pause_is_a_moment_for_a_picture() {
-        let folder = TestFolder::new("history-pause");
-        let history = History::open(&folder.0);
-        history.hear(&film_at(40.0));
-        let paused = history.hear(&news(json!({ "pause": true, "time-pos": 55.0 })));
-        assert_eq!(paused, Some(("D:\\film.mkv".to_string(), 55.0)));
-    }
-
-    #[test]
-    fn the_end_of_a_film_counts_as_watched() {
-        let folder = TestFolder::new("history-end");
-        let history = History::open(&folder.0);
-        history.hear(&film_at(960.0));
-        assert!(history.is_watched());
-        assert!(history.list()[0].is_watched);
-        history.hear(&news(json!({ "path": "D:\\next.mkv" })));
-        assert!(!history.is_watched());
-    }
-
-    #[test]
-    fn a_forgotten_film_takes_its_picture_with_it() {
-        let folder = TestFolder::new("history-forget");
-        let history = History::open(&folder.0);
-        history.hear(&film_at(40.0));
-        history.keep_picture("D:\\film.mkv", b"picture");
-        let identifier = history.list()[0].identifier.clone();
-        assert!(history.picture(&identifier).is_some());
-        history.forget(Some(&identifier));
-        assert!(history.list().is_empty() && !history.picture_file(&identifier).exists());
-    }
-}
+#[path = "keeper_tests.rs"]
+mod tests;

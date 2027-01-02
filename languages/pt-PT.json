@@ -320,6 +320,8 @@
   "settings.introduction.off": "Não ignorar",
   "settings.introductionHint": "Detetados através dos nomes dos capítulos.",
   "settings.resumes": "Retomar a partir da última posição",
+  "settings.unrecorded": "Pastas excluídas do histórico",
+  "settings.unrecordedHint": "Os vídeos nestas pastas não são adicionados ao histórico e a posição de reprodução não é guardada. As entradas existentes são removidas.",
   "settings.fillsQueue": "Adicionar à fila os outros vídeos da pasta",
   "settings.nextEpisode": "Sugerir o vídeo seguinte perto do fim",
   "settings.preview": "Miniaturas na barra de progresso",

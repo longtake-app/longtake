@@ -2,6 +2,12 @@
   "places": [
     { "label": "settings.languages", "panel": "settings", "view": "watching", "also": "languages" },
     { "label": "settings.resumes", "panel": "settings", "view": "watching" },
+    {
+      "label": "settings.unrecorded",
+      "panel": "settings",
+      "view": "watching",
+      "also": "privacy"
+    },
     { "label": "settings.fillsQueue", "panel": "settings", "view": "watching" },
     { "label": "settings.nextEpisode", "panel": "settings", "view": "watching" },
     { "label": "settings.introduction", "panel": "settings", "view": "watching" },
@@ -41,6 +47,10 @@
     "languages": {
       "en": "audio subtitle dub sub track alang slang",
       "th": "ภาษา เสียง ซับ พากย์ แทร็ก"
+    },
+    "privacy": {
+      "en": "private incognito hide exclude history folder",
+      "th": "ส่วนตัว ซ่อน ไม่เก็บ ประวัติ โฟลเดอร์"
     },
     "theme": { "en": "dark light colour color", "th": "มืด สว่าง สี โหมดมืด" },
     "glass": { "en": "glass blur transparent frosted", "th": "กระจก เบลอ โปร่งใส ฝ้า" },

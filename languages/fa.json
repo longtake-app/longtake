@@ -320,6 +320,8 @@
   "settings.introduction.off": "رد نشود",
   "settings.introductionHint": "از روی نام فصل‌ها تشخیص داده می‌شود.",
   "settings.resumes": "ادامه از آخرین موقعیت",
+  "settings.unrecorded": "پوشه‌های مستثنا از تاریخچه",
+  "settings.unrecordedHint": "ویدیوهای این پوشه‌ها به تاریخچه اضافه نمی‌شوند و موقعیت پخش آن‌ها ذخیره نمی‌شود. موارد موجود حذف می‌شوند.",
   "settings.fillsQueue": "افزودن ویدئوهای دیگر پوشه به صف پخش",
   "settings.nextEpisode": "پیشنهاد ویدئوی بعدی نزدیک پایان",
   "settings.preview": "تصویرهای بندانگشتی نوار پیشرفت",

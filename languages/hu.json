@@ -320,6 +320,8 @@
   "settings.introduction.off": "Nincs átugrás",
   "settings.introductionHint": "A fejezetcímek alapján ismeri fel.",
   "settings.resumes": "Folytatás az utolsó pozíciótól",
+  "settings.unrecorded": "Az előzményekből kihagyott mappák",
+  "settings.unrecordedHint": "Az ezekben a mappákban lévő videók nem kerülnek az előzmények közé, és a lejátszási pozíciójuk sem lesz mentve. A meglévő bejegyzések törlődnek.",
   "settings.fillsQueue": "A mappa többi videójának hozzáadása a sorhoz",
   "settings.nextEpisode": "A következő videó felajánlása a vége felé",
   "settings.preview": "Indexképek a keresősávon",

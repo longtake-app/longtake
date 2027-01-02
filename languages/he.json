@@ -320,6 +320,8 @@
   "settings.introduction.off": "ללא דילוג",
   "settings.introductionHint": "מזוהים לפי שמות הפרקים.",
   "settings.resumes": "המשך מהמיקום האחרון",
+  "settings.unrecorded": "תיקיות שאינן נכללות בהיסטוריה",
+  "settings.unrecordedHint": "סרטונים בתיקיות אלה אינם נוספים להיסטוריה, ומיקום ההפעלה שלהם אינו נשמר. רשומות קיימות מוסרות.",
   "settings.fillsQueue": "הוספת שאר הסרטונים שבתיקייה לתור",
   "settings.nextEpisode": "הצעת הסרטון הבא לקראת הסוף",
   "settings.preview": "תמונות ממוזערות בסרגל ההתקדמות",

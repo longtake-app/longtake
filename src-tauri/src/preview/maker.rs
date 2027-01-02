@@ -46,6 +46,8 @@ pub struct Previews {
 
 impl Previews {
     pub fn new(folder: PathBuf) -> Self {
+        // One that was left behind when the program could not end by itself.
+        let _ = std::fs::remove_file(folder.join(PICTURE_FILE));
         Self { folder, inside: Arc::default() }
     }
 
@@ -65,9 +67,10 @@ impl Previews {
         let file = self.folder.join(PICTURE_FILE);
         let making = maker.make(&moment, &file, configuration);
         // One that was not made in time is let go with its engine: it may be stuck.
-        let picture = tokio::time::timeout(configuration.wait(), making)
-            .await
-            .map_err(|_| "the picture took too long".to_string())??;
+        let made = tokio::time::timeout(configuration.wait(), making).await;
+        // What was watched stays on no disk.
+        let _ = tokio::fs::remove_file(&file).await;
+        let picture = made.map_err(|_| "the picture took too long".to_string())??;
         maker.used_at = Instant::now();
         inside.maker = Some(maker);
         inside.kept.push_back((moment, picture.clone()));

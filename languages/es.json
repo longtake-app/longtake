@@ -320,6 +320,8 @@
   "settings.introduction.off": "No omitir",
   "settings.introductionHint": "Se detectan a partir de los nombres de los capítulos.",
   "settings.resumes": "Reanudar desde la última posición",
+  "settings.unrecorded": "Carpetas excluidas del historial",
+  "settings.unrecordedHint": "Los vídeos de estas carpetas no se añaden al historial ni se guarda su posición de reproducción. Las entradas existentes se eliminan.",
   "settings.fillsQueue": "Añadir a la cola los demás vídeos de la carpeta",
   "settings.nextEpisode": "Sugerir el siguiente vídeo cerca del final",
   "settings.preview": "Miniaturas en la barra de progreso",
