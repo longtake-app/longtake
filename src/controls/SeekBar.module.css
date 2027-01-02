@@ -53,7 +53,7 @@
 }
 
 .section[data-kind] .played {
-  background: color-mix(in oklch, var(--accent) 60%, var(--surface-solid));
+  background: color-mix(in oklab, var(--accent) 60%, var(--surface-solid));
 }
 
 /* Two posts with a rail between them: the part that is played again. */

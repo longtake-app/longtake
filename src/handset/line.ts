@@ -65,12 +65,20 @@ export function openLine(first: Code | null, news: LineNews): Line {
     news.isOver()
   }
 
-  function connect() {
-    clearTimeout(again)
+  /** Told at once: what is pressed from now on would reach nobody. */
+  function leave() {
     const former = tunnel
     tunnel = null
     channel = null
-    former?.close()
+    if (!former) return
+    former.close()
+    asked?.(null)
+    news.isOpen(false)
+  }
+
+  function connect() {
+    clearTimeout(again)
+    leave()
     // A code of another version is one for a page that this is not.
     if (code?.version !== version) return end()
     const [{ door, pass }, salt] = [code, crypto.getRandomValues(new Uint8Array(SALT))]
@@ -92,10 +100,7 @@ export function openLine(first: Code | null, news: LineNews): Line {
       },
       isClosed(isOver) {
         if (tunnel !== current) return
-        tunnel = null
-        channel = null
-        asked?.(null)
-        news.isOpen(false)
+        leave()
         if (isOver) return end()
         const waits = phoneConfiguration.againMilliseconds
         again = setTimeout(connect, waits[Math.min(tries, waits.length - 1)])

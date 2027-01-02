@@ -188,6 +188,7 @@
   "privacy.network1": "When you play a video from the web, it connects to that site.",
   "privacy.network2": "When you open the extension store, install something or check for updates, it connects to this website and GitHub. Automatic update checks are off until you turn them on.",
   "privacy.network3": "When you cast, it connects to the TV you picked on your own network.",
+  "privacy.phone": "When you use your phone as a remote, the phone opens a page of this website and then connects straight to your PC on your own network. The code you scan, and what you watch, never reach this website.",
   "privacy.network4": "A tool can only connect to the sites it listed before you installed it. mpv scripts have no such limit.",
   "privacy.site": "This website",
   "privacy.siteText": "This website sets no cookies. It counts visits with Cloudflare Web Analytics, which records the page, the page that led to it, the browser and how fast the page loaded. It also counts how often each page is opened and how often the download buttons and a few links are pressed, by day and country, without anything about the person.",

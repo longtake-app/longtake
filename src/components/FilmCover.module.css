@@ -4,7 +4,7 @@
   background:
     radial-gradient(
       120% 140% at 12% 0%,
-      color-mix(in oklch, var(--accent) 34%, var(--surface-solid)),
+      color-mix(in oklab, var(--accent) 34%, var(--surface-solid)),
       transparent 62%
     ),
     var(--surface-solid);

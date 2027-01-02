@@ -27,14 +27,14 @@
 }
 
 .main {
-  --work-colour: color-mix(in oklch, var(--accent) 72%, var(--accent-ink));
+  --work-colour: color-mix(in oklab, var(--accent) 72%, var(--accent-ink));
 
   background: var(--accent);
   color: var(--accent-ink);
 }
 
 .main:hover:not(:disabled) {
-  background: color-mix(in oklch, var(--accent) 86%, white);
+  background: color-mix(in oklab, var(--accent) 86%, white);
 }
 
 .usual {

@@ -1,0 +1,12 @@
+{
+  "new": [
+    "Your phone can be a remote. Open **Phone** in the side menu and scan the code: the remote opens in the phone's browser, with no app to install. It plays, pauses, seeks, changes the volume, picks audio and subtitles, and continues videos from the queue and the history.",
+    "The phone connects straight to your PC on your own network, and everything between them is encrypted. Each code works once, for two minutes, and you can disconnect a phone at any time. Nothing listens on your network until you open the phone panel.",
+    "**Settings**, **Playback** has a list of folders excluded from history. Their videos don't appear in the history, and their position isn't saved."
+  ],
+  "fixed": [
+    "The full-screen button stays inside the control bar when the window is between 945 and 1020 pixels wide.",
+    "The last thumbnail of the seek bar is no longer left on the disk. The file left by earlier versions is deleted at the first start.",
+    "Accent colors look the same in every browser engine, also in light themes."
+  ]
+}

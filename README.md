@@ -38,9 +38,11 @@ Windows blocks it.
 
 - Seek bar with thumbnails and chapters
 - Buttons to skip the intro and credits, if the file has chapters for them
-- Continue watching from the home page, and the next episode starts by itself
+- Continue watching from the home page, and the next episode starts by itself. Folders can be excluded
+  from the history
 - Two subtitle languages at once, with delay, position and appearance settings and a live preview
 - Resolution, HDR, codecs, bit depth and audio channels shown in the player
+- Your phone as a remote: scan a code, and it opens in the phone's browser. No app to install
 - Google Cast to a TV. mpv converts formats the TV can't play
 - Media keys and the Windows media controls
 - Web addresses. Video sites need yt-dlp

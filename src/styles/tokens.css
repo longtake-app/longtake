@@ -15,7 +15,7 @@
      another window, below this one. */
   --surface: color-mix(in srgb, var(--surface-solid) 92%, transparent);
   /* Letters and thin signs need more light than a surface of the same colour. */
-  --accent-text: color-mix(in oklch, var(--accent) 58%, var(--ink));
+  --accent-text: color-mix(in oklab, var(--accent) 58%, var(--ink));
   --surface-low: color-mix(in srgb, var(--ink) 5.5%, transparent);
   --surface-high: color-mix(in srgb, var(--ink) 11%, transparent);
   --line: color-mix(in srgb, var(--ink) 10%, transparent);
