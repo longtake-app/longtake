@@ -28,6 +28,17 @@ export default typescript.config(
     },
   },
   {
+    files: ['website/server/**'],
+    languageOptions: {
+      globals: {
+        TextEncoder: 'readonly',
+        atob: 'readonly',
+        btoa: 'readonly',
+        crypto: 'readonly',
+      },
+    },
+  },
+  {
     files: ['website/script/**'],
     languageOptions: {
       globals: {
@@ -38,6 +49,8 @@ export default typescript.config(
         localStorage: 'readonly',
         navigator: 'readonly',
         AbortController: 'readonly',
+        crypto: 'readonly',
+        fetch: 'readonly',
         matchMedia: 'readonly',
         performance: 'readonly',
         requestAnimationFrame: 'readonly',

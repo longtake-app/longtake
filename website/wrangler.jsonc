@@ -1,15 +1,28 @@
 {
-  // The built website as it is: `npm run website:publish`. Code stands before the films only.
+  // The built website: `npm run website:publish`. Code stands before the films and `/api/` only.
   "name": "longtake-site",
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
-  "main": "server/film.mjs",
+  "main": "server/index.mjs",
   "assets": {
     "directory": "output",
     "binding": "ASSETS",
-    "run_worker_first": ["/try/film/*.webm", "/clip/*.webm", "/clip/*.mp4"],
+    "run_worker_first": ["/try/film/*.webm", "/clip/*.webm", "/clip/*.mp4", "/api/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
   },
+  // What people say about the translations. The secret `TURNSTILE_SECRET` is set by the owner.
+  "d1_databases": [
+    {
+      "binding": "ANSWERS",
+      "database_name": "longtake-translations",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "server/migrations",
+    },
+  ],
+  "ratelimits": [
+    { "name": "STARTS_LIMIT", "namespace_id": "7301", "simple": { "limit": 6, "period": 60 } },
+    { "name": "ANSWERS_LIMIT", "namespace_id": "7302", "simple": { "limit": 40, "period": 60 } },
+  ],
   "routes": [{ "pattern": "longtakeplayer.com", "custom_domain": true }],
 }

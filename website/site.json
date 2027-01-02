@@ -45,6 +45,7 @@
     "extensions",
     "documentation",
     "translate",
+    "proofread",
     "support",
     "report",
     "privacy",
@@ -70,6 +71,7 @@
     "node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2": "type/archivo.woff2",
     "node_modules/@fontsource-variable/anuphan/files/anuphan-thai-wght-normal.woff2": "type/anuphan-thai.woff2",
     "website/badges": "badges",
+    "languages": "books",
     "website/headers.txt": "_headers",
     "website/share/en.png": "share/en.png",
     "website/share/th.png": "share/th.png",
@@ -79,6 +81,14 @@
     "website/film/ready": "try/film",
     "extensions": "try/extensions",
     "extension-host": "host"
+  },
+  "proofreading": {
+    "humanCheck": "",
+    "humanCheckHere": "1x00000000000000000000AA",
+    "longestText": 400,
+    "longestCredit": 40,
+    "mostSuggestions": 12,
+    "passMinutes": 120
   },
   "store": {
     "project": "../longtake-extensions",

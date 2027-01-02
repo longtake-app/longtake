@@ -15,6 +15,10 @@ export async function connectShell(part: 'player' | 'setup' = 'player'): Promise
     const { waitForSight } = await import('../../development/waitForSight')
     await waitForSight()
     chosen = createPretendedShell()
+    if (new URLSearchParams(window.location.search).has('pointing')) {
+      const { offerPointing } = await import('../../development/pointing')
+      offerPointing()
+    }
   }
 }
 

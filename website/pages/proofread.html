@@ -1,0 +1,85 @@
+<main class="page proofread">
+  <h1>{{proofread.title}}</h1>
+  <p class="lead">{{proofread.lead}}</p>
+  <div class="proofread-bar">
+    <details class="menu tongues">
+      <summary class="button quiet" aria-label="{{proofread.language}}">
+        <span data-part="language">{{proofread.choose}}</span>
+      </summary>
+      <ul>
+        {{proofreadLanguages}}
+      </ul>
+    </details>
+    <div class="kinds" role="group">
+      <button type="button" data-point="on" aria-pressed="true">{{proofread.point}}</button>
+      <button type="button" data-point="off" aria-pressed="false">{{proofread.use}}</button>
+    </div>
+    <div class="kinds" role="group" aria-label="{{proofread.scene}}">
+      <button type="button" data-scene="playing" aria-pressed="true">
+        {{proofread.scene.playing}}
+      </button>
+      <button type="button" data-scene="home" aria-pressed="false">{{proofread.scene.home}}</button>
+      <button type="button" data-scene="first" aria-pressed="false">
+        {{proofread.scene.first}}
+      </button>
+    </div>
+  </div>
+  <div class="proofread-room" hidden>
+    <div class="proofread-stage"><iframe title="{{proofread.title}}"></iframe></div>
+    <aside class="proofread-card">
+      <p class="progress"><i data-part="bar"></i><span data-part="progress"></span></p>
+      <p data-part="empty">{{proofread.empty}}</p>
+      <div data-part="text" hidden>
+        <small class="eyebrow">{{proofread.original}} <code data-part="name"></code></small>
+        <p data-part="original"></p>
+        <p class="note" data-part="note"></p>
+        <small class="eyebrow">{{proofread.now}}</small>
+        <p class="now" data-part="now"></p>
+        <p class="note" data-part="rightCount"></p>
+        <p class="note" data-part="absent" hidden>{{proofread.absent}}</p>
+        <p class="warning" data-part="cut" hidden>{{proofread.cut}}</p>
+        <div class="actions" data-part="ask">
+          <button class="button" type="button" data-do="right">{{proofread.right}}</button>
+          <button class="button quiet" type="button" data-do="wrong">{{proofread.wrong}}</button>
+        </div>
+        <form data-part="form" hidden>
+          <label>
+            {{proofread.yours}}
+            <textarea data-part="yours" rows="3" maxlength="{{longestText}}" required></textarea>
+          </label>
+          <p class="warning" data-part="problem" hidden></p>
+          <label>
+            {{proofread.credit}}
+            <input data-part="credit" maxlength="{{longestCredit}}" autocomplete="nickname" />
+            <small>{{proofread.creditHint}}</small>
+          </label>
+          <div class="actions">
+            <button class="button" type="submit">{{proofread.send}}</button>
+            <button class="button quiet" type="button" data-do="cancel">
+              {{proofread.cancel}}
+            </button>
+          </div>
+        </form>
+        <div data-part="others" hidden>
+          <small class="eyebrow">{{proofread.others}}</small>
+          <ul data-part="suggestions"></ul>
+        </div>
+        <div data-part="also" hidden>
+          <small class="eyebrow">{{proofread.also}}</small>
+          <div class="kinds" data-part="neighbours"></div>
+        </div>
+      </div>
+      <p class="message" data-part="message" role="status"></p>
+      <div data-part="person" data-key="{{humanCheck}}" data-key-here="{{humanCheckHere}}"></div>
+      <div class="walk">
+        <button type="button" data-do="previous">{{proofread.previous}}</button>
+        <button type="button" data-do="next">{{proofread.next}}</button>
+      </div>
+      <small>{{proofread.later}}</small>
+    </aside>
+  </div>
+  <script type="application/json" id="proofread-data">
+    {{proofreadData}}
+  </script>
+  <script type="module" src="/script/proofread/page.mjs"></script>
+</main>

@@ -1,17 +1,22 @@
 <main class="page">
   <h1>{{translate.title}}</h1>
   <p class="lead">{{translate.text}}</p>
-  <h2>{{translate.how}}</h2>
+  <p class="beside">{{proofread.lead}}</p>
+  <div class="actions">
+    <a class="button" href="{{home}}proofread/">{{proofread.title}}</a>
+  </div>
+  <h2>{{translate.byHand}}</h2>
   <ol class="steps">
     <li>{{translate.step1}}</li>
     <li>{{translate.step2}}</li>
     <li>{{translate.step3}} <code>node development/checkLanguages.mjs</code></li>
   </ol>
   <div class="actions">
-    <a class="button" href="{{home}}documentation/translating/">{{translate.guide}}</a>
+    <a class="button quiet" href="{{home}}documentation/translating/">{{translate.guide}}</a>
     {{translateLink}}
   </div>
-  <ul class="books">
+  <ul class="books" data-checked="{{translate.count}}" data-total="{{textCount}}">
     {{languageBooks}}
   </ul>
+  {{translatorNames}}
 </main>

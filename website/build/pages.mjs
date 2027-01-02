@@ -1,7 +1,8 @@
 import { allLanguages, read, readData, site, write } from './files.mjs'
 import { extensionCards } from './extensionCards.mjs'
 import { clipOf } from './clips.mjs'
-import { filmCredits, languageBooks } from './lists.mjs'
+import { filmCredits, languageBooks, translatorNames } from './lists.mjs'
+import { proofreadingValues } from './proofreading.mjs'
 import { signOf } from './signs.mjs'
 import { downloadMenu, otherSources, sourceCards } from './sources.mjs'
 import { escape, fill, link } from './template.mjs'
@@ -70,6 +71,7 @@ export function valuesOf(language, path, words) {
   return {
     ...Object.fromEntries(texts),
     ...outwardLinks(language, words),
+    ...proofreadingValues(homeOf(language), words),
     mark,
     heroRows: rowsOf(words['hero.line']),
     language,
@@ -94,8 +96,9 @@ export function valuesOf(language, path, words) {
       })
       .join(''),
     extensionCards: extensionCards(language, words),
-    languageBooks: languageBooks(words),
+    languageBooks: languageBooks(homeOf(language), words),
     otherSources: otherSources(words),
+    translatorNames: translatorNames(words),
     filmCredits: filmCredits(),
     heroClip: clipOf('hero', language, words),
     seriesClip: clipOf('series', language, words),

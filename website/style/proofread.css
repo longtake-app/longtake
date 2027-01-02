@@ -1,0 +1,199 @@
+/* Where translations are checked: the app on one side, the text that was chosen on the other. */
+.page.proofread {
+  max-width: calc(var(--wide) + 2 * var(--edge));
+}
+
+.proofread-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 34px;
+  gap: 12px 22px;
+}
+
+.proofread-bar .kinds {
+  padding: 4px;
+  border-radius: 99px;
+  margin: 0;
+  background: var(--tint);
+}
+
+.kinds button[aria-pressed='true'] {
+  background: var(--fill);
+  color: #fff;
+}
+
+.tongues {
+  position: relative;
+  z-index: 3;
+}
+
+.tongues summary {
+  min-width: 190px;
+  justify-content: space-between;
+}
+
+.tongues ul {
+  position: absolute;
+  display: grid;
+  overflow: auto;
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  max-height: min(460px, 70vh);
+  border: 1px solid var(--rule);
+  margin-top: 8px;
+  background: var(--raised);
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+  transform-origin: 0 0;
+}
+
+.tongues li a {
+  justify-content: start;
+  color: var(--ink);
+  gap: 12px;
+  text-decoration: none;
+}
+
+.tongues img,
+.books img {
+  width: 30px;
+  height: 20px;
+  flex: none;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px var(--rule);
+  object-fit: cover;
+}
+
+.proofread-room {
+  display: grid;
+  align-items: start;
+  margin-top: 22px;
+  gap: 26px;
+  grid-template-columns: minmax(0, 1fr) 372px;
+}
+
+.proofread-room[hidden],
+.proofread-card [hidden] {
+  display: none;
+}
+
+.proofread-stage {
+  position: sticky;
+  z-index: 2;
+  top: 20px;
+  overflow: hidden;
+  height: min(720px, calc(100vh - 40px));
+  border-radius: 18px;
+  background: #0c0b0f;
+  box-shadow: 0 24px 70px var(--shade);
+}
+
+.proofread-stage iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.proofread-card {
+  display: grid;
+  padding: 22px;
+  border: 1.5px solid var(--rule);
+  border-radius: 18px;
+  background: var(--raised);
+  gap: 16px;
+  transition: opacity 200ms;
+}
+
+.proofread-card[data-busy] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.proofread-card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.proofread-card small,
+.proofread-card .note {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.proofread-card [data-part='original'] {
+  color: var(--ink);
+}
+
+.proofread-card .eyebrow {
+  display: block;
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+.proofread-card [data-part='text'] > .eyebrow:first-child {
+  margin-top: 0;
+}
+
+.proofread-card .now {
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.proofread-card .warning {
+  padding: 9px 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  background: light-dark(rgb(176 92 0 / 0.1), rgb(255 190 92 / 0.13));
+  color: light-dark(#8a4700, #ffc978);
+  font-size: 14.5px;
+}
+
+.proofread-card .message:empty {
+  display: none;
+}
+
+.proofread-card .message {
+  color: var(--line);
+  font-weight: 600;
+}
+
+.proofread-card .actions {
+  margin-top: 16px;
+}
+
+.proofread-card .button:disabled,
+.proofread-card button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.progress {
+  position: relative;
+  padding-top: 14px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.progress::before,
+.progress i {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--tint);
+  content: '';
+}
+
+.progress i {
+  background: var(--line);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 620ms var(--shift);
+}

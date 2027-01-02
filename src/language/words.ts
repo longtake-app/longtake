@@ -16,6 +16,8 @@ interface Language {
 export const allLanguages = known as Record<string, Language>
 const FALLBACK = 'en'
 
+export const wordNames = Object.keys(english) as WordName[]
+
 /** Each is a file of its own that is read only when somebody wants it. */
 const files = import.meta.glob<Book>(['../../languages/*.json', '!../../languages/en.json'], {
   import: 'default',
@@ -51,12 +53,22 @@ export async function loadLanguage(language: string = currentLanguage()): Promis
   bookStore.change({ [language]: await load() })
 }
 
+/** For the demonstration, where a text can be pointed at and another tried in its place. */
+let dress = (_name: WordName, text: string): string => text
+export function dressWords(wanted: typeof dress): void {
+  dress = wanted
+}
+export function tryWord(language: string, name: WordName, text: string): void {
+  bookStore.change({ [language]: { ...bookStore.read()[language], [name]: text } })
+}
+
 /** What a book does not have yet is said in English. */
 export function sayIn(language: string): Say {
   const book = bookStore.read()[language]
   return (name, values = {}) => {
     const words = book?.[name] || english[name]
-    return words.replace(/\{(\w+)\}/g, (whole, key: string) => String(values[key] ?? whole))
+    const filled = words.replace(/\{(\w+)\}/g, (whole, key) => String(values[key] ?? whole))
+    return dress(name, filled)
   }
 }
 

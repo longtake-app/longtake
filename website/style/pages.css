@@ -19,6 +19,10 @@
   margin-top: 22px;
 }
 
+.page .beside {
+  margin-top: 26px;
+}
+
 .page .lead {
   margin-top: 18px;
   font-size: 20px;
@@ -70,13 +74,10 @@ code {
   gap: 13px;
 }
 
-.books img {
-  width: 30px;
-  height: 20px;
-  flex: none;
-  border-radius: 5px;
-  box-shadow: 0 0 0 1px var(--rule);
-  object-fit: cover;
+.books a {
+  display: contents;
+  color: var(--ink);
+  text-decoration: none;
 }
 
 .books small {
