@@ -11,6 +11,11 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
   },
+  // Cloudflare Access asks who somebody is before `/dashboard/`. Both are told to everybody it asks.
+  "vars": {
+    "ACCESS_TEAM": "https://phu-space.cloudflareaccess.com",
+    "ACCESS_AUDIENCE": "ad28da1b932679130d8fbe409ad106fb9fe9074be2cb72a7a9b39b22b13a867a",
+  },
   // What people say about the translations. The secret `TURNSTILE_SECRET` is set by the owner.
   "d1_databases": [
     {
