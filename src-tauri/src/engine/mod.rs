@@ -8,6 +8,9 @@ pub mod configuration;
 pub mod connection;
 pub mod controller;
 pub mod gate;
+#[cfg(target_os = "macos")]
+#[path = "mac/inside/mod.rs"]
+mod inside;
 pub mod launch;
 pub mod listening;
 pub mod locate;
@@ -19,6 +22,11 @@ pub mod pipe;
 #[cfg(target_os = "macos")]
 #[path = "mac/pipe.rs"]
 pub mod pipe;
+#[cfg(windows)]
+pub mod process;
+#[cfg(target_os = "macos")]
+#[path = "mac/process.rs"]
+pub mod process;
 #[cfg(windows)]
 pub mod surface;
 #[cfg(target_os = "macos")]

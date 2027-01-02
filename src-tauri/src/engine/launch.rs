@@ -1,15 +1,12 @@
-//! Starts mpv so that it draws into a window of ours and listens on a pipe of its own.
+//! What mpv is started with, so that it draws into a window of ours and listens on a pipe of its
+//! own.
 
 use std::path::Path;
-use std::process::Stdio;
 use std::sync::atomic::{AtomicU32, Ordering};
-
-use tokio::process::{Child, Command};
 
 use super::configuration::EngineConfiguration;
 use super::opening::Opening;
-use super::{pipe, surface, together};
-use crate::shell::console::WithoutConsole;
+use super::{pipe, surface};
 
 pub struct Launch<'a> {
     pub program: &'a Path,
@@ -26,31 +23,19 @@ pub fn next_pipe_name(configuration: &EngineConfiguration) -> String {
     pipe::address(&format!("{}-{}-{start}", configuration.pipe_prefix, std::process::id()))
 }
 
-pub fn start(
+/// Later options win over earlier ones in mpv, so what this window cannot do without comes last,
+/// and only the person's files stand behind it.
+pub fn arguments(
     launch: &Launch,
     pipe_name: &str,
     configuration: &EngineConfiguration,
-) -> std::io::Result<Child> {
-    let mut command = Command::new(launch.program);
-    command
-        .args(arguments(launch, pipe_name, configuration))
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .without_console();
-    together::spawn(&mut command)
-}
-
-/// Later options win over earlier ones in mpv, so what this window cannot do without comes last,
-/// and only the person's files stand behind it.
-fn arguments(launch: &Launch, pipe_name: &str, configuration: &EngineConfiguration) -> Vec<String> {
+) -> Vec<String> {
     let mut arguments: Vec<String> = launch.options.to_vec();
     arguments.extend(launch.opening.options.iter().cloned());
     arguments.extend(launch.scripts.iter().map(|script| format!("--scripts-append={script}")));
     arguments.extend(configuration.arguments.iter().cloned());
     arguments.push(format!("--input-ipc-server={pipe_name}"));
     arguments.extend(surface::argument(launch.window));
-    arguments.extend(together::arguments());
     if !launch.opening.files.is_empty() {
         arguments.push("--".to_string());
         arguments.extend(launch.opening.files.iter().cloned());

@@ -23,6 +23,12 @@ pub fn folders(configuration: &EngineConfiguration) -> impl Iterator<Item = Path
     usual.chain(std::env::split_paths(&on_path).collect::<Vec<_>>())
 }
 
+/// The one that is liked best of those that are there.
+#[cfg(target_os = "macos")]
+pub fn website_reader(configuration: &EngineConfiguration) -> Option<PathBuf> {
+    configuration.website_readers.iter().find_map(|reader| program(reader, configuration))
+}
+
 /// mpv looks beside itself and in the folders of PATH.
 pub fn reads_websites(engine: Option<&Path>, configuration: &EngineConfiguration) -> bool {
     let beside = engine.and_then(Path::parent).map(Path::to_path_buf);

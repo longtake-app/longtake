@@ -5,13 +5,13 @@ use std::sync::{Arc, Mutex as PlainMutex};
 
 use serde_json::{json, Value};
 use tauri::{AppHandle, Manager};
-use tokio::process::Child;
 use tokio::sync::Mutex;
 
 use super::configuration::{shipped, EngineConfiguration};
 use super::connection::Connection;
 use super::launch::{self, Launch};
 use super::opening::Opening;
+use super::process::{self, Engine};
 use super::{listening, surface};
 use crate::history::keeper::History;
 
@@ -35,7 +35,7 @@ pub struct Setup {
 
 struct Running {
     connection: Arc<Connection>,
-    process: Child,
+    process: Engine,
     remembers: bool,
 }
 
@@ -67,7 +67,9 @@ impl Controller {
         };
         let own_pipe = || launch::next_pipe_name(configuration);
         let pipe_name = setup.personal_pipe.clone().unwrap_or_else(own_pipe);
-        let process = launch::start(&launch, &pipe_name, configuration)
+        let arguments = launch::arguments(&launch, &pipe_name, configuration);
+        let process = process::start(app, launch.program, launch.window, &arguments)
+            .await
             .map_err(|problem| format!("mpv could not be started: {problem}"))?;
         let identifier = process.id().unwrap_or_default();
         let (connection, incoming) = Connection::open(&pipe_name, configuration).await?;

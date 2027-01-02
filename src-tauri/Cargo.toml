@@ -41,7 +41,10 @@ objc2-app-kit = "0.3"
 objc2-core-foundation = "0.3"
 objc2-core-text = "0.3"
 objc2-foundation = "0.3"
+objc2-core-video = "0.3"
 objc2-media-player = "0.3"
+objc2-open-gl = "0.3"
+objc2-quartz-core = "0.3"
 objc2-uniform-type-identifiers = "0.3"
 str0m = { version = "0.26", default-features = false, features = ["apple-crypto"] }
 

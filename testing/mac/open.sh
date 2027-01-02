@@ -1,71 +1,94 @@
 #!/bin/bash
-# Opens the built app with a made film, in a data folder of its own and without sound, and proves
-# that the app and mpv run. Pictures of the screen and the app lie in testing/work/mac afterwards.
+# Opens the built app on a Mac as a person would, in a data folder of its own and without sound, and
+# proves that it plays. Pictures of the screen and the app lie in testing/work/mac afterwards.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 place="$PWD/testing/work/mac"
-app="src-tauri/target/debug/bundle/macos/Longtake.app"
-waits_seconds=12
+app="$PWD/src-tauri/target/debug/bundle/macos/Longtake.app"
+film="$place/film.mp4"
+sockets="${TMPDIR:-/tmp}"
+waits_seconds=30
 mkdir -p "$place/data"
-
-ffmpeg -loglevel error -y -f lavfi -i testsrc2=size=1280x720:rate=30:duration=60 \
-  -c:v libx264 -preset ultrafast -pix_fmt yuv420p "$place/film.mp4"
 export LONGTAKE_DATA_FOLDER="$place/data"
 
+fail() {
+  echo "FAILED: $1"
+  cat "$place"/*.log | tail -n 40
+  exit 1
+}
+
+# The socket over which Longtake speaks to its mpv. Each start has one of its own.
+find_socket() {
+  local found
+  for _ in $(seq $((waits_seconds * 4))); do
+    found=$(find "$sockets" -maxdepth 1 -name 'longtake-*' -type s -newer "$place/began" | head -n 1)
+    if [ -n "$found" ]; then
+      echo "$found"
+      return
+    fi
+    sleep 0.25
+  done
+}
+
+# What mpv says about one of its properties.
+ask() {
+  printf '{"command":["get_property","%s"]}\n' "$1" | nc -U -w 1 "$socket" |
+    node -e "
+      const lines = require('fs').readFileSync(0, 'utf8').split('\n').filter(Boolean)
+      console.log(lines.map((line) => JSON.parse(line)).find((each) => 'error' in each)?.data)"
+}
+
+ffmpeg -loglevel error -y -f lavfi -i testsrc2=size=1280x720:rate=30:duration=60 \
+  -c:v libx264 -preset ultrafast -pix_fmt yuv420p "$film"
+
+echo "== the home page"
 "$app/Contents/MacOS/longtake" > "$place/home.log" 2>&1 &
 program=$!
-sleep "$waits_seconds"
+sleep 12
 screencapture -x "$place/home.png"
+kill -0 "$program" || fail "the app has ended by itself"
 kill "$program"
 wait "$program" || true
 
-# mpv by itself first, with what Longtake always gives it: whatever it refuses is said here.
-mpv --version | head -n 1
-always=$(node -p "require('./config/engine.json').arguments.join(' ')")
-# shellcheck disable=SC2086
-mpv --no-config $always --idle=no --terminal=yes --vo=null --ao=null --frames=1 "$place/film.mp4"
-
-# Then with a window of its own. The graphics card of GitHub's Mac is a pretended one, on which mpv
-# may end by itself: this says so, and is no mistake of Longtake.
-for output in gpu-next libmpv; do
-  status=0
-  mpv --no-config --ao=null --length=3 --vo="$output" --log-file="$place/mpv-$output.log" \
-    "$place/film.mp4" > /dev/null 2>&1 || status=$?
-  echo "mpv alone with --vo=$output ended with $status"
-done
-ls ~/Library/Logs/DiagnosticReports 2> /dev/null | grep -i mpv || true
-
-# Longtake plays without mpv's picture, which proves everything but the picture.
-"$app/Contents/MacOS/longtake" --ao=null --vo=null "--log-file=$place/mpv.log" "$place/film.mp4" \
+echo "== a film from the command line"
+touch "$place/began"
+sleep 1
+"$app/Contents/MacOS/longtake" --ao=null "--log-file=$place/mpv.txt" "$film" \
   > "$place/playing.log" 2>&1 &
 program=$!
-for second in $(seq "$waits_seconds"); do
-  sleep 1
-  echo "after $second s: $(pgrep -P "$program" -l | tr '\n' ' ')"
-  # The controls are there for a moment only.
-  if [ "$second" = 4 ]; then screencapture -x "$place/playing.png"; fi
-done | tee "$place/programs.txt"
-cat "$place/home.log" "$place/playing.log"
-tail -n 5 "$place/mpv.log"
-pgrep -P "$program" mpv
+socket=$(find_socket)
+[ -n "$socket" ] || fail "mpv does not listen"
+sleep 3
+screencapture -x "$place/playing.png"
+first=$(ask time-pos)
+sleep 4
+screencapture -x "$place/playing-later.png"
+second=$(ask time-pos)
+echo "drawn with $(ask current-vo) through $(ask gpu-api), at $first and then $second seconds"
+echo "pictures a second: $(ask estimated-vf-fps), dropped: $(ask frame-drop-count)"
+[ "$(ask current-vo)" = libmpv ] || fail "the picture is not in the window"
+node -e "process.exit($second > $first + 2 ? 0 : 1)" || fail "the film stands still"
+kill -0 "$program" || fail "the app has ended by itself"
 
-# A crash of Longtake leaves no mpv behind.
+echo "== a crash leaves no mpv behind"
 kill -9 "$program"
 sleep 2
-if pgrep -x mpv; then
-  echo "mpv outlived Longtake"
-  exit 1
-fi
+if pgrep -x mpv; then fail "mpv outlived Longtake"; fi
 
-# As a press on a film in the Finder does. What it plays is not waited for: mpv may end by itself.
-open --env "LONGTAKE_DATA_FOLDER=$place/data" -a "$PWD/$app" "$place/film.mp4"
-found=""
-for _ in $(seq 60); do
-  found=$(pgrep -x mpv || true)
-  if [ -n "$found" ]; then break; fi
-  sleep 0.25
-done
-pkill -x longtake
-echo "a film from the Finder started mpv: ${found:-no}"
-[ -n "$found" ]
+echo "== a film from the Finder"
+touch "$place/began"
+sleep 1
+open --env "LONGTAKE_DATA_FOLDER=$place/data" -a "$app" "$film"
+socket=$(find_socket)
+[ -n "$socket" ] || fail "the Finder opened no film"
+sleep 3
+echo "it plays $(ask path)"
+screencapture -x "$place/finder.png"
+
+echo "== quitting from the Dock"
+osascript -e 'tell application "Longtake" to quit' || echo "nobody may ask it to quit here"
+sleep 3
+if pgrep -x longtake; then echo "it is still there"; fi
+pkill -x longtake || true
 ditto -c -k --keepParent "$app" "$place/Longtake.app.zip"
+echo "passed"
