@@ -1,10 +1,13 @@
 //! The window as macOS knows it. Corners, shadow and the three buttons are drawn by the system.
 
 use objc2_app_kit::{NSWindow, NSWindowButton};
-use tauri::{AppHandle, LogicalPosition, TitleBarStyle, WebviewWindow, WebviewWindowBuilder, Wry};
+use tauri::utils::config::Color;
+use tauri::{
+    AppHandle, LogicalPosition, Theme, TitleBarStyle, WebviewWindow, WebviewWindowBuilder, Wry,
+};
 
 /// In the middle of the title bar of the page, whose height is `--title-bar-height`.
-const BUTTONS: LogicalPosition<f64> = LogicalPosition { x: 16.0, y: 22.0 };
+const BUTTONS: LogicalPosition<f64> = LogicalPosition { x: 16.0, y: 25.0 };
 
 /// The buttons of the system stand over the page, which leaves room for them.
 pub fn dress<'a>(
@@ -34,3 +37,23 @@ pub fn handle(window: &WebviewWindow) -> tauri::Result<isize> {
 }
 
 pub fn draw(_window: &WebviewWindow, _is_fullscreen: bool) {}
+
+/// The three buttons are drawn for a dark or a light window, whatever the rest of the Mac is.
+pub fn suit(window: &WebviewWindow, backdrop: Color) {
+    let _ = window.set_theme(Some(if is_dark(backdrop) { Theme::Dark } else { Theme::Light }));
+}
+
+fn is_dark(Color(red, green, blue, _): Color) -> bool {
+    red.max(green).max(blue) < u8::MAX / 2
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_buttons_suit_the_theme() {
+        assert!(is_dark(Color(0x0c, 0x0b, 0x0f, u8::MAX)));
+        assert!(!is_dark(Color(0xf4, 0xef, 0xe6, u8::MAX)));
+    }
+}

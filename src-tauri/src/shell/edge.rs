@@ -1,5 +1,6 @@
 //! The window as Windows knows it: its handle, its corners and the line around it.
 
+use tauri::utils::config::Color;
 use tauri::{AppHandle, WebviewWindow, WebviewWindowBuilder, Wry};
 use windows::Win32::Foundation::HWND;
 use windows::Win32::Graphics::Dwm::{
@@ -41,6 +42,9 @@ pub fn show_buttons(_window: &WebviewWindow, _is_shown: bool) {}
 pub fn handle(window: &WebviewWindow) -> tauri::Result<isize> {
     window.hwnd().map(|handle| handle.0 as isize)
 }
+
+/// The buttons of the page are in its colours already.
+pub fn suit(_window: &WebviewWindow, _backdrop: Color) {}
 
 pub fn draw(window: &WebviewWindow, is_fullscreen: bool) {
     let edge = edge_of(is_fullscreen);

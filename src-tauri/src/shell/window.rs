@@ -37,6 +37,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     // Before the page is there Windows shows the window as it is, and that would be white.
     let backdrop = appearance::backdrop(&app.state::<Settings>());
     window.as_ref().window().set_background_color(Some(backdrop))?;
+    edge::suit(&window, backdrop);
     window.show()?;
     let handle = app.clone();
     let changed = window.clone();
