@@ -45,6 +45,9 @@ The port waits for somebody with a Mac. In this order:
 5. **Homebrew.** The recipe is written ([longtake.rb](../development/homebrew/longtake.rb)) and tried by
    [homebrew.yml](../.github/workflows/homebrew.yml). The project `longtake-app/homebrew-tap`, from which
    people would install it, is not there yet: a maintainer makes it once 1 and 2 are done.
+   The recipe doesn't build yet: Homebrew builds in a sandbox, in which `tauri build` may not watch files
+   (`FSEventStreamStart returned false`). Not tried yet: the page with `npm run build`, the program with
+   `cargo build --release --features tauri/custom-protocol`, and the app folder put together by the recipe.
 6. **Into `main`.** The branch passes every check on Windows, also with the real mpv. When it goes in,
    [MAC-PROMPT.md](MAC-PROMPT.md) is taken out, and both systems are worked on together, as
    [CONTRIBUTING.md](../CONTRIBUTING.md#windows-and-macos) says.
