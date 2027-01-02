@@ -14,7 +14,7 @@ use windows::Win32::UI::Shell::{
 use windows_registry::CURRENT_USER;
 
 use crate::configuration::shipped;
-use crate::shell::store_package;
+use crate::shell::{opener, store_package};
 
 /// What `src-tauri/installer/hooks.nsh` takes away again when the program is removed.
 const NAME: &str = "Longtake";
@@ -51,7 +51,7 @@ pub fn default_player_read() -> Vec<FileKindOwner> {
 #[tauri::command]
 pub fn default_player_offer() -> Result<(), String> {
     if let Some(application) = store_package::application() {
-        return show_page(&format!("{PACKAGE_CHOICE_PAGE}{application}"));
+        return opener::open(format!("{PACKAGE_CHOICE_PAGE}{application}"));
     }
     let program = std::env::current_exe().map_err(|problem| problem.to_string())?;
     offer(&program)
@@ -66,12 +66,7 @@ pub fn offer(program: &Path) -> Result<(), String> {
     }
     // SAFETY: with these flags nothing is read through the two pointers.
     unsafe { SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, None, None) };
-    show_page(CHOICE_PAGE)
-}
-
-fn show_page(page: &str) -> Result<(), String> {
-    let explorer = std::process::Command::new("explorer.exe").arg(page).spawn();
-    explorer.map(drop).map_err(|problem| problem.to_string())
+    opener::open(CHOICE_PAGE)
 }
 
 struct Entry {

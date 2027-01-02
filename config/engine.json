@@ -124,6 +124,7 @@
   "updates": {
     "neededVersion": "0.39.0",
     "latestRelease": "https://api.github.com/repos/mpv-player/mpv/releases/latest",
+    "packageManager": "winget",
     "package": "shinchiro.mpv",
     "findArguments": [
       "list",

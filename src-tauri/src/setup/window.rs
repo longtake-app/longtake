@@ -7,7 +7,8 @@ use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent};
 
 use super::commands::Working;
 use super::configuration::shipped;
-use crate::shell::window::{round_corners, starts_quietly};
+use crate::shell::edge;
+use crate::shell::window::starts_quietly;
 
 const LONGEST_WAIT: Duration = Duration::from_secs(4);
 const PAGE: &str = "setup.html";
@@ -38,7 +39,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         .always_on_bottom(is_quiet)
         .skip_taskbar(is_quiet)
         .build()?;
-    round_corners(&window);
+    edge::draw(&window, false);
     // The page says when it is drawn. A window that never came would leave Windows waiting.
     let waiting = app.clone();
     std::thread::spawn(move || {

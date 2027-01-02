@@ -1,6 +1,6 @@
 //! What the page asks about extensions.
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use serde_json::{Map, Value};
 use tauri::State;
@@ -11,6 +11,7 @@ use super::sources::catalogue::Catalogue;
 use super::sources::origin::Origin;
 use super::{installer, store};
 use crate::settings::Settings;
+use crate::shell::opener;
 use crate::shell::places::ProgramPlaces;
 
 #[tauri::command]
@@ -102,7 +103,7 @@ pub fn extension_show_folder(
     let extensions = registry::list(&places.extensions(&settings), &settings);
     let extension = extensions.iter().find(|each| each.manifest.identifier == identifier);
     let folder = extension.ok_or(format!("\"{identifier}\" is not there"))?.folder.clone();
-    show_in_explorer(&folder)
+    opener::show(&folder)
 }
 
 #[tauri::command]
@@ -120,12 +121,4 @@ pub fn extension_storage_write(
     content: Map<String, Value>,
 ) -> Result<(), String> {
     store::write(&places.extension_storage(), &identifier, &content)
-}
-
-fn show_in_explorer(path: &Path) -> Result<(), String> {
-    let mut explorer = std::process::Command::new("explorer.exe");
-    if path.is_file() {
-        explorer.arg("/select,");
-    }
-    explorer.arg(path).spawn().map(drop).map_err(|problem| problem.to_string())
 }

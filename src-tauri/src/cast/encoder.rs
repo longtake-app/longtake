@@ -1,6 +1,5 @@
 //! The person's own mpv as a converter: it reads the film and writes what every television plays.
 
-use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
@@ -8,8 +7,7 @@ use std::sync::Mutex;
 use serde::Deserialize;
 
 use super::configuration::{shipped, Conversion};
-
-const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+use crate::shell::console::WithoutConsole;
 
 /// What is seen and heard here, so that it is the same there.
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -79,7 +77,7 @@ fn is_style(option: &str) -> bool {
 
 fn quiet(engine: &Path) -> Command {
     let mut command = Command::new(engine);
-    command.stdin(Stdio::null()).stderr(Stdio::null()).creation_flags(CREATE_NO_WINDOW);
+    command.stdin(Stdio::null()).stderr(Stdio::null()).without_console();
     command
 }
 

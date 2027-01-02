@@ -1,5 +1,8 @@
 //! A calm, modern window around mpv.
 
+// What docs/MAC.md still lists is not called on a Mac. This line goes with the last of it.
+#![cfg_attr(target_os = "macos", allow(dead_code))]
+
 mod cast;
 mod configuration;
 mod engine;
@@ -9,6 +12,7 @@ mod phone;
 mod preview;
 mod renewal;
 mod settings;
+#[cfg(windows)]
 mod setup;
 mod shell;
 mod storage;
@@ -25,6 +29,7 @@ use phone::commands::Entrance;
 use preview::maker::Previews;
 use renewal::Renewal;
 use settings::{Settings, UNRECORDED};
+#[cfg(windows)]
 use setup::Job;
 use shell::media_controls::{self, MediaControls};
 use shell::places::ProgramPlaces;
@@ -33,13 +38,14 @@ use shell::{playing, screen, window};
 const PANEL_SCHEME: &str = "extension";
 const PICTURE_SCHEME: &str = "picture";
 
-/// The same program is its own installer window: see `setup`.
+/// On Windows the same program is its own installer window: see `setup`.
 pub fn run() {
     let context = tauri::generate_context!();
-    match Job::read(std::env::args().skip(1)) {
-        Some(job) => setup::run(job, context),
-        None => play(context),
+    #[cfg(windows)]
+    if let Some(job) = Job::read(std::env::args().skip(1)) {
+        return setup::run(job, context);
     }
+    play(context)
 }
 
 fn play(context: tauri::Context) {

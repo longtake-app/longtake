@@ -13,8 +13,8 @@ use super::job::Job;
 use super::work::{self, Failure, InstallOrder, Outcome, Progress, UninstallOrder, Watch};
 use super::{place, player_engine, window};
 use crate::settings::Settings;
-use crate::shell::default_player;
 use crate::shell::places::ProgramPlaces;
+use crate::shell::{default_player, opener};
 
 const PROGRESS: &str = "setup-progress";
 
@@ -193,6 +193,5 @@ pub fn setup_offer_default() -> Result<(), String> {
 #[tauri::command]
 pub fn setup_open_page(name: &str) -> Result<(), String> {
     let address = shipped().engine.pages.get(name).ok_or("there is no such page")?;
-    let explorer = std::process::Command::new("explorer.exe").arg(address).spawn();
-    explorer.map(drop).map_err(|problem| problem.to_string())
+    opener::open(address)
 }

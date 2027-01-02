@@ -1,12 +1,6 @@
 //! The one window: without a frame, see-through where the page draws nothing, and dark behind.
 
 use tauri::{AppHandle, Manager, WebviewWindow, WebviewWindowBuilder, WindowEvent};
-use windows::Win32::Foundation::HWND;
-use windows::Win32::Graphics::Dwm::{
-    DwmSetWindowAttribute, DWMWA_BORDER_COLOR, DWMWA_COLOR_DEFAULT, DWMWA_COLOR_NONE,
-    DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_DONOTROUND, DWMWCP_ROUND, DWMWINDOWATTRIBUTE,
-    DWM_WINDOW_CORNER_PREFERENCE,
-};
 
 use crate::cast::caster::Caster;
 use crate::cast::conversation::Order;
@@ -15,7 +9,7 @@ use crate::engine::controller::Controller;
 use crate::preview::maker::Previews;
 use crate::renewal::Renewal;
 use crate::settings::Settings;
-use crate::shell::appearance;
+use crate::shell::{appearance, edge};
 
 pub const MAIN: &str = "main";
 /// A test opens the window without taking the focus from whoever works on this PC.
@@ -39,7 +33,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         .always_on_bottom(is_quiet)
         .skip_taskbar(is_quiet)
         .build()?;
-    round_corners(&window);
+    edge::draw(&window, false);
     // Before the page is there Windows shows the window as it is, and that would be white.
     let backdrop = appearance::backdrop(&app.state::<Settings>());
     window.as_ref().window().set_background_color(Some(backdrop))?;
@@ -52,7 +46,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<WebviewWindow> {
             leave(handle.clone(), false);
         }
         WindowEvent::Resized(_) => {
-            draw_edge(&changed, edge_of(changed.is_fullscreen().unwrap_or_default()));
+            edge::draw(&changed, changed.is_fullscreen().unwrap_or_default());
         }
         _ => {}
     });
@@ -76,7 +70,7 @@ pub fn leave(app: AppHandle, starts_again: bool) {
 
 pub fn handle(app: &AppHandle) -> Result<isize, String> {
     let window = app.get_webview_window(MAIN).ok_or("there is no window")?;
-    window.hwnd().map(|handle| handle.0 as isize).map_err(|problem| problem.to_string())
+    edge::handle(&window).map_err(|problem| problem.to_string())
 }
 
 pub fn show(app: &AppHandle) {
@@ -88,52 +82,4 @@ pub fn show(app: &AppHandle) {
 
 pub fn starts_quietly() -> bool {
     std::env::var_os(QUIET_VARIABLE).is_some()
-}
-
-/// How Windows draws the edge of a window.
-#[derive(Debug, Clone, Copy, PartialEq)]
-struct Edge {
-    corners: DWM_WINDOW_CORNER_PREFERENCE,
-    line: u32,
-}
-
-const IN_A_WINDOW: Edge = Edge { corners: DWMWCP_ROUND, line: DWMWA_COLOR_DEFAULT };
-/// Otherwise a line stays around the film, and the desktop is seen behind the four corners.
-const ON_THE_WHOLE_SCREEN: Edge = Edge { corners: DWMWCP_DONOTROUND, line: DWMWA_COLOR_NONE };
-
-fn edge_of(is_fullscreen: bool) -> Edge {
-    if is_fullscreen {
-        ON_THE_WHOLE_SCREEN
-    } else {
-        IN_A_WINDOW
-    }
-}
-
-pub fn round_corners(window: &WebviewWindow) {
-    draw_edge(window, IN_A_WINDOW);
-}
-
-fn draw_edge(window: &WebviewWindow, edge: Edge) {
-    let Ok(handle) = window.hwnd() else { return };
-    let handle = HWND(handle.0.cast());
-    tell(handle, DWMWA_WINDOW_CORNER_PREFERENCE, &edge.corners);
-    tell(handle, DWMWA_BORDER_COLOR, &edge.line);
-}
-
-fn tell<Value>(handle: HWND, name: DWMWINDOWATTRIBUTE, value: &Value) {
-    let size = size_of::<Value>() as u32;
-    // SAFETY: the value is read during the call only, and its size is given with it.
-    let _ = unsafe { DwmSetWindowAttribute(handle, name, (&raw const *value).cast(), size) };
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn nothing_is_drawn_around_a_film_on_the_whole_screen() {
-        let edge = edge_of(true);
-        assert_eq!((edge.corners, edge.line), (DWMWCP_DONOTROUND, DWMWA_COLOR_NONE));
-        assert_eq!(edge_of(false), IN_A_WINDOW);
-    }
 }

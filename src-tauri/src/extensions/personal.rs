@@ -13,6 +13,11 @@ const KNOWN: &str = include_str!("../../../config/personal-scripts.json");
 const SCRIPT_FOLDER: &str = "scripts";
 const PORTABLE_FOLDER: &str = "portable_config";
 const NAMED_FOLDER: &str = "MPV_HOME";
+/// The variable that names a folder, and the folder of mpv in it.
+#[cfg(windows)]
+const USUAL_PLACE: (&str, &str) = ("APPDATA", "mpv");
+#[cfg(target_os = "macos")]
+const USUAL_PLACE: (&str, &str) = ("HOME", ".config/mpv");
 const PREFIX: &str = "personal.";
 const ENTRY_FILES: [&str; 2] = ["main.lua", "main.js"];
 const SCRIPT_KINDS: [&str; 2] = ["lua", "js"];
@@ -41,7 +46,7 @@ fn known() -> &'static BTreeMap<String, KnownScript> {
 /// The same folder that mpv reads.
 pub fn configuration_folder(engine: Option<&Path>) -> Option<PathBuf> {
     let named = std::env::var_os(NAMED_FOLDER).map(PathBuf::from);
-    let usual = std::env::var_os("APPDATA").map(|folder| PathBuf::from(folder).join("mpv"));
+    let usual = std::env::var_os(USUAL_PLACE.0).map(|home| PathBuf::from(home).join(USUAL_PLACE.1));
     first_folder(named, engine, usual)
 }
 

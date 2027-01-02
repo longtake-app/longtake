@@ -8,10 +8,8 @@ use tokio::process::{Child, Command};
 
 use super::configuration::EngineConfiguration;
 use super::opening::Opening;
-use super::together;
-
-/// No console window for mpv or for what it starts.
-const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+use super::{pipe, surface, together};
+use crate::shell::console::WithoutConsole;
 
 pub struct Launch<'a> {
     pub program: &'a Path,
@@ -25,7 +23,7 @@ pub struct Launch<'a> {
 pub fn next_pipe_name(configuration: &EngineConfiguration) -> String {
     static STARTS: AtomicU32 = AtomicU32::new(0);
     let start = STARTS.fetch_add(1, Ordering::Relaxed);
-    format!("{}-{}-{start}", configuration.pipe_prefix, std::process::id())
+    pipe::address(&format!("{}-{}-{start}", configuration.pipe_prefix, std::process::id()))
 }
 
 pub fn start(
@@ -39,7 +37,7 @@ pub fn start(
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
-        .creation_flags(CREATE_NO_WINDOW);
+        .without_console();
     together::spawn(&mut command)
 }
 
@@ -51,8 +49,7 @@ fn arguments(launch: &Launch, pipe_name: &str, configuration: &EngineConfigurati
     arguments.extend(launch.scripts.iter().map(|script| format!("--scripts-append={script}")));
     arguments.extend(configuration.arguments.iter().cloned());
     arguments.push(format!("--input-ipc-server={pipe_name}"));
-    // mpv reads the handle as an unsigned number of 32 bits.
-    arguments.push(format!("--wid={}", launch.window as u32));
+    arguments.extend(surface::argument(launch.window));
     if !launch.opening.files.is_empty() {
         arguments.push("--".to_string());
         arguments.extend(launch.opening.files.iter().cloned());
@@ -80,6 +77,7 @@ mod tests {
         };
         let arguments = arguments(&launch, "pipe", shipped());
         let last = |name: &str| arguments.iter().rfind(|each| each.starts_with(name)).unwrap();
+        #[cfg(windows)]
         assert_eq!(last("--wid="), "--wid=42");
         assert_eq!(last("--osc="), "--osc=no");
         assert_eq!(arguments[arguments.len() - 2..], ["--", "D:\\--film.mkv"]);

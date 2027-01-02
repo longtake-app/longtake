@@ -13,7 +13,7 @@ use crate::extensions::manifest::{Manifest, FILE_NAME};
 use crate::extensions::registry;
 use crate::settings::Settings;
 use crate::shell::places::ProgramPlaces;
-use crate::shell::store_package;
+use crate::shell::{opener, store_package};
 use crate::storage;
 
 /// What was fetched and waits for the person's answer.
@@ -102,8 +102,7 @@ pub fn website_open(address: String) -> Result<(), String> {
     if !web::is_known(&address) {
         return Err(format!("\"{address}\" is not opened from here"));
     }
-    let explorer = std::process::Command::new("explorer.exe").arg(address).spawn();
-    explorer.map(drop).map_err(|problem| problem.to_string())
+    opener::open(address)
 }
 
 fn installed(app: &AppHandle) -> Vec<registry::Extension> {

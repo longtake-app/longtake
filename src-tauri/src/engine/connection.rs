@@ -7,10 +7,10 @@ use std::time::Duration;
 
 use serde_json::{json, Value};
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader, ReadHalf, WriteHalf};
-use tokio::net::windows::named_pipe::{ClientOptions, NamedPipeClient};
 use tokio::sync::{mpsc, oneshot};
 
 use super::configuration::EngineConfiguration;
+use super::pipe::{self, Pipe};
 
 const SUCCESS: &str = "success";
 
@@ -71,13 +71,10 @@ impl Connection {
 }
 
 /// The pipe is there only a moment after the program has started.
-async fn reach(
-    pipe_name: &str,
-    configuration: &EngineConfiguration,
-) -> Result<NamedPipeClient, String> {
+async fn reach(pipe_name: &str, configuration: &EngineConfiguration) -> Result<Pipe, String> {
     let mut problem = String::new();
     for _ in 0..configuration.connect_attempts {
-        match ClientOptions::new().open(pipe_name) {
+        match pipe::open(pipe_name) {
             Ok(pipe) => return Ok(pipe),
             Err(error) => problem = error.to_string(),
         }
@@ -86,10 +83,7 @@ async fn reach(
     Err(format!("the engine could not be reached: {problem}"))
 }
 
-async fn write_lines(
-    mut pipe: WriteHalf<NamedPipeClient>,
-    mut outgoing: mpsc::UnboundedReceiver<String>,
-) {
+async fn write_lines(mut pipe: WriteHalf<Pipe>, mut outgoing: mpsc::UnboundedReceiver<String>) {
     while let Some(line) = outgoing.recv().await {
         if pipe.write_all(format!("{line}\n").as_bytes()).await.is_err() {
             break;
@@ -98,7 +92,7 @@ async fn write_lines(
 }
 
 async fn read_lines(
-    pipe: ReadHalf<NamedPipeClient>,
+    pipe: ReadHalf<Pipe>,
     events: mpsc::UnboundedSender<Value>,
     waiting: Arc<Waiting>,
 ) {

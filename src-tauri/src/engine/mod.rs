@@ -14,6 +14,19 @@ pub mod locate;
 pub mod news;
 pub mod opening;
 pub mod personal_pipe;
+#[cfg(windows)]
+pub mod pipe;
+#[cfg(target_os = "macos")]
+#[path = "mac/pipe.rs"]
+pub mod pipe;
+#[cfg(windows)]
 pub mod surface;
+#[cfg(target_os = "macos")]
+#[path = "mac/surface.rs"]
+pub mod surface;
+#[cfg(windows)]
+pub mod together;
+#[cfg(target_os = "macos")]
+#[path = "mac/together.rs"]
 pub mod together;
 pub mod updates;

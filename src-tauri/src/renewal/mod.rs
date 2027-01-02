@@ -7,16 +7,16 @@ mod release;
 mod release_tests;
 
 use std::collections::BTreeMap;
-use std::os::windows::process::CommandExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::{Mutex, OnceLock, PoisonError};
 
 use serde::Deserialize;
 
+use crate::shell::console::WithoutConsole;
+
 const SHIPPED: &str = include_str!("../../../config/program-update.json");
 const INSTALLER: &str = "new-version.exe";
-const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -61,7 +61,7 @@ impl Renewal {
         let waiting = self.0.lock().unwrap_or_else(PoisonError::into_inner).take();
         let Some(file) = waiting else { return };
         let mut command = Command::new(file);
-        command.args(&shipped().quiet_arguments).creation_flags(CREATE_NO_WINDOW);
+        command.args(&shipped().quiet_arguments).without_console();
         if starts_again {
             command.arg(&shipped().start_again_argument);
         }

@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use tokio::net::windows::named_pipe::ClientOptions;
+use super::pipe;
 
 const FILE_NAME: &str = "mpv.conf";
 const OPTION: &str = "input-ipc-server=";
@@ -24,7 +24,7 @@ fn read(text: &str) -> Option<String> {
 }
 
 fn is_taken(name: &str) -> bool {
-    ClientOptions::new().open(name).is_ok()
+    pipe::open(name).is_ok()
 }
 
 #[cfg(test)]

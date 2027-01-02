@@ -80,9 +80,11 @@ fn way_to(television: Ipv4Addr) -> std::io::Result<Ipv4Addr> {
 }
 
 fn secret() -> String {
-    // SAFETY: a plain call without arguments.
-    let random = unsafe { windows::Win32::System::Com::CoCreateGuid() };
-    random.map(|each| format!("{:032x}", each.to_u128())).unwrap_or_else(|_| "film".to_string())
+    let mut random = [0; size_of::<u128>()];
+    match getrandom::fill(&mut random) {
+        Ok(()) => format!("{:032x}", u128::from_ne_bytes(random)),
+        Err(_) => "film".to_string(),
+    }
 }
 
 #[derive(Debug, Default, PartialEq)]

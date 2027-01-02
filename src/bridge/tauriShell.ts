@@ -1,4 +1,4 @@
-import { invoke } from '@tauri-apps/api/core'
+import { convertFileSrc, invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
 import { getCurrentWebview } from '@tauri-apps/api/webview'
 import { getCurrentWindow } from '@tauri-apps/api/window'
@@ -6,17 +6,17 @@ import { open } from '@tauri-apps/plugin-dialog'
 
 import type { Shell } from './shellTypes'
 
-const PICTURES = 'http://picture.localhost'
-const PANELS = 'http://extension.localhost'
-
 export function createTauriShell(): Shell {
   const window = getCurrentWindow()
+  // Windows and macOS write the addresses of the program in two ways.
+  const pictures = convertFileSrc('', 'picture')
+  const panels = convertFileSrc('', 'extension')
   return {
     invoke: (command, values) => invoke(command, values),
     listen: (event, listener) =>
       listen(event, (message) => listener(message.payload as Parameters<typeof listener>[0])),
-    pictureAddress: (path) => `${PICTURES}/${path}`,
-    panelAddress: (path) => `${PANELS}/${path}`,
+    pictureAddress: (path) => `${pictures}${path}`,
+    panelAddress: (path) => `${panels}${path}`,
     chooseFiles: async ({ title, name, endings, folder }) => {
       const chosen = await open({
         title,

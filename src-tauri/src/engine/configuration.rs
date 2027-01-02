@@ -4,10 +4,16 @@ use std::sync::OnceLock;
 use std::time::Duration;
 
 use serde::Deserialize;
+use serde_json::Value;
 
 use super::updates::EngineUpdates;
 
 const SHIPPED: &str = include_str!("../../../config/engine.json");
+/// What is different on this system, in the same form.
+#[cfg(windows)]
+const OF_THIS_SYSTEM: &str = "{}";
+#[cfg(target_os = "macos")]
+const OF_THIS_SYSTEM: &str = include_str!("../../../config/engine.mac.json");
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -56,6 +62,35 @@ impl EngineConfiguration {
 
 pub fn shipped() -> &'static EngineConfiguration {
     static CONFIGURATION: OnceLock<EngineConfiguration> = OnceLock::new();
-    CONFIGURATION
-        .get_or_init(|| serde_json::from_str(SHIPPED).expect("config/engine.json is valid"))
+    CONFIGURATION.get_or_init(|| {
+        let read = |text| serde_json::from_str::<Value>(text).expect("config/engine is valid");
+        let mut whole = read(SHIPPED);
+        lay_over(&mut whole, read(OF_THIS_SYSTEM));
+        serde_json::from_value(whole).expect("config/engine is whole")
+    })
+}
+
+/// Names within names are kept; everything else is replaced.
+fn lay_over(below: &mut Value, above: Value) {
+    match (below, above) {
+        (Value::Object(below), Value::Object(above)) => {
+            for (name, value) in above {
+                lay_over(below.entry(name).or_insert(Value::Null), value);
+            }
+        }
+        (below, above) => *below = above,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn a_system_changes_only_what_it_names() {
+        let mut whole = json!({ "updates": { "package": "one", "version": 1 }, "list": [1, 2] });
+        lay_over(&mut whole, json!({ "updates": { "package": "two" }, "list": [3] }));
+        assert_eq!(whole, json!({ "updates": { "package": "two", "version": 1 }, "list": [3] }));
+    }
 }

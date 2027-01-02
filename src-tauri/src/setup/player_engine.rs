@@ -29,7 +29,7 @@ pub enum Added {
 }
 
 fn manager(arguments: impl IntoIterator<Item = String>) -> Command {
-    let mut command = Command::new(updates::PACKAGE_MANAGER);
+    let mut command = Command::new(updates::package_manager());
     command.args(arguments).stdin(Stdio::null()).creation_flags(CREATE_NO_WINDOW);
     command
 }

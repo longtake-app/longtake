@@ -1,0 +1,58 @@
+# The port to macOS, on a Mac of GitHub: compiles it, runs its tests, opens the app with a film and
+# keeps a picture of the screen and the app itself. Windows is checked by check.yml.
+name: Mac
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [mac]
+  push:
+    branches: [mac]
+    paths-ignore: ['**.md', 'docs/**', 'website/**']
+permissions:
+  contents: read
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  NODE_VERSION: 24
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - id: rust
+        run: echo "version=$(rustc --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/cache
+            ~/.cargo/registry/index
+            src-tauri/target/debug
+          key: mac-${{ steps.rust.outputs.version }}-${{ hashFiles('src-tauri/Cargo.lock') }}
+          restore-keys: mac-${{ steps.rust.outputs.version }}-
+      - run: npm ci
+      - run: npm run check page
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: src-tauri
+      - if: success() || failure()
+        run: cargo test --lib
+        working-directory: src-tauri
+      - if: success() || failure()
+        run: npx tauri build --debug --bundles app
+      - if: success() || failure()
+        run: brew install mpv
+      - if: success() || failure()
+        run: bash testing/mac/open.sh
+      - if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: longtake-mac
+          path: testing/work/mac

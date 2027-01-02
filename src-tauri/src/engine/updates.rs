@@ -8,15 +8,14 @@ use tokio::process::Command;
 
 use super::configuration::shipped;
 use crate::extensions::sources::web;
-
-const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-pub const PACKAGE_MANAGER: &str = "winget";
+use crate::shell::console::WithoutConsole;
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EngineUpdates {
     latest_release: String,
     needed_version: String,
+    package_manager: String,
     package: String,
     find_arguments: Vec<String>,
     add_arguments: Vec<String>,
@@ -39,7 +38,7 @@ pub struct EngineUpdate {
 }
 
 async fn version_of(engine: &Path) -> Result<Version, String> {
-    let answer = Command::new(engine).arg("--version").creation_flags(CREATE_NO_WINDOW).output();
+    let answer = Command::new(engine).arg("--version").without_console().output();
     let answer = answer.await.map_err(|problem| problem.to_string())?;
     let text = String::from_utf8_lossy(&answer.stdout).into_owned();
     Version::read(&text).ok_or_else(|| "mpv does not say which version it is".to_string())
@@ -84,6 +83,10 @@ pub async fn add() -> Result<(), String> {
     manage(&shipped().updates.add_arguments).await
 }
 
+pub fn package_manager() -> &'static str {
+    &shipped().updates.package_manager
+}
+
 pub fn package() -> &'static str {
     &shipped().updates.package
 }
@@ -98,13 +101,14 @@ fn named(arguments: &[String]) -> impl Iterator<Item = String> + '_ {
 }
 
 async fn manage(arguments: &[String]) -> Result<(), String> {
-    let done = Command::new(PACKAGE_MANAGER)
+    let manager = package_manager();
+    let done = Command::new(manager)
         .args(named(arguments))
         .stdin(Stdio::null())
-        .creation_flags(CREATE_NO_WINDOW)
+        .without_console()
         .output()
         .await
-        .map_err(|problem| format!("{PACKAGE_MANAGER}: {problem}"))?;
+        .map_err(|problem| format!("{manager}: {problem}"))?;
     if done.status.success() {
         return Ok(());
     }

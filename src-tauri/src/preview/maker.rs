@@ -14,8 +14,8 @@ use crate::configuration::{shipped, PreviewConfiguration};
 use crate::engine::configuration::shipped as shipped_engine;
 use crate::engine::connection::Connection;
 use crate::engine::{launch, together};
+use crate::shell::console::WithoutConsole;
 
-const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 const PICTURE_FILE: &str = "preview.jpg";
 
 #[derive(Clone, Debug, PartialEq)]
@@ -113,7 +113,7 @@ async fn start(program: &Path, configuration: &PreviewConfiguration) -> Result<M
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
-        .creation_flags(CREATE_NO_WINDOW);
+        .without_console();
     let process = together::spawn(&mut command).map_err(|problem| problem.to_string())?;
     let (connection, events) = Connection::open(&pipe_name, shipped_engine()).await?;
     let (film, used_at) = (String::new(), Instant::now());

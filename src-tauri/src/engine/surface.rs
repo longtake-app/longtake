@@ -10,6 +10,12 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 use super::configuration::EngineConfiguration;
 
+/// Tells mpv which window to draw into.
+pub fn argument(window: isize) -> Option<String> {
+    // mpv reads the handle as an unsigned number of 32 bits.
+    Some(format!("--wid={}", window as u32))
+}
+
 /// Waits until the engine has made its window, and puts it below the page.
 pub async fn settle(window: isize, process: u32, configuration: &EngineConfiguration) -> bool {
     for _ in 0..configuration.surface_attempts {

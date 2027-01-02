@@ -14,6 +14,11 @@
 //!   when the program ends: nothing of it is written down.
 //! * `words` lists all that a phone can ask. There is no word for files, folders or settings.
 
+#[cfg(windows)]
+mod adapters;
+#[cfg(target_os = "macos")]
+#[path = "mac/adapters.rs"]
+mod adapters;
 pub mod channel;
 pub mod commands;
 pub mod configuration;
