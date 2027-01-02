@@ -18,6 +18,32 @@ npm run check
 A bug fix comes with a test that fails without it. Numbers, lists and names go into `config/`, and no
 file is longer than 300 lines.
 
+## Branches and commits
+
+`main` can always be built and released. Work happens on a short branch that is about one thing, leaves
+`main` and goes back to it in a pull request, usually within a few days. It is deleted after that.
+
+| Branch              | Title                | For                                                          |
+| ------------------- | -------------------- | ------------------------------------------------------------ |
+| `feature/...`       | `Feature: ...`       | something people can do now                                  |
+| `fix/...`           | `Fix: ...`           | something that was wrong                                     |
+| `translation/...`   | `Translation: ...`   | words of the interface in any language                       |
+| `website/...`       | `Website: ...`       | longtakeplayer.com                                           |
+| `documentation/...` | `Documentation: ...` | the readme, `docs/` and comments                             |
+| `maintenance/...`   | `Maintenance: ...`   | everything nobody sees: tests, libraries, checks, tidying up |
+
+- **A branch** has a few small words with hyphens: `feature/taskbar-progress`.
+- **A title** is one sentence in English that says what is so now, not what you did. It begins with a
+  capital letter, has at most 90 characters and no full stop:
+  `Feature: The taskbar icon shows how far the film is`.
+- **Below it**, after an empty line, say why, if the title doesn't. Leave out what the code shows.
+- **One commit, one thing.** Each one passes the checks by itself, so that it can be taken back alone.
+- A release is `Version 0.3.0: ...`, and only a maintainer makes one.
+
+`npm run check` looks at your branch and your commits, and GitHub at the title of the pull request, which
+becomes the commit on `main`. The rules are in
+[development/contributionRules.json](development/contributionRules.json).
+
 ## Windows and macOS
 
 Both come from the same code and have the same version number, so a feature is written once:

@@ -1,0 +1,13 @@
+{
+  "kinds": {
+    "feature": "something people can do now",
+    "fix": "something that was wrong",
+    "translation": "words of the interface in any language",
+    "website": "longtakeplayer.com",
+    "documentation": "the readme, `docs/` and comments",
+    "maintenance": "everything nobody sees: tests, libraries, checks, tidying up"
+  },
+  "longestTitle": 90,
+  "longestBranch": 60,
+  "freeBranches": ["main", "mac"]
+}

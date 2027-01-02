@@ -19,7 +19,8 @@ const BUILD = ['npx vite build']
 const page = [
   [['npm run lint'], ['npx tsc --noEmit'], BUILD],
   [['npx vitest run']],
-  [['node development/checkLanguages.mjs'], [`npx prettier --check ${FORMATTED}`], ['npm audit']],
+  [['node development/checkContribution.mjs'], ['node development/checkLanguages.mjs']],
+  [[`npx prettier --check ${FORMATTED}`], ['npm audit']],
 ]
 const program = [
   ['cargo clippy --all-targets -- -D warnings', PROGRAM],

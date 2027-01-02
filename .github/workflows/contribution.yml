@@ -1,0 +1,28 @@
+# Whether a pull request is named as CONTRIBUTING.md says, and after a push to `main` its commits.
+name: Names
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Names come from other people, so they are handed over as values and never as a part of a command.
+      - if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          # A branch in a copy of somebody else is theirs to name.
+          BRANCH: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
+        run: node development/checkContribution.mjs
+      - if: github.event_name == 'push' && !github.event.forced
+        env:
+          RANGE: ${{ github.event.before }}..${{ github.sha }}
+        run: node development/checkContribution.mjs
