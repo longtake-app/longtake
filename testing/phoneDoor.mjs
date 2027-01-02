@@ -1,7 +1,7 @@
 /**
  * The page of the phone in a real browser, against the door of the program as it is, on this PC
  * alone: `npm run website`, then `node testing/phoneDoor.mjs`. The page comes with the same rules
- * as on the website.
+ * as on the website, or from there: `node testing/phoneDoor.mjs https://longtakeplayer.com/remote/`.
  */
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
@@ -13,6 +13,7 @@ import { openBrowser } from './ownBrowser.mjs'
 import { REMOTE, serveRemote } from './sandbox/remotePage.mjs'
 
 const PROJECT = join(import.meta.dirname, '..')
+const [, , page = REMOTE] = process.argv
 const LONGEST_MILLISECONDS = 8000
 
 const website = serveRemote(
@@ -46,7 +47,7 @@ async function openPhone(code) {
   const phone = await openBrowser(port, ['--allow-loopback-in-peer-connection'])
   browsers.push(phone)
   await phone.size(390, 844)
-  await phone.open(`${REMOTE}#${code}`, 300)
+  await phone.open(`${page}#${code}`, 300)
   return phone
 }
 const status = (phone) => phone.run(() => document.querySelector('main')?.dataset.status)
@@ -72,7 +73,7 @@ try {
 
   const late = await openPhone(code)
   await until('the code is used up', async () => (await status(late)) === 'over')
-  await phone.open(REMOTE, 300)
+  await phone.open(page, 300)
   await until('it comes back after the page was loaded again', async () => {
     return (await status(phone)) === 'open'
   })
