@@ -4,7 +4,9 @@
 
 # Longtake
 
-**A video player for Windows built around [mpv](https://mpv.io).**
+**A video player built around [mpv](https://mpv.io).**
+
+For Windows 11. [A Mac version is in progress](https://github.com/longtake-app/longtake/blob/mac/docs/MAC.md).
 
 [Download](#download) · [Features](#features) · [Requirements](#requirements) ·
 [Extensions](docs/EXTENSIONS.md) · [Translating](docs/TRANSLATING.md) · [Development](#development)
@@ -61,7 +63,9 @@ Windows blocks it.
 
 ## Requirements
 
-- Windows 11. Windows 10 with WebView2 has not been tested.
+- Windows 11. Windows 10 with WebView2 has not been tested. The Mac version can't be downloaded yet: the
+  branch [`mac`](https://github.com/longtake-app/longtake/blob/mac/docs/MAC.md) shows how far it is, and
+  help is welcome.
 - mpv 0.39 or later, which is not included. Longtake finds the copy you have, or installs one when you
   press **Install mpv**.
 
