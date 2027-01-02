@@ -5,6 +5,7 @@ thai extensions/*
 thai languages/*
 word \bAgent\b
 word \bsessions?\b
+word \bMAC-PROMPT\b
 thai website/words/*
 thai docs/th/*
 thai docs/store/*
