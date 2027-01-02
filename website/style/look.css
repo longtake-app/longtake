@@ -10,17 +10,11 @@
   color: inherit;
   cursor: pointer;
   place-items: center;
-  transition:
-    background-color 200ms,
-    transform 180ms var(--glide);
+  transition: background-color 200ms;
 }
 
 .look[hidden] {
   display: none;
-}
-
-.look:active {
-  transform: scale(0.88);
 }
 
 @media (hover: hover) {

@@ -79,10 +79,6 @@
   font-size: 14.5px;
 }
 
-.places a:active {
-  transform: scale(0.97);
-}
-
 @media (hover: hover) {
   .places a:hover {
     border-color: var(--colour);

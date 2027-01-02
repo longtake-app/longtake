@@ -37,6 +37,7 @@ export default typescript.config(
         getComputedStyle: 'readonly',
         localStorage: 'readonly',
         navigator: 'readonly',
+        AbortController: 'readonly',
         matchMedia: 'readonly',
         performance: 'readonly',
         requestAnimationFrame: 'readonly',

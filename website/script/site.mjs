@@ -4,12 +4,16 @@ import { offerLook } from './parts/look.mjs'
 import { closeMenus, markPage } from './parts/menus.mjs'
 import { movePages } from './parts/pages.mjs'
 import { fillReport } from './parts/report.mjs'
+import { movePressed } from './parts/press.mjs'
 import { searchCards } from './parts/search.mjs'
 import { drawTake } from './parts/take.mjs'
 
 movePages()
 offerLook(document.querySelector('.look'))
 closeMenus()
+movePressed(
+  '.button, .look, .clip-frame button, .kinds button, .places a, .download li :is(a, button)',
+)
 markPage()
 
 document.querySelectorAll('.clip').forEach(playClip)

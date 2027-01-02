@@ -41,15 +41,14 @@
   transition:
     background-size 420ms var(--shift),
     color 200ms,
-    box-shadow 300ms,
-    transform 180ms var(--glide);
+    box-shadow 300ms;
 }
 
 @media (hover: hover) {
   .button:hover {
     background-color: var(--fill);
     background-size: 100% 100%;
-    color: #fff;
+    color: var(--on-fill, #fff);
   }
 }
 
@@ -66,8 +65,26 @@
   }
 }
 
-.button:active {
-  transform: scale(0.96);
+/* The light of `press.mjs`, in the colour of the words. */
+.button,
+.look,
+.kinds button,
+.places a,
+.download li :is(a, button) {
+  position: relative;
+  overflow: hidden;
+}
+
+.clip-frame button {
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0.2;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

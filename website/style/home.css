@@ -146,7 +146,9 @@
 .open {
   padding: clamp(36px, 6vw, 76px);
   border-radius: 18px;
-  background: var(--fill);
+  --section: var(--fill);
+
+  background: var(--section);
   color: #fff;
 }
 
@@ -156,10 +158,13 @@
   font-size: 19px;
 }
 
+/* The same button the other way round: the colour of the section is its text. */
 .open .star {
+  --fill: #fff;
+  --sweep: #f0f2ff;
+  --on-fill: var(--section);
+
   margin-top: 26px;
-  background: #fff;
-  color: var(--fill);
 }
 
 .open ul {
@@ -173,7 +178,9 @@
   font-weight: 560;
 }
 
-.open a:hover {
-  color: #fff;
-  text-decoration-thickness: 3px;
+@media (hover: hover) {
+  .open li a:hover {
+    color: #fff;
+    text-decoration-thickness: 3px;
+  }
 }

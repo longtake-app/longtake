@@ -107,8 +107,10 @@ code {
   color: var(--ink);
 }
 
-.shelf a:hover strong {
-  color: var(--line);
+@media (hover: hover) {
+  .shelf a:hover strong {
+    color: var(--line);
+  }
 }
 
 .plain li {
