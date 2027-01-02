@@ -82,6 +82,9 @@ between two programs, and mpv's `--wid` does not work there today
 mpv's own `--vo=gpu-next` crashes on the pretended graphics card of GitHub's Macs, by itself and
 without Longtake. It says nothing about a real Mac.
 
+Films are slow and drop pictures on GitHub's Macs, because they draw without a graphics card (mpv
+names the `Apple Software Renderer`). How smooth a film is can only be seen on yours.
+
 ## What to try by hand first
 
 1. **Is the picture right?** A 4K film, full screen, resizing the window while it plays, a second

@@ -93,7 +93,7 @@ mod tests {
         let given = arguments(&["--force-media-title=\u{0e44}\u{0e17}\u{0e22} # 1", "--vo=gpu"]);
         let text = Choices::read(&given).text(Some(Path::new("/opt/homebrew/bin/yt-dlp")));
         let (first, last) = text.split_once(LAST).unwrap();
-        assert!(first.contains("=%45%ytdl_hook-ytdl_path=/opt/homebrew/bin/yt-dlp\n"), "{first}");
+        assert!(first.contains("=%44%ytdl_hook-ytdl_path=/opt/homebrew/bin/yt-dlp\n"), "{first}");
         assert!(last.starts_with("force-media-title=%13%\u{0e44}\u{0e17}\u{0e22} # 1\n"), "{last}");
         assert!(last.ends_with("vo=%3%gpu\nvo=%6%libmpv\n"), "{last}");
     }
