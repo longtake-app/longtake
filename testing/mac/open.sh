@@ -25,7 +25,18 @@ always=$(node -p "require('./config/engine.json').arguments.join(' ')")
 # shellcheck disable=SC2086
 mpv --no-config $always --idle=no --terminal=yes --vo=null --ao=null --frames=1 "$place/film.mp4"
 
-"$app/Contents/MacOS/longtake" --ao=null "--log-file=$place/mpv.log" "$place/film.mp4" \
+# Then with a window of its own. The graphics card of GitHub's Mac is a pretended one, on which mpv
+# may end by itself: this says so, and is no mistake of Longtake.
+for output in gpu-next libmpv; do
+  status=0
+  mpv --no-config --ao=null --length=3 --vo="$output" --log-file="$place/mpv-$output.log" \
+    "$place/film.mp4" > /dev/null 2>&1 || status=$?
+  echo "mpv alone with --vo=$output ended with $status"
+done
+ls ~/Library/Logs/DiagnosticReports 2> /dev/null | grep -i mpv || true
+
+# Longtake plays without mpv's picture, which proves everything but the picture.
+"$app/Contents/MacOS/longtake" --ao=null --vo=null "--log-file=$place/mpv.log" "$place/film.mp4" \
   > "$place/playing.log" 2>&1 &
 program=$!
 for second in $(seq "$waits_seconds"); do
@@ -34,8 +45,7 @@ for second in $(seq "$waits_seconds"); do
 done | tee "$place/programs.txt"
 screencapture -x "$place/playing.png"
 cat "$place/home.log" "$place/playing.log"
-tail -n 60 "$place/mpv.log" || true
-ls "${TMPDIR:-/tmp}" | grep longtake || true
+tail -n 5 "$place/mpv.log"
 kill -0 "$program"
 pgrep -P "$program" mpv
 kill "$program"
