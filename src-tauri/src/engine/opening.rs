@@ -42,20 +42,31 @@ fn whole_path(file: String, folder: &str) -> String {
 mod tests {
     use super::*;
 
+    /// A folder, a film elsewhere, and the sign between folders, as this system writes them.
+    #[cfg(windows)]
+    const PLACES: (&str, &str, &str) = ("D:\\Films", "E:\\one.mkv", "\\");
+    #[cfg(target_os = "macos")]
+    const PLACES: (&str, &str, &str) = ("/Films", "/Volumes/one.mkv", "/");
+
+    fn beside(file: &str) -> String {
+        let (folder, _, sign) = PLACES;
+        format!("{folder}{sign}{file}")
+    }
+
     fn read(arguments: &[&str]) -> Opening {
-        Opening::read(arguments.iter().map(|each| each.to_string()), "D:\\Films")
+        Opening::read(arguments.iter().map(|each| each.to_string()), PLACES.0)
     }
 
     #[test]
     fn options_go_to_the_engine_and_the_rest_are_files() {
-        let opening = read(&["--sid=auto", "E:\\one.mkv", "two.mkv"]);
+        let opening = read(&["--sid=auto", PLACES.1, "two.mkv"]);
         assert_eq!(opening.options, ["--sid=auto"]);
-        assert_eq!(opening.files, ["E:\\one.mkv", "D:\\Films\\two.mkv"]);
+        assert_eq!(opening.files, [PLACES.1.to_string(), beside("two.mkv")]);
     }
 
     #[test]
     fn a_file_may_begin_like_an_option_after_the_mark() {
-        assert_eq!(read(&["--", "--odd.mkv"]).files, ["D:\\Films\\--odd.mkv"]);
+        assert_eq!(read(&["--", "--odd.mkv"]).files, [beside("--odd.mkv")]);
     }
 
     #[test]
