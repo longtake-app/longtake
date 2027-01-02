@@ -408,7 +408,7 @@
   "phone.away": "Tidak disambungkan",
   "phone.remove": "Putuskan sambungan",
   "phone.end": "Putuskan sambungan semua telefon",
-  "phone.trust": "Sambungan telefon diputuskan apabila Longtake ditutup. Gunakan hanya pada rangkaian yang dipercayai.",
+  "phone.trust": "Sambungan telefon diputuskan apabila Longtake ditutup.",
   "phone.joined": "Telefon disambungkan",
   "phone.failed": "Rangkaian setempat tidak ditemui. Sambungkan PC ini ke rangkaian rumah dan cuba lagi.",
   "phone.lost": "Menyambung semula…",

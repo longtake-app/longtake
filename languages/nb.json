@@ -408,7 +408,7 @@
   "phone.away": "Ikke tilkoblet",
   "phone.remove": "Koble fra",
   "phone.end": "Koble fra alle telefoner",
-  "phone.trust": "Telefoner kobles fra når du lukker Longtake. Bruk dette bare på nettverk du stoler på.",
+  "phone.trust": "Telefoner kobles fra når du lukker Longtake.",
   "phone.joined": "Telefon tilkoblet",
   "phone.failed": "Fant ikke noe lokalt nettverk. Koble PC-en til hjemmenettverket og prøv på nytt.",
   "phone.lost": "Kobler til på nytt…",

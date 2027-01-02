@@ -408,7 +408,7 @@
   "phone.away": "Hindi nakakonekta",
   "phone.remove": "Idiskonekta",
   "phone.end": "Idiskonekta ang lahat ng telepono",
-  "phone.trust": "Nadidiskonekta ang mga telepono kapag isinara ang Longtake. Gamitin lang ito sa mga network na pinagkakatiwalaan mo.",
+  "phone.trust": "Nadidiskonekta ang mga telepono kapag isinara ang Longtake.",
   "phone.joined": "Nakakonekta na ang telepono",
   "phone.failed": "Walang nakitang lokal na network. Ikonekta ang PC na ito sa network sa bahay at subukan muli.",
   "phone.lost": "Kumokonekta muli…",

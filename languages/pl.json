@@ -408,7 +408,7 @@
   "phone.away": "Brak połączenia",
   "phone.remove": "Rozłącz",
   "phone.end": "Rozłącz wszystkie telefony",
-  "phone.trust": "Telefony są rozłączane po zamknięciu Longtake. Używaj tylko w zaufanych sieciach.",
+  "phone.trust": "Telefony są rozłączane po zamknięciu Longtake.",
   "phone.joined": "Telefon połączony",
   "phone.failed": "Nie znaleziono sieci lokalnej. Połącz komputer z siecią domową i spróbuj ponownie.",
   "phone.lost": "Ponowne łączenie…",

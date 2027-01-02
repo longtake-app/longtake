@@ -408,7 +408,7 @@
   "phone.away": "Ikke forbundet",
   "phone.remove": "Afbryd",
   "phone.end": "Afbryd alle telefoner",
-  "phone.trust": "Telefoner afbrydes, når du lukker Longtake. Brug kun funktionen på netværk, du har tillid til.",
+  "phone.trust": "Telefoner afbrydes, når du lukker Longtake.",
   "phone.joined": "Telefon forbundet",
   "phone.failed": "Intet lokalt netværk fundet. Forbind pc'en til dit hjemmenetværk, og prøv igen.",
   "phone.lost": "Opretter forbindelse igen…",

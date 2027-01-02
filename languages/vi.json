@@ -408,7 +408,7 @@
   "phone.away": "Chưa kết nối",
   "phone.remove": "Ngắt kết nối",
   "phone.end": "Ngắt kết nối tất cả điện thoại",
-  "phone.trust": "Điện thoại sẽ bị ngắt kết nối khi đóng Longtake. Chỉ sử dụng trên mạng đáng tin cậy.",
+  "phone.trust": "Điện thoại sẽ bị ngắt kết nối khi đóng Longtake.",
   "phone.joined": "Đã kết nối điện thoại",
   "phone.failed": "Không tìm thấy mạng nội bộ. Hãy kết nối máy tính với mạng gia đình rồi thử lại.",
   "phone.lost": "Đang kết nối lại…",

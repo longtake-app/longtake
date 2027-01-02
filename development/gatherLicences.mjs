@@ -22,11 +22,20 @@ const ask = (options) =>
     stdio: ['ignore', 'pipe', 'ignore'],
   })
 
+const textOf = (file) => readFileSync(file, 'utf8').replace(/\r/g, '').trim()
+
+/** Some have a folder of them, in which the files are named after the licence. */
+const FOLDER = 'LICENSES'
+
 function textsIn(folder) {
   const files = readdirSync(folder, { withFileTypes: true })
+  if (files.some((file) => file.isDirectory() && file.name === FOLDER)) {
+    const inside = join(folder, FOLDER)
+    return readdirSync(inside).map((name) => textOf(join(inside, name)))
+  }
   return files
     .filter((file) => file.isFile() && IS_LICENCE.test(file.name))
-    .map((file) => readFileSync(join(folder, file.name), 'utf8').replace(/\r/g, '').trim())
+    .map((file) => textOf(join(folder, file.name)))
 }
 
 function ofThePage() {

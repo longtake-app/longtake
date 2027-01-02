@@ -408,7 +408,7 @@
   "phone.away": "Nepřipojeno",
   "phone.remove": "Odpojit",
   "phone.end": "Odpojit všechny telefony",
-  "phone.trust": "Po zavření Longtake se telefony odpojí. Používejte jen v sítích, kterým důvěřujete.",
+  "phone.trust": "Po zavření Longtake se telefony odpojí.",
   "phone.joined": "Telefon připojen",
   "phone.failed": "Místní síť nebyla nalezena. Připojte počítač k domácí síti a zkuste to znovu.",
   "phone.lost": "Obnovování připojení…",

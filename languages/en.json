@@ -408,7 +408,7 @@
   "phone.away": "Not connected",
   "phone.remove": "Disconnect",
   "phone.end": "Disconnect all phones",
-  "phone.trust": "Phones are disconnected when you close Longtake. Use this only on networks you trust.",
+  "phone.trust": "Phones are disconnected when you close Longtake.",
   "phone.joined": "Phone connected",
   "phone.failed": "No local network found. Connect this PC to your home network and try again.",
   "phone.lost": "Reconnecting…",

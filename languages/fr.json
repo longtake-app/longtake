@@ -408,7 +408,7 @@
   "phone.away": "Non connecté",
   "phone.remove": "Déconnecter",
   "phone.end": "Déconnecter tous les téléphones",
-  "phone.trust": "Les téléphones sont déconnectés à la fermeture de Longtake. À utiliser uniquement sur des réseaux de confiance.",
+  "phone.trust": "Les téléphones sont déconnectés à la fermeture de Longtake.",
   "phone.joined": "Téléphone connecté",
   "phone.failed": "Aucun réseau local trouvé. Connectez ce PC à votre réseau domestique et réessayez.",
   "phone.lost": "Reconnexion…",

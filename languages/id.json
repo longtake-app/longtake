@@ -408,7 +408,7 @@
   "phone.away": "Tidak terhubung",
   "phone.remove": "Putuskan",
   "phone.end": "Putuskan semua ponsel",
-  "phone.trust": "Koneksi ponsel terputus saat Longtake ditutup. Gunakan hanya di jaringan yang tepercaya.",
+  "phone.trust": "Koneksi ponsel terputus saat Longtake ditutup.",
   "phone.joined": "Ponsel terhubung",
   "phone.failed": "Jaringan lokal tidak ditemukan. Hubungkan PC ini ke jaringan rumah, lalu coba lagi.",
   "phone.lost": "Menghubungkan kembali…",

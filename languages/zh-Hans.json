@@ -408,7 +408,7 @@
   "phone.away": "未连接",
   "phone.remove": "断开连接",
   "phone.end": "断开所有手机",
-  "phone.trust": "关闭 Longtake 后，手机会断开连接。请仅在受信任的网络中使用。",
+  "phone.trust": "关闭 Longtake 后，手机会断开连接。",
   "phone.joined": "手机已连接",
   "phone.failed": "未找到本地网络。请将此电脑连接到家庭网络后重试。",
   "phone.lost": "正在重新连接…",

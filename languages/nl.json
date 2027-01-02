@@ -408,7 +408,7 @@
   "phone.away": "Niet verbonden",
   "phone.remove": "Verbinding verbreken",
   "phone.end": "Alle telefoons loskoppelen",
-  "phone.trust": "Telefoons worden losgekoppeld als je Longtake sluit. Gebruik dit alleen op netwerken die je vertrouwt.",
+  "phone.trust": "Telefoons worden losgekoppeld als je Longtake sluit.",
   "phone.joined": "Telefoon verbonden",
   "phone.failed": "Geen lokaal netwerk gevonden. Verbind deze pc met je thuisnetwerk en probeer het opnieuw.",
   "phone.lost": "Opnieuw verbinden…",

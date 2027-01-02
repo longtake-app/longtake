@@ -21,11 +21,14 @@ function extensionHost(): Plugin {
   }
 }
 
-/** The player, the window of its installer and the page of a phone. The website has no installer. */
-const pages = (mode: string) =>
-  mode === 'demonstration'
-    ? ['index.html', 'phone.html']
-    : ['index.html', 'setup.html', 'phone.html']
+/** The program has the player and the window of its installer. The website has the page of a phone. */
+const PAGES: Record<string, string[]> = {
+  demonstration: ['index.html', 'phone.html'],
+  remote: ['phone.html'],
+}
+const PROGRAM = ['index.html', 'setup.html']
+/** The one that comes with the program is never older. A phone has the browser it has. */
+const ENGINES: Record<string, string> = { remote: 'baseline-widely-available' }
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), extensionHost()],
@@ -41,7 +44,7 @@ export default defineConfig(({ mode }) => ({
     // 267 flags inside the script would be read at every start; as files only the shown ones are.
     assetsInlineLimit: (file) => (file.endsWith('.svg') ? false : undefined),
     rolldownOptions: {
-      input: pages(mode),
+      input: PAGES[mode] ?? PROGRAM,
       output: {
         codeSplitting: {
           groups: [
@@ -51,7 +54,7 @@ export default defineConfig(({ mode }) => ({
         },
       },
     },
-    target: 'chrome120',
+    target: ENGINES[mode] ?? 'chrome120',
   },
   test: {
     include: ['tests/**/*.test.{ts,tsx}'],

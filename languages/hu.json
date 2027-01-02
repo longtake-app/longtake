@@ -408,7 +408,7 @@
   "phone.away": "Nincs kapcsolat",
   "phone.remove": "Leválasztás",
   "phone.end": "Minden telefon leválasztása",
-  "phone.trust": "A Longtake bezárásakor a telefonok leválnak. Csak megbízható hálózaton használja.",
+  "phone.trust": "A Longtake bezárásakor a telefonok leválnak.",
   "phone.joined": "Telefon csatlakoztatva",
   "phone.failed": "Nem található helyi hálózat. Csatlakoztassa a számítógépet az otthoni hálózathoz, és próbálja újra.",
   "phone.lost": "Újracsatlakozás…",

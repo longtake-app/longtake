@@ -4,8 +4,8 @@ import { coloursOf } from '../settings/appearance'
 import { settingsStore } from '../settings/settingsStore'
 import { createStore } from '../state/createStore'
 import { limit } from '../text/numbers'
+import { takeCode } from './code'
 import { openLine, type Line, type LineNews } from './line'
-import { takeCode } from './keptPass'
 
 /** As long as this it may be a network that comes back. After it, a new code may be needed. */
 const LONG_LOST_MILLISECONDS = 15000

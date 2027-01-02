@@ -1,24 +1,18 @@
 {
   "version": 1,
+  "address": "https://longtakeplayer.com/remote/",
   "offerSeconds": 120,
   "mostPhones": 4,
   "mostVisitors": 32,
   "greetingMilliseconds": 5000,
-  "longestHead": 8192,
   "longestWord": 2048,
-  "pingSeconds": 8,
   "silenceSeconds": 30,
+  "pieceBytes": 16000,
   "wordsPerSecond": 20,
   "wordsAtOnce": 60,
   "furthestSeconds": 360000,
   "longestStepSeconds": 600,
   "longestDelaySeconds": 60,
-  "kinds": {
-    "css": "text/css; charset=utf-8",
-    "html": "text/html; charset=utf-8",
-    "js": "text/javascript; charset=utf-8",
-    "woff2": "font/woff2"
-  },
   "page": {
     "renewsBeforeSeconds": 10,
     "positionSeconds": 5,

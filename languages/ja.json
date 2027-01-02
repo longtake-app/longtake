@@ -408,7 +408,7 @@
   "phone.away": "未接続",
   "phone.remove": "接続を解除",
   "phone.end": "すべての接続を解除",
-  "phone.trust": "Longtake を閉じると接続は解除されます。信頼できるネットワークでのみ使用してください。",
+  "phone.trust": "Longtake を閉じると接続は解除されます。",
   "phone.joined": "スマートフォンを接続しました",
   "phone.failed": "ローカルネットワークが見つかりません。PC を家庭内ネットワークに接続して、もう一度お試しください。",
   "phone.lost": "再接続しています…",

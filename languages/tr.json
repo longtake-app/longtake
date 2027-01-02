@@ -408,7 +408,7 @@
   "phone.away": "Bağlı değil",
   "phone.remove": "Bağlantıyı kes",
   "phone.end": "Tüm telefonların bağlantısını kes",
-  "phone.trust": "Longtake kapatıldığında telefonların bağlantısı kesilir. Yalnızca güvendiğiniz ağlarda kullanın.",
+  "phone.trust": "Longtake kapatıldığında telefonların bağlantısı kesilir.",
   "phone.joined": "Telefon bağlandı",
   "phone.failed": "Yerel ağ bulunamadı. Bu bilgisayarı ev ağınıza bağlayıp yeniden deneyin.",
   "phone.lost": "Yeniden bağlanıyor…",

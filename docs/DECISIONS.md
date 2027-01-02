@@ -71,18 +71,24 @@ to the hosts in `config/application.json`.
 ## The phone remote is a web page, closed until you ask for it
 
 Scan a code and the remote opens in your phone's browser, so there's no app to install. Nothing listens
-on your network until you open the Phone panel. Then Longtake accepts connections at your PC's local
-address only, and only from devices on the same network. When the last phone is gone, it stops.
+on your network until you open the Phone panel. Then Longtake listens at your PC's local address only,
+and only for devices on the same network. When the last phone is gone, it stops.
 
-The code holds a random key that works once, within two minutes. Everything the phone and Longtake say
-to each other is encrypted with keys made from it for that one connection. A phone can only do what's
-listed in `src-tauri/src/phone/words.rs`: play, seek, change the volume, pick tracks and choose from the
-queue or the videos you've watched. It sees titles, never file locations. Nothing is saved: closing
-Longtake disconnects every phone.
+The page comes from longtakeplayer.com over HTTPS and then connects straight to your PC with WebRTC. No
+server sits in between: the code itself says where the PC is, which secret it answers to and which
+certificate it has. That part of the address stays in the browser and is never sent to the website.
+A device that hasn't seen the code gets no answer at all, and the phone refuses any other PC that
+answers in its place.
 
-There's one limit. Browsers only trust HTTPS pages from addresses with a certificate, and a PC at home
-doesn't have one, so the page itself arrives over plain HTTP and the browser says "Not secure". Somebody
-who already controls your network could change the page on its way. Use the remote on networks you trust.
+The code also holds a random key that works once, within two minutes. Everything the phone and Longtake
+say to each other is encrypted once more with keys made from it for that one connection. A phone can
+only do what's listed in `src-tauri/src/phone/words.rs`: play, seek, change the volume, pick tracks and
+choose from the queue or the videos you've watched. It sees titles, never file locations. Nothing is
+saved: closing Longtake disconnects every phone.
+
+This has two limits. The phone needs the internet to open the page, though not to control playback
+afterwards. And the page is as trustworthy as the website it comes from, so its source is in this
+repository and its rules (`website/headers.txt`) let it load nothing from anywhere else.
 
 ## You set the default player in Windows
 

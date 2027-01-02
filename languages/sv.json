@@ -408,7 +408,7 @@
   "phone.away": "Inte ansluten",
   "phone.remove": "Koppla från",
   "phone.end": "Koppla från alla telefoner",
-  "phone.trust": "Telefoner kopplas från när du stänger Longtake. Använd bara på nätverk du litar på.",
+  "phone.trust": "Telefoner kopplas från när du stänger Longtake.",
   "phone.joined": "Telefon ansluten",
   "phone.failed": "Inget lokalt nätverk hittades. Anslut datorn till hemnätverket och försök igen.",
   "phone.lost": "Återansluter…",

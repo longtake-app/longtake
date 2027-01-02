@@ -11,14 +11,8 @@ import { checkLinks } from './checkLinks.mjs'
 import { buildDashboard } from './dashboard.mjs'
 import { buildDocument } from './documents.mjs'
 import { buildMissingPage, buildPage } from './pages.mjs'
+import { buildPart, buildRemote } from './parts.mjs'
 import { buildReference } from './reference.mjs'
-
-function run(program, options) {
-  execFileSync(process.execPath, [join(PROJECT, 'node_modules', program), ...options], {
-    cwd: PROJECT,
-    stdio: ['ignore', 'ignore', 'inherit'],
-  })
-}
 
 await fetchClips()
 buildStore()
@@ -39,13 +33,8 @@ function copy(places) {
 }
 copy(site.copies)
 
-const demonstration = [
-  '--base=/try/',
-  '--mode=demonstration',
-  '--outDir=website/output/try',
-  '--logLevel=error',
-]
-run('vite/bin/vite.js', ['build', ...demonstration])
+buildPart('demonstration', 'try')
+buildRemote()
 // After it, because it empties its folder. Ours last, so that no name can take their place.
 copyStore()
 copy(site.film)

@@ -23,11 +23,10 @@ it('opens nothing that was changed or said again', () => {
   expect(hexadecimal(phone.seal(words))).not.toBe(hexadecimal(phone.seal(words)))
 })
 
-it('reads a pass from the address, and nothing else', () => {
-  const text = Buffer.from([...pass.identifier, ...pass.key]).toString('base64url')
-  expect(readPass(text)).toEqual(pass)
-  for (const other of ['', 'abc', `${text}a`, text.replace(/.$/, '!'), '<script>']) {
-    expect(readPass(other)).toBeNull()
-  }
+it('takes a pass of the right length only', () => {
+  const { identifier, key } = pass
+  const bytes = Uint8Array.from([...identifier, ...key])
+  expect(readPass(bytes)).toEqual(pass)
+  expect(readPass(bytes.slice(1))).toBeNull()
   expect(greeting(1, pass, filled(32, 2))).toHaveLength(49)
 })

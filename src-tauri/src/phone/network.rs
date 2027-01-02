@@ -21,12 +21,15 @@ pub struct Place {
 }
 
 impl Place {
-    /// Nobody beyond the router, even if it should let somebody through.
+    /// Nobody beyond the router, even if it should let somebody through. This PC is its own one.
     pub fn is_neighbour(&self, other: IpAddr) -> bool {
         let moved = WHOLE.saturating_sub(u32::from(self.network_bits));
         let network = |address: Ipv4Addr| address.to_bits().checked_shr(moved).unwrap_or(0);
         match other {
-            IpAddr::V4(other) => other.is_private() && network(other) == network(self.address),
+            IpAddr::V4(other) => {
+                let is_near = other.is_private() && network(other) == network(self.address);
+                is_near || other == self.address
+            }
             IpAddr::V6(_) => false,
         }
     }
@@ -78,6 +81,14 @@ unsafe fn places(mut next: *const IP_ADAPTER_ADDRESSES_LH) -> Vec<Place> {
     // The one that Windows itself likes best.
     found.sort_by_key(|(metric, _)| *metric);
     found.into_iter().map(|(_, place)| place).collect()
+}
+
+#[cfg(test)]
+impl Place {
+    /// A test reaches nobody but its own PC.
+    pub fn of_this_pc() -> Self {
+        Self { address: Ipv4Addr::LOCALHOST, network_bits: 32 }
+    }
 }
 
 #[cfg(test)]

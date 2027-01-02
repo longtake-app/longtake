@@ -408,7 +408,7 @@
   "phone.away": "Neconectat",
   "phone.remove": "Deconectare",
   "phone.end": "Deconectarea tuturor telefoanelor",
-  "phone.trust": "Telefoanele sunt deconectate la închiderea Longtake. Utilizați numai în rețele de încredere.",
+  "phone.trust": "Telefoanele sunt deconectate la închiderea Longtake.",
   "phone.joined": "Telefon conectat",
   "phone.failed": "Nu s-a găsit nicio rețea locală. Conectați PC-ul la rețeaua de acasă și încercați din nou.",
   "phone.lost": "Se reconectează…",

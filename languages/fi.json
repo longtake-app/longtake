@@ -408,7 +408,7 @@
   "phone.away": "Ei yhteyttä",
   "phone.remove": "Katkaise yhteys",
   "phone.end": "Katkaise kaikkien puhelinten yhteys",
-  "phone.trust": "Puhelinten yhteys katkeaa, kun suljet Longtaken. Käytä vain verkoissa, joihin luotat.",
+  "phone.trust": "Puhelinten yhteys katkeaa, kun suljet Longtaken.",
   "phone.joined": "Puhelin yhdistetty",
   "phone.failed": "Lähiverkkoa ei löytynyt. Yhdistä tietokone kotiverkkoon ja yritä uudelleen.",
   "phone.lost": "Yhdistetään uudelleen…",

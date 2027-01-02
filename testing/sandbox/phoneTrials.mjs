@@ -10,6 +10,7 @@ import { env } from 'node:process'
 import { setTimeout as rest } from 'node:timers/promises'
 
 import { connect, openPort } from './ownWindow.mjs'
+import { REMOTE, serveRemote } from './remotePage.mjs'
 
 const PROGRAM = 'longtake.exe'
 const ENGINE = 'C:\\Program Files\\mpv'
@@ -35,8 +36,9 @@ async function until(what, isTrue) {
 
 /** Where the program listens, other than for this test. */
 function listening(identifier) {
-  const where = `-State Listen -OwningProcess ${identifier} -ErrorAction SilentlyContinue`
-  const command = `Get-NetTCPConnection ${where} | ForEach-Object { $_.LocalAddress }`
+  const where = `-OwningProcess ${identifier} -ErrorAction SilentlyContinue`
+  const ways = `Get-NetTCPConnection -State Listen ${where}; Get-NetUDPEndpoint ${where}`
+  const command = `& { ${ways} } | ForEach-Object { $_.LocalAddress }`
   const wish = ['-NoProfile', '-Command', `${command}; exit 0`]
   return execFileSync('powershell', wish, { encoding: 'utf8' }).split(/\s+/).filter(Boolean)
 }
@@ -92,11 +94,15 @@ export function phoneTrials({ given, results, before, place, quietly, tell, pict
       await pc.take(picture('phone-code'))
       const read = join(given, 'address.txt')
       await until('it is read', () => existsSync(read) && readFileSync(read, 'utf8'))
-      address = readFileSync(read, 'utf8')
-      assert.match(address, /^http:\/\/[\d.]+:\d+\/#[\w-]{64}$/)
-      const { hostname } = new URL(address)
-      tell(`the door is at ${hostname}, and listens at ${listening(program.pid)}`)
-      assert.deepEqual(listening(program.pid), [hostname], 'in the home network alone')
+      const drawn = readFileSync(read, 'utf8')
+      assert.match(drawn, /^https:\/\/longtakeplayer\.com\/remote\/#[\w-]{138}$/)
+      const { hash } = new URL(drawn)
+      const host = [...Buffer.from(hash.slice(1), 'base64url').subarray(1, 5)].join('.')
+      tell(`the door is at ${host}, and listens at ${listening(program.pid)}`)
+      assert.deepEqual(listening(program.pid), [host], 'in the home network alone')
+      // The same page as on the website, from the build of this project.
+      serveRemote(join(given, 'remote'), join(given, 'headers.txt')).unref()
+      address = `${REMOTE}${hash}`
     },
     async 'the phone comes in, and the code is used up'() {
       phone = await openPhone(1, address)

@@ -1,10 +1,9 @@
-import { page as phoneConfiguration, version } from '../../config/phone.json'
+import { page as phoneConfiguration, silenceSeconds, version } from '../../config/phone.json'
 import type { Device, Order, PicturePlace, Scene } from '../phone/phoneTypes'
-import { greeting, openChannel, readPass, SALT, type Channel, type Pass } from './channel'
-import { keptPass, keepPass } from './keptPass'
+import { greeting, openChannel, readPass, SALT, type Channel } from './channel'
+import { bytesOf, keepCode, keptCode, type Code } from './code'
+import { openTunnel, type Tunnel } from './tunnel'
 
-/** The program does not know this phone: a new code is needed. */
-const UNKNOWN = 4401
 const PICTURE = 'p'.charCodeAt(0)
 const PICTURE_MILLISECONDS = 8000
 
@@ -32,19 +31,19 @@ function deviceNow(): Device {
 }
 
 /** Goes to the program, and back to it whenever the phone wakes up or the network returns. */
-export function openLine(first: Pass | null, news: LineNews): Line {
-  let pass = first ?? keptPass()
-  let socket: WebSocket | null = null
+export function openLine(first: Code | null, news: LineNews): Line {
+  let code = first ?? keptCode()
+  let tunnel: Tunnel | null = null
   let channel: Channel | null = null
   let tries = 0
   let again: ReturnType<typeof setTimeout> | undefined
+  let hiddenAt = 0
   let asked: ((picture: Blob | null) => void) | null = null
   let last: Promise<unknown> = Promise.resolve()
 
   function say(words: object) {
-    if (!channel || socket?.readyState !== WebSocket.OPEN) return false
-    socket.send(channel.seal(new TextEncoder().encode(JSON.stringify(words))) as BufferSource)
-    return true
+    if (!channel || !tunnel) return false
+    return tunnel.say(channel.seal(new TextEncoder().encode(JSON.stringify(words))))
   }
 
   function hear(content: Uint8Array) {
@@ -55,47 +54,55 @@ export function openLine(first: Pass | null, news: LineNews): Line {
     }
     const said = JSON.parse(new TextDecoder().decode(body)) as Said
     if (said.kind === 'scene') return news.scene(said.scene)
-    pass = readPass(said.pass)
-    keepPass(said.pass)
+    const pass = readPass(bytesOf(said.pass))
+    code = code && pass && { ...code, pass }
+    keepCode(code)
+  }
+
+  function end() {
+    code = null
+    keepCode(null)
+    news.isOver()
   }
 
   function connect() {
     clearTimeout(again)
-    if (!pass) return news.isOver()
-    const current = new WebSocket(`ws://${location.host}/talk`)
-    const [own, salt] = [pass, crypto.getRandomValues(new Uint8Array(SALT))]
-    socket = current
+    const former = tunnel
+    tunnel = null
     channel = null
-    current.binaryType = 'arraybuffer'
-    current.onopen = () => current.send(greeting(version, own, salt) as BufferSource)
-    current.onmessage = ({ data }: MessageEvent<ArrayBuffer>) => {
-      const bytes = new Uint8Array(data)
-      try {
-        if (channel) return hear(channel.open(bytes))
-        const opened = openChannel(own, salt, bytes.slice(0, SALT))
-        // Only the program itself can have sealed this, so here it is the right one.
-        opened.open(bytes.slice(SALT))
-        channel = opened
-        tries = 0
-        say({ kind: 'hello', device: deviceNow() })
-        news.isOpen(true)
-      } catch {
-        current.close()
-      }
-    }
-    current.onclose = ({ code }) => {
-      if (socket !== current) return
-      asked?.(null)
-      news.isOpen(false)
-      if (code === UNKNOWN) {
-        pass = null
-        keepPass(null)
-        return news.isOver()
-      }
-      const waits = phoneConfiguration.againMilliseconds
-      again = setTimeout(connect, waits[Math.min(tries, waits.length - 1)])
-      tries += 1
-    }
+    former?.close()
+    // A code of another version is one for a page that this is not.
+    if (code?.version !== version) return end()
+    const [{ door, pass }, salt] = [code, crypto.getRandomValues(new Uint8Array(SALT))]
+    const current = openTunnel(door, {
+      isOpen: () => void current.say(greeting(version, pass, salt)),
+      hears(bytes) {
+        try {
+          if (channel) return hear(channel.open(bytes))
+          const opened = openChannel(pass, salt, bytes.slice(0, SALT))
+          // Only the program itself can have sealed this, so here it is the right one.
+          opened.open(bytes.slice(SALT))
+          channel = opened
+          tries = 0
+          say({ kind: 'hello', device: deviceNow() })
+          news.isOpen(true)
+        } catch {
+          current.close()
+        }
+      },
+      isClosed(isOver) {
+        if (tunnel !== current) return
+        tunnel = null
+        channel = null
+        asked?.(null)
+        news.isOpen(false)
+        if (isOver) return end()
+        const waits = phoneConfiguration.againMilliseconds
+        again = setTimeout(connect, waits[Math.min(tries, waits.length - 1)])
+        tries += 1
+      },
+    })
+    tunnel = current
   }
 
   async function ask(place: PicturePlace): Promise<string | null> {
@@ -112,8 +119,10 @@ export function openLine(first: Pass | null, news: LineNews): Line {
   }
 
   document.addEventListener('visibilitychange', () => {
-    const isGone = socket?.readyState !== WebSocket.OPEN
-    if (document.visibilityState === 'visible' && isGone && pass) connect()
+    if (document.visibilityState === 'hidden') return void (hiddenAt = performance.now())
+    // The PC lets go of a phone that has slept for so long, even if this page has not noticed yet.
+    const hasSlept = performance.now() - hiddenAt > silenceSeconds * 1000
+    if (code && (!tunnel || hasSlept)) connect()
   })
   connect()
   return {

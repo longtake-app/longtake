@@ -29,16 +29,16 @@ testing/          scripts that run the real app with real mpv
 
 ## The interface (React)
 
-| Folder                                         | Job                                                       |
-| ---------------------------------------------- | --------------------------------------------------------- |
-| `bridge`                                       | talks to the Rust side; in a browser it uses the fake one |
-| `engine`                                       | the current state of mpv, and the commands we can send it |
-| `player`, `controls`                           | the video, control bar, seek bar and skip buttons         |
-| `panels`, `extensions`                         | the side panel and everything in it                       |
-| `phone`, `handset`                             | the Phone panel, and the page that opens on the phone     |
-| `welcome`, `window`                            | the home page, title bar, and dropping files              |
-| `keyboard`, `feedback`, `language`, `settings` | shortcuts, short messages, translations, settings         |
-| `components`, `styles`                         | shared buttons, switches and sizes                        |
+| Folder                                         | Job                                                        |
+| ---------------------------------------------- | ---------------------------------------------------------- |
+| `bridge`                                       | talks to the Rust side; in a browser it uses the fake one  |
+| `engine`                                       | the current state of mpv, and the commands we can send it  |
+| `player`, `controls`                           | the video, control bar, seek bar and skip buttons          |
+| `panels`, `extensions`                         | the side panel and everything in it                        |
+| `phone`, `handset`                             | the Phone panel, and the page on the website for the phone |
+| `welcome`, `window`                            | the home page, title bar, and dropping files               |
+| `keyboard`, `feedback`, `language`, `settings` | shortcuts, short messages, translations, settings          |
+| `components`, `styles`                         | shared buttons, switches and sizes                         |
 
 ## Code rules
 

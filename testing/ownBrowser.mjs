@@ -48,13 +48,14 @@ async function removeFolder(folder, tries = 40) {
   }
 }
 
-export async function openBrowser(port = 18233) {
+export async function openBrowser(port = 18233, wishes = []) {
   const profile = mkdtempSync(join(tmpdir(), 'longtake-browser-'))
   const places = [`--user-data-dir=${profile}`, `--remote-debugging-port=${port}`]
   const chrome = spawn(CHROME, [
     '--headless=new',
     '--mute-audio',
     '--no-first-run',
+    ...wishes,
     ...places,
     'about:blank',
   ])

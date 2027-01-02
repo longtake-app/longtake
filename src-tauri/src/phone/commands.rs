@@ -2,7 +2,6 @@
 
 use std::sync::Arc;
 
-use futures_util::future::BoxFuture;
 use qrcode::{Color, EcLevel, QrCode};
 use serde::Serialize;
 use tauri::http::{Request, Response};
@@ -10,8 +9,8 @@ use tauri::{AppHandle, Emitter, State};
 use tokio::sync::Mutex;
 
 use super::configuration::shipped;
-use super::door::{Door, House};
-use super::guests::Listed;
+use super::door::{Door, House, Making};
+use super::guests::{Listed, Pass};
 use super::network::{self, Place as Home};
 use super::phones::{written, Phones};
 use super::scene::Scene;
@@ -44,18 +43,11 @@ pub struct Code {
 struct Program(AppHandle, std::sync::Weak<Phones>);
 
 impl House for Program {
-    fn file(&self, name: &str) -> Option<Vec<u8>> {
-        let file = self.0.asset_resolver().get(name.to_string())?;
-        // What is not there is answered with the page of the program itself.
-        let is_page = file.mime_type.starts_with("text/html");
-        (is_page == name.ends_with(".html")).then_some(file.bytes)
-    }
-
     fn order(&self, order: Order) {
         let _ = self.0.emit(ORDER, order);
     }
 
-    fn picture(&self, place: Place) -> BoxFuture<'static, Option<Vec<u8>>> {
+    fn picture(&self, place: Place) -> Making {
         let app = self.0.clone();
         Box::pin(async move {
             let address = match place {
@@ -74,8 +66,15 @@ impl House for Program {
     }
 }
 
+/// A browser keeps what stands behind the "#" to itself: the website never hears of it.
+fn address_of(door: &Door, pass: &Pass) -> String {
+    let code = [&[shipped().version], &door.bytes[..], &pass.bytes()].concat();
+    format!("{}#{}", shipped().address, written(&code))
+}
+
 fn draw(address: &str) -> Result<Code, String> {
-    let code = QrCode::with_error_correction_level(address, EcLevel::M)
+    // Nothing covers a screen. Fewer and larger squares help a camera more than repairs do.
+    let code = QrCode::with_error_correction_level(address, EcLevel::L)
         .map_err(|problem| problem.to_string())?;
     let size = code.width();
     let drawing = code
@@ -98,14 +97,13 @@ pub async fn phone_show(app: AppHandle, entrance: State<'_, Entrance>) -> Result
         *held = None;
         let phones = Arc::new(Phones::default());
         let house = Arc::new(Program(app.clone(), Arc::downgrade(&phones)));
-        let door = Door::open(home, house, phones.clone()).await;
-        let door = door.map_err(|problem| problem.to_string())?;
+        let door = Door::open(home, house, phones.clone()).await?;
         *held = Some(Opened { door, home, phones });
         let _ = app.emit(NEWS, Vec::<Listed>::new());
     }
     let opened = held.as_ref().ok_or("there is no door")?;
     let pass = opened.phones.offer()?;
-    draw(&format!("http://{}/#{}", opened.door.address, written(&pass.bytes())))
+    draw(&address_of(&opened.door, &pass))
 }
 
 /// The code is not on the screen any more, so it is worth nothing either.
@@ -156,7 +154,7 @@ mod tests {
 
     #[test]
     fn a_code_is_drawn_square_by_square() {
-        let code = draw("http://192.168.0.110:50000/#abc").unwrap();
+        let code = draw("https://longtakeplayer.com/remote/#abc").unwrap();
         // The corner of every such code is dark.
         assert!(code.drawing.starts_with("M0 0h1v1h-1z"));
         assert!(code.size > 20 && code.drawing.len() > code.size);

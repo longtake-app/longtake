@@ -6,8 +6,8 @@
 # the public releases, so the newest of them has to be the version of this project. `-withEdges` looks
 # at the edges of the whole screen, with the program of `cargo build --features tauri/custom-protocol`.
 # `-withWinget` lets winget put in what `development/writeWinget.mjs` wrote to `testing/work/winget-entry`.
-# `-withPhone` tries a browser as the phone, with the program of that same build, the mpv of this PC and
-# a python with cv2, which reads the code that the program draws.
+# `-withPhone` tries a browser as the phone, with the program of that same build, the mpv of this PC,
+# the page of `npm run website` and a python with cv2, which reads the code that the program draws.
 # `-withStore` tries the package of `development/packStore.mjs` with the mpv of this PC.
 param([string]$before = '0.2.3', [string]$only = '', [switch]$withEngine, [switch]$withUpdate,
     [switch]$withEdges, [switch]$withStore, [switch]$withWinget, [switch]$withPhone,
@@ -48,6 +48,8 @@ if ($withPhone) {
     Copy-Item "$project\src-tauri\target\debug\longtake.exe", "$env:ProgramFiles\MPV Player\mpv.exe" $given
     Copy-Item "$project\languages\en.json" "$given\program.words.json"
     Copy-Item "$project\testing\work\films\Show - 01.mkv" "$given\film.mkv"
+    Copy-Item "$project\website\output\remote" "$given\remote" -Recurse
+    Copy-Item "$project\website\headers.txt" $given
 }
 if ($withStore) {
     Copy-Item "$project\src-tauri\target\store\content" "$given\store" -Recurse

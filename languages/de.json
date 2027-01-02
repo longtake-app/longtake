@@ -408,7 +408,7 @@
   "phone.away": "Nicht verbunden",
   "phone.remove": "Trennen",
   "phone.end": "Alle Smartphones trennen",
-  "phone.trust": "Beim Schließen von Longtake werden alle Smartphones getrennt. Nur in vertrauenswürdigen Netzwerken verwenden.",
+  "phone.trust": "Beim Schließen von Longtake werden alle Smartphones getrennt.",
   "phone.joined": "Smartphone verbunden",
   "phone.failed": "Kein lokales Netzwerk gefunden. Verbinden Sie den PC mit Ihrem Heimnetzwerk und versuchen Sie es erneut.",
   "phone.lost": "Verbindung wird wiederhergestellt…",

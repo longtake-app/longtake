@@ -1,7 +1,6 @@
 /**
- * The phone's end of `src-tauri/src/phone/channel.rs`, where it is explained. Browsers keep their
- * own encryption for pages with a certificate, which an address in a home cannot have, so the
- * functions come from the audited Noble libraries.
+ * The phone's end of `src-tauri/src/phone/channel.rs`, where it is explained. Not every browser has
+ * this encryption of its own, so the functions come from the audited Noble libraries.
  */
 import { chacha20poly1305 } from '@noble/ciphers/chacha.js'
 import { hkdf } from '@noble/hashes/hkdf.js'
@@ -19,7 +18,7 @@ export interface Pass {
   key: Uint8Array
 }
 
-const joined = (...parts: Uint8Array[]) => {
+export const joined = (...parts: Uint8Array[]) => {
   const whole = new Uint8Array(parts.reduce((length, part) => length + part.length, 0))
   let place = 0
   for (const part of parts) {
@@ -29,11 +28,9 @@ const joined = (...parts: Uint8Array[]) => {
   return whole
 }
 
-/** As it stands behind the "#", or null for anything else that stands there. */
-export function readPass(text: string): Pass | null {
-  if (!/^[\w-]{64}$/.test(text)) return null
-  const plain = atob(text.replaceAll('-', '+').replaceAll('_', '/'))
-  const bytes = Uint8Array.from(plain, (character) => character.charCodeAt(0))
+/** Null for anything that is not as long as one. */
+export function readPass(bytes: Uint8Array): Pass | null {
+  if (bytes.length !== IDENTIFIER + KEY) return null
   return { identifier: bytes.slice(0, IDENTIFIER), key: bytes.slice(IDENTIFIER) }
 }
 
