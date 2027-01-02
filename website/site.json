@@ -6,6 +6,7 @@
   "releaseNotes": "/releases/tag/v{release}",
   "downloadSize": "4 MB",
   "translate": "/tree/main/languages",
+  "mac": "/blob/mac/docs/MAC.md",
   "hasPhoneRemote": true,
   "sources": [
     {

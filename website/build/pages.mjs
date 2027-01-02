@@ -64,6 +64,7 @@ function outwardLinks(language, words) {
       ${signOf('star')}${escape(words['star.button'])}</a>`,
     codeLink: link(site.repository, words['open.code'], ''),
     translateLink: link(inRepository(site.translate), words['nav.translate'], 'button quiet'),
+    macLink: link(inRepository(site.mac), words['hero.macHelp'], ''),
     storeLink: link(site.store.address, words['list.handIn']),
     reportAddress: escape(`${site.repository}/issues/new?template=problem.yml`),
     maintainerLink: link(site.maintainer.address, site.maintainer.name, ''),
