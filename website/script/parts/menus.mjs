@@ -1,6 +1,6 @@
-/** The menu of languages goes when something else is meant. */
+/** A menu goes when something else is meant. */
 export function closeMenus() {
-  const menus = [...document.querySelectorAll('.languages')]
+  const menus = [...document.querySelectorAll('.menu')]
   const close = (isLeft) => menus.filter(isLeft).forEach((menu) => (menu.open = false))
   document.addEventListener('pointerdown', ({ target }) => close((menu) => !menu.contains(target)))
   document.addEventListener('keydown', ({ key }) => key === 'Escape' && close(() => true))

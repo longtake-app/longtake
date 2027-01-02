@@ -31,15 +31,15 @@
   outline: none;
 }
 
-/* Where money can be sent: the sign of each place, its name and its address. */
-.donate {
+/* Places to go to, for a donation or for the program: sign, name and what to know. */
+.places {
   display: grid;
   gap: 14px;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   margin-top: 30px;
 }
 
-.donate a {
+.places > * {
   display: grid;
   align-items: center;
   padding: 20px 22px;
@@ -55,38 +55,100 @@
     transform 360ms var(--shift);
 }
 
-.donate svg {
+.places svg {
   width: 46px;
   height: 46px;
-  fill: var(--colour);
+  fill: var(--colour, none);
   grid-row: 1 / 3;
   transition: transform 420ms var(--shift);
 }
 
-.donate strong {
+.places strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   align-self: end;
+  gap: 4px 10px;
   color: var(--ink);
   font-size: 19px;
 }
 
-.donate span {
+.places span {
   align-self: start;
   color: var(--soft);
   font-size: 14.5px;
 }
 
-.donate a:active {
+.places a:active {
   transform: scale(0.97);
 }
 
 @media (hover: hover) {
-  .donate a:hover {
+  .places a:hover {
     border-color: var(--colour);
     box-shadow: 0 16px 40px var(--shade);
     transform: translateY(-4px);
   }
 
-  .donate a:hover svg {
+  .places a:hover svg {
     transform: scale(1.12) rotate(-5deg);
+  }
+}
+
+/* The signs of the program are lines, and these places have no colour of their own. */
+.places .lucide {
+  width: 34px;
+  height: 34px;
+  color: var(--line);
+  justify-self: center;
+}
+
+.places em {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--tint);
+  color: var(--soft);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.places code {
+  display: table;
+  margin-top: 8px;
+}
+
+.star svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 420ms var(--shift);
+}
+
+@media (hover: hover) {
+  .star:hover svg {
+    fill: currentcolor;
+    transform: rotate(72deg) scale(1.15);
+  }
+}
+
+/* Microsoft draws its badge for light pages and for dark ones: only the fitting one is there. */
+.places img {
+  display: none;
+  margin-top: 12px;
+}
+
+:root:not([data-theme='dark']) .places .on-light,
+:root[data-theme='dark'] .places .on-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .places .on-light {
+    display: none;
+  }
+
+  :root:not([data-theme='light']) .places .on-dark {
+    display: block;
   }
 }

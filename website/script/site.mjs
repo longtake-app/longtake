@@ -1,4 +1,5 @@
 import { playClip } from './parts/clip.mjs'
+import { offerCopy } from './parts/copying.mjs'
 import { offerLook } from './parts/look.mjs'
 import { closeMenus, markPage } from './parts/menus.mjs'
 import { movePages } from './parts/pages.mjs'
@@ -12,6 +13,7 @@ closeMenus()
 markPage()
 
 document.querySelectorAll('.clip').forEach(playClip)
+document.querySelectorAll('[data-copy]').forEach(offerCopy)
 const take = document.querySelector('.take')
 if (take) drawTake(take)
 if (document.querySelector('[data-report]')) fillReport(document, location.hash)

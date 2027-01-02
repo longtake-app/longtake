@@ -7,12 +7,13 @@
       <div class="hero-words">
         <p>{{hero.text}}</p>
         <div class="actions">
-          {{downloadButton}}
+          {{downloadMenu}}
           <a class="button quiet" href="#try">{{hero.try}}</a>
         </div>
         <div class="hero-notes">
           <small>{{hero.needs}}</small>
           <small>{{hero.version}} {{release}}, {{size}}. {{releaseLink}}</small>
+          <small><a href="{{home}}install/#others">{{otherSources}}</a></small>
           <small>{{hero.unsigned}} <a href="{{home}}install/">{{install.title}}</a></small>
         </div>
       </div>
@@ -92,6 +93,8 @@
   <section class="open">
     <h2>{{open.title}}</h2>
     <p>{{open.text}}</p>
+    <p>{{star.text}}</p>
+    {{starLink}}
     <ul>
       <li>{{codeLink}}</li>
       <li><a href="{{home}}translate/">{{open.translate}}</a></li>

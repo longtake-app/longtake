@@ -57,7 +57,7 @@
   }
 
   .hero-words > *,
-  .page > :is(h1, .lead, .search, .actions, .donate) {
+  .page > :is(h1, .lead, .search, .actions, .places) {
     animation: rise 700ms var(--glide) both;
   }
 
@@ -77,7 +77,7 @@
     animation-delay: 80ms;
   }
 
-  .page > :is(.search, .actions, .donate) {
+  .page > :is(.search, .actions, .places) {
     animation-delay: 160ms;
   }
 

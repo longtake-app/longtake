@@ -55,6 +55,16 @@
   margin-top: 22px;
 }
 
+/* The places to download from open over the notes below. */
+.hero-words .actions {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-words .download {
+  position: relative;
+}
+
 .hero small {
   display: block;
   margin-top: 16px;
@@ -144,6 +154,12 @@
   margin-top: 16px;
   color: #dfe4ff;
   font-size: 19px;
+}
+
+.open .star {
+  margin-top: 26px;
+  background: #fff;
+  color: var(--fill);
 }
 
 .open ul {

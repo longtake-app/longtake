@@ -36,6 +36,7 @@ export default typescript.config(
         innerWidth: 'readonly',
         getComputedStyle: 'readonly',
         localStorage: 'readonly',
+        navigator: 'readonly',
         matchMedia: 'readonly',
         performance: 'readonly',
         requestAnimationFrame: 'readonly',

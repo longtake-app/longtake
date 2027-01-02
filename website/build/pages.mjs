@@ -2,6 +2,8 @@ import { allLanguages, read, readData, site, write } from './files.mjs'
 import { extensionCards } from './extensionCards.mjs'
 import { clipOf } from './clips.mjs'
 import { filmCredits, languageBooks } from './lists.mjs'
+import { signOf } from './signs.mjs'
+import { downloadMenu, otherSources, sourceCards } from './sources.mjs'
 import { escape, fill, link } from './template.mjs'
 
 export const frame = read('website/parts/frame.html')
@@ -43,12 +45,16 @@ function donation({ name, address, icon, colour }) {
 /** A place in the repository, of the release that the website hands out. */
 const inRepository = (place) => site.repository + place.replaceAll('{release}', site.release)
 
-function outwardLinks(words) {
+function outwardLinks(language, words) {
   const donations = site.donate.map(donation)
   return {
     downloadButton: link(inRepository(site.download), words['hero.download']),
     releaseLink: link(inRepository(site.releaseNotes), words['hero.release'], ''),
     releaseButton: link(inRepository(site.releaseNotes), words['hero.release'], 'button quiet'),
+    downloadMenu: downloadMenu(words, inRepository(site.download)),
+    sourceCards: sourceCards(language, words),
+    starLink: `<a class="button star" href="${site.repository}">
+      ${signOf('star')}${escape(words['star.button'])}</a>`,
     codeLink: link(site.repository, words['open.code'], ''),
     translateLink: link(inRepository(site.translate), words['nav.translate'], 'button quiet'),
     storeLink: link(site.store.address, words['list.handIn']),
@@ -63,7 +69,7 @@ export function valuesOf(language, path, words) {
   const texts = Object.entries(words).map(([name, text]) => [name, escape(text)])
   return {
     ...Object.fromEntries(texts),
-    ...outwardLinks(words),
+    ...outwardLinks(language, words),
     mark,
     heroRows: rowsOf(words['hero.line']),
     language,
@@ -89,6 +95,7 @@ export function valuesOf(language, path, words) {
       .join(''),
     extensionCards: extensionCards(language, words),
     languageBooks: languageBooks(words),
+    otherSources: otherSources(words),
     filmCredits: filmCredits(),
     heroClip: clipOf('hero', language, words),
     seriesClip: clipOf('series', language, words),

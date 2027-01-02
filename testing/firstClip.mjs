@@ -32,6 +32,8 @@ async function look(path, port) {
   const browser = await openBrowser(port)
   await browser.size(1440, 900)
   await browser.open(`${base}${path}`, 500)
+  const isThere = () => browser.run(() => Boolean(document.querySelector('.clip video')))
+  for (let wait = 0; wait < LONGEST_WAITS && !(await isThere()); wait += 1) await browser.rest(500)
   let first = await state(browser)
   // The first visitor after a new version waits until the film has come from far away.
   for (let wait = 0; wait < LONGEST_WAITS && first.time === 0; wait += 1) {

@@ -6,6 +6,23 @@
   "releaseNotes": "/releases/tag/v{release}",
   "downloadSize": "3 MB",
   "translate": "/tree/main/languages",
+  "sources": [
+    {
+      "id": "store",
+      "name": "Microsoft Store",
+      "icon": "store",
+      "badge": "microsoft-store",
+      "address": "https://apps.microsoft.com/detail/9N7BDXLQ4GK9",
+      "isOpen": false
+    },
+    {
+      "id": "winget",
+      "name": "winget",
+      "icon": "terminal",
+      "command": "winget install Longtake.Longtake",
+      "isOpen": false
+    }
+  ],
   "donate": [
     {
       "name": "Ko-fi",
@@ -52,6 +69,7 @@
     "design/icon.svg": "icon.svg",
     "node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2": "type/archivo.woff2",
     "node_modules/@fontsource-variable/anuphan/files/anuphan-thai-wght-normal.woff2": "type/anuphan-thai.woff2",
+    "website/badges": "badges",
     "website/headers.txt": "_headers",
     "website/share/en.png": "share/en.png",
     "website/share/th.png": "share/th.png",

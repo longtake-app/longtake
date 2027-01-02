@@ -3,67 +3,26 @@
  * `node testing/demonstration.mjs https://longtakeplayer.com`, or the address of `wrangler dev`.
  */
 import assert from 'node:assert/strict'
-import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { openBrowser } from './ownBrowser.mjs'
+import { nextButton, PICTURES, pressAll } from './pressing.mjs'
 
 const [, , base] = process.argv
-const PICTURES = join(import.meta.dirname, 'work/demonstration')
-/** These lead away from the page: the program itself would close or start again. */
-const LEADS_AWAY = ['Close', 'Minimize', 'Restart to update', 'Project page', 'awesome-mpv']
-mkdirSync(PICTURES, { recursive: true })
+/** Each page of the side menu has a browser of its own, so many at the same time. */
+const AT_ONCE = 4
+const FIRST_PORT = 18501
+
+/** The panels of extensions are pages of their own: each says something, and answers a press. */
+const inPanels = [
+  ['sleep-timer', 'Sleep timer', '10 min'],
+  ['bookmarks', 'Bookmarks', 'Add'],
+  ['on-screen-clock', 'On-screen clock', null],
+]
 
 const browser = await openBrowser()
 const { run, rest, problems } = browser
 const pressed = []
-
-/** Everything that can be pressed and seen inside `place` and has not been pressed there yet. */
-const nextButton = (place, known) =>
-  run(
-    (where, done, avoided) => {
-      const all = [...document.querySelectorAll(`${where} button:not(:disabled)`)]
-      const nameOf = (each) => each.ariaLabel || each.textContent.trim()
-      const found = all.find((each) => {
-        const name = nameOf(each)
-        const isShown = each.offsetWidth > 0 && getComputedStyle(each).visibility !== 'hidden'
-        return isShown && name && !done.includes(name) && !avoided.includes(name)
-      })
-      found?.click()
-      return found ? nameOf(found) : null
-    },
-    place,
-    known,
-    LEADS_AWAY,
-  )
-
-/** A question or a list that opened: it lies within the window, and is closed again. */
-async function lookAtDialog(name) {
-  const box = await run(() => {
-    const dialog = document.querySelector('dialog[open]')
-    if (!dialog) return null
-    const { top, left, bottom, right } = dialog.getBoundingClientRect()
-    const isInside = top >= 0 && left >= 0 && bottom <= innerHeight && right <= innerWidth
-    return { isInside, isWide: dialog.scrollWidth > dialog.clientWidth + 1 }
-  })
-  if (!box) return
-  if (!box.isInside || box.isWide) problems.push(`${name}: the dialog does not fit`)
-  await browser.picture(join(PICTURES, `dialog-${name.replace(/\W+/g, '-')}.png`))
-  await run(() => document.querySelector('dialog[open]').close())
-  await rest(300)
-}
-
-async function pressAll(place, label, limit = 60) {
-  const known = []
-  while (known.length < limit) {
-    const name = await nextButton(place, known)
-    if (name === null) break
-    known.push(name)
-    await rest(260)
-    await lookAtDialog(name)
-  }
-  pressed.push(`${label}: ${known.length}`)
-}
 
 const page = (wishes) => `${base}/try/?language=en&steady&${wishes}`
 const panelButtons = 'aside nav button'
@@ -80,24 +39,60 @@ const panels = await run(
   (where) => [...document.querySelectorAll(where)].map((each) => each.ariaLabel),
   panelButtons,
 )
-for (const [position, panel] of panels.entries()) {
-  await browser.open(page('playing'), 1500)
-  await run(() => [...document.querySelectorAll('[class*=dock] button')].at(-2).click())
-  await rest(500)
-  await run((where, at) => document.querySelectorAll(where)[at].click(), panelButtons, position)
-  await rest(1200)
-  await browser.picture(join(PICTURES, `panel-${position}.png`))
-  await pressAll('aside [class*=content]', panel)
+/** The settings have sections, and to press the next one would leave the one before unlooked at. */
+const SECTIONS = ['Playback', 'Appearance', 'System', 'Advanced']
+const pressSection = (wanted) =>
+  [...document.querySelectorAll('aside [role=radio]')]
+    .find((each) => each.textContent.trim() === wanted)
+    .click()
+
+async function pressPanel({ position, section }, port) {
+  const own = await openBrowser(port)
+  const label = [panels[position], section].filter(Boolean).join(', ')
+  await own.size(1280, 760)
+  await own.open(page('playing'), 1500)
+  await own.run(() => [...document.querySelectorAll('[class*=dock] button')].at(-2).click())
+  await own.rest(500)
+  await own.run((where, at) => document.querySelectorAll(where)[at].click(), panelButtons, position)
+  await own.rest(1200)
+  if (section) await own.run(pressSection, section)
+  await own.rest(section ? 500 : 0)
+  await own.picture(join(PICTURES, `panel-${label.replace(/\W+/g, '-')}.png`))
+  pressed.push(await pressAll(own, 'aside [class*=page]', label, section ? SECTIONS : []))
+  problems.push(...own.problems.map((problem) => `${label}: ${problem}`))
+  await own.close()
 }
+const ofExtensions = inPanels.map(([, name]) => name)
+const waiting = panels.flatMap((name, position) => {
+  if (ofExtensions.includes(name)) return []
+  return name === 'Settings' ? SECTIONS.map((section) => ({ position, section })) : [{ position }]
+})
+async function pressPanels(port) {
+  while (waiting.length > 0) await pressPanel(waiting.shift(), port)
+}
+const allPanels = Promise.all(
+  Array.from({ length: AT_ONCE }, (_none, place) => pressPanels(FIRST_PORT + place)),
+)
 
 await browser.open(page('playing'), 1500)
-await pressAll('[class*=dock]', 'the controls')
-/** The panels of extensions are pages of their own: each says something, and answers a press. */
-const inPanels = [
-  ['sleep-timer', '10 min'],
-  ['bookmarks', 'Add'],
-  ['on-screen-clock', null],
-]
+pressed.push(await pressAll(browser, '[class*=dock]', 'the controls'))
+/** What does not fit into the rows of the side menu lies behind its last button. */
+async function openTab(name) {
+  const press = (wanted) => {
+    const nameOf = (each) => (each.ariaLabel || each.innerText).trim()
+    const found = [...document.querySelectorAll('button')].filter((each) => nameOf(each) === wanted)
+    const tab = found.find((each) => each.closest('nav, [role=menu], [class*=menu]')) ?? found[0]
+    tab?.click()
+    return Boolean(tab)
+  }
+  const inRows = (wanted) =>
+    [...document.querySelectorAll('aside nav button')].some((each) => each.ariaLabel === wanted)
+  if (!(await run(inRows, name))) {
+    await run(press, 'More')
+    await rest(500)
+  }
+  if (!(await run(press, name))) problems.push(`the side menu has no ${name}`)
+}
 await browser.open(page('playing'), 1500)
 await run(() => [...document.querySelectorAll('[class*=dock] button')].at(-3).click())
 await rest(900)
@@ -106,8 +101,8 @@ await run(() => {
   for (const each of switches) if (each.ariaChecked !== 'true') each.click()
 })
 await rest(600)
-for (const [position, [extension, button]] of inPanels.entries()) {
-  await run((at) => [...document.querySelectorAll('aside nav button')].at(at - 3).click(), position)
+for (const [extension, name, button] of inPanels) {
+  await openTab(name)
   await rest(2500)
   const textOf = () => browser.runInFrame(`/${extension}/`, () => document.body.innerText.trim())
   const before = await textOf().catch((problem) => problem.message)
@@ -131,13 +126,14 @@ const onFirstPage = []
 for (let isDone = false; !isDone;) {
   await browser.open(page('nothing'), 900)
   if (onFirstPage.length === 0) await browser.picture(join(PICTURES, 'welcome.png'))
-  const name = await nextButton('main', onFirstPage)
+  const name = await nextButton(browser, 'main', onFirstPage)
   if (name) onFirstPage.push(name)
   await rest(name ? 500 : 0)
   isDone = name === null
 }
 pressed.push(`the first page: ${onFirstPage.join(', ')}`)
 
+await allPanels
 console.log(pressed.join('\n'))
 console.log(`panels: ${names.length} in the dock, ${panels.join(', ')}`)
 const found = [...new Set(problems)]
