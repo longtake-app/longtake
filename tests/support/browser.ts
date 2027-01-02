@@ -16,3 +16,25 @@ HTMLDialogElement.prototype.close = function () {
   this.open = false
   this.dispatchEvent(new Event('close'))
 }
+
+/**
+ * Pictures of the screen keep coming while a test holds the clock. Those of jsdom are counted by
+ * the same clock: one that is let go between two tests stops every movement of the next ones.
+ */
+const { setTimeout: wait, clearTimeout: forget } = globalThis
+const PICTURE_MILLISECONDS = 16
+const waiting = new Map<number, ReturnType<typeof setTimeout>>()
+let pictures = 0
+window.requestAnimationFrame = (draw) => {
+  const picture = (pictures += 1)
+  const show = () => {
+    waiting.delete(picture)
+    draw(performance.now())
+  }
+  waiting.set(picture, wait(show, PICTURE_MILLISECONDS))
+  return picture
+}
+window.cancelAnimationFrame = (picture) => {
+  forget(waiting.get(picture))
+  waiting.delete(picture)
+}

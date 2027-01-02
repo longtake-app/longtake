@@ -172,8 +172,17 @@
 }
 
 /* In a small window the less needed things leave first, and close their place behind them. */
-@container (max-width: 860px) {
-  .marks,
+@container (max-width: 1010px) {
+  .marks {
+    overflow: clip;
+    width: 0;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@container (max-width: 800px) {
   .volumeSlider {
     overflow: clip;
     width: 0;
@@ -197,7 +206,7 @@
   }
 }
 
-@container (max-width: 620px) {
+@container (max-width: 650px) {
   .spare {
     overflow: clip;
     width: 0;
