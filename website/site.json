@@ -82,6 +82,7 @@
     "extensions": "try/extensions",
     "extension-host": "host"
   },
+  "counted": ["installer", "store", "winget", "star", "donate", "try"],
   "proofreading": {
     "humanCheck": "0x4AAAAAAHNX3Kgn-OyFsvbo",
     "humanCheckHere": "1x00000000000000000000AA",

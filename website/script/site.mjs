@@ -5,6 +5,7 @@ import { offerLook } from './parts/look.mjs'
 import { closeMenus, markPage } from './parts/menus.mjs'
 import { movePages } from './parts/pages.mjs'
 import { fillReport } from './parts/report.mjs'
+import { countPresses } from './parts/presses.mjs'
 import { movePressed } from './parts/press.mjs'
 import { searchCards } from './parts/search.mjs'
 import { drawTake } from './parts/take.mjs'
@@ -12,6 +13,7 @@ import { drawTake } from './parts/take.mjs'
 movePages()
 offerLook(document.querySelector('.look'))
 closeMenus()
+countPresses()
 movePressed(
   '.button, .look, .clip-frame button, .kinds button, .places a, .download li :is(a, button), ' +
     '.proofread-card button',

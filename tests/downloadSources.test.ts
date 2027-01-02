@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { downloadMenu, otherSources, sourceCards } from '../website/build/sources.mjs'
+import site from '../website/site.json'
 import thai from '../website/words/th.json'
 import english from '../website/words/en.json'
 
@@ -34,6 +36,16 @@ describe('the places that hand the program out', () => {
     const after = downloadMenu(english, INSTALLER, both(true, true))
     expect(after).toContain(`href="${store.address}"`)
     expect(after).toContain(`data-copy="${winget.command}"`)
+  })
+
+  it('counts every place under a name that the server takes', () => {
+    const pages = ['index', 'install', 'support'].map((page) =>
+      readFileSync(`website/pages/${page}.html`, 'utf8'),
+    )
+    const menu = downloadMenu(english, INSTALLER, both(true, true))
+    const named = [...[menu, ...pages].join('').matchAll(/data-counted="([^"]+)"/g)]
+    expect(named.length).toBeGreaterThan(3)
+    for (const [, name] of named) expect(site.counted).toContain(name)
   })
 
   it('says on the home page what is open and what is to come', () => {

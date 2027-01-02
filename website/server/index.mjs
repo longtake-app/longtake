@@ -1,12 +1,13 @@
-/** What the files of the website cannot do by themselves: films in parts, and the translations. */
+/** What files cannot do by themselves: films in parts, numbers and translations. */
 import { giveFilm } from './film.mjs'
+import { countPress } from './presses.mjs'
 import { answerTranslations } from './translations.mjs'
 
 export default {
   fetch(request, environment) {
     const { pathname } = new URL(request.url)
-    return pathname.startsWith('/api/')
-      ? answerTranslations(request, environment)
-      : giveFilm(request, environment)
+    if (pathname === '/api/presses') return countPress(request, environment)
+    if (pathname.startsWith('/api/')) return answerTranslations(request, environment)
+    return giveFilm(request, environment)
   },
 }

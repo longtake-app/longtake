@@ -8,7 +8,7 @@
         <p>{{hero.text}}</p>
         <div class="actions">
           {{downloadMenu}}
-          <a class="button quiet" href="#try">{{hero.try}}</a>
+          <a class="button quiet" href="#try" data-counted="try">{{hero.try}}</a>
         </div>
         <div class="hero-notes">
           <small>{{hero.needs}}</small>
@@ -40,7 +40,9 @@
     <div class="try-words">
       <h2>{{try.title}}</h2>
       <p>{{try.text}}</p>
-      <a href="/try/?playing&amp;language={{language}}" target="_blank">{{try.larger}}</a>
+      <a href="/try/?playing&amp;language={{language}}" target="_blank" data-counted="try"
+        >{{try.larger}}</a
+      >
     </div>
     <aside class="films">
       <h3>{{try.credit.title}}</h3>

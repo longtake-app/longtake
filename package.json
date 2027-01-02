@@ -15,6 +15,7 @@
     "tauri": "tauri",
     "website": "node website/build/index.mjs",
     "website:publish": "npm run website && npx wrangler deploy --config website/wrangler.jsonc",
+    "numbers": "node development/showNumbers.mjs",
     "translations": "node development/takeTranslations.mjs",
     "website:cards": "node website/build/drawCards.mjs",
     "store:take": "node development/takeCatalogue.mjs",

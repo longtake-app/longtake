@@ -6,12 +6,12 @@
  */
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
+
+import { askDatabase } from './wrangler.mjs'
 
 const PROJECT = join(import.meta.dirname, '..')
 const FOLDER = join(PROJECT, 'testing/work/translations')
-/** Wrangler is no part of the project. Started like this it needs no shell to read the words. */
-const NPX = join(dirname(process.execPath), 'node_modules/npm/bin/npx-cli.js')
 const DECISIONS = join(FOLDER, 'decisions.json')
 const ORDERS = join(FOLDER, 'declined.sql')
 const CREDITS = 'website/translators.json'
@@ -22,24 +22,8 @@ const read = (file) => JSON.parse(readFileSync(join(PROJECT, file), 'utf8'))
 const write = (file, content) => writeFileSync(file, `${JSON.stringify(content, null, 2)}\n`)
 const english = read('languages/en.json')
 
-function askDatabase(...wish) {
-  const command = [
-    'wrangler',
-    'd1',
-    'execute',
-    'longtake-translations',
-    place,
-    '--json',
-    '--yes',
-    ...wish,
-  ]
-  const given = [NPX, ...command, '--config', 'website/wrangler.jsonc']
-  const options = { cwd: PROJECT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }
-  return JSON.parse(execFileSync(process.execPath, given, options))[0].results
-}
-
 function suggestions() {
-  const rows = askDatabase('--command', 'SELECT * FROM suggested ORDER BY language, name')
+  const rows = askDatabase(place, '--command', 'SELECT * FROM suggested ORDER BY language, name')
   const books = Object.fromEntries(rows.map(({ language }) => [language, null]))
   for (const language of Object.keys(books)) books[language] = read(`languages/${language}.json`)
   const readsWell = ({ language, name, text }) => books[language][name] === text
@@ -91,7 +75,7 @@ function apply() {
     )
     const order = 'INSERT OR IGNORE INTO declined (language, name, text) VALUES'
     writeFileSync(ORDERS, `${order} ${values.join(', ')};`)
-    askDatabase('--file', ORDERS)
+    askDatabase(place, '--file', ORDERS)
   }
   const languages = [...new Set(taken.map(({ language }) => language))]
   if (languages.length > 0) {

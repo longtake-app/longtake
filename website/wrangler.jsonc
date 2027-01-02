@@ -23,6 +23,7 @@
   "ratelimits": [
     { "name": "STARTS_LIMIT", "namespace_id": "7301", "simple": { "limit": 6, "period": 60 } },
     { "name": "ANSWERS_LIMIT", "namespace_id": "7302", "simple": { "limit": 40, "period": 60 } },
+    { "name": "PRESSES_LIMIT", "namespace_id": "7303", "simple": { "limit": 20, "period": 60 } },
   ],
   "routes": [{ "pattern": "longtakeplayer.com", "custom_domain": true }],
 }

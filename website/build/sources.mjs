@@ -25,7 +25,8 @@ function sourceCard(source, language, words) {
   const inside = `${signOf(icon)}<strong>${nameOf(source, words)}${soon}</strong>
     <span>${escape(words[`sources.${id}Text`])}${order}
     ${isOpen && badge ? badgeOf(source, language) : ''}</span>`
-  return isOpen && address ? `<a href="${escape(address)}">${inside}</a>` : `<div>${inside}</div>`
+  if (!isOpen || !address) return `<div>${inside}</div>`
+  return `<a href="${escape(address)}" data-counted="${id}">${inside}</a>`
 }
 
 export const sourceCards = (language, words, others = site.sources) =>
@@ -37,8 +38,9 @@ function sourceChoice(source, words) {
   const inside = `${signOf(icon)}<strong>${nameOf(source, words)}</strong>
     <small>${escape(note.replace('{size}', site.downloadSize))}</small>`
   if (!isOpen) return `<li><div>${inside}</div></li>`
-  if (address) return `<li><a href="${escape(address)}">${inside}</a></li>`
-  return `<li><button type="button" data-copy="${escape(command)}"
+  const counted = `data-counted="${id}"`
+  if (address) return `<li><a href="${escape(address)}" ${counted}>${inside}</a></li>`
+  return `<li><button type="button" ${counted} data-copy="${escape(command)}"
     data-copied="${escape(words['sources.copied'])}">${inside}</button></li>`
 }
 

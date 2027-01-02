@@ -38,7 +38,7 @@ function donation({ name, address, icon, colour }) {
     .replace(/<title>.*?<\/title>/, '')
     .replace('role="img"', 'aria-hidden="true"')
   const place = address.replace('https://', '')
-  return `<a href="${address}" style="--colour: ${colour}">
+  return `<a href="${address}" data-counted="donate" style="--colour: ${colour}">
     ${sign}<strong>${name}</strong><span>${place}</span>
   </a>`
 }
@@ -49,12 +49,17 @@ const inRepository = (place) => site.repository + place.replaceAll('{release}', 
 function outwardLinks(language, words) {
   const donations = site.donate.map(donation)
   return {
-    downloadButton: link(inRepository(site.download), words['hero.download']),
+    downloadButton: link(
+      inRepository(site.download),
+      words['hero.download'],
+      'button',
+      'installer',
+    ),
     releaseLink: link(inRepository(site.releaseNotes), words['hero.release'], ''),
     releaseButton: link(inRepository(site.releaseNotes), words['hero.release'], 'button quiet'),
     downloadMenu: downloadMenu(words, inRepository(site.download)),
     sourceCards: sourceCards(language, words),
-    starLink: `<a class="button star" href="${site.repository}">
+    starLink: `<a class="button star" data-counted="star" href="${site.repository}">
       ${signOf('star')}${escape(words['star.button'])}</a>`,
     codeLink: link(site.repository, words['open.code'], ''),
     translateLink: link(inRepository(site.translate), words['nav.translate'], 'button quiet'),

@@ -2,8 +2,11 @@ const SIGNS = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
 
 export const escape = (text) => String(text).replace(/[&<>"]/g, (sign) => SIGNS[sign])
 
-export const link = (address, text, look = 'button') =>
-  address ? `<a class="${look}" href="${escape(address)}">${escape(text)}</a>` : ''
+/** `counted` is one of the names in `site.json` under which the website counts its presses. */
+export function link(address, text, look = 'button', counted = '') {
+  const mark = counted && ` data-counted="${counted}"`
+  return address ? `<a class="${look}" href="${escape(address)}"${mark}>${escape(text)}</a>` : ''
+}
 
 /** What a page asks for and nobody knows is a mistake, not a gap. */
 export function fill(template, values) {
