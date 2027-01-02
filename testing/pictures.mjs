@@ -77,5 +77,37 @@ await rest(700)
 await press('Subtitle appearance')
 await rest(1200)
 await take('subtitles', { x: NARROW - PANEL, y: 0, width: PANEL, height: HEIGHT })
-console.log(`six pictures of ${WIDE} by ${HEIGHT}, at ${SHARPNESS} times`)
+
+// For the page that explains the phone, which is read in the language of the page.
+const PHONE = { en: 'Phone remote', th: 'รีโมทบนโทรศัพท์' }
+for (const [language, button] of Object.entries(PHONE)) {
+  await browser.open(`${base}/try/?language=${language}`, 3000)
+  await press(button)
+  await rest(1500)
+  const panel = { x: NARROW - PANEL, y: 0, width: PANEL, height: HEIGHT }
+  await take(`phone-panel-${language}`, panel)
+
+  // The phone on the first page is joined to the player beside it, and is shown small there.
+  await ask('Emulation.setDeviceMetricsOverride', {
+    width: WIDE,
+    height: HEIGHT,
+    deviceScaleFactor: 2 * SHARPNESS,
+    mobile: false,
+  })
+  await browser.open(`${base}/${language === 'en' ? '' : `${language}/`}`, 3000)
+  const remote = await run(async () => {
+    const phone = document.querySelector('.try .phone iframe')
+    phone.scrollIntoView({ block: 'center', behavior: 'instant' })
+    const rest = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
+    await rest(6000)
+    // With its sound.
+    phone.contentDocument.querySelector('button[aria-pressed="true"]')?.click()
+    await rest(3000)
+    const { x, y, width, height } = phone.getBoundingClientRect()
+    return { x: x + scrollX, y: y + scrollY, width, height }
+  })
+  await take(`phone-remote-${language}`, remote)
+  await size(NARROW)
+}
+console.log(`ten pictures of ${WIDE} by ${HEIGHT}, at ${SHARPNESS} times`)
 await browser.close()

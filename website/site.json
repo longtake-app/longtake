@@ -44,6 +44,7 @@
   "pages": [
     "index",
     "install",
+    "phone",
     "extensions",
     "documentation",
     "translate",
@@ -55,7 +56,8 @@
   ],
   "maintainer": { "name": "PHUICMT", "address": "https://github.com/PHUICMT" },
   "titles": {
-    "extensions": "list"
+    "extensions": "list",
+    "phone": "phone.remote"
   },
   "documents": {
     "extensions": "docs/EXTENSIONS.md",

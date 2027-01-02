@@ -62,7 +62,7 @@
   }
 }
 
-.menu li a {
+.menu li > a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -76,13 +76,13 @@
 }
 
 @media (hover: hover) {
-  .menu li a:hover {
+  .menu li > a:hover {
     background: var(--tint);
     padding-inline: 16px 8px;
   }
 }
 
-.menu li a[aria-current]::after {
+.menu li > a[aria-current]::after {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -168,20 +168,26 @@
   line-height: 1.5;
 }
 
-.menu.download li > p a {
-  display: inline;
-  padding: 0;
+.download li > p a {
   color: var(--ink);
-  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition:
+    color 160ms,
+    text-underline-offset 260ms var(--shift);
 }
 
 @media (hover: hover) {
-  .menu.download li :is(a, button):hover {
+  .menu.download li > :is(a, button):hover {
     padding-inline: 12px 18px;
     background: var(--tint);
   }
 
-  .download li :is(a, button):hover svg {
+  .download li > :is(a, button):hover svg {
     transform: scale(1.14);
+  }
+
+  .download li > p a:hover {
+    color: var(--line);
+    text-underline-offset: 5px;
   }
 }
