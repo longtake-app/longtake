@@ -1,3 +1,5 @@
+import { afterAll } from 'vitest'
+
 /** What browsers have and jsdom has not. Nothing has a size there, so nothing ever changes it. */
 class StillObserver implements ResizeObserver {
   observe() {}
@@ -38,3 +40,7 @@ window.cancelAnimationFrame = (picture) => {
   forget(waiting.get(picture))
   waiting.delete(picture)
 }
+
+/** What moves has asked for one more picture, and that must not come when the page is gone. */
+const LAST_PICTURE = 50
+afterAll(() => new Promise((resolve) => setTimeout(resolve, LAST_PICTURE)))
