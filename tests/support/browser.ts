@@ -42,5 +42,4 @@ window.cancelAnimationFrame = (picture) => {
 }
 
 /** What moves has asked for one more picture, and that must not come when the page is gone. */
-const LAST_PICTURE = 50
-afterAll(() => new Promise((resolve) => setTimeout(resolve, LAST_PICTURE)))
+afterAll(() => waiting.forEach((_, picture) => window.cancelAnimationFrame(picture)))
