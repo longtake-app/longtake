@@ -29,7 +29,7 @@ function* problemsOf(page) {
 export function checkLinks() {
   // The reference has no menu: its links to the other languages are made by hand.
   const pages = pagesIn('.').filter(
-    (page) => !/^\/(try|store)\/|documentation\/interface/.test(page),
+    (page) => !/^\/(try|store|dashboard)\/|documentation\/interface/.test(page),
   )
   const problems = pages.flatMap((page) => [...problemsOf(page)])
   if (problems.length > 0) throw new Error(problems.join('\n'))

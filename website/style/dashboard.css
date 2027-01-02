@@ -1,0 +1,264 @@
+/* The numbers of the website, for the maintainer. */
+.page.dashboard {
+  max-width: calc(var(--wide) + 2 * var(--edge));
+}
+
+/* There is one language here. */
+.top:has(~ .dashboard) .languages {
+  display: none;
+}
+
+.dashboard-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px 40px;
+}
+
+.dashboard-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 30px 0 18px;
+  gap: 12px 20px;
+}
+
+.dashboard-bar .kinds {
+  padding: 4px;
+  border-radius: 99px;
+  margin: 0;
+  background: var(--tint);
+}
+
+.dashboard [hidden] {
+  display: none;
+}
+
+.filter {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  color: var(--line);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+}
+
+.uncounted {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  color: var(--soft);
+  cursor: pointer;
+  font-size: 14.5px;
+  gap: 9px;
+}
+
+.uncounted input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--fill);
+}
+
+.dashboard-problem {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border: 1.5px solid var(--rule);
+  border-radius: 14px;
+  margin-bottom: 18px;
+  background: var(--raised);
+  color: var(--ink);
+  gap: 20px;
+}
+
+.dashboard-board {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  transition: opacity 240ms;
+}
+
+.dashboard[data-busy] .dashboard-board {
+  opacity: 0.5;
+}
+
+.stack {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.dashboard-board section:not(.tiles) {
+  padding: 22px 24px;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--raised);
+}
+
+.dashboard-board > :is(.tiles, .wide) {
+  grid-column: 1 / -1;
+}
+
+.dashboard-board h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+
+.dashboard-board small {
+  color: var(--soft);
+  font-size: 13.5px;
+}
+
+.tiles {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.tiles div {
+  display: grid;
+  align-content: start;
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--raised);
+  gap: 3px;
+}
+
+.tiles span {
+  color: var(--soft);
+  font-size: 14.5px;
+}
+
+.tiles strong {
+  color: var(--ink);
+  font-size: 34px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.tiles [data-direction='up'] {
+  color: light-dark(#14713a, #6fd693);
+}
+
+.tiles [data-direction='down'] {
+  color: light-dark(#a5341c, #ff9d85);
+}
+
+.bar {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  width: 100%;
+  align-items: center;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  margin-top: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15.5px;
+  gap: 12px;
+  grid-template-columns: 1fr auto 44px;
+  text-align: start;
+}
+
+.bar::before {
+  position: absolute;
+  z-index: 0;
+  background: light-dark(#cdd6ff, #2c3a86);
+  border-radius: 0 6px 6px 0;
+  content: '';
+  inset: 0;
+  transform: scaleX(var(--share));
+  transform-origin: 0 50%;
+  transition: transform 520ms var(--shift);
+}
+
+.bar > * {
+  position: relative;
+}
+
+.bar span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar img {
+  width: 24px;
+  height: 16px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--rule);
+  object-fit: cover;
+}
+
+.bar small {
+  text-align: end;
+}
+
+button.bar {
+  cursor: pointer;
+}
+
+button.bar[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+@media (hover: hover) {
+  button.bar:hover::before {
+    background: light-dark(#b6c3ff, #3848a3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar::before {
+    animation: bar-grows 620ms calc(var(--place) * 40ms) var(--shift) backwards;
+  }
+
+  @keyframes bar-grows {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .dashboard-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uncounted {
+    margin-inline-start: 0;
+  }
+}
+
+/* On paper: the numbers alone, in light colours. */
+@media print {
+  .top,
+  .bottom,
+  .dashboard :is(.actions, .dashboard-bar) {
+    display: none;
+  }
+
+  :root {
+    color-scheme: light !important;
+  }
+
+  .dashboard-board section,
+  .tiles div {
+    break-inside: avoid;
+  }
+
+  .bar::before,
+  .chart-place svg {
+    print-color-adjust: exact;
+  }
+}

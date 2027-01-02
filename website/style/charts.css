@@ -1,0 +1,117 @@
+/* Lines and columns for days: one colour, thin marks, and a note where somebody points. */
+[data-board='visits'],
+[data-board='downloads'] {
+  position: relative;
+  min-height: 230px;
+  margin-top: 14px;
+  touch-action: pan-y;
+}
+
+.dashboard svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.dashboard .grid {
+  stroke: var(--rule);
+}
+
+.dashboard .tick {
+  fill: var(--soft);
+  font-size: 12.5px;
+}
+
+.dashboard .line {
+  fill: none;
+  stroke: var(--line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.dashboard .area {
+  fill: var(--tint);
+}
+
+.dashboard .column {
+  fill: var(--line);
+}
+
+.dashboard .cross {
+  opacity: 0;
+  stroke: var(--soft);
+  stroke-dasharray: 3 4;
+}
+
+.dashboard .dot {
+  r: 5px;
+  fill: var(--line);
+  opacity: 0;
+  stroke: var(--raised);
+  stroke-width: 2.5;
+}
+
+.dashboard [data-pointed] :is(.cross, .dot) {
+  opacity: 1;
+}
+
+.chart-note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  padding: 9px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 10px 30px var(--shade);
+  color: var(--ink);
+  font-size: 14px;
+  pointer-events: none;
+  transition: translate 160ms var(--glide);
+  white-space: nowrap;
+}
+
+.chart-note[hidden] {
+  display: none;
+}
+
+.chart-note span {
+  color: var(--soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard .line {
+    animation: line-draws 900ms var(--shift) backwards;
+    stroke-dasharray: 1;
+  }
+
+  .dashboard .area {
+    animation: area-comes 700ms 300ms backwards;
+  }
+
+  .dashboard .column {
+    animation: column-rises 560ms var(--shift) backwards;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  @keyframes line-draws {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes area-comes {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes column-rises {
+    from {
+      transform: scaleY(0);
+    }
+  }
+}

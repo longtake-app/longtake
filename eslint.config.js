@@ -32,6 +32,7 @@ export default typescript.config(
     languageOptions: {
       globals: {
         TextEncoder: 'readonly',
+        TextDecoder: 'readonly',
         atob: 'readonly',
         btoa: 'readonly',
         crypto: 'readonly',
@@ -51,6 +52,7 @@ export default typescript.config(
         AbortController: 'readonly',
         crypto: 'readonly',
         fetch: 'readonly',
+        Blob: 'readonly',
         matchMedia: 'readonly',
         performance: 'readonly',
         requestAnimationFrame: 'readonly',

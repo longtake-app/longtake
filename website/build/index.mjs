@@ -8,6 +8,7 @@ import { OUTPUT, PROJECT, site, write } from './files.mjs'
 import { readSigns } from './signs.mjs'
 import { buildStore, copyStore } from './store.mjs'
 import { checkLinks } from './checkLinks.mjs'
+import { buildDashboard } from './dashboard.mjs'
 import { buildDocument } from './documents.mjs'
 import { buildMissingPage, buildPage } from './pages.mjs'
 import { buildReference } from './reference.mjs'
@@ -30,6 +31,7 @@ const places = [
   ),
 ]
 site.languages.forEach(buildMissingPage)
+buildDashboard()
 function copy(places) {
   for (const [from, to] of Object.entries(places)) {
     cpSync(join(PROJECT, from), join(OUTPUT, to), { recursive: true })

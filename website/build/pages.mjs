@@ -84,6 +84,7 @@ export function valuesOf(language, path, words) {
     languageName: allLanguages[language].name,
     home: homeOf(language),
     path: `${homeOf(language)}${path}`,
+    page: path.split('/')[0] || 'index',
     address: site.address,
     contact: site.contact,
     size: site.downloadSize,
@@ -125,7 +126,7 @@ export function buildPage(language, page) {
 /** One for each language: the nearest one above the address that is not there is given. */
 export function buildMissingPage(language) {
   const words = wordsOf(language)
-  const values = { ...valuesOf(language, '', words), alternates: '' }
+  const values = { ...valuesOf(language, '', words), alternates: '', page: 'missing' }
   values.pageTitle = `${values['missing.title']} · Longtake`
   const place = `${homeOf(language)}404.html`.slice(1)
   const main = fill(read('website/pages/404.html'), values)

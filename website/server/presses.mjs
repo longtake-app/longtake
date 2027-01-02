@@ -1,7 +1,11 @@
-/** Counts what is pressed, by day and country, and keeps nothing about who pressed it. */
+/** Counts pages that are opened and what is pressed, by day and country, and nobody's name. */
 import site from '../site.json' with { type: 'json' }
 
-const COUNTED = new Set(site.counted)
+const COUNTED = new Set([
+  ...site.counted,
+  ...site.pages.map((page) => `page:${page}`),
+  'page:missing',
+])
 const UNKNOWN = '??'
 const ADD = `INSERT INTO presses (day, what, country, count) VALUES (?1, ?2, ?3, 1)
   ON CONFLICT (day, what, country) DO UPDATE SET count = count + 1`

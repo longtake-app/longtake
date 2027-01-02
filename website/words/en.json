@@ -188,7 +188,7 @@
   "privacy.network3": "When you cast, it connects to the TV you picked on your own network.",
   "privacy.network4": "A tool can only connect to the sites it listed before you installed it. mpv scripts have no such limit.",
   "privacy.site": "This website",
-  "privacy.siteText": "This website sets no cookies. It counts visits with Cloudflare Web Analytics, which records the page, the page that led to it, the browser and how fast the page loaded. It also counts how often its download buttons and a few links are pressed, by day and country, without anything about who pressed them.",
+  "privacy.siteText": "This website sets no cookies. It counts visits with Cloudflare Web Analytics, which records the page, the page that led to it, the browser and how fast the page loaded. It also counts how often each page is opened and how often the download buttons and a few links are pressed, by day and country, without anything about the person.",
   "privacy.proofread": "When you help with a translation, this website keeps your answer, the name you enter and a random number from your browser, so that each person counts once. It asks Cloudflare Turnstile whether you're a person, and that is loaded only when you send an answer.",
   "signing.title": "Code signing policy",
   "signing.lead": "A digital signature lets Windows show who released a file and confirm that it has not been changed since.",

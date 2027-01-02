@@ -1,0 +1,69 @@
+<main class="page dashboard">
+  {{dashboardStyle}}
+  <header class="dashboard-head">
+    <div>
+      <h1>{{dashboard.title}}</h1>
+      <p class="lead">{{dashboard.lead}}</p>
+    </div>
+    <div class="actions">
+      <button class="button" type="button" data-do="export">{{dashboard.export}}</button>
+      <button class="button quiet" type="button" data-do="print">{{dashboard.print}}</button>
+    </div>
+  </header>
+  <div class="dashboard-bar">
+    <div class="kinds" role="group" aria-label="{{dashboard.range}}">
+      <button type="button" data-days="7" aria-pressed="false">{{dashboard.days.7}}</button>
+      <button type="button" data-days="30" aria-pressed="true">{{dashboard.days.30}}</button>
+      <button type="button" data-days="90" aria-pressed="false">{{dashboard.days.90}}</button>
+      <button type="button" data-days="365" aria-pressed="false">{{dashboard.days.365}}</button>
+    </div>
+    <button class="filter" type="button" data-do="all" hidden></button>
+    <label class="uncounted">
+      <input type="checkbox" data-do="uncounted" />
+      {{dashboard.uncounted}}
+    </label>
+  </div>
+  <p class="dashboard-problem" role="alert" hidden>
+    {{dashboard.failed}}
+    <button class="button" type="button" data-do="again">{{dashboard.again}}</button>
+  </p>
+  <div class="dashboard-board">
+    <section class="tiles" data-board="tiles"></section>
+    <section class="wide">
+      <h2>{{dashboard.visitsByDay}}</h2>
+      <div data-board="visits"></div>
+    </section>
+    <section class="wide">
+      <h2>{{dashboard.downloadsByDay}}</h2>
+      <div data-board="downloads"></div>
+    </section>
+    <section>
+      <h2>{{dashboard.countries}}</h2>
+      <small>{{dashboard.countriesHint}}</small>
+      <div data-board="countries"></div>
+    </section>
+    <section>
+      <h2>{{dashboard.pages}}</h2>
+      <div data-board="pages"></div>
+    </section>
+    <div class="stack">
+      <section>
+        <h2>{{dashboard.buttons}}</h2>
+        <div data-board="buttons"></div>
+      </section>
+      <section>
+        <h2>{{dashboard.translations}}</h2>
+        <div data-board="translations"></div>
+      </section>
+    </div>
+    <section>
+      <h2>{{dashboard.versions}}</h2>
+      <small>{{dashboard.installersHint}}</small>
+      <div data-board="versions"></div>
+    </section>
+  </div>
+  <script type="application/json" id="dashboard-data">
+    {{dashboardData}}
+  </script>
+  <script type="module" src="/script/dashboard/page.mjs"></script>
+</main>
