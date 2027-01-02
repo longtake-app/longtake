@@ -84,6 +84,8 @@ export async function openBrowser(port = 18233) {
       socket.send(JSON.stringify({ id: number, method, params }))
     })
   await Promise.all(['Runtime.enable', 'Network.enable', 'Page.enable'].map((name) => ask(name)))
+  // The website counts visitors, and a test is none.
+  await ask('Network.setBlockedURLs', { urls: ['*://longtakeplayer.com/api/presses'] })
 
   async function run(work, ...values) {
     const expression = `(${work})(...${JSON.stringify(values)})`
