@@ -9,7 +9,7 @@
     "Longtake has a gallery of extensions: tools, picture effects and mpv scripts. Every one is reviewed before it is listed, you see what it can do before you install it, and you can report a problem from the same page. Extensions are downloaded only when you install them.",
     "Videos can also be sent to a TV that supports Google Cast on your own network.",
     "Your watch history and settings stay on your PC. There are no ads, no account and no data collection. Longtake goes online only for what you ask: playing a video from the web, opening the extension gallery, or checking for updates of mpv and extensions.",
-    "Longtake is free software under the GPL-3.0. The source code is at github.com/longtake-app/longtake.",
+    "Longtake is free software under the GPL-3.0. The source code is on GitHub, under longtake-app/longtake.",
     "The pictures show Spring by Andy Goralczyk and Caminandes by Pablo Vazquez, Beorn Leonard and Francesco Siddi, © Blender Foundation, licensed under CC BY and CC BY-SA."
   ],
   "features": [
