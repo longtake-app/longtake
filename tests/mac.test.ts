@@ -40,6 +40,7 @@ describe('on a Mac', () => {
     for (const name of ['cast.firewall', 'default.hint', 'default.choose'] as const) {
       expect(sayIn('en')(name)).not.toContain('Windows')
     }
+    expect(sayIn('en')('settings.taskbarProgress')).toContain('Dock')
   })
 
   it('tells the Finder of every kind of file that it can open', () => {

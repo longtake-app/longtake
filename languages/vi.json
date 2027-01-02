@@ -327,6 +327,8 @@
   "settings.nextEpisode": "Gợi ý video tiếp theo khi gần hết",
   "settings.preview": "Hình thu nhỏ trên thanh tiến trình",
   "settings.pictureFacts": "Hiển thị nhãn chất lượng",
+  "settings.taskbarProgress": "Hiển thị tiến trình trên biểu tượng ở thanh tác vụ",
+  "settings.taskbarProgressOnMac": "Hiển thị tiến trình trên biểu tượng ở Dock",
   "settings.personalConfiguration": "Dùng mpv.conf cá nhân",
   "settings.personalConfigurationHint": "Áp dụng cài đặt, shader và tập lệnh hiện có của bạn.",
   "settings.personalKeys": "Ưu tiên phím tắt của mpv",

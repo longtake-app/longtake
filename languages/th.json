@@ -327,6 +327,8 @@
   "settings.nextEpisode": "แนะนำวิดีโอถัดไปเมื่อใกล้จบ",
   "settings.preview": "ภาพตัวอย่างบนแถบเวลา",
   "settings.pictureFacts": "แสดงป้ายคุณภาพ",
+  "settings.taskbarProgress": "แสดงความคืบหน้าบนไอคอนในแถบงาน",
+  "settings.taskbarProgressOnMac": "แสดงความคืบหน้าบนไอคอนใน Dock",
   "settings.personalConfiguration": "ใช้ mpv.conf ส่วนตัว",
   "settings.personalConfigurationHint": "ใช้การตั้งค่า เชดเดอร์ และสคริปต์ที่มีอยู่",
   "settings.personalKeys": "ใช้แป้นพิมพ์ลัดของ mpv ก่อน",

@@ -14,6 +14,7 @@
     { "label": "settings.skipSeconds", "panel": "settings", "view": "watching" },
     { "label": "settings.preview", "panel": "settings", "view": "watching" },
     { "label": "settings.pictureFacts", "panel": "settings", "view": "watching" },
+    { "label": "settings.taskbarProgress", "panel": "settings", "view": "watching" },
     { "label": "settings.theme", "panel": "settings", "view": "look", "also": "theme" },
     { "label": "settings.accent", "panel": "settings", "view": "look" },
     { "label": "settings.panelBackground", "panel": "settings", "view": "look", "also": "glass" },

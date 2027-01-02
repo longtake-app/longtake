@@ -327,6 +327,8 @@
   "settings.nextEpisode": "Sarankan video berikutnya menjelang akhir",
   "settings.preview": "Gambar mini di bilah progres",
   "settings.pictureFacts": "Tampilkan lencana kualitas",
+  "settings.taskbarProgress": "Tampilkan progres pada ikon bilah tugas",
+  "settings.taskbarProgressOnMac": "Tampilkan progres pada ikon di Dock",
   "settings.personalConfiguration": "Gunakan mpv.conf pribadi",
   "settings.personalConfigurationHint": "Menerapkan setelan, shader, dan skrip yang sudah Anda miliki.",
   "settings.personalKeys": "Utamakan pintasan keyboard mpv",

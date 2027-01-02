@@ -327,6 +327,8 @@
   "settings.nextEpisode": "پیشنهاد ویدئوی بعدی نزدیک پایان",
   "settings.preview": "تصویرهای بندانگشتی نوار پیشرفت",
   "settings.pictureFacts": "نمایش نشان‌های کیفیت",
+  "settings.taskbarProgress": "نمایش پیشرفت روی نماد نوار وظیفه",
+  "settings.taskbarProgressOnMac": "نمایش پیشرفت روی نماد Dock",
   "settings.personalConfiguration": "استفاده از mpv.conf شخصی",
   "settings.personalConfigurationHint": "تنظیمات، شیدرها و اسکریپت‌های موجود شما را اعمال می‌کند.",
   "settings.personalKeys": "اولویت با میانبرهای صفحه‌کلید mpv",

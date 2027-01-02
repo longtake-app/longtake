@@ -114,6 +114,7 @@ fn play(context: tauri::Context) {
             shell::fonts::fonts_list,
             shell::media_controls::media_controls_show,
             shell::report::report_versions,
+            shell::taskbar::taskbar_progress_show,
         ])
         .register_uri_scheme_protocol(PANEL_SCHEME, |context, request| {
             let app = context.app_handle();

@@ -327,6 +327,8 @@
   "settings.nextEpisode": "临近结束时推荐下一个视频",
   "settings.preview": "进度条缩略图",
   "settings.pictureFacts": "显示画质标签",
+  "settings.taskbarProgress": "在任务栏图标上显示进度",
+  "settings.taskbarProgressOnMac": "在“程序坞”图标上显示进度",
   "settings.personalConfiguration": "使用个人 mpv.conf",
   "settings.personalConfigurationHint": "应用您现有的设置、着色器和脚本。",
   "settings.personalKeys": "优先使用 mpv 键盘快捷键",

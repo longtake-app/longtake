@@ -1,10 +1,11 @@
 #!/bin/bash
 # Opens the built app on a Mac as a person would, in a data folder of its own and without sound, and
-# proves that it plays. Pictures of the screen and the app lie in testing/work/mac afterwards.
+# proves that it plays. Another copy can be named: `open.sh /Applications/Longtake.app`. Pictures of
+# the screen and the app lie in testing/work/mac afterwards.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 place="$PWD/testing/work/mac"
-app="$PWD/src-tauri/target/debug/bundle/macos/Longtake.app"
+app="${1:-$PWD/src-tauri/target/debug/bundle/macos/Longtake.app}"
 film="$place/film.mp4"
 sockets="${TMPDIR:-/tmp}"
 waits_seconds=30

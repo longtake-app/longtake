@@ -62,7 +62,7 @@
   }
 }
 
-.menu li a {
+.menu li > a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -76,13 +76,13 @@
 }
 
 @media (hover: hover) {
-  .menu li a:hover {
+  .menu li > a:hover {
     background: var(--tint);
     padding-inline: 16px 8px;
   }
 }
 
-.menu li a[aria-current]::after {
+.menu li > a[aria-current]::after {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -154,13 +154,40 @@
   cursor: pointer;
 }
 
+/* What to expect, below the places. It asks for no room of its own. */
+.menu.download li > p {
+  display: block;
+  width: 0;
+  min-width: 100%;
+  padding-top: 13px;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.download li > p a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+  transition:
+    color 160ms,
+    text-underline-offset 260ms var(--shift);
+}
+
 @media (hover: hover) {
-  .menu.download li :is(a, button):hover {
+  .menu.download li > :is(a, button):hover {
     padding-inline: 12px 18px;
     background: var(--tint);
   }
 
-  .download li :is(a, button):hover svg {
+  .download li > :is(a, button):hover svg {
     transform: scale(1.14);
+  }
+
+  .download li > p a:hover {
+    color: var(--line);
+    text-underline-offset: 5px;
   }
 }

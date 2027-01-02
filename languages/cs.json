@@ -327,6 +327,8 @@
   "settings.nextEpisode": "Ke konci nabídnout další video",
   "settings.preview": "Miniatury na posuvníku",
   "settings.pictureFacts": "Zobrazovat štítky kvality",
+  "settings.taskbarProgress": "Zobrazit průběh na ikoně na hlavním panelu",
+  "settings.taskbarProgressOnMac": "Zobrazit průběh na ikoně v Docku",
   "settings.personalConfiguration": "Používat vlastní mpv.conf",
   "settings.personalConfigurationHint": "Použije vaše nastavení, shadery a skripty.",
   "settings.personalKeys": "Upřednostnit klávesové zkratky mpv",

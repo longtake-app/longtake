@@ -19,6 +19,42 @@
     0 30px 80px var(--shade);
 }
 
+/* The code on the computer and the phone that has read it, side by side. */
+.pairing {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  gap: 18px;
+  grid-template-columns: minmax(0, 262px) minmax(0, 238px);
+}
+
+.pairing img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px var(--rule),
+    0 24px 70px var(--shade);
+}
+
+.pairing .phone {
+  width: 100%;
+}
+
+.pairing .phone img {
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
+}
+
+.pairing figcaption {
+  color: var(--soft);
+  font-size: 14px;
+  grid-column: 1 / -1;
+}
+
 /* As wide inside as a real one, and shown smaller. */
 .try .phone iframe {
   width: 160%;

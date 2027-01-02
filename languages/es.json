@@ -327,6 +327,8 @@
   "settings.nextEpisode": "Sugerir el siguiente vídeo cerca del final",
   "settings.preview": "Miniaturas en la barra de progreso",
   "settings.pictureFacts": "Mostrar distintivos de calidad",
+  "settings.taskbarProgress": "Mostrar el progreso en el icono de la barra de tareas",
+  "settings.taskbarProgressOnMac": "Mostrar el progreso en el icono del Dock",
   "settings.personalConfiguration": "Usar mi mpv.conf",
   "settings.personalConfigurationHint": "Aplica tu configuración, sombreadores y scripts actuales.",
   "settings.personalKeys": "Priorizar los atajos de teclado de mpv",

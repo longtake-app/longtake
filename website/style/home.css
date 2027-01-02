@@ -75,6 +75,12 @@
   margin-top: 6px;
 }
 
+.hero .hero-notes small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
 .engine {
   display: grid;
   gap: 48px clamp(32px, 7vw, 110px);

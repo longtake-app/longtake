@@ -10,6 +10,7 @@ pub mod places;
 pub mod playing;
 pub mod report;
 pub mod screen;
+pub mod taskbar;
 pub mod window;
 
 #[cfg(windows)]

@@ -327,6 +327,8 @@
   "settings.nextEpisode": "ແນະນຳວິດີໂອຕໍ່ໄປເມື່ອໃກ້ຈົບ",
   "settings.preview": "ຮູບຕົວຢ່າງເທິງແຖບເວລາ",
   "settings.pictureFacts": "ສະແດງປ້າຍຄຸນນະພາບ",
+  "settings.taskbarProgress": "ສະແດງຄວາມຄືບໜ້າເທິງໄອຄອນໃນແຖບວຽກ",
+  "settings.taskbarProgressOnMac": "ສະແດງຄວາມຄືບໜ້າເທິງໄອຄອນໃນ Dock",
   "settings.personalConfiguration": "ໃຊ້ mpv.conf ສ່ວນຕົວ",
   "settings.personalConfigurationHint": "ນຳໃຊ້ການຕັ້ງຄ່າ, shader ແລະສະຄຣິບທີ່ທ່ານມີຢູ່.",
   "settings.personalKeys": "ໃຫ້ຄວາມສຳຄັນກັບທາງລັດແປ້ນພິມຂອງ mpv ກ່ອນ",

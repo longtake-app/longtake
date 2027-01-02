@@ -2,6 +2,7 @@
 import { argv } from 'node:process'
 
 import { read, site } from './files.mjs'
+import { homeOf } from './pages.mjs'
 import { escape, fill } from './template.mjs'
 
 /** `npm run website -- --upcoming` also shows what the next version brings. */
@@ -12,6 +13,8 @@ export function phoneParts(language, words) {
   if (!isShown) return NOTHING
   const values = {
     language,
+    home: homeOf(language),
+    'phone.how': escape(words['phone.how']),
     'phone.title': escape(words['phone.remote.title']),
     'phone.text': escape(words['phone.remote.text']),
   }

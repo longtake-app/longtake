@@ -327,6 +327,8 @@
   "settings.nextEpisode": "끝날 무렵 다음 동영상 추천",
   "settings.preview": "탐색 바 미리보기 이미지",
   "settings.pictureFacts": "화질 배지 표시",
+  "settings.taskbarProgress": "작업 표시줄 아이콘에 진행률 표시",
+  "settings.taskbarProgressOnMac": "Dock 아이콘에 진행률 표시",
   "settings.personalConfiguration": "개인 mpv.conf 사용",
   "settings.personalConfigurationHint": "기존 설정, 셰이더, 스크립트를 적용합니다.",
   "settings.personalKeys": "mpv 바로 가기 키 우선 적용",

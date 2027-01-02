@@ -327,6 +327,8 @@
   "settings.nextEpisode": "Предлагане на следващия видеоклип към края",
   "settings.preview": "Миниатюри в лентата за превъртане",
   "settings.pictureFacts": "Показване на значки за качество",
+  "settings.taskbarProgress": "Показване на напредъка върху иконата в лентата на задачите",
+  "settings.taskbarProgressOnMac": "Показване на напредъка върху иконата в Dock",
   "settings.personalConfiguration": "Използване на личен mpv.conf",
   "settings.personalConfigurationHint": "Прилага вашите настройки, шейдъри и скриптове.",
   "settings.personalKeys": "Предимство за клавишните комбинации на mpv",

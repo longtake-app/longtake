@@ -327,6 +327,8 @@
   "settings.nextEpisode": "Tegen het einde de volgende video voorstellen",
   "settings.preview": "Miniaturen op de zoekbalk",
   "settings.pictureFacts": "Kwaliteitsbadges weergeven",
+  "settings.taskbarProgress": "Voortgang tonen op het taakbalkpictogram",
+  "settings.taskbarProgressOnMac": "Voortgang tonen op het symbool in het Dock",
   "settings.personalConfiguration": "Persoonlijke mpv.conf gebruiken",
   "settings.personalConfigurationHint": "Past uw bestaande instellingen, shaders en scripts toe.",
   "settings.personalKeys": "Voorrang geven aan sneltoetsen van mpv",

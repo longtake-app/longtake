@@ -1,0 +1,52 @@
+<main class="page install">
+  <h1>{{phone.remote.title}}</h1>
+  <p class="lead">{{phone.guide.lead}}</p>
+  <div class="install-ways">
+    <ol class="steps">
+      <li>
+        <strong>{{phone.guide.step1}}</strong>
+        <p>{{phone.guide.step1Text}}</p>
+      </li>
+      <li>
+        <strong>{{phone.guide.step2}}</strong>
+        <p>{{phone.guide.step2Text}}</p>
+      </li>
+      <li>
+        <strong>{{phone.guide.step3}}</strong>
+        <p>{{phone.guide.step3Text}} <a href="{{home}}#try">{{phone.guide.try}}</a></p>
+      </li>
+    </ol>
+    <figure class="pairing">
+      <img
+        src="/pictures/phone-panel-{{language}}.png"
+        width="392"
+        height="760"
+        alt="{{phone.guide.panel}}"
+      />
+      <div class="phone">
+        <img
+          src="/pictures/phone-remote-{{language}}.png"
+          width="672"
+          height="1368"
+          alt="{{phone.guide.remote}}"
+        />
+      </div>
+      <figcaption>{{phone.guide.example}}</figcaption>
+    </figure>
+  </div>
+  <h2>{{phone.guide.needs}}</h2>
+  <ul class="plain">
+    <li>{{phone.guide.needsVersion}}</li>
+    <li>{{phone.guide.needsNetwork}}</li>
+    <li>{{phone.guide.needsBrowser}}</li>
+  </ul>
+  <h2 id="trouble">{{phone.guide.trouble}}</h2>
+  <ul class="plain">
+    <li>{{phone.guide.troubleNetwork}}</li>
+    <li>{{phone.guide.troubleFirewall}}</li>
+    <li>{{phone.guide.troubleCode}}</li>
+    <li>{{phone.guide.troubleOpen}}</li>
+  </ul>
+  <h2>{{phone.guide.safe}}</h2>
+  <p>{{phone.guide.safeText}} <a href="{{home}}privacy/">{{privacy.title}}</a></p>
+</main>

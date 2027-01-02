@@ -18,6 +18,7 @@
   "subtitleLanguages": [],
   "showsNextEpisode": true,
   "showsPictureFacts": true,
+  "showsTaskbarProgress": true,
   "staysOnTop": false,
   "volume": null,
   "personalKeysFirst": true,

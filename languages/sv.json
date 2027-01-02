@@ -327,6 +327,8 @@
   "settings.nextEpisode": "Föreslå nästa video mot slutet",
   "settings.preview": "Miniatyrer på sökreglaget",
   "settings.pictureFacts": "Visa kvalitetsmärken",
+  "settings.taskbarProgress": "Visa förlopp på ikonen i Aktivitetsfältet",
+  "settings.taskbarProgressOnMac": "Visa förlopp på symbolen i Dock",
   "settings.personalConfiguration": "Använd personlig mpv.conf",
   "settings.personalConfigurationHint": "Använder dina befintliga inställningar, shaders och skript.",
   "settings.personalKeys": "Prioritera kortkommandon från mpv",

@@ -1,11 +1,12 @@
 {
   "address": "https://longtakeplayer.com",
   "repository": "https://github.com/longtake-app/longtake",
-  "release": "0.2.16",
+  "release": "0.2.17",
   "download": "/releases/download/v{release}/Longtake_{release}_x64-setup.exe",
   "releaseNotes": "/releases/tag/v{release}",
   "downloadSize": "4 MB",
   "translate": "/tree/main/languages",
+  "mac": "/blob/mac/docs/MAC.md",
   "hasPhoneRemote": true,
   "sources": [
     {
@@ -43,6 +44,7 @@
   "pages": [
     "index",
     "install",
+    "phone",
     "extensions",
     "documentation",
     "translate",
@@ -54,7 +56,8 @@
   ],
   "maintainer": { "name": "PHUICMT", "address": "https://github.com/PHUICMT" },
   "titles": {
-    "extensions": "list"
+    "extensions": "list",
+    "phone": "phone.remote"
   },
   "documents": {
     "extensions": "docs/EXTENSIONS.md",

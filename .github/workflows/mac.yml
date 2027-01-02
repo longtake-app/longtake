@@ -1,12 +1,11 @@
-# The port to macOS, on a Mac of GitHub: compiles it, runs its tests, opens the app with a film and
-# keeps a picture of the screen and the app itself. Windows is checked by check.yml.
+# Longtake on a Mac of GitHub, for each pull request: compiles it, runs its tests, opens the app with
+# a film and keeps a picture of the screen and the app itself. check.yml does the same for Windows.
 name: Mac
 on:
   workflow_dispatch:
   pull_request:
-    branches: [mac]
   push:
-    branches: [mac]
+    branches: [main, mac]
     paths-ignore: ['**.md', 'docs/**', 'website/**']
 permissions:
   contents: read

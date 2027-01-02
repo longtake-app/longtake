@@ -327,6 +327,8 @@
   "settings.nextEpisode": "Пропонувати наступне відео ближче до кінця",
   "settings.preview": "Мініатюри на смузі перемотування",
   "settings.pictureFacts": "Показувати значки якості",
+  "settings.taskbarProgress": "Показувати перебіг на піктограмі панелі завдань",
+  "settings.taskbarProgressOnMac": "Показувати перебіг на піктограмі в Dock",
   "settings.personalConfiguration": "Використовувати особистий mpv.conf",
   "settings.personalConfigurationHint": "Застосовує ваші налаштування, шейдери та скрипти.",
   "settings.personalKeys": "Пріоритет сполучень клавіш mpv",

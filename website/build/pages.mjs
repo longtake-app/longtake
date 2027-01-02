@@ -5,7 +5,7 @@ import { filmCredits, languageBooks, translatorNames } from './lists.mjs'
 import { phoneParts } from './phone.mjs'
 import { proofreadingValues } from './proofreading.mjs'
 import { signOf } from './signs.mjs'
-import { downloadMenu, otherSources, sourceCards } from './sources.mjs'
+import { downloadMenu, sourceCards } from './sources.mjs'
 import { escape, fill, link } from './template.mjs'
 
 export const frame = read('website/parts/frame.html')
@@ -58,12 +58,16 @@ function outwardLinks(language, words) {
     ),
     releaseLink: link(inRepository(site.releaseNotes), words['hero.release'], ''),
     releaseButton: link(inRepository(site.releaseNotes), words['hero.release'], 'button quiet'),
-    downloadMenu: downloadMenu(words, inRepository(site.download)),
+    downloadMenu: downloadMenu(words, {
+      installer: inRepository(site.download),
+      help: `${homeOf(language)}install/`,
+    }),
     sourceCards: sourceCards(language, words),
     starLink: `<a class="button star" data-counted="star" href="${site.repository}">
       ${signOf('star')}${escape(words['star.button'])}</a>`,
     codeLink: link(site.repository, words['open.code'], ''),
     translateLink: link(inRepository(site.translate), words['nav.translate'], 'button quiet'),
+    macLink: link(inRepository(site.mac), words['hero.mac'], ''),
     storeLink: link(site.store.address, words['list.handIn']),
     reportAddress: escape(`${site.repository}/issues/new?template=problem.yml`),
     maintainerLink: link(site.maintainer.address, site.maintainer.name, ''),
@@ -105,7 +109,6 @@ export function valuesOf(language, path, words) {
       .join(''),
     extensionCards: extensionCards(language, words),
     languageBooks: languageBooks(homeOf(language), words),
-    otherSources: otherSources(words),
     translatorNames: translatorNames(words),
     filmCredits: filmCredits(),
     heroClip: clipOf('hero', language, words),

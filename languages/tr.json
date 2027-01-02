@@ -327,6 +327,8 @@
   "settings.nextEpisode": "Sona doğru sonraki videoyu öner",
   "settings.preview": "İlerleme çubuğunda küçük resimler",
   "settings.pictureFacts": "Kalite rozetlerini göster",
+  "settings.taskbarProgress": "Görev çubuğu simgesinde ilerlemeyi göster",
+  "settings.taskbarProgressOnMac": "Dock simgesinde ilerlemeyi göster",
   "settings.personalConfiguration": "Kişisel mpv.conf dosyasını kullan",
   "settings.personalConfigurationHint": "Mevcut ayarlarınızı, gölgelendiricilerinizi ve betiklerinizi uygular.",
   "settings.personalKeys": "mpv klavye kısayollarına öncelik ver",

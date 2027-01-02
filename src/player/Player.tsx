@@ -18,6 +18,7 @@ import { SoundCover } from './SoundCover'
 import { useSecondPlace } from './secondPlace'
 import { useSubtitleLift } from './subtitleLift'
 import { useMediaControls } from './useMediaControls'
+import { useTaskbarProgress } from './useTaskbarProgress'
 import { usePanelRoom } from './usePanelRoom'
 
 export function Player() {
@@ -30,6 +31,7 @@ export function Player() {
   useNewFilm()
   useEffect(() => void beginStyle(), [])
   useMediaControls()
+  useTaskbarProgress()
   usePanelRoom()
   useEffectRules()
   useSubtitleLift(lower, areShown)

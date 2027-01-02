@@ -327,6 +327,8 @@
   "settings.nextEpisode": "Ehdota seuraavaa videota lähellä loppua",
   "settings.preview": "Hakupalkin pikkukuvat",
   "settings.pictureFacts": "Näytä laatumerkit",
+  "settings.taskbarProgress": "Näytä edistyminen tehtäväpalkin kuvakkeessa",
+  "settings.taskbarProgressOnMac": "Näytä edistyminen Dockin kuvakkeessa",
   "settings.personalConfiguration": "Käytä omaa mpv.conf-tiedostoa",
   "settings.personalConfigurationHint": "Ottaa käyttöön nykyiset asetuksesi, varjostimet ja komentosarjat.",
   "settings.personalKeys": "Aseta mpv:n pikanäppäimet etusijalle",

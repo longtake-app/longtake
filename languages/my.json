@@ -327,6 +327,8 @@
   "settings.nextEpisode": "ပြီးခါနီးတွင် နောက်ဗီဒီယိုကို အကြံပြုရန်",
   "settings.preview": "ရှာဖွေရေးဘား ပုံသေးများ",
   "settings.pictureFacts": "အရည်အသွေး တံဆိပ်များ ပြရန်",
+  "settings.taskbarProgress": "လုပ်ငန်းဘားရှိ အိုင်ကွန်တွင် တိုးတက်မှုကို ပြရန်",
+  "settings.taskbarProgressOnMac": "Dock ရှိ အိုင်ကွန်တွင် တိုးတက်မှုကို ပြရန်",
   "settings.personalConfiguration": "ကိုယ်ပိုင် mpv.conf ကို အသုံးပြုရန်",
   "settings.personalConfigurationHint": "သင့်ရှိပြီးသား ဆက်တင်များ၊ ရှေဒါ နှင့် စကရစ်များကို အသုံးပြုသည်။",
   "settings.personalKeys": "mpv ကီးဘုတ်ဖြတ်လမ်းများကို ဦးစားပေးရန်",
