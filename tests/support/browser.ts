@@ -42,4 +42,4 @@ window.cancelAnimationFrame = (picture) => {
 }
 
 /** What moves has asked for one more picture, and that must not come when the page is gone. */
-afterAll(() => waiting.forEach((_, picture) => window.cancelAnimationFrame(picture)))
+afterAll(() => [...waiting.keys()].forEach((picture) => window.cancelAnimationFrame(picture)))
