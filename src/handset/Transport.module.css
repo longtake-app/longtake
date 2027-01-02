@@ -1,0 +1,114 @@
+.skipRow {
+  display: flex;
+  justify-content: center;
+  padding: 2px 0 16px;
+}
+
+.skip {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  padding: 0 18px 0 22px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--backdrop);
+  font-weight: 620;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.film,
+.step {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  place-items: center;
+}
+
+.film:disabled {
+  opacity: 0.25;
+}
+
+.film:active:not(:disabled),
+.step:active {
+  background: var(--surface-high);
+}
+
+.step svg {
+  overflow: visible;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.step g {
+  transition: rotate 420ms var(--ease-out);
+  transform-origin: 14px 14px;
+}
+
+.step[data-direction='forward'] g {
+  transform: scaleX(-1);
+}
+
+.step:active g {
+  rotate: -42deg;
+  transition-duration: 90ms;
+}
+
+.step[data-direction='forward']:active g {
+  rotate: 42deg;
+}
+
+.step text {
+  fill: currentcolor;
+  font-size: 9px;
+  font-weight: 700;
+  stroke: none;
+  text-anchor: middle;
+}
+
+.play {
+  display: grid;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 14px 34px color-mix(in oklch, var(--accent) 42%, transparent);
+  color: var(--accent-ink);
+  place-items: center;
+}
+
+@media (max-height: 640px) {
+  .play {
+    width: 64px;
+    height: 64px;
+  }
+
+  .film,
+  .step {
+    width: 50px;
+    height: 50px;
+  }
+
+  .skipRow {
+    padding-bottom: 8px;
+  }
+}
+
+.play[data-waiting='true'] {
+  animation: waits 1.3s ease-in-out infinite;
+}
+
+@keyframes waits {
+  50% {
+    opacity: 0.55;
+  }
+}

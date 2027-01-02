@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 
 import { sectionAt, sectionsOf, type Section } from '../engine/chapters'
 import { engineStore } from '../engine/engineStore'
+import type { EngineState } from '../engine/engineTypes'
 import { playback } from '../engine/playback'
 import { tell } from '../feedback/feedbackStore'
 import { say } from '../language/words'
@@ -30,7 +31,13 @@ function useNamedPart(): Section | null {
   const chapters = engineStore.use((engine) => engine.chapters)
   const duration = engineStore.use((engine) => engine.duration)
   const position = engineStore.use((engine) => Math.floor(engine.position))
-  const hasNext = useNextFilm() !== null
+  return namedPart({ chapters, duration, position }, useNextFilm() !== null)
+}
+
+type Running = Pick<EngineState, 'chapters' | 'duration' | 'position'>
+
+export function namedPart(engine: Running, hasNext: boolean): Section | null {
+  const { chapters, duration, position } = engine
   const section = sectionAt(sectionsOf(chapters, duration), position)
   if (!section?.kind || section.end - section.start < SHORTEST_SECONDS) return null
   // To the end of the film and on to the next one: the card beside it already does that.

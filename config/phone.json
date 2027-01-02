@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "offerSeconds": 120,
+  "mostPhones": 4,
+  "mostVisitors": 32,
+  "greetingMilliseconds": 5000,
+  "longestHead": 8192,
+  "longestWord": 2048,
+  "pingSeconds": 8,
+  "silenceSeconds": 30,
+  "wordsPerSecond": 20,
+  "wordsAtOnce": 60,
+  "furthestSeconds": 360000,
+  "longestStepSeconds": 600,
+  "longestDelaySeconds": 60,
+  "kinds": {
+    "css": "text/css; charset=utf-8",
+    "html": "text/html; charset=utf-8",
+    "js": "text/javascript; charset=utf-8",
+    "woff2": "font/woff2"
+  },
+  "page": {
+    "renewsBeforeSeconds": 10,
+    "positionSeconds": 5,
+    "driftSeconds": 1.2,
+    "tellMilliseconds": 120,
+    "stepMilliseconds": 4200,
+    "shownQueue": 60,
+    "shownHistory": 12,
+    "longestTitle": 200,
+    "pictureSeconds": 30,
+    "delayStep": 0.1,
+    "sizeStep": 2,
+    "sizeLimits": [16, 120],
+    "againMilliseconds": [400, 1000, 2000, 4000]
+  }
+}

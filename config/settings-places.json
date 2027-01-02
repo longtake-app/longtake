@@ -34,6 +34,7 @@
     { "label": "picture.fill", "panel": "picture" },
     { "label": "picture.adjust", "panel": "picture", "also": "colours" },
     { "label": "picture.now", "panel": "picture", "also": "quality" },
+    { "label": "phone.title", "panel": "phone", "also": "phone" },
     { "label": "control.extensions", "panel": "extensions" }
   ],
   "also": {
@@ -60,6 +61,7 @@
       "en": "brightness contrast saturation",
       "th": "ความสว่าง คอนทราสต์ ความอิ่มสี มืด สว่าง"
     },
+    "phone": { "en": "remote mobile qr app android iphone", "th": "มือถือ รีโมท คิวอาร์ ควบคุม แอป" },
     "quality": {
       "en": "resolution codec bitrate hdr fps",
       "th": "ความละเอียด โคเดก บิตเรต hdr fps"

@@ -22,20 +22,23 @@
   </section>
 
   <section class="try" id="try">
-    <div class="screen">
-      <iframe
-        src="/try/?playing&amp;steady&amp;waits&amp;language={{language}}"
-        title="{{try.title}}"
-        allow="fullscreen"
-      ></iframe>
-      <img
-        class="waiting"
-        src="/try/film/waiting.webp"
-        width="1920"
-        height="960"
-        alt=""
-        fetchpriority="high"
-      />
+    <div class="stage{{tryLook}}">
+      <div class="screen">
+        <iframe
+          src="/try/?playing&amp;steady&amp;waits{{tryOptions}}&amp;language={{language}}"
+          title="{{try.title}}"
+          allow="fullscreen"
+        ></iframe>
+        <img
+          class="waiting"
+          src="/try/film/waiting.webp"
+          width="1920"
+          height="960"
+          alt=""
+          fetchpriority="high"
+        />
+      </div>
+      {{phoneStage}}
     </div>
     <div class="try-words">
       <h2>{{try.title}}</h2>
@@ -44,6 +47,7 @@
         >{{try.larger}}</a
       >
     </div>
+    {{phoneWords}}
     <aside class="films">
       <h3>{{try.credit.title}}</h3>
       <small>{{try.credit.note}}</small>

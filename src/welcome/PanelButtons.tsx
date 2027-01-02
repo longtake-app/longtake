@@ -1,4 +1,4 @@
-import { Blocks, Settings } from 'lucide-react'
+import { Blocks, Settings, Smartphone } from 'lucide-react'
 
 import { IconButton } from '../components/IconButton'
 import { useWords } from '../language/words'
@@ -9,6 +9,11 @@ export function PanelButtons() {
   const { say } = useWords()
   return (
     <>
+      <IconButton
+        icon={Smartphone}
+        label={say('phone.title')}
+        onPress={() => togglePanel('phone')}
+      />
       <IconButton
         icon={Blocks}
         label={say('control.extensions')}

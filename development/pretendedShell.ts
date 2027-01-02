@@ -11,6 +11,7 @@ import { PretendedEngine } from './pretendedEngine'
 import sampleFilm from './sampleFilm.json'
 import { sampleFilms } from './sampleFilms'
 import { pretendedCast } from './pretendedCast'
+import { pretendedPhones } from './pretendedPhones'
 import { pretendedDownload, soon } from './pretendedNetwork'
 import { pretendedSources } from './pretendedSources'
 import { coverAddress, SampleFootage, stillAddress } from './sampleFootage'
@@ -130,6 +131,7 @@ export function createPretendedShell(engine = new PretendedEngine(new SampleFoot
     media_controls_show: () => undefined,
     cast_find: () => sampleFilm.televisions,
     ...pretendedCast(engine),
+    ...pretendedPhones(engine),
     default_player_read: () => [{ ending: 'mkv', isOurs: wishes.has('default') }],
     fonts_list: () => sampleFilm.fonts,
     personal_shaders: ({ sets }) =>

@@ -11,6 +11,7 @@ import { readExtensions } from './extensions/extensionStore'
 import { followWithdrawn } from './extensions/withdrawn'
 import { readProgramFacts } from './settings/programStore'
 import { loadLanguage } from './language/words'
+import { followPhones } from './phone/phoneStore'
 import { careForUpdates } from './settings/careForUpdates'
 import { followProgramUpdate } from './settings/programUpdate'
 import { readSettings } from './settings/settingsStore'
@@ -23,6 +24,7 @@ async function begin() {
   await followProgramUpdate()
   await followScreen()
   await followCast()
+  await followPhones()
   await Promise.all([readSettings(), readProgramFacts(), readExtensions()])
   await loadLanguage()
   followWithdrawn()

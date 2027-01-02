@@ -6,9 +6,11 @@
 # the public releases, so the newest of them has to be the version of this project. `-withEdges` looks
 # at the edges of the whole screen, with the program of `cargo build --features tauri/custom-protocol`.
 # `-withWinget` lets winget put in what `development/writeWinget.mjs` wrote to `testing/work/winget-entry`.
+# `-withPhone` tries a browser as the phone, with the program of that same build, the mpv of this PC and
+# a python with cv2, which reads the code that the program draws.
 # `-withStore` tries the package of `development/packStore.mjs` with the mpv of this PC.
 param([string]$before = '0.2.3', [string]$only = '', [switch]$withEngine, [switch]$withUpdate,
-    [switch]$withEdges, [switch]$withStore, [switch]$withWinget,
+    [switch]$withEdges, [switch]$withStore, [switch]$withWinget, [switch]$withPhone,
     [int]$longestSeconds = 420)
 $project = Split-Path (Split-Path $PSScriptRoot)
 $version = (Get-Content "$project\package.json" -Raw | ConvertFrom-Json).version
@@ -39,6 +41,13 @@ if ($withUpdate) {
 if ($withEdges) {
     Copy-Item "$project\src-tauri\target\debug\longtake.exe" $given
     Copy-Item "$project\languages\en.json" "$given\program.words.json"
+}
+if ($withPhone) {
+    # Its door opens in the network of the sandbox, which nobody else is in.
+    $network = 'Enable'
+    Copy-Item "$project\src-tauri\target\debug\longtake.exe", "$env:ProgramFiles\MPV Player\mpv.exe" $given
+    Copy-Item "$project\languages\en.json" "$given\program.words.json"
+    Copy-Item "$project\testing\work\films\Show - 01.mkv" "$given\film.mkv"
 }
 if ($withStore) {
     Copy-Item "$project\src-tauri\target\store\content" "$given\store" -Recurse
@@ -82,6 +91,9 @@ while (((Get-Date) - $began).TotalSeconds -lt 30) {
 }
 while (((Get-Date) - $began).TotalSeconds -lt $longestSeconds) {
     Start-Sleep 2
+    if ((Test-Path "$results\code.json") -and -not (Test-Path "$given\address.txt")) {
+        python "$PSScriptRoot\readCode.py" "$results\code.json" "$given\address.txt"
+    }
     $told = Get-Content "$results\result.txt" -ErrorAction SilentlyContinue
     if ($told -match '^end,') { break }
 }

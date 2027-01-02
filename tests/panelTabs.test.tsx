@@ -9,8 +9,10 @@ import { closePanel, openPanel } from '../src/window/viewStore'
 import { pretend } from './support/pretend'
 
 const NUMBERS = Array.from({ length: 12 }, (_nothing, number) => number + 1)
-/** Besides the two that need no film and the button for the rest. */
-const SHOWN = interfaceConfiguration.panelTabs - 3
+/** Besides the three that need no film and the button for the rest. */
+const SHOWN = interfaceConfiguration.panelTabs - 4
+/** With those three there is room for them in one row of signs. */
+const FEW = 4
 const tabs = () => within(screen.getByRole('navigation')).getAllByRole('button')
 const tab = (name: string) => within(screen.getByRole('navigation')).getByRole('button', { name })
 
@@ -52,6 +54,8 @@ it.each([
 ])('stand in %s where a name takes %i pixels', async (rows, width) => {
   vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(width)
   vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(361)
+  const { extensions } = extensionStore.read()
+  extensionStore.change({ extensions: extensions.slice(0, FEW) })
   act(closePanel)
   await waitFor(() => expect(screen.queryByRole('navigation')).toBeNull())
   act(() => openPanel('settings'))

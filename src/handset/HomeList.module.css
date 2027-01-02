@@ -1,0 +1,107 @@
+.home {
+  overflow: auto;
+  flex: 1;
+  padding: 10px 20px calc(env(safe-area-inset-bottom) + 28px);
+  overscroll-behavior: contain;
+}
+
+.home header {
+  padding: 8px 2px 20px;
+}
+
+.home h1 {
+  font-size: 28px;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.home p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+}
+
+.grid {
+  display: grid;
+  gap: 22px 14px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  text-align: start;
+}
+
+.card strong {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 10px;
+  font-size: 14.5px;
+  font-weight: 580;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.card small {
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+
+.picture {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 16 / 10;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink-faint);
+  place-items: center;
+}
+
+.picture img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: comes 420ms linear;
+  inset: 0;
+  object-fit: cover;
+}
+
+.play {
+  position: absolute;
+  right: 9px;
+  bottom: 13px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: rgb(8 7 11 / 0.72);
+  color: #fff;
+  place-items: center;
+}
+
+.progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: rgb(255 255 255 / 0.25);
+}
+
+.progress span {
+  position: absolute;
+  background: var(--accent);
+  inset: 0;
+  transform-origin: 0 50%;
+}
+
+@keyframes comes {
+  from {
+    opacity: 0;
+  }
+}

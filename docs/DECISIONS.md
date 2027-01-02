@@ -68,6 +68,22 @@ content and writes the file itself. If a project has several, you pick one.
 It connects when you press a button, open the store, or have turned on update checks. It only connects
 to the hosts in `config/application.json`.
 
+## The phone remote is a web page, closed until you ask for it
+
+Scan a code and the remote opens in your phone's browser, so there's no app to install. Nothing listens
+on your network until you open the Phone panel. Then Longtake accepts connections at your PC's local
+address only, and only from devices on the same network. When the last phone is gone, it stops.
+
+The code holds a random key that works once, within two minutes. Everything the phone and Longtake say
+to each other is encrypted with keys made from it for that one connection. A phone can only do what's
+listed in `src-tauri/src/phone/words.rs`: play, seek, change the volume, pick tracks and choose from the
+queue or the videos you've watched. It sees titles, never file locations. Nothing is saved: closing
+Longtake disconnects every phone.
+
+There's one limit. Browsers only trust HTTPS pages from addresses with a certificate, and a PC at home
+doesn't have one, so the page itself arrives over plain HTTP and the browser says "Not secure". Somebody
+who already controls your network could change the page on its way. Use the remote on networks you trust.
+
 ## You set the default player in Windows
 
 Windows doesn't let programs change this setting. Longtake registers the file types it can open and

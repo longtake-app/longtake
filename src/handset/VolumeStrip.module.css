@@ -1,0 +1,62 @@
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.volume button {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  color: var(--ink-soft);
+  place-items: center;
+}
+
+.volume button[aria-pressed='true'] {
+  background: color-mix(in oklch, var(--danger) 20%, transparent);
+  color: var(--danger);
+}
+
+.strip {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  height: 52px;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 18px;
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  touch-action: none;
+  transition: scale 260ms var(--ease-out);
+}
+
+.strip[data-held='true'] {
+  scale: 1.02 1.1;
+}
+
+@media (max-height: 640px) {
+  .volume button,
+  .strip {
+    height: 46px;
+  }
+}
+
+.level {
+  position: absolute;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  inset: 0;
+  transform-origin: 0 50%;
+}
+
+.strip output {
+  position: relative;
+  color: var(--ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}

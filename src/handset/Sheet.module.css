@@ -1,0 +1,80 @@
+.place {
+  position: fixed;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  inset: 0;
+}
+
+.shade {
+  position: absolute;
+  background: rgb(4 4 6 / 0.6);
+  inset: 0;
+}
+
+.sheet {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 620px;
+  max-height: 82dvh;
+  flex-direction: column;
+  border-radius: 28px 28px 0 0;
+  background: var(--surface-solid);
+  box-shadow: 0 -20px 60px rgb(0 0 0 / 0.5);
+}
+
+/* Pulled further up than it goes, there is still something behind it. */
+.sheet::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 200px;
+  background: inherit;
+  content: '';
+}
+
+.sheet header {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 14px 10px 24px;
+  touch-action: none;
+}
+
+.sheet header i {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 40px;
+  height: 5px;
+  border-radius: 99px;
+  margin-left: -20px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+.sheet h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 640;
+}
+
+.sheet header button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-low);
+  color: var(--ink-soft);
+  place-items: center;
+}
+
+.content {
+  overflow: auto;
+  padding: 4px 16px calc(env(safe-area-inset-bottom) + 24px);
+  overscroll-behavior: contain;
+}

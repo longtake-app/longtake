@@ -20,6 +20,7 @@ import { env } from 'node:process'
 import { setTimeout as rest } from 'node:timers/promises'
 
 import { edgeTrials } from './edgeTrials.mjs'
+import { phoneTrials } from './phoneTrials.mjs'
 import { storeTrials } from './storeTrials.mjs'
 import { bringWinget, engineTrials, switchOffAppControl } from './engineTrials.mjs'
 import { openPort, openWindow } from './ownWindow.mjs'
@@ -237,7 +238,9 @@ if (existsSync(join(given, 'program.json'))) {
 }
 if (existsSync(join(given, 'longtake.exe'))) {
   for (const name of Object.keys(trials)) delete trials[name]
-  Object.assign(trials, edgeTrials({ given, before, place: PLACE, quietly, tell }))
+  const help = { given, results, before, place: PLACE, quietly, tell, picture }
+  const hasFilm = existsSync(join(given, 'film.mkv'))
+  Object.assign(trials, hasFilm ? phoneTrials(help) : edgeTrials(help))
 }
 if (existsSync(join(given, 'store'))) {
   tell(`app control: ${switchOffAppControl()}`)

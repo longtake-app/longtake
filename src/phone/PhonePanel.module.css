@@ -1,0 +1,61 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phone {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px 8px 16px;
+  border-radius: var(--radius-medium);
+  background: var(--surface-low);
+}
+
+.phone > svg {
+  flex: none;
+  color: var(--ink-faint);
+  transition: color var(--calm) linear;
+}
+
+.phone[data-here='true'] > svg {
+  color: var(--accent-text);
+}
+
+.phone > span:not(:last-child) {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.phone strong {
+  font-weight: 580;
+}
+
+.phone small {
+  color: var(--ink-faint);
+  font-size: var(--text-small);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.actions:not(:empty) {
+  margin-top: var(--space-3);
+}
+
+.note,
+.problem {
+  margin: 10px 0 0 !important;
+}
+
+.problem {
+  color: var(--danger) !important;
+}

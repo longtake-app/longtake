@@ -6,6 +6,7 @@
   "releaseNotes": "/releases/tag/v{release}",
   "downloadSize": "3 MB",
   "translate": "/tree/main/languages",
+  "hasPhoneRemote": false,
   "sources": [
     {
       "id": "store",

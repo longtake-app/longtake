@@ -5,6 +5,7 @@ mod configuration;
 mod engine;
 mod extensions;
 mod history;
+mod phone;
 mod preview;
 mod renewal;
 mod settings;
@@ -20,6 +21,7 @@ use engine::controller::Controller;
 use engine::opening::Opening;
 use extensions::registry;
 use history::keeper::History;
+use phone::commands::Entrance;
 use preview::maker::Previews;
 use renewal::Renewal;
 use settings::Settings;
@@ -51,6 +53,7 @@ fn play(context: tauri::Context) {
         .manage(MediaControls::default())
         .manage(Caster::default())
         .manage(Televisions::default())
+        .manage(Entrance::default())
         .manage(Renewal::default())
         .invoke_handler(tauri::generate_handler![
             cast::commands::cast_begin,
@@ -82,6 +85,11 @@ fn play(context: tauri::Context) {
             extensions::subtitles::subtitles_keep,
             history::commands::history_forget,
             history::commands::history_list,
+            phone::commands::phone_end,
+            phone::commands::phone_hide,
+            phone::commands::phone_remove,
+            phone::commands::phone_show,
+            phone::commands::phone_tell,
             renewal::commands::program_update_fetch,
             renewal::commands::program_update_look,
             renewal::commands::program_update_restart,

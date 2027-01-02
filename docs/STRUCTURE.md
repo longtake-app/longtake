@@ -21,6 +21,7 @@ testing/          scripts that run the real app with real mpv
 | `engine`              | finds and starts mpv, talks to it over a pipe, places its window under the page          |
 | `extensions`          | reads, installs and removes extensions, and serves panel pages; `sources` downloads them |
 | `history`             | what you watched and where you stopped                                                   |
+| `phone`               | the phone remote: pairing, encryption, and the list of what a phone can ask for          |
 | `preview`             | makes seek bar thumbnails with a second, windowless mpv                                  |
 | `renewal`             | app updates: downloads them, checks the signature, installs on exit                      |
 | `settings`, `storage` | your settings, and safe file writing                                                     |
@@ -34,6 +35,7 @@ testing/          scripts that run the real app with real mpv
 | `engine`                                       | the current state of mpv, and the commands we can send it |
 | `player`, `controls`                           | the video, control bar, seek bar and skip buttons         |
 | `panels`, `extensions`                         | the side panel and everything in it                       |
+| `phone`, `handset`                             | the Phone panel, and the page that opens on the phone     |
 | `welcome`, `window`                            | the home page, title bar, and dropping files              |
 | `keyboard`, `feedback`, `language`, `settings` | shortcuts, short messages, translations, settings         |
 | `components`, `styles`                         | shared buttons, switches and sizes                        |

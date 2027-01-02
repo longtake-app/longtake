@@ -1,0 +1,43 @@
+.queue {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.queue button {
+  display: grid;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  padding: 10px 16px 10px 8px;
+  border-radius: 16px;
+  gap: 8px;
+  grid-template-columns: 38px 1fr;
+}
+
+.queue button:active {
+  background: var(--surface-low);
+  scale: 0.98;
+}
+
+.queue button[aria-current='true'] {
+  background: color-mix(in oklch, var(--accent) 20%, transparent);
+}
+
+.queue span {
+  display: grid;
+  color: var(--ink-faint);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  place-items: center;
+}
+
+.queue button[aria-current='true'] span {
+  color: var(--accent-text);
+}
+
+.queue strong {
+  font-weight: 560;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

@@ -14,9 +14,9 @@ export function openPort(program = 'longtake-setup.exe') {
   execFileSync('reg', wish, { stdio: 'ignore' })
 }
 
-async function findPage(part) {
+async function findPage(part, port) {
   for (let number = 0; number < LONGEST_TRIES; number += 1) {
-    const pages = await fetch(`http://127.0.0.1:${PORT}/json`)
+    const pages = await fetch(`http://127.0.0.1:${port}/json`)
       .then((answer) => answer.json())
       .catch(() => [])
     const page = pages.find(({ type, url }) => type === 'page' && url.includes(part))
@@ -27,8 +27,8 @@ async function findPage(part) {
 }
 
 /** Gives back what runs a function in the page whose address has this part. */
-export async function connect(part) {
-  const socket = new WebSocket(await findPage(part))
+export async function connect(part, port = PORT) {
+  const socket = new WebSocket(await findPage(part, port))
   await new Promise((resolve) => (socket.onopen = resolve))
   const waiting = new Map()
   let number = 0

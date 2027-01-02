@@ -32,6 +32,8 @@
   "try.title": "Try it here",
   "try.text": "The same interface as the app, with a sample film. Menus and themes work as usual. Opening your own files requires the installed app.",
   "try.larger": "Open in a new tab",
+  "phone.remote.title": "Use your phone as a remote",
+  "phone.remote.text": "Scan the code in Longtake and the remote opens in your phone's browser, with no app to install. Press the buttons on the phone shown here to control the sample film.",
   "try.credit.title": "Films on this page",
   "try.credit.note": "Smaller than the originals. Subtitles in the first video were written for demonstration. The Anime4K comparison uses a 360p file.",
   "install.title": "How to install",

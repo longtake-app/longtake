@@ -1,0 +1,41 @@
+/* A phone beside the player, which does what is pressed on it. */
+.stage.has-phone {
+  display: grid;
+  align-items: center;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) 238px;
+}
+
+.phone {
+  position: relative;
+  overflow: hidden;
+  width: 238px;
+  border: 7px solid #24222c;
+  border-radius: 34px;
+  aspect-ratio: 1 / 2.06;
+  background: #0c0b0f;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.14),
+    0 30px 80px var(--shade);
+}
+
+/* As wide inside as a real one, and shown smaller. */
+.try .phone iframe {
+  width: 160%;
+  height: 160%;
+  border-radius: 0;
+  box-shadow: none;
+  transform: scale(0.625);
+  transform-origin: 0 0;
+}
+
+@media (max-width: 1040px) {
+  .stage.has-phone {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .stage.has-phone .screen {
+    width: 100%;
+  }
+}

@@ -2,6 +2,7 @@ import { allLanguages, read, readData, site, write } from './files.mjs'
 import { extensionCards } from './extensionCards.mjs'
 import { clipOf } from './clips.mjs'
 import { filmCredits, languageBooks, translatorNames } from './lists.mjs'
+import { phoneParts } from './phone.mjs'
 import { proofreadingValues } from './proofreading.mjs'
 import { signOf } from './signs.mjs'
 import { downloadMenu, otherSources, sourceCards } from './sources.mjs'
@@ -77,6 +78,7 @@ export function valuesOf(language, path, words) {
     ...Object.fromEntries(texts),
     ...outwardLinks(language, words),
     ...proofreadingValues(homeOf(language), words),
+    ...phoneParts(language, words),
     mark,
     heroRows: rowsOf(words['hero.line']),
     language,

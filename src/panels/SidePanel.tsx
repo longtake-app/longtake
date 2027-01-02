@@ -5,6 +5,7 @@ import {
   MessageSquareText,
   MonitorPlay,
   Settings,
+  Smartphone,
   X,
   type LucideIcon,
 } from 'lucide-react'
@@ -26,6 +27,7 @@ import { closePanel, panelOf, viewStore, type OpenPanel, type PanelName } from '
 import { PanelPage } from './PanelPage'
 import { PanelMemory } from './panelMemory'
 import { PanelTabs } from './PanelTabs'
+import { PhonePanel } from '../phone/PhonePanel'
 import { PicturePanel } from './PicturePanel'
 import { QueuePanel } from './QueuePanel'
 import { panelGlide } from './panelGlide'
@@ -60,6 +62,13 @@ const entries: Record<PanelName, PanelEntry> = {
     short: 'control.castShort',
     content: CastPanel,
     needsFilm: true,
+  },
+  phone: {
+    icon: Smartphone,
+    label: 'phone.title',
+    short: 'phone.short',
+    content: PhonePanel,
+    needsFilm: false,
   },
   extensions: {
     icon: Blocks,

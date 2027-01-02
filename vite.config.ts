@@ -21,9 +21,11 @@ function extensionHost(): Plugin {
   }
 }
 
-/** The player, and the window of its installer, which the website has no use for. */
+/** The player, the window of its installer and the page of a phone. The website has no installer. */
 const pages = (mode: string) =>
-  mode === 'demonstration' ? ['index.html'] : ['index.html', 'setup.html']
+  mode === 'demonstration'
+    ? ['index.html', 'phone.html']
+    : ['index.html', 'setup.html', 'phone.html']
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), extensionHost()],

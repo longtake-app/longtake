@@ -1,0 +1,53 @@
+.seek p {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+}
+
+/* The line is thin and the place for the finger is not. */
+.strip {
+  position: relative;
+  display: flex;
+  height: 44px;
+  align-items: center;
+  touch-action: none;
+}
+
+.track {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+  transition: height 260ms var(--ease-out);
+}
+
+.strip[data-held='true'] .track {
+  height: 13px;
+}
+
+.track span {
+  position: absolute;
+  background: var(--accent-text);
+  inset: 0;
+  transform-origin: 0 50%;
+}
+
+.thumb {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-left: -8px;
+  background: var(--ink);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+  transition: scale 260ms var(--ease-out);
+}
+
+.strip[data-held='true'] .thumb {
+  scale: 1.5;
+}
