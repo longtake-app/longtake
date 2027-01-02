@@ -142,6 +142,7 @@
   "proofread.absent": "This text isn't on the screen shown here.",
   "proofread.keep": "Keep these as they are: {parts}",
   "proofread.lines": "Keep the same number of lines.",
+  "proofread.saving": "Saving",
   "proofread.thanks": "Thank you. Your answer is saved.",
   "proofread.failed": "Your answer wasn't saved. Try again in a minute.",
   "proofread.refused": "This text can't be used. Remove links and unusual characters.",

@@ -1,7 +1,7 @@
 /**
  * Somebody points at texts in the app, suggests other words and sends them; another person agrees.
  * It writes into the database, so it is for the one of this PC only (`wrangler dev`):
- * `node testing/proofreading.mjs http://127.0.0.1:18221`.
+ * `node testing/proofreading.mjs http://127.0.0.1:18221`, and a folder for pictures if wanted.
  */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -9,7 +9,7 @@ import { join } from 'node:path'
 
 import { openBrowser } from './ownBrowser.mjs'
 
-const [, , base] = process.argv
+const [, , base, pictures] = process.argv
 assert.match(new URL(base).hostname, /^(127\.0\.0\.1|localhost)$/, 'never on the real website')
 const LANGUAGE = 'fr'
 const WORDS = `Essai ${Date.now()}`
@@ -72,6 +72,27 @@ const inApp = (words) =>
     .querySelector('.proofread-stage iframe')
     .contentDocument.documentElement.outerHTML.includes(words)
 
+/** Every answer takes as long as it does far away from the server. */
+const slowDown = () => {
+  const { fetch } = globalThis
+  globalThis.fetch = async (...wish) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+    return fetch(...wish)
+  }
+}
+const saving = () => {
+  const button = document.querySelector('.proofread-card .is-saving')
+  const reach = (place) => getComputedStyle(document.querySelector(place)).pointerEvents
+  const row = button?.parentElement.getBoundingClientRect()
+  return {
+    words: button?.textContent,
+    person: reach('[data-part="person"]'),
+    others: reach('.walk button'),
+    isInside: row && button.getBoundingClientRect().right <= row.right + 1,
+  }
+}
+const SAVING = { words: 'Saving', person: 'auto', others: 'none', isInside: true }
+
 const first = await visit(18561, 1400)
 await first.point(book['control.settings'])
 assert.equal(await first.text('name'), 'control.settings', 'the text that was pointed at')
@@ -87,8 +108,15 @@ await first.press('.proofread-card [type="submit"]')
 assert.notEqual(await first.text('problem'), '', 'a placeholder that does not belong there')
 await first.type('yours', WORDS)
 await first.type('credit', 'Example')
+await first.browser.run(slowDown)
 await first.press('.proofread-card [type="submit"]')
+await first.browser.rest(300)
+assert.deepEqual(await first.browser.run(saving), SAVING, 'the button says that it is saving')
+if (pictures) await first.browser.picture(join(pictures, 'saving-wide.png'))
+await first.press('[data-do="next"]')
+assert.equal(await first.text('name'), 'control.settings', 'nothing else is pressed meanwhile')
 await first.waitFor('message', 'Thank you')
+assert.equal((await first.browser.run(saving)).words, undefined, 'and it ends')
 assert.ok(!(await first.browser.run(inApp, WORDS)), 'the app shows what it really says again')
 
 const second = await visit(18562, 390)
@@ -103,6 +131,7 @@ const isBelowApp = () => {
 await second.browser.rest(900)
 assert.ok(await second.browser.run(isBelowApp), 'the answer comes into sight below the app')
 assert.ok((await second.text('suggestions')).includes(WORDS), 'others see the suggestion')
+await second.browser.run(slowDown)
 await second.browser.run((words) => {
   const rows = [...document.querySelectorAll('[data-part="suggestions"] li')]
   rows
@@ -110,6 +139,9 @@ await second.browser.run((words) => {
     .querySelector('button')
     .click()
 }, WORDS)
+await second.browser.rest(300)
+assert.deepEqual(await second.browser.run(saving), SAVING, 'on a telephone as well')
+if (pictures) await second.browser.picture(join(pictures, 'saving-narrow.png'))
 await second.waitFor('message', 'Thank you')
 assert.match(await second.text('suggestions'), /Agree: 2/)
 

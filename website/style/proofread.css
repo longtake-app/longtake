@@ -103,12 +103,6 @@
   border-radius: 18px;
   background: var(--raised);
   gap: 16px;
-  transition: opacity 200ms;
-}
-
-.proofread-card[data-busy] {
-  opacity: 0.6;
-  pointer-events: none;
 }
 
 .proofread-card p {

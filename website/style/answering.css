@@ -85,6 +85,58 @@
   gap: 8px;
 }
 
+/* While an answer is kept. What Cloudflare may ask in the card stays within reach. */
+.proofread-card[data-busy] :is(button, textarea, input) {
+  pointer-events: none;
+}
+
+.proofread-card[data-busy] button:not(.is-saving) {
+  animation: button-waits 200ms ease-out forwards;
+}
+
+.proofread-card .is-saving {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.wheel {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  border: 2px solid color-mix(in srgb, currentcolor 30%, transparent);
+  border-radius: 50%;
+  animation: wheel-turns 800ms linear infinite;
+  border-top-color: currentcolor;
+}
+
+@keyframes button-waits {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@keyframes wheel-turns {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Without turning it still shows that something goes on. */
+@media (prefers-reduced-motion: reduce) {
+  .wheel {
+    animation: wheel-breathes 1600ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes wheel-breathes {
+  to {
+    opacity: 0.35;
+  }
+}
+
 @media (max-width: 1080px) {
   .proofread-room {
     grid-template-columns: minmax(0, 1fr);

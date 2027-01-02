@@ -4,6 +4,7 @@
  */
 const CHECK = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
 const KEPT_AS = 'longtake-voter'
+const LONGEST_ANSWER = 20_000
 const HERE = ['127.0.0.1', 'localhost']
 
 function voter() {
@@ -45,6 +46,7 @@ export async function post(place, content, headers = {}) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(content),
+    signal: AbortSignal.timeout(LONGEST_ANSWER),
   })
   const body = await answer.json().catch(() => ({}))
   if (!answer.ok) throw new Error(body.problem ?? 'failed')

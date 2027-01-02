@@ -1,4 +1,5 @@
 /** The card beside the app: one text, what it says now, and what could be said instead. */
+import { showSaving } from './saving.mjs'
 import { filled, problemOf } from './wording.mjs'
 
 export function openCard(card, { words, notes, english, book, language }, hear) {
@@ -6,7 +7,15 @@ export function openCard(card, { words, notes, english, book, language }, hear) 
   const say = (name, values) => filled(words[name], values)
   for (const each of ['now', 'yours']) part(each).lang = language
   let name = null
+  let pressed = null
+  let endSaving = null
 
+  const isBusy = () => card.hasAttribute('data-busy')
+  function send(button, ...answer) {
+    if (isBusy()) return
+    pressed = button
+    hear.send(...answer)
+  }
   const show = (each, isShown) => (part(each).hidden = !isShown)
   const write = (each, text) => {
     part(each).textContent = text
@@ -34,7 +43,7 @@ export function openCard(card, { words, notes, english, book, language }, hear) 
     words.onpointerleave = () => hear.try(book[name])
     const how = document.createElement('small')
     how.textContent = say('agreed', { count })
-    const agree = button(say('agree'), () => hear.send(text))
+    const agree = button(say('agree'), () => send(agree, text))
     agree.disabled = text === mine
     row.append(words, how, agree)
     return row
@@ -46,8 +55,10 @@ export function openCard(card, { words, notes, english, book, language }, hear) 
   }
 
   card.addEventListener('click', ({ target }) => {
-    const wish = target.closest('[data-do]')?.dataset.do
-    if (wish === 'right') hear.send(book[name])
+    const button = target.closest('[data-do]')
+    if (!button || isBusy()) return
+    const wish = button.dataset.do
+    if (wish === 'right') send(button, book[name])
     if (wish === 'wrong') suggest(true)
     if (wish === 'cancel') {
       suggest(false)
@@ -61,7 +72,8 @@ export function openCard(card, { words, notes, english, book, language }, hear) 
   })
   part('form').addEventListener('submit', (event) => {
     event.preventDefault()
-    if (!problem()) hear.send(part('yours').value.trim(), part('credit').value.trim())
+    if (problem()) return
+    send(event.submitter, part('yours').value.trim(), part('credit').value.trim())
   })
 
   return {
@@ -74,7 +86,14 @@ export function openCard(card, { words, notes, english, book, language }, hear) 
       part('progress').textContent = say('progress', { count, total })
       part('bar').style.scale = `${count / total} 1`
     },
-    busy: (isBusy) => card.toggleAttribute('data-busy', isBusy),
+    startSaving() {
+      card.toggleAttribute('data-busy', true)
+      endSaving = showSaving(pressed, say('saving'))
+    },
+    endSaving() {
+      card.toggleAttribute('data-busy', false)
+      endSaving()
+    },
     open(wanted, neighbours, answers) {
       name = wanted
       show('empty', false)

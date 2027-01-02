@@ -50,6 +50,7 @@ export default typescript.config(
         localStorage: 'readonly',
         navigator: 'readonly',
         AbortController: 'readonly',
+        AbortSignal: 'readonly',
         crypto: 'readonly',
         fetch: 'readonly',
         Blob: 'readonly',

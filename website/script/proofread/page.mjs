@@ -5,11 +5,14 @@ import { openStage } from './stage.mjs'
 
 const CREDIT = 'longtake-credit'
 const SENTENCES = ['person', 'full', 'refused']
+/** An answer that is kept at once would only flicker. */
+const SHORTEST_SAVING = 700
 const REFUSED = ['text', 'address', 'credit', 'placeholders', 'lines']
 
 const page = document.querySelector('.proofread')
 const { words, notes } = JSON.parse(document.getElementById('proofread-data').textContent)
 const find = (selector) => page.querySelector(selector)
+const rest = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds))
 const bookOf = async (code) => (await fetch(`/books/${code}.json`)).json()
 
 /** The one in the address, else the first that the browser speaks and that we have. */
@@ -42,7 +45,6 @@ async function open(language) {
   /** The card lies below the app there, as in `answering.css`. */
   const isNarrow = matchMedia('(max-width: 1080px)')
   let name = null
-  let isSending = false
 
   const stage = openStage(find('iframe'), language, {
     chosen({ names: found, isCut }) {
@@ -91,23 +93,24 @@ async function open(language) {
     stage.show(next)
   }
   async function send(text, credit = localStorage.getItem(CREDIT) ?? '') {
-    if (isSending) return
-    isSending = true
-    card.busy(true)
+    card.message(null)
+    card.startSaving()
+    const seen = rest(SHORTEST_SAVING)
     const sent = name
     try {
       await answers.send(sent, text, text === book[sent] ? '' : credit)
+      await seen
       if (credit) localStorage.setItem(CREDIT, credit)
       if (sent === name) card.open(name, [], answers)
       card.message('thanks')
       stage.try(sent, book[sent])
       progress()
     } catch ({ message }) {
+      await seen
       const known = REFUSED.includes(message) ? 'refused' : message
       card.message(SENTENCES.includes(known) ? known : 'failed')
     }
-    isSending = false
-    card.busy(false)
+    card.endSaving()
   }
 
   card.credit.value = localStorage.getItem(CREDIT) ?? ''
