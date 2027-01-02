@@ -76,6 +76,19 @@
   margin-right: calc(var(--panel-width) - 190px);
 }
 
+/* Room for the three buttons that macOS draws on the left. None of ours are on the right. */
+.bar[data-on-mac='true'] .left {
+  padding-left: 84px;
+}
+
+.bar[data-on-mac='true'] .right {
+  padding-right: 10px;
+}
+
+.bar[data-on-mac='true'][data-beside-panel='true'] .left {
+  margin-right: calc(var(--panel-width) - 52px);
+}
+
 .words {
   display: flex;
   min-width: 0;

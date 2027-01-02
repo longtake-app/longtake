@@ -5,8 +5,6 @@
 
 use std::sync::Mutex;
 
-use serde::Deserialize;
-use serde_json::{json, Value};
 use tauri::{AppHandle, Manager, State};
 use windows::core::{factory, Ref, HSTRING};
 use windows::Foundation::{TimeSpan, TypedEventHandler};
@@ -23,9 +21,9 @@ use windows::Win32::Foundation::HWND;
 use windows::Win32::System::WinRT::ISystemMediaTransportControlsInterop;
 use windows::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID;
 
-use crate::cast::caster::Caster;
 use crate::engine::controller::Controller;
 use crate::history::keeper::History;
+use crate::shell::media_orders::{give, Order, Playing};
 
 /// Windows counts time in steps of 100 nanoseconds.
 const STEPS_PER_SECOND: f64 = 10_000_000.0;
@@ -36,17 +34,6 @@ pub struct MediaControls {
     controls: Mutex<Option<Controls>>,
     /// The film whose picture stands in the panel.
     pictured: Mutex<Option<String>>,
-}
-
-#[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Playing {
-    title: String,
-    is_paused: bool,
-    position: f64,
-    duration: f64,
-    has_previous: bool,
-    has_next: bool,
 }
 
 /// The panel shows the name and the icon that belong to this identifier.
@@ -74,8 +61,8 @@ fn prepare(app: &AppHandle, window: isize) -> windows::core::Result<Controls> {
     let pressed_in = app.clone();
     controls.ButtonPressed(&TypedEventHandler::new(move |_, event: Ref<Pressed>| {
         let event = event.ok()?;
-        if let Some(command) = command_of(event.Button()?) {
-            give(&pressed_in, command);
+        if let Some(order) = order_of(event.Button()?) {
+            give(&pressed_in, order);
         }
         Ok(())
     }))?;
@@ -84,34 +71,21 @@ fn prepare(app: &AppHandle, window: isize) -> windows::core::Result<Controls> {
         move |_, event: Ref<Moved>| {
             let event = event.ok()?;
             let seconds = event.RequestedPlaybackPosition()?.Duration as f64 / STEPS_PER_SECOND;
-            give(&moved_in, vec![json!("seek"), json!(seconds), json!("absolute+exact")]);
+            give(&moved_in, Order::Seek(seconds));
             Ok(())
         },
     ))?;
     Ok(controls)
 }
 
-fn command_of(button: Button) -> Option<Vec<Value>> {
-    let command = match button {
-        Button::Play => json!(["set_property", "pause", false]),
-        Button::Pause | Button::Stop => json!(["set_property", "pause", true]),
-        Button::Next => json!(["playlist-next"]),
-        Button::Previous => json!(["playlist-prev"]),
-        _ => return None,
-    };
-    command.as_array().cloned()
-}
-
-fn give(app: &AppHandle, command: Vec<Value>) {
-    if app.state::<Caster>().takes(&command) {
-        return;
+fn order_of(button: Button) -> Option<Order> {
+    match button {
+        Button::Play => Some(Order::Play),
+        Button::Pause | Button::Stop => Some(Order::Pause),
+        Button::Next => Some(Order::Next),
+        Button::Previous => Some(Order::Previous),
+        _ => None,
     }
-    let app = app.clone();
-    tauri::async_runtime::spawn(async move {
-        if let Err(problem) = app.state::<Controller>().ask(&app, &command).await {
-            eprintln!("{problem}");
-        }
-    });
 }
 
 /// Nothing for a film that was closed.
@@ -191,10 +165,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn every_key_is_something_the_engine_understands() {
-        assert_eq!(command_of(Button::Play).unwrap()[2], json!(false));
-        assert_eq!(command_of(Button::Pause).unwrap()[2], json!(true));
-        assert_eq!(command_of(Button::Next).unwrap(), [json!("playlist-next")]);
-        assert_eq!(command_of(Button::Record), None);
+    fn only_the_keys_for_a_film_ask_for_something() {
+        assert_eq!(order_of(Button::Stop), Some(Order::Pause));
+        assert_eq!(order_of(Button::Record), None);
     }
 }

@@ -1,4 +1,5 @@
 import shortcuts from '../../config/shortcuts.json'
+import { isMac } from '../bridge/system'
 
 export interface Shortcut {
   keys: string[]
@@ -44,9 +45,13 @@ const SHOWN_NAMES: Record<string, string> = {
   Escape: 'Esc',
 }
 
+/** As the keys of a Mac are labelled. What is Control elsewhere is Command there. */
+const MAC_NAMES: Record<string, string> = { Ctrl: '⌘', Alt: '⌥', Shift: '⇧' }
+
 /** By the place of the key, so that a Thai keyboard has the same shortcuts as an English one. */
-export function shortcutName({ code, ctrlKey, altKey, shiftKey }: Pressed): string {
-  const modifiers = [ctrlKey && 'Ctrl', altKey && 'Alt', shiftKey && 'Shift']
+export function shortcutName({ code, ctrlKey, altKey, shiftKey, metaKey }: Pressed): string {
+  const hasControl = ctrlKey || (isMac() && metaKey)
+  const modifiers = [hasControl && 'Ctrl', altKey && 'Alt', shiftKey && 'Shift']
   return [...modifiers.filter(Boolean), code].join('+')
 }
 
@@ -83,5 +88,6 @@ export function engineKey(pressed: Pressed): string | null {
 }
 
 export function shownKeys(keys: string): string[] {
-  return keys.split('+').map((each) => SHOWN_NAMES[each] ?? each.replace(/^(Key|Digit)/, ''))
+  const names = isMac() ? { ...SHOWN_NAMES, ...MAC_NAMES } : SHOWN_NAMES
+  return keys.split('+').map((each) => names[each] ?? each.replace(/^(Key|Digit)/, ''))
 }

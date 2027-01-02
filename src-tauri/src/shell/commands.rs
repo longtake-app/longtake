@@ -4,10 +4,10 @@ use std::path::PathBuf;
 
 use serde::Serialize;
 use serde_json::Value;
-use tauri::{AppHandle, State};
+use tauri::{AppHandle, State, WebviewWindow};
 
 use super::places::{holds_all, ProgramPlaces};
-use super::{playing, store_package};
+use super::{edge, playing, store_package};
 use crate::configuration::{shipped, FileKinds};
 use crate::engine::controller::Controller;
 use crate::engine::{configuration as engine_configuration, locate};
@@ -44,6 +44,12 @@ pub fn program_facts(
         panel_shader: places.panel_shader(),
         file_kinds: shipped().files.clone(),
     }
+}
+
+/// The page hides its controls while a film plays, and the buttons of the window go with them.
+#[tauri::command]
+pub fn window_buttons_show(window: WebviewWindow, is_shown: bool) {
+    edge::show_buttons(&window, is_shown);
 }
 
 #[tauri::command]

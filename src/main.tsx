@@ -15,6 +15,7 @@ import { followPhones } from './phone/phoneStore'
 import { careForUpdates } from './settings/careForUpdates'
 import { followProgramUpdate } from './settings/programUpdate'
 import { readSettings } from './settings/settingsStore'
+import { followMenuBar } from './window/menuBar'
 import './styles/tokens.css'
 import './styles/base.css'
 
@@ -25,6 +26,7 @@ async function begin() {
   await followScreen()
   await followCast()
   await followPhones()
+  await followMenuBar()
   await Promise.all([readSettings(), readProgramFacts(), readExtensions()])
   await loadLanguage()
   followWithdrawn()

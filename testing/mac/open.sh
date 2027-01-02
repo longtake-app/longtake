@@ -42,11 +42,30 @@ program=$!
 for second in $(seq "$waits_seconds"); do
   sleep 1
   echo "after $second s: $(pgrep -P "$program" -l | tr '\n' ' ')"
+  # The controls are there for a moment only.
+  if [ "$second" = 4 ]; then screencapture -x "$place/playing.png"; fi
 done | tee "$place/programs.txt"
-screencapture -x "$place/playing.png"
 cat "$place/home.log" "$place/playing.log"
 tail -n 5 "$place/mpv.log"
-kill -0 "$program"
 pgrep -P "$program" mpv
-kill "$program"
+
+# A crash of Longtake leaves no mpv behind.
+kill -9 "$program"
+sleep 2
+if pgrep -x mpv; then
+  echo "mpv outlived Longtake"
+  exit 1
+fi
+
+# As a press on a film in the Finder does. What it plays is not waited for: mpv may end by itself.
+open --env "LONGTAKE_DATA_FOLDER=$place/data" -a "$PWD/$app" "$place/film.mp4"
+found=""
+for _ in $(seq 60); do
+  found=$(pgrep -x mpv || true)
+  if [ -n "$found" ]; then break; fi
+  sleep 0.25
+done
+pkill -x longtake
+echo "a film from the Finder started mpv: ${found:-no}"
+[ -n "$found" ]
 ditto -c -k --keepParent "$app" "$place/Longtake.app.zip"

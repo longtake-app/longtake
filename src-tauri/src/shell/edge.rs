@@ -1,6 +1,6 @@
 //! The window as Windows knows it: its handle, its corners and the line around it.
 
-use tauri::WebviewWindow;
+use tauri::{AppHandle, WebviewWindow, WebviewWindowBuilder, Wry};
 use windows::Win32::Foundation::HWND;
 use windows::Win32::Graphics::Dwm::{
     DwmSetWindowAttribute, DWMWA_BORDER_COLOR, DWMWA_COLOR_DEFAULT, DWMWA_COLOR_NONE,
@@ -26,6 +26,16 @@ fn edge_of(is_fullscreen: bool) -> Edge {
         IN_A_WINDOW
     }
 }
+
+/// Without the frame of Windows: the page draws the buttons itself.
+pub fn dress<'a>(
+    builder: WebviewWindowBuilder<'a, Wry, AppHandle>,
+) -> WebviewWindowBuilder<'a, Wry, AppHandle> {
+    builder.decorations(false)
+}
+
+/// The buttons belong to the page here.
+pub fn show_buttons(_window: &WebviewWindow, _is_shown: bool) {}
 
 /// The number by which Windows and mpv know the window.
 pub fn handle(window: &WebviewWindow) -> tauri::Result<isize> {

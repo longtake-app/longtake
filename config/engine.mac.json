@@ -9,7 +9,7 @@
   "websiteReaders": ["yt-dlp", "youtube-dl"],
   "pipePrefix": "longtake",
   "updates": {
-    "packageManager": "/opt/homebrew/bin/brew",
+    "packageManager": "brew",
     "package": "mpv",
     "findArguments": ["list", "{package}"],
     "addArguments": ["install", "{package}"],

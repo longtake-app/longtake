@@ -110,6 +110,7 @@ async fn start(program: &Path, configuration: &PreviewConfiguration) -> Result<M
         .arg(format!("--vf=lavfi=[scale={}:-2]", configuration.width))
         .arg(format!("--screenshot-jpeg-quality={}", configuration.quality))
         .arg(format!("--input-ipc-server={pipe_name}"))
+        .args(together::arguments())
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())

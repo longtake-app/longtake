@@ -4,10 +4,12 @@
 pub mod appearance;
 pub mod commands;
 pub mod console;
+pub mod media_orders;
 pub mod opener;
 pub mod places;
 pub mod playing;
 pub mod report;
+pub mod screen;
 pub mod window;
 
 #[cfg(windows)]
@@ -17,10 +19,22 @@ pub mod default_player;
 pub mod default_player;
 
 #[cfg(windows)]
+pub mod display;
+#[cfg(target_os = "macos")]
+#[path = "mac/display.rs"]
+pub mod display;
+
+#[cfg(windows)]
 pub mod edge;
 #[cfg(target_os = "macos")]
 #[path = "mac/edge.rs"]
 pub mod edge;
+
+#[cfg(windows)]
+pub mod events;
+#[cfg(target_os = "macos")]
+#[path = "mac/events.rs"]
+pub mod events;
 
 #[cfg(windows)]
 pub mod fonts;
@@ -35,12 +49,6 @@ pub mod media_controls;
 pub mod media_controls;
 
 #[cfg(windows)]
-pub mod screen;
-#[cfg(target_os = "macos")]
-#[path = "mac/screen.rs"]
-pub mod screen;
-
-#[cfg(windows)]
 pub mod store_package;
 #[cfg(target_os = "macos")]
 #[path = "mac/store_package.rs"]
@@ -51,3 +59,7 @@ pub mod system;
 #[cfg(target_os = "macos")]
 #[path = "mac/system.rs"]
 pub mod system;
+
+#[cfg(target_os = "macos")]
+#[path = "mac/menu.rs"]
+pub mod menu;

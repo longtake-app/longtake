@@ -1,0 +1,14 @@
+{
+  "converted": {
+    "encoders": ["h264_videotoolbox", "libx264"],
+    "trialArguments": [
+      "--no-config",
+      "--length=0.2",
+      "--o=/dev/null",
+      "--of=matroska",
+      "--vf=format=yuv420p",
+      "--media-controls=no",
+      "av://lavfi:color=size=640x360"
+    ]
+  }
+}

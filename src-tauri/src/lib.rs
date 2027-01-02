@@ -33,7 +33,7 @@ use settings::{Settings, UNRECORDED};
 use setup::Job;
 use shell::media_controls::{self, MediaControls};
 use shell::places::ProgramPlaces;
-use shell::{playing, screen, window};
+use shell::{events, playing, screen, window};
 
 const PANEL_SCHEME: &str = "extension";
 const PICTURE_SCHEME: &str = "picture";
@@ -56,6 +56,7 @@ fn play(context: tauri::Context) {
         }))
         .plugin(tauri_plugin_dialog::init())
         .manage(Controller::default())
+        .manage(playing::Waiting::default())
         .manage(MediaControls::default())
         .manage(Caster::default())
         .manage(Televisions::default())
@@ -107,6 +108,7 @@ fn play(context: tauri::Context) {
             shell::commands::play_files,
             shell::commands::program_facts,
             shell::commands::stop_playing,
+            shell::commands::window_buttons_show,
             shell::default_player::default_player_offer,
             shell::default_player::default_player_read,
             shell::fonts::fonts_list,
@@ -127,8 +129,9 @@ fn play(context: tauri::Context) {
             });
         })
         .setup(|app| set_up(app).map_err(Into::into))
-        .run(context)
-        .expect("the program could not be started");
+        .build(context)
+        .expect("the program could not be started")
+        .run(events::hear);
 }
 
 fn set_up(app: &mut App) -> tauri::Result<()> {
@@ -140,7 +143,12 @@ fn set_up(app: &mut App) -> tauri::Result<()> {
     app.manage(places);
     let folder = std::env::current_dir().unwrap_or_default();
     let opening = Opening::read(std::env::args().skip(1), &folder.to_string_lossy());
-    app.manage(playing::Waiting::new(opening));
+    // A Mac may have brought a film already, before anything here was ready.
+    if !opening.files.is_empty() {
+        playing::open(app.handle(), opening);
+    }
+    #[cfg(target_os = "macos")]
+    shell::menu::set(app.handle())?;
     media_controls::name_program(app.handle());
     window::build(app.handle())?;
     if let Ok(window) = window::handle(app.handle()) {

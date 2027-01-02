@@ -1,12 +1,13 @@
 //! Whether there is a newer mpv, and putting it in with the package manager of Windows.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Stdio;
 
 use serde::{Deserialize, Serialize};
 use tokio::process::Command;
 
 use super::configuration::shipped;
+use super::locate;
 use crate::extensions::sources::web;
 use crate::shell::console::WithoutConsole;
 
@@ -83,8 +84,10 @@ pub async fn add() -> Result<(), String> {
     manage(&shipped().updates.add_arguments).await
 }
 
-pub fn package_manager() -> &'static str {
-    &shipped().updates.package_manager
+/// The whole way to it where that is known: the Finder gives a program hardly any PATH.
+pub fn package_manager() -> PathBuf {
+    let name = &shipped().updates.package_manager;
+    locate::program(name, shipped()).unwrap_or_else(|| name.into())
 }
 
 pub fn package() -> &'static str {
@@ -102,13 +105,13 @@ fn named(arguments: &[String]) -> impl Iterator<Item = String> + '_ {
 
 async fn manage(arguments: &[String]) -> Result<(), String> {
     let manager = package_manager();
-    let done = Command::new(manager)
+    let done = Command::new(&manager)
         .args(named(arguments))
         .stdin(Stdio::null())
         .without_console()
         .output()
         .await
-        .map_err(|problem| format!("{manager}: {problem}"))?;
+        .map_err(|problem| format!("{}: {problem}", manager.display()))?;
     if done.status.success() {
         return Ok(());
     }

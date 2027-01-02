@@ -2,6 +2,8 @@ import { ArrowLeft, Pin } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
+import { shell } from '../bridge/shell'
+import { isMac } from '../bridge/system'
 import { describe } from '../components/describe'
 import { IconButton } from '../components/IconButton'
 import { LongtakeMark } from '../components/LongtakeMark'
@@ -19,12 +21,14 @@ export function TitleBar({ isShown }: { isShown: boolean }) {
   const isRunning = engineStore.use((engine) => engine.isRunning)
   const isFullscreen = viewStore.use((view) => view.isFullscreen)
   const isPanelOpen = viewStore.use((view) => view.panel !== null)
+  useMacButtons(isShown)
   return (
     <header
       className={styles.bar}
       data-shown={isShown}
       data-on-film={isRunning}
       data-beside-panel={isPanelOpen}
+      data-on-mac={isMac() && !isFullscreen}
       data-tauri-drag-region
       onPointerMove={wakeControls}
       onPointerLeave={restControls}
@@ -44,10 +48,17 @@ export function TitleBar({ isShown }: { isShown: boolean }) {
       <div className={styles.right} data-tauri-drag-region>
         {isFullscreen && <Clock />}
         <PinButton />
-        {!isFullscreen && <WindowButtons />}
+        {!isFullscreen && !isMac() && <WindowButtons />}
       </div>
     </header>
   )
+}
+
+/** macOS draws its three buttons over the page, and they come and go with the title bar. */
+function useMacButtons(isShown: boolean): void {
+  useEffect(() => {
+    if (isMac()) void shell().invoke('window_buttons_show', { isShown })
+  }, [isShown])
 }
 
 function ProgramName() {

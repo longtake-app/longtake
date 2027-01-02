@@ -7,16 +7,22 @@ use super::configuration::EngineConfiguration;
 const VARIABLE_MARK: char = '%';
 
 pub fn find(chosen: Option<&Path>, configuration: &EngineConfiguration) -> Option<PathBuf> {
-    let chosen = chosen.map(Path::to_path_buf).into_iter();
-    let usual = configuration.search_folders.iter().map(|folder| PathBuf::from(expand(folder)));
-    let on_path = std::env::var_os("PATH").unwrap_or_default();
-    let candidates = usual
-        .chain(std::env::split_paths(&on_path))
-        .map(|folder| folder.join(&configuration.executable_name));
-    chosen.chain(candidates).find(|candidate| candidate.is_file())
+    let chosen = chosen.map(Path::to_path_buf).filter(|chosen| chosen.is_file());
+    chosen.or_else(|| program(&configuration.executable_name, configuration))
 }
 
-/// `%ProgramFiles%\mpv` with the variable's value in its place.
+/// Another program that lies where mpv does, such as a package manager.
+pub fn program(name: &str, configuration: &EngineConfiguration) -> Option<PathBuf> {
+    folders(configuration).map(|folder| folder.join(name)).find(|candidate| candidate.is_file())
+}
+
+/// The usual places, and then those on the PATH.
+pub fn folders(configuration: &EngineConfiguration) -> impl Iterator<Item = PathBuf> + '_ {
+    let usual = configuration.search_folders.iter().map(|folder| PathBuf::from(expand(folder)));
+    let on_path = std::env::var_os("PATH").unwrap_or_default();
+    usual.chain(std::env::split_paths(&on_path).collect::<Vec<_>>())
+}
+
 /// mpv looks beside itself and in the folders of PATH.
 pub fn reads_websites(engine: Option<&Path>, configuration: &EngineConfiguration) -> bool {
     let beside = engine.and_then(Path::parent).map(Path::to_path_buf);
@@ -27,6 +33,7 @@ pub fn reads_websites(engine: Option<&Path>, configuration: &EngineConfiguration
     })
 }
 
+/// `%ProgramFiles%\mpv` with the variable's value in its place.
 fn expand(folder: &str) -> String {
     let parts = folder.split(VARIABLE_MARK).enumerate();
     parts

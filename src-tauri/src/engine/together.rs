@@ -18,6 +18,11 @@ struct Job(HANDLE);
 unsafe impl Send for Job {}
 unsafe impl Sync for Job {}
 
+/// Windows does it alone, so mpv itself needs to be told nothing.
+pub fn arguments() -> Vec<String> {
+    Vec::new()
+}
+
 pub fn spawn(command: &mut Command) -> std::io::Result<Child> {
     let child = command.kill_on_drop(true).spawn()?;
     if let Some(process) = child.raw_handle() {

@@ -3,7 +3,9 @@
 use std::sync::OnceLock;
 use std::time::Duration;
 
+use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 
 use crate::extensions::sources::adoption::AdoptionConfiguration;
 use crate::extensions::sources::catalogue::StoreConfiguration;
@@ -92,4 +94,37 @@ pub fn shipped() -> &'static ApplicationConfiguration {
     static CONFIGURATION: OnceLock<ApplicationConfiguration> = OnceLock::new();
     CONFIGURATION
         .get_or_init(|| serde_json::from_str(SHIPPED).expect("config/application.json is valid"))
+}
+
+/// A file of `config/` with what is different on this system laid over it, in the same form.
+pub fn read_laid_over<Form: DeserializeOwned>(shipped: &str, of_this_system: &str) -> Form {
+    let read = |text| serde_json::from_str::<Value>(text).expect("a file of config/ is valid");
+    let mut whole = read(shipped);
+    lay_over(&mut whole, read(of_this_system));
+    serde_json::from_value(whole).expect("a file of config/ is whole")
+}
+
+/// Names within names are kept; everything else is replaced.
+fn lay_over(below: &mut Value, above: Value) {
+    match (below, above) {
+        (Value::Object(below), Value::Object(above)) => {
+            for (name, value) in above {
+                lay_over(below.entry(name).or_insert(Value::Null), value);
+            }
+        }
+        (below, above) => *below = above,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn a_system_changes_only_what_it_names() {
+        let mut whole = json!({ "updates": { "package": "one", "version": 1 }, "list": [1, 2] });
+        lay_over(&mut whole, json!({ "updates": { "package": "two" }, "list": [3] }));
+        assert_eq!(whole, json!({ "updates": { "package": "two", "version": 1 }, "list": [3] }));
+    }
 }

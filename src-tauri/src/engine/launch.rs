@@ -50,6 +50,7 @@ fn arguments(launch: &Launch, pipe_name: &str, configuration: &EngineConfigurati
     arguments.extend(configuration.arguments.iter().cloned());
     arguments.push(format!("--input-ipc-server={pipe_name}"));
     arguments.extend(surface::argument(launch.window));
+    arguments.extend(together::arguments());
     if !launch.opening.files.is_empty() {
         arguments.push("--".to_string());
         arguments.extend(launch.opening.files.iter().cloned());

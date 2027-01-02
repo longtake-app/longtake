@@ -5,7 +5,14 @@ use std::time::Duration;
 
 use serde::Deserialize;
 
+use crate::configuration::read_laid_over;
+
 const SHIPPED: &str = include_str!("../../../config/cast.json");
+/// What is different on this system, in the same form.
+#[cfg(windows)]
+const OF_THIS_SYSTEM: &str = "{}";
+#[cfg(target_os = "macos")]
+const OF_THIS_SYSTEM: &str = include_str!("../../../config/cast.mac.json");
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -57,5 +64,5 @@ impl CastConfiguration {
 
 pub fn shipped() -> &'static CastConfiguration {
     static CONFIGURATION: OnceLock<CastConfiguration> = OnceLock::new();
-    CONFIGURATION.get_or_init(|| serde_json::from_str(SHIPPED).expect("config/cast.json is valid"))
+    CONFIGURATION.get_or_init(|| read_laid_over(SHIPPED, OF_THIS_SYSTEM))
 }

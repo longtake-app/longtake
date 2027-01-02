@@ -1,5 +1,6 @@
 import english from '../../languages/en.json'
 import known from '../../config/languages.json'
+import { isMac } from '../bridge/system'
 import { settingsStore } from '../settings/settingsStore'
 import { createStore } from '../state/createStore'
 
@@ -37,7 +38,7 @@ export function findLanguage(wanted: string): string | null {
   }
 }
 
-/** The person's choice, else the first language of Windows that there is a book for. */
+/** The person's choice, else the first language of the system that there is a book for. */
 export function currentLanguage(chosen: string = settingsStore.read().language): string {
   if (allLanguages[chosen]) return chosen
   for (const wanted of navigator.languages) {
@@ -62,10 +63,17 @@ export function tryWord(language: string, name: WordName, text: string): void {
   bookStore.change({ [language]: { ...bookStore.read()[language], [name]: text } })
 }
 
+/** A text that names something of Windows has a sister for a Mac, as `cast.firewallOnMac`. */
+function nameHere(name: WordName): WordName {
+  const sister = `${name}OnMac`
+  return isMac() && sister in english ? (sister as WordName) : name
+}
+
 /** What a book does not have yet is said in English. */
 export function sayIn(language: string): Say {
   const book = bookStore.read()[language]
-  return (name, values = {}) => {
+  return (wanted, values = {}) => {
+    const name = nameHere(wanted)
     const words = book?.[name] || english[name]
     const filled = words.replace(/\{(\w+)\}/g, (whole, key) => String(values[key] ?? whole))
     return dress(name, filled)

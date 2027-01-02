@@ -18,12 +18,12 @@ const QUIET_VARIABLE: &str = "LONGTAKE_STARTS_QUIETLY";
 pub fn build(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     let size = &shipped().window;
     let is_quiet = starts_quietly();
-    let window = WebviewWindowBuilder::new(app, MAIN, Default::default())
+    let builder = WebviewWindowBuilder::new(app, MAIN, Default::default());
+    let window = edge::dress(builder)
         .title(app.package_info().name.clone())
         .inner_size(size.width, size.height)
         .min_inner_size(size.minimum_width, size.minimum_height)
         .center()
-        .decorations(false)
         .transparent(true)
         .shadow(true)
         .browser_accelerator_keys(false)

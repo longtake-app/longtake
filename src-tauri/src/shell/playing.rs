@@ -20,11 +20,13 @@ const FAILED: &str = "engine-failed";
 /// What was asked for before the page could show it. None once the page is there.
 pub struct Waiting(Mutex<Option<Opening>>);
 
-impl Waiting {
-    pub fn new(opening: Opening) -> Self {
-        Self(Mutex::new(Some(opening)))
+impl Default for Waiting {
+    fn default() -> Self {
+        Self(Mutex::new(Some(Opening::default())))
     }
+}
 
+impl Waiting {
     /// Gives the opening back when nobody has to wait for the page any more.
     fn hold(&self, opening: Opening) -> Option<Opening> {
         match self.0.lock().unwrap().as_mut() {
@@ -149,7 +151,7 @@ mod tests {
 
     #[test]
     fn a_film_waits_for_the_page_and_only_then_plays() {
-        let waiting = Waiting::new(Opening::default());
+        let waiting = Waiting::default();
         assert_eq!(waiting.hold(opening_of(vec!["a.mkv".into()])), None);
         assert_eq!(waiting.release(), Some(opening_of(vec!["a.mkv".into()])));
         let later = opening_of(vec!["b.mkv".into()]);

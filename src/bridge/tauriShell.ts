@@ -5,8 +5,10 @@ import { getCurrentWindow } from '@tauri-apps/api/window'
 import { open } from '@tauri-apps/plugin-dialog'
 
 import type { Shell } from './shellTypes'
+import { learnSystem } from './system'
 
 export function createTauriShell(): Shell {
+  learnSystem(navigator.userAgent)
   const window = getCurrentWindow()
   // Windows and macOS write the addresses of the program in two ways.
   const pictures = convertFileSrc('', 'picture')

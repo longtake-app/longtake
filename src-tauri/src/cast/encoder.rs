@@ -7,6 +7,7 @@ use std::sync::Mutex;
 use serde::Deserialize;
 
 use super::configuration::{shipped, Conversion};
+use crate::engine::together;
 use crate::shell::console::WithoutConsole;
 
 /// What is seen and heard here, so that it is the same there.
@@ -48,7 +49,11 @@ impl Encoder {
 
     pub fn start(&self, film: &str, from: f64, choices: &Choices) -> std::io::Result<Child> {
         let mut command = quiet(&self.engine);
-        command.args(self.arguments(film, from, choices)).stdout(Stdio::piped()).spawn()
+        command
+            .args(together::arguments())
+            .args(self.arguments(film, from, choices))
+            .stdout(Stdio::piped())
+            .spawn()
     }
 
     fn arguments(&self, film: &str, from: f64, choices: &Choices) -> Vec<String> {

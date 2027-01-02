@@ -11,6 +11,37 @@
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns"],
     "macOS": {
       "signingIdentity": "-"
-    }
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "mkv",
+          "mp4",
+          "m4v",
+          "webm",
+          "avi",
+          "mov",
+          "ts",
+          "m2ts",
+          "mts",
+          "wmv",
+          "flv",
+          "mpg",
+          "mpeg",
+          "vob",
+          "ogv",
+          "3gp",
+          "rmvb",
+          "y4m"
+        ],
+        "name": "Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": ["flac", "mp3", "m4a", "opus", "ogg", "wav", "aac", "ac3", "dts", "mka"],
+        "name": "Audio",
+        "role": "Viewer"
+      }
+    ]
   }
 }
