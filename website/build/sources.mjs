@@ -44,21 +44,13 @@ function sourceChoice(source, words) {
     data-copied="${escape(words['sources.copied'])}">${inside}</button></li>`
 }
 
-/** The button to download opens the choice of where to get it from. */
-export function downloadMenu(words, installerAddress, others = site.sources) {
-  const choices = withInstaller(installerAddress, others)
+/** The button to download opens the choice of where to get it from, and says what to expect. */
+export function downloadMenu(words, { installer, help }, others = site.sources) {
+  const choices = withInstaller(installer, others)
   return `<details class="menu download">
     <summary class="button">${escape(words['hero.download'])}</summary>
-    <ul>${choices.map((source) => sourceChoice(source, words)).join('')}</ul>
+    <ul>${choices.map((source) => sourceChoice(source, words)).join('')}
+      <li><p>${escape(words['hero.unsigned'])}
+        <a href="${escape(help)}">${escape(words['install.title'])}</a></p></li></ul>
   </details>`
-}
-
-/** One line for the home page: where else it is, and where it will be. */
-export function otherSources(words, others = site.sources) {
-  const lineOf = (isOpen, text) => {
-    const names = others.filter((source) => source.isOpen === isOpen).map(({ name }) => name)
-    return names.length ? escape(text.replace('{sources}', names.join(words['sources.and']))) : ''
-  }
-  const lines = [lineOf(true, words['sources.also']), lineOf(false, words['sources.later'])]
-  return lines.filter(Boolean).join(' ')
 }

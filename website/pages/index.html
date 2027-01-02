@@ -11,11 +11,11 @@
           <a class="button quiet" href="#try" data-counted="try">{{hero.try}}</a>
         </div>
         <div class="hero-notes">
-          <small>{{hero.needs}}</small>
-          <small>{{hero.mac}} {{macLink}}</small>
-          <small>{{hero.version}} {{release}}, {{size}}. {{releaseLink}}</small>
-          <small><a href="{{home}}install/#others">{{otherSources}}</a></small>
-          <small>{{hero.unsigned}} <a href="{{home}}install/">{{install.title}}</a></small>
+          <small><span>{{hero.needs}}</span> {{macLink}}</small>
+          <small>
+            <span>{{hero.version}} {{release}}</span> {{releaseLink}}
+            <a href="{{home}}install/">{{install.title}}</a>
+          </small>
         </div>
       </div>
     </div>

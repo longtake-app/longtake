@@ -154,6 +154,27 @@
   cursor: pointer;
 }
 
+/* What to expect, below the places. It asks for no room of its own. */
+.menu.download li > p {
+  display: block;
+  width: 0;
+  min-width: 100%;
+  padding-top: 13px;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.menu.download li > p a {
+  display: inline;
+  padding: 0;
+  color: var(--ink);
+  text-decoration: underline;
+}
+
 @media (hover: hover) {
   .menu.download li :is(a, button):hover {
     padding-inline: 12px 18px;
